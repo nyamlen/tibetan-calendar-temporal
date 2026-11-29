@@ -210,6 +210,8 @@ preference.
 ## Releasing
 
 A release is published by [`.github/workflows/release.yml`](.github/workflows/release.yml), never from a laptop, so that npm's provenance ties the version to the commit that built it.
+Npm therefore records the publisher (`_npmUser`) as "GitHub Actions", and sites that read that field, such as jsdocs.io, show "published by GitHub Actions".
+That is expected, and publishing by hand is not the fix: the maintainer still appears as `author`, in `maintainers`, and as the staged version's `approver`.
 
 1. On `main`, set `package.json#version` and add the version's entry to the changelog, in one commit, and push it.
 2. Tag that commit `v<version>` and push the tag.
