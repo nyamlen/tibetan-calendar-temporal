@@ -174,6 +174,15 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
 
 ## Outstanding — near term
 
+- [ ] **Next: make reporting a wrong date easy on GitHub** (Andreas, 2026-12-02).
+      Issues are on, and `package.json#bugs`, `SECURITY.md` and the README's `TCT_INTERNAL` row point to them, but nothing tells a reporter what a usable report contains, and neither the README's opening nor `CONTRIBUTING.md` mentions issues at all (checked 2026-12-02).
+      - An issue form `.github/ISSUE_TEMPLATE/wrong-date.yml` for a wrong date, name or value, asking for: the Western date; the tradition export (`PHUGPA`, `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING`); the function called and what it returned; what was expected; and the published source for the expectation (almanac, edition, page), which is required, because a claim with no source cannot be checked.
+      - An issue form `api-or-docs.yml` for an API or documentation problem.
+      - `.github/ISSUE_TEMPLATE/config.yml` linking vulnerability reports to private reporting, as `SECURITY.md` does.
+      - One sentence near the top of the README and a section in `CONTRIBUTING.md` pointing to the forms.
+      - **Clean room:** the forms ask for computed dates and published sources, never another implementation's code; a date another library computes is a fact and welcome, its source is not.
+      The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
+
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
       field. `rabjung` was split out of `yearName` because the Indian cycle is a numbering and the
