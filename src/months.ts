@@ -409,8 +409,10 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
 	};
 	const span = (from: number, to: number) =>
 		Array.from({ length: to - from + 1 }, (_, i) => monthAt(from + i));
-	// By lunation, which is calendar order under either `leapMonthPosition`. Where both edges fall in
-	// one year, both arrays cover that year's in-range months.
+	// By lunation, which is calendar order under either `leapMonthPosition`. The `min` and `max` keep
+	// each list inside the range if both edges share a year, which no valid config reaches: the
+	// lunar-mansion check caps the common denominator, and the narrowest range found that way spans
+	// about 4.6 years (Gate A probe, 2026-12-05).
 	const firstYear = monthFromCount(tradition, first).year;
 	const lastYear = monthFromCount(tradition, last).year;
 	const firstYearMonths = span(first, Math.min(lastMonthCountOfYear(tradition, firstYear), last));

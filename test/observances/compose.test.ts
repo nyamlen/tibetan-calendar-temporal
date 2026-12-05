@@ -732,6 +732,16 @@ describe("composeObservances: tags", () => {
 		expect(tagsOf(result)).toEqual([...(EXAMPLE_OBSERVANCES.tags ?? []), "visitor"]);
 	});
 
+	it("holds a replaced rule to the same rule as an added one", () => {
+		const replaced = { ...tagged("a", "new"), level: "great" };
+		expect(codeOf(plainBase(), layer({ replace: [replaced] }))).toBe(INVALID);
+		const result = composeObservances(
+			plainBase(),
+			layer({ replace: [replaced], addTags: ["new"] }),
+		);
+		expect(tagsOf(result)).toEqual(["x", "t", "r", "new"]);
+	});
+
 	it("removes a tag no remaining rule carries", () => {
 		expect(tagsOf(composeObservances(plainBase(), layer({ removeTags: ["t"] })))).toEqual([
 			"x",

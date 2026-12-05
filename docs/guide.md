@@ -592,7 +592,7 @@ To change anything other than those three, use `replace`, which takes complete r
 A layer can also remove, replace and add rules and levels, each by `id` (`remove`, `replace` and `add` for rules, `removeLevels`, `replaceLevels` and `addLevels` for levels), and remove and add tags (`removeTags`, `addTags`), and they are changed in that order: removed, then replaced (a replacement keeps the position of what it replaces), then added at the end; a `conventions` entry changes its rule in place.
 That is also the order of same-day results.
 An `id` may appear **once** in a layer's rule lists (`remove`, `replace`, `add` and `conventions`), and once in its level lists, so a rule is never removed and added back to land at the end — `replace` is how to change a rule and keep its place.
-A rule the layer adds may carry only a declared tag, so declare new ones in `addTags`; a tag there that the base already declares, or one named twice, is a no-op, so `addTags: rules.flatMap((rule) => rule.tags ?? [])` is always enough.
+A rule the layer adds or replaces may carry only a declared tag, so declare new ones in `addTags`; a tag there that the base already declares, or one named twice, is a no-op, so `addTags: [...add, ...replace].flatMap((rule) => rule.tags ?? [])` is always enough.
 A tag in both `removeTags` and `addTags` is refused, and so is removing a tag a remaining rule still carries.
 A name the base does not have in `remove`, `replace` or `conventions`, or one it does have in `add`, is refused, as is a key the layer does not have: a misspelt `doubleDay` throws `TCT_INVALID_OBSERVANCE_CONFIG` naming it rather than doing nothing.
 
@@ -895,7 +895,7 @@ So `indic.englishName` glosses the Indic word and may differ from `englishName` 
 At 20 and 50 the Indic list prints two readings, and one ships: at 20 *Vyaya*, the reading Monier-Williams gives as that year, and at 50 *Anala*, fire, which the Tibetan *me* translates.
 
 `englishName` is authored.
-A lunar mansion has no English name because no source prints one, and no source prints English for these sixty either; the rabjung is the exception because without it the only English shipped would be the Indic gloss, which at 34 would read "belonging to night" beside *künden*.
+A lunar mansion has no English name because no source prints one, and no source publishes English for these sixty that may be reproduced here; the rabjung is the exception because without it the only English shipped would be the Indic gloss, which at 34 would read "belonging to night" beside *künden*.
 What is checked is that each Tibetan word is the year's: a Tibetan dictionary headword whose entry names that position.
 Every position, with the evidence for each column and a verdict for every row where the lists differ, is in
 [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md).

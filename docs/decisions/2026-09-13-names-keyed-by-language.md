@@ -110,6 +110,6 @@ reached through a stated normalisation rule, and the name is not changed to matc
 
 ## Scope
 
-This governs names. The rabjung's two Sanskrit lists ship in the fourth shape above, each name a
-`SanskritName` inside it; see
+This governs names. The rabjung's two Sanskrit lists ship in the fourth shape above, the Indic name
+as a `SanskritName` and the one written in Tibet as a string in Tibetan script; see
 [2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md).

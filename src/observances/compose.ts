@@ -219,10 +219,10 @@ function assertNoRepeats(lists: readonly (readonly [string, readonly string[]])[
  * so every rule that names it stays valid and a consumer's filter by id keeps working.
  *
  * **Tags** are the base's minus `removeTags`, then `addTags` in the order given. A tag in `addTags`
- * that the base already declares, or that appears twice, is a no-op, so a layer adding rules may pass
- * `addTags: rules.flatMap((rule) => rule.tags ?? [])`. A tag in both lists is refused, and so is a
- * tag removed while a remaining rule still carries it. A rule the layer adds carrying a tag declared
- * nowhere is refused, naming `addTags`. With no `tags` on the base and none added, the result has no
+ * that the base already declares, or that appears twice, is a no-op, so a layer may pass every tag
+ * of the rules it adds and replaces: `addTags: [...add, ...replace].flatMap((rule) => rule.tags ?? [])`.
+ * A tag in both lists is refused, and so is a tag removed while a remaining rule still carries it. A
+ * rule the layer adds or replaces carrying a tag declared nowhere is refused, naming `addTags`. With no `tags` on the base and none added, the result has no
  * `tags` either.
  *
  * **Nothing the caller passed in is changed or frozen**, however deep: the result is built from
@@ -429,7 +429,9 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		}
 	}
 
-	const baseTags = base.tags === undefined ? [] : base.tags;
+	// Read once: the base is the caller's object until the candidate is validated.
+	const baseTagsField = base.tags;
+	const baseTags = baseTagsField === undefined ? [] : baseTagsField;
 	const baseTagSet = new Set(baseTags);
 	for (const tag of removeTags) {
 		if (!baseTagSet.has(tag)) {
@@ -453,7 +455,7 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		}
 	}
 	const tags: string[] | undefined =
-		base.tags === undefined && addTags.length === 0
+		baseTagsField === undefined && addTags.length === 0
 			? undefined
 			: [
 					...baseTags.filter((tag) => !removedTags.has(tag)),
