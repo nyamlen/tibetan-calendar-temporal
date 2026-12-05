@@ -265,7 +265,8 @@ export interface ObservanceRule {
 	readonly level?: string;
 
 	/**
-	 * Free labels for a consumer to filter on, distinct and non-empty. The engine never acts on one.
+	 * Labels for a consumer to filter on, distinct and non-empty, each declared in the config's
+	 * {@link ObservanceConfig.tags}. The engine never acts on one.
 	 *
 	 * @remarks
 	 * An array of strings, never one delimited string: there is no delimiter, so a tag may contain a
@@ -326,6 +327,15 @@ export interface ObservanceConfig {
 	readonly levels?: readonly ObservanceLevel[];
 
 	/**
+	 * The tags rules may carry, distinct and non-empty. A rule carrying a tag not declared here is
+	 * refused, as one naming an undeclared level is; a declared tag no rule carries is allowed.
+	 *
+	 * @remarks
+	 * The list a front end offers as filters, so it need not gather them from the rules.
+	 */
+	readonly tags?: readonly string[];
+
+	/**
 	 * The rules. Their order is the order of results within one day: the first rule listed comes
 	 * first. Across days, results are in date order.
 	 */
@@ -348,6 +358,9 @@ export interface ObservanceConfig {
  * - `replaceLevels`: levels that take the place, at the same position, of the base level with the
  *   same id. Rules naming that id are unaffected.
  * - `addLevels`: levels appended after the base's remaining ones, in the order given.
+ * - `removeTags`: base tags to drop. A rule that still carries one is refused.
+ * - `addTags`: tags appended after the base's remaining ones, in the order given. A tag the base
+ *   already declares, or one named twice, is a no-op, so a layer may pass every tag its rules carry.
  * - `conventions`: entries `{ id, doubledDay?, skippedDay?, leapMonth? }`, each changing those
  *   conventions on the base rule with that id, in place; the rule's other fields are the base's.
  *   This is how to change a rule that carries its own value, which the defaults below do not reach.
@@ -382,6 +395,15 @@ export interface ObservanceLayer {
 
 	/** Levels appended after the base's remaining ones, in the order given. */
 	readonly addLevels?: readonly ObservanceLevel[];
+
+	/** Base tags to drop. A rule that still carries one is refused. */
+	readonly removeTags?: readonly string[];
+
+	/**
+	 * Tags appended after the base's remaining ones, in the order given; one already declared, or
+	 * named twice, is a no-op. A rule the layer adds or replaces may carry only a declared tag.
+	 */
+	readonly addTags?: readonly string[];
 
 	/**
 	 * Changes to the conventions of base rules, in place, each entry naming a base rule by `id` and

@@ -6,7 +6,11 @@ import {
 	nextObservance,
 	observancesOn,
 } from "../../src/observances/index.js";
-import type { ObservanceConfig, ObservanceLayer } from "../../src/observances/types.js";
+import type {
+	ObservanceConfig,
+	ObservanceLayer,
+	ObservanceRule,
+} from "../../src/observances/types.js";
 import { thrownBy } from "../support/thrown.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
@@ -30,6 +34,8 @@ const plainBase = (): ObservanceConfig =>
 		doubledDay: "second",
 		skippedDay: "preceding",
 		leapMonth: "leap",
+		// "t" and "r" are declared for the rules the tests below add and replace.
+		tags: ["x", "t", "r"],
 		levels: [
 			{ id: "great", englishName: "Great", tibetanName: { ...NAME } },
 			{ id: "small", englishName: "Small" },
@@ -684,6 +690,72 @@ describe("composeObservances: conventions", () => {
 		);
 		expect(error?.code).toBe(INVALID);
 		expect(error?.message).toContain('has no key "convention"');
+	});
+});
+
+describe("composeObservances: tags", () => {
+	const tagsOf = (c: ObservanceConfig) => c.tags;
+	const tagged = (id: string, ...tags: string[]): ObservanceRule => ({
+		id,
+		englishName: id,
+		tags,
+		when: { type: "monthly", days: [10] },
+	});
+
+	it("refuses an added rule whose tag is declared nowhere, naming addTags", () => {
+		const error = thrownBy(() =>
+			composeObservances(plainBase(), layer({ add: [tagged("q", "new")] })),
+		);
+		expect(error?.code).toBe(INVALID);
+		expect(error?.message).toContain('tag "new" is not declared');
+		expect(error?.message).toContain("addTags");
+	});
+
+	it("composes an added rule whose tag addTags declares, appending it", () => {
+		const result = composeObservances(
+			plainBase(),
+			layer({ add: [tagged("q", "new")], addTags: ["new"] }),
+		);
+		expect(tagsOf(result)).toEqual(["x", "t", "r", "new"]);
+	});
+
+	// The nyamlen site's flow: two visitor rules sharing a new tag, composed onto the example with
+	// addTags derived from their tags, one of which the example already declares.
+	it("treats a tag already declared, or named twice, as a no-op", () => {
+		const rules = [tagged("v1", "visitor", "tsok"), tagged("v2", "visitor")];
+		const result = composeObservances(EXAMPLE_OBSERVANCES, {
+			id: "site",
+			englishName: "Site",
+			add: rules,
+			addTags: rules.flatMap((rule) => rule.tags ?? []),
+		});
+		expect(tagsOf(result)).toEqual([...(EXAMPLE_OBSERVANCES.tags ?? []), "visitor"]);
+	});
+
+	it("removes a tag no remaining rule carries", () => {
+		expect(tagsOf(composeObservances(plainBase(), layer({ removeTags: ["t"] })))).toEqual([
+			"x",
+			"r",
+		]);
+	});
+
+	it.each([
+		["a tag a remaining rule carries", layer({ removeTags: ["x"] })],
+		["an undeclared tag", layer({ removeTags: ["nope"] })],
+		["a tag in both lists", layer({ removeTags: ["t"], addTags: ["t"] })],
+		["a tag repeated in removeTags", layer({ removeTags: ["t", "t"] })],
+	])("refuses removeTags naming %s", (_label, l) => {
+		expect(codeOf(plainBase(), l)).toBe(INVALID);
+	});
+
+	it("leaves tags out when the base has none and the layer adds none", () => {
+		const { tags: _tags, ...rest } = plainBase();
+		const untagged = {
+			...rest,
+			rules: rest.rules.map(({ tags: _t, ...rule }) => rule),
+		} as ObservanceConfig;
+		expect("tags" in composeObservances(untagged, layer())).toBe(false);
+		expect(tagsOf(composeObservances(untagged, layer({ addTags: ["a"] })))).toEqual(["a"]);
 	});
 });
 

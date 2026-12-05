@@ -443,7 +443,7 @@ interface ObservanceRule {
   englishName: string;
   tibetanName?: TibetanName;
   level?: string;                         // the id of one of the config's levels
-  tags?: readonly string[];               // distinct, non-empty; the engine never acts on one
+  tags?: readonly string[];               // distinct, each declared in the config's tags; the engine never acts on one
   when: ObservanceWhen;
   doubledDay?: DoubledDayChoice;          // each of the three overrides the config default for this rule alone
   skippedDay?: SkippedDayChoice;
@@ -458,6 +458,7 @@ interface ObservanceConfig {
   skippedDay: SkippedDayChoice;
   leapMonth: LeapMonthChoice;
   levels?: readonly ObservanceLevel[];
+  tags?: readonly string[];               // the tags rules may carry; a rule's undeclared tag is refused
   rules: readonly ObservanceRule[];       // their order is the order of same-day results
 }
 
@@ -471,6 +472,8 @@ interface ObservanceLayer {            // the differences composeObservances app
   removeLevels?: readonly string[];    // ids of base levels to drop; refused while a remaining rule names one
   replaceLevels?: readonly ObservanceLevel[]; // take the position of the base level with the same id
   addLevels?: readonly ObservanceLevel[];     // appended after the base's remaining ones
+  removeTags?: readonly string[];      // base tags to drop; refused while a remaining rule carries one
+  addTags?: readonly string[];         // appended; one already declared, or named twice, is a no-op
   conventions?: readonly {             // per base rule, in place; the rule's other fields stay the base's
     id: string;                        // a base rule; once across remove, replace, add and conventions
     doubledDay?: DoubledDayChoice;     // at least one of the three; any other key refused

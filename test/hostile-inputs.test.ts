@@ -458,7 +458,13 @@ const RULE_FIELD: readonly Row[] = [
 	],
 	[
 		"getObservances(…, config) tags element",
-		(x) => getObservances(ISO, ISO, withRule({ tags: [x] })),
+		(x) =>
+			getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: [x], rules: [{ ...RULE, tags: [x] }] })),
+		STRING_OK,
+	],
+	[
+		"getObservances(…, config) declared tags element",
+		(x) => getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: [x] })),
 		STRING_OK,
 	],
 	["getObservances(…, config) rule level", (x) => getObservances(ISO, ISO, withRule({ level: x }))],
@@ -504,6 +510,8 @@ const RULE_OBJECT: readonly Row[] = [
 		"removeLevels",
 		"replaceLevels",
 		"addLevels",
+		"removeTags",
+		"addTags",
 		"conventions",
 	].flatMap((field): Row[] => [
 		[
@@ -516,6 +524,8 @@ const RULE_OBJECT: readonly Row[] = [
 					[
 						`composeObservances(base, layer) layer.${field} entry`,
 						(x: unknown) => composeObservances(EXAMPLE_OBSERVANCES, layerWith({ [field]: [x] })),
+						// A new tag no rule carries is a valid declaration, so the string that is one answers.
+						field === "addTags" ? STRING_OK : undefined,
 					],
 				] as Row[])),
 	]),
@@ -540,6 +550,10 @@ const RULE_OBJECT: readonly Row[] = [
 		(x) => getObservances(ISO, ISO, withWhen({ type: "annual", dates: [x] })),
 	],
 	["getObservances(…, config) tags", (x) => getObservances(ISO, ISO, withRule({ tags: x }))],
+	[
+		"getObservances(…, config) declared tags",
+		(x) => getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: x })),
+	],
 	[
 		"getObservances(…, config) counted anchor itself",
 		(x) => getObservances(ISO, ISO, withWhen({ ...COUNTED, anchor: x })),

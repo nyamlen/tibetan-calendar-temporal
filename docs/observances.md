@@ -77,6 +77,8 @@ The same labels mark a tsok day and a practice that comes from a restricted one.
 Every practice in the shipped example carries at least one (decided 2026-11-18), so a calendar that lets its reader choose by label reaches all of them: `merit-multiplying` marks the four great occasions and the month of Saga Dawa, and `practice` marks every practice at the two practitioner levels.
 The labels are Andreas' assignments, authored and unsourced: no publisher found groups its days by these words.
 The labels are a **list**, each label its own entry — never one string divided by commas or semicolons — so a label may contain either character, and a single string given in place of a list is refused rather than read as one label.
+A configuration declares its labels in one list, `tags`, as it declares its levels (decided 2026-12-05), and a practice carrying a label its configuration does not declare is refused; the shipped example declares its six in the order its practices first use them, so a calendar can offer them as filters without gathering them from the practices.
+A layer adds labels with `addTags`, where one already declared is no change, so a layer adding practices may pass all their labels at once, and removes them with `removeTags`.
 
 ### Where a level can be sourced: the practice text, not the day
 

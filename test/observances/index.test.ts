@@ -936,8 +936,37 @@ describe("consumer config validation", () => {
 	});
 
 	describe("tags", () => {
-		it("accepts distinct non-empty strings", () => {
-			expect(() => run(withRule({ tags: ["tsok", "monthly"] }))).not.toThrow();
+		// `withRule` spreads EXAMPLE_OBSERVANCES, so its six tags are declared.
+		it("accepts distinct non-empty declared strings", () => {
+			expect(() => run(withRule({ tags: ["tsok", "practice"] }))).not.toThrow();
+		});
+
+		it("refuses a rule tag the config does not declare", () => {
+			const error = thrownBy(() => run(withRule({ tags: ["b"] }, { tags: ["a"] })));
+			expect(error?.code).toBe(CONFIG_CODE);
+			expect(error?.message).toContain('tag "b" is not declared');
+		});
+
+		it("refuses any rule tag when the config declares none", () => {
+			const { tags: _tags, ...untagged } = EXAMPLE_OBSERVANCES;
+			expect(codeOf(untagged)).toBe(CONFIG_CODE);
+		});
+
+		it.each([
+			["not an array", "a"],
+			["an empty string", ["a", ""]],
+			["a duplicate", ["a", "a"]],
+			["a non-string", [1]],
+		])("refuses a malformed declaration: %s", (_label, tags) => {
+			expect(codeOf(withRule({}, { tags }))).toBe(CONFIG_CODE);
+		});
+
+		it("accepts a config with neither tags nor tagged rules", () => {
+			expect(() => run(withRule({}, { tags: undefined }))).not.toThrow();
+		});
+
+		it("accepts a declared tag no rule uses, as levels accept an unused level", () => {
+			expect(() => run(withRule({}, { tags: ["unused"] }))).not.toThrow();
 		});
 
 		it.each([

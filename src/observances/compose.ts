@@ -47,6 +47,8 @@ const LAYER_KEYS = keysOf<ObservanceLayer>({
 	removeLevels: true,
 	replaceLevels: true,
 	addLevels: true,
+	removeTags: true,
+	addTags: true,
 	conventions: true,
 	doubledDay: true,
 	skippedDay: true,
@@ -216,6 +218,13 @@ function assertNoRepeats(lists: readonly (readonly [string, readonly string[]])[
  * removed. `replaceLevels` is how to rename a level or give it a Tibetan name: the id is unchanged,
  * so every rule that names it stays valid and a consumer's filter by id keeps working.
  *
+ * **Tags** are the base's minus `removeTags`, then `addTags` in the order given. A tag in `addTags`
+ * that the base already declares, or that appears twice, is a no-op, so a layer adding rules may pass
+ * `addTags: rules.flatMap((rule) => rule.tags ?? [])`. A tag in both lists is refused, and so is a
+ * tag removed while a remaining rule still carries it. A rule the layer adds carrying a tag declared
+ * nowhere is refused, naming `addTags`. With no `tags` on the base and none added, the result has no
+ * `tags` either.
+ *
  * **Nothing the caller passed in is changed or frozen**, however deep: the result is built from
  * copies, so a base the caller owns stays theirs to edit, and an object in the layer is never an
  * object in the result. Composing is a configuration-time operation, not one for every render.
@@ -231,7 +240,9 @@ function assertNoRepeats(lists: readonly (readonly [string, readonly string[]])[
  *   `removeLevels` or `replaceLevels` naming an undeclared level; a level id appearing twice across
  *   `removeLevels`, `replaceLevels` and `addLevels`, whether in one list or two; an added level the
  *   base declares; a level removed while a remaining rule names
- *   it; a rule naming a level that is not declared; a `conventions` entry giving a convention its
+ *   it; a rule naming a level that is not declared; a `removeTags` naming an undeclared tag, a tag in
+ *   both `removeTags` and `addTags`, a tag repeated in `removeTags`, a tag removed while a remaining
+ *   rule carries it, and a rule carrying a tag that is not declared; a `conventions` entry giving a convention its
  *   rule's form does not read, or `skippedDay: "omit"` to a `counted` rule, each refused naming the
  *   rule; and any rule or level the validator refuses.
  */
@@ -284,6 +295,8 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		removeLevels: removeLevelsField,
 		replaceLevels: replaceLevelsField,
 		addLevels: addLevelsField,
+		removeTags: removeTagsField,
+		addTags: addTagsField,
 	} = layer;
 	assertNonEmptyString(englishName, `${label}: englishName`);
 	assertOptionalTibetanName(tibetanName, `${label}: tibetanName`);
@@ -298,6 +311,10 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 	const removeLevels = idList(removeLevelsField, "removeLevels");
 	const replaceLevels = idsOf(replaceLevelsField, "replaceLevels");
 	const addLevels = idsOf(addLevelsField, "addLevels");
+	const removeTags = idList(removeTagsField, "removeTags");
+	// A tag repeated in `addTags`, or already declared, is a no-op rather than a refusal, so a layer
+	// can pass every tag its rules carry: `addTags: rules.flatMap((r) => r.tags ?? [])`.
+	const addTags = [...new Set(idList(addTagsField, "addTags"))];
 	assertNoRepeats(
 		[
 			["remove", remove],
@@ -316,6 +333,13 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		label,
 	);
 
+	assertNoRepeats(
+		[
+			["removeTags", removeTags],
+			["addTags", addTags],
+		],
+		label,
+	);
 	const baseRuleIds = new Set(base.rules.map((rule) => rule.id));
 	for (const id of remove) {
 		if (!baseRuleIds.has(id)) {
@@ -405,6 +429,37 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		}
 	}
 
+	const baseTags = base.tags === undefined ? [] : base.tags;
+	const baseTagSet = new Set(baseTags);
+	for (const tag of removeTags) {
+		if (!baseTagSet.has(tag)) {
+			throw rangeError(
+				CODE,
+				`${label}: removeTags names "${tag}", which the base does not declare`,
+			);
+		}
+	}
+	const removedTags = new Set(removeTags);
+	for (const rule of rules) {
+		const tags: unknown = rule.tags;
+		if (!Array.isArray(tags)) continue;
+		for (const tag of tags) {
+			if (typeof tag === "string" && removedTags.has(tag)) {
+				throw rangeError(
+					CODE,
+					`${label}: removeTags names "${tag}", which rule "${rule.id}" still names`,
+				);
+			}
+		}
+	}
+	const tags: string[] | undefined =
+		base.tags === undefined && addTags.length === 0
+			? undefined
+			: [
+					...baseTags.filter((tag) => !removedTags.has(tag)),
+					...addTags.filter((tag) => !baseTagSet.has(tag)),
+				];
+
 	const levelReplacements = new Map(
 		replaceLevels.map(({ id, item }) => [id, item as ObservanceLevel]),
 	);
@@ -432,6 +487,7 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		skippedDay: skippedDay === undefined ? base.skippedDay : skippedDay,
 		leapMonth: leapMonth === undefined ? base.leapMonth : leapMonth,
 		levels,
+		tags,
 		rules,
 	};
 	// Validated before it is copied: `structuredClone` throws an uncoded error on a function or a

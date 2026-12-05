@@ -397,7 +397,8 @@ duchen.rule.level;           // 'everyone'
 
 `tags` is an array of strings, each its own entry, and the engine never acts on one — it is yours to
 filter by. Write `rule.tags?.includes('duchen')` rather than splitting a string: a string given where
-the array belongs is refused. A rule's `level` names one of the config's `levels`, which the config
+the array belongs is refused. Every tag a rule carries must be declared in the config's `tags`, as a
+level must be in its `levels`, so `EXAMPLE_OBSERVANCES.tags` is the list of filters to offer. A rule's `level` names one of the config's `levels`, which the config
 declares in display order, so a front end can group a month and give each practice its own switch:
 
 ```js
@@ -436,6 +437,7 @@ it stands:
   "skippedDay": "preceding",
   "leapMonth": "leap",
   "levels": [{ "id": "everyone", "englishName": "Open to all" }],
+  "tags": ["puja"],
   "rules": [
     {
       "id": "tara",
@@ -459,13 +461,14 @@ it stands:
 | `doubledDay`, `skippedDay`, `leapMonth` | yes | [The three conventions](#the-three-conventions), the defaults for every rule |
 | `rules` | yes | The rules, in the order a day's list should open with: results come back in date order and, within one day, in the order of the rules |
 | `levels` | no | The groups rules may name; a rule naming one that is not declared is refused |
+| `tags` | no | The tags rules may carry, distinct and non-empty; a rule carrying one that is not declared is refused |
 | `tibetanName` | no | A `TibetanName`, as everywhere else |
 
 | Field of a rule | Required | |
 |---|---|---|
 | `id`, `englishName`, `when` | yes | `id` is unique within the config; `when` is one of six forms, below |
 | `level` | no | The `id` of one of the config's `levels`; a rule without one belongs to no group |
-| `tags` | no | An array of distinct, non-empty strings the engine never acts on |
+| `tags` | no | An array of distinct strings, each declared in the config's `tags`; the engine never acts on one |
 | `doubledDay`, `skippedDay`, `leapMonth` | no | This rule's own value in place of the config's default |
 | `tibetanName` | no | A `TibetanName` |
 
@@ -520,6 +523,8 @@ The package does not freeze the object it was handed, and the config that
 
 `EXAMPLE_OBSERVANCES` holds these nineteen rules, in this order.
 The ids are what a layer's `remove`, `replace` and `conventions` take, and *own settings* are the conventions a rule carries itself, which the config's defaults do not reach.
+Its tags are declared in `EXAMPLE_OBSERVANCES.tags`, in the order the rules first use them: `duchen`, `merit-multiplying`, `anniversary`, `practice`, `from-restricted-practice`, `tsok`.
+They and the levels are authored, and the tags are unsourced: no publisher found groups its days by these words.
 
 | id | English name | form | level | tags | own settings |
 |---|---|---|---|---|---|
@@ -584,9 +589,11 @@ const taraFirstHalf = composeObservances(EXAMPLE_OBSERVANCES, {
 A `conventions` entry takes `id` and at least one of `doubledDay`, `skippedDay` and `leapMonth`, and nothing else.
 To change anything other than those three, use `replace`, which takes complete rules, not a set of changed fields: spread the base rule and override what differs.
 
-A layer can also remove, replace and add rules and levels, each by `id` (`remove`, `replace` and `add` for rules, `removeLevels`, `replaceLevels` and `addLevels` for levels), and they are changed in that order: removed, then replaced (a replacement keeps the position of what it replaces), then added at the end; a `conventions` entry changes its rule in place.
+A layer can also remove, replace and add rules and levels, each by `id` (`remove`, `replace` and `add` for rules, `removeLevels`, `replaceLevels` and `addLevels` for levels), and remove and add tags (`removeTags`, `addTags`), and they are changed in that order: removed, then replaced (a replacement keeps the position of what it replaces), then added at the end; a `conventions` entry changes its rule in place.
 That is also the order of same-day results.
 An `id` may appear **once** in a layer's rule lists (`remove`, `replace`, `add` and `conventions`), and once in its level lists, so a rule is never removed and added back to land at the end — `replace` is how to change a rule and keep its place.
+A rule the layer adds may carry only a declared tag, so declare new ones in `addTags`; a tag there that the base already declares, or one named twice, is a no-op, so `addTags: rules.flatMap((rule) => rule.tags ?? [])` is always enough.
+A tag in both `removeTags` and `addTags` is refused, and so is removing a tag a remaining rule still carries.
 A name the base does not have in `remove`, `replace` or `conventions`, or one it does have in `add`, is refused, as is a key the layer does not have: a misspelt `doubleDay` throws `TCT_INVALID_OBSERVANCE_CONFIG` naming it rather than doing nothing.
 
 ```js

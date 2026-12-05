@@ -508,6 +508,7 @@ describe("guide examples", () => {
 				"leapMonth",
 				"rules",
 				"levels",
+				"tags",
 				"tibetanName",
 			]);
 			for (const field of configFields.filter((f) => f.required)) {
@@ -537,7 +538,9 @@ describe("guide examples", () => {
 			for (const field of configFields.filter((f) => !f.required)) {
 				const config = printed();
 				delete config[field.name];
+				// Optional together with what depends on it: a rule naming an undeclared level or tag is refused.
 				if (field.name === "levels") for (const rule of config.rules) delete rule.level;
+				if (field.name === "tags") for (const rule of config.rules) delete rule.tags;
 				expect(codeOf(config), `config without ${field.name}`).toBeUndefined();
 			}
 			for (const field of ruleFields.filter((f) => !f.required)) {
@@ -660,6 +663,16 @@ describe("guide examples", () => {
 				"2024-05-15 firstOfDoubled",
 				"2024-05-16 secondOfDoubled",
 			]);
+		});
+
+		it("lists the example's declared tags in order", () => {
+			const listed =
+				/Its tags are declared in `EXAMPLE_OBSERVANCES\.tags`, in the order the rules first use them: (.*)\./.exec(
+					guideText,
+				)?.[1];
+			expect(listed?.split(", ").map((t) => t.replaceAll("`", ""))).toEqual(
+				EXAMPLE_OBSERVANCES.tags,
+			);
 		});
 
 		it("lists every rule of EXAMPLE_OBSERVANCES in the guide's table", () => {
