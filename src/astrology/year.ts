@@ -65,7 +65,15 @@ const BODY_INTERMEDIATE: readonly TibetanElement[] = [
 /** Body element by `y − x mod 5`, Janson's final step. Note this is **not** the standard order. */
 const BODY_BY_DIFFERENCE: readonly TibetanElement[] = ["iron", "water", "fire", "earth", "wood"];
 
-/** The five elements a year carries, and the three numbers that go with them. */
+/**
+ * The five elements a year carries, and the three numbers that go with them.
+ *
+ * @remarks
+ * These are the attributes used for a person born in that year, which is why an almanac prints
+ * them. Janson, in his appendix on further astrological calculations, says of the three numbers:
+ * "These numbers are used for persons born that year." The sources at hand do not say what the
+ * life and power numbers are each read for.
+ */
 export interface YearAttributes {
 	/** Position in the Chinese sixty-year cycle, 1–60. */
 	cyclePosition: number;
@@ -81,11 +89,14 @@ export interface YearAttributes {
 	fortune: TibetanElement;
 	/** Spirit element *bla*, the element preceding the life element. */
 	spirit: TibetanElement;
-	/** Central number, also called the body or birth number, 1–9. */
+	/**
+	 * Central number, also called the body or birth number, 1–9. It decreases by one each year, so
+	 * it repeats every nine.
+	 */
 	central: number;
-	/** Life number, 1–9. */
+	/** Life number, 1–9: the central number less three, on the same nine-year cycle. */
 	lifeNumber: number;
-	/** Power number, 1–9. */
+	/** Power number, 1–9: the central number plus three, on the same nine-year cycle. */
 	powerNumber: number;
 	/** The Tibetan name of every labelled attribute above, keyed by the field it names. */
 	tibetanNames: {

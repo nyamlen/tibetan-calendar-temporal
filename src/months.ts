@@ -581,8 +581,9 @@ export function leapMonthNumberFor(
  * Returns how many months the Tibetan year `year` has: 12, or 13 in a year with a leap month.
  *
  * @remarks
- * Equal to `monthsFor(year).length`, and exact up to the configured tradition's derivable range
- * where that is not.
+ * Equal to `monthsFor(year).length` wherever `monthsFor` answers, and exact up to the configured
+ * tradition's derivable range beyond it. At the two edge years, which `monthsFor` refuses, it counts
+ * the whole year, of which only the months in `exactRangeFor`'s lists resolve.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` if `year` is not a safe integer, a value
  * that is not a number included; `TCT_OUTSIDE_EXACT_RANGE` if it falls beyond the tradition's

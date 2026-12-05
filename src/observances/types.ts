@@ -238,6 +238,9 @@ export type ObservanceWhen =
  * @remarks
  * The engine never acts on a level. It is a label a consumer filters or groups by, declared so that
  * a rule naming one that does not exist is an error rather than a silent typo.
+ *
+ * Who may keep a practice is a claim about initiation, and it differs between traditions and
+ * institutions, so the levels are the config's to declare and the package builds in no scale.
  */
 export interface ObservanceLevel {
 	/** Identifier a rule names in {@link ObservanceRule.level}. Unique within a config. */
