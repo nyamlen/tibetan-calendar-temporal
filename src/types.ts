@@ -131,7 +131,7 @@ export interface Rabjung {
 	 * Cycle 17 runs 1987–2046. Computed as `⌈(Y − 1026) / 60⌉` where `Y` is
 	 * {@link TibetanDate.yearStartsIn}.
 	 */
-	cycle: number;
+	readonly cycle: number;
 
 	/**
 	 * Position within the cycle, 1–60, where 1 is *rab byung* (Prabhava) itself.
@@ -140,7 +140,7 @@ export interface Rabjung {
 	 * Computed as `(Y − 1026) amod 60`. Do not assume this indexes the element–animal name — it
 	 * does not, and the offset is three.
 	 */
-	year: number;
+	readonly year: number;
 
 	/**
 	 * The English of the Tibetan name: what to show as the year's meaning.
@@ -150,13 +150,13 @@ export interface Rabjung {
 	 * checked is that the word glossed is the right one, a Tibetan dictionary headword whose entry
 	 * names this year, as [`docs/names/rabjung.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md) describes.
 	 */
-	englishName: string;
+	readonly englishName: string;
 
 	/** The Tibetan tradition's name at this position. */
-	tibetanName: TibetanName;
+	readonly tibetanName: TibetanName;
 
 	/** The cycle's Sanskrit name at this position, as the Indic list and as Tibet wrote it. */
-	samvatsaraNames: SamvatsaraNames;
+	readonly samvatsaraNames: SamvatsaraNames;
 }
 
 /**
@@ -183,7 +183,7 @@ export interface SamvatsaraNames {
 	 * Vyaya व्यय, the reading Monier-Williams gives as this year; at 50, Anala अनल, fire, which the
 	 * Tibetan *me* translates.
 	 */
-	indic: { englishName: string; sanskritName: SanskritName };
+	readonly indic: { readonly englishName: string; readonly sanskritName: SanskritName };
 
 	/**
 	 * The name as the list written in Tibet carries it: Sanskrit in Tibetan letters.
@@ -193,7 +193,7 @@ export interface SamvatsaraNames {
 	 * Csoma de Kőrös prints it. No Latin form ships, because none can be derived correctly: the
 	 * script does not distinguish *b* from *v*, long vowels from short, or *ṛ*, and drops voicing.
 	 */
-	asWrittenInTibet: { sanskritInTibetanScript: string };
+	readonly asWrittenInTibet: { readonly sanskritInTibetanScript: string };
 
 	/**
 	 * Whether the two receptions carry different names: `true` at positions 16, 17, 18, 20 and 34.
@@ -202,7 +202,7 @@ export interface SamvatsaraNames {
 	 * It compares names, not glosses. Where the names agree, the Tibetan can still translate a
 	 * reading the Indic list did not take, as at 29 and 52.
 	 */
-	sanskritNamesDiffer: boolean;
+	readonly sanskritNamesDiffer: boolean;
 }
 
 /**

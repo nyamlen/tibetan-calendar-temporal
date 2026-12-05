@@ -117,6 +117,25 @@ describe("yearNameFor and rabjungFor", () => {
 		expect(frozen.every(Boolean)).toBe(true);
 	});
 
+	// Type tests: a write is refused at compile time as well as at runtime, and nothing else is.
+	it("types every field readonly, and still lets a reader spread or pass it on", () => {
+		const rabjung = rabjungFor(2147);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.cycle = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.samvatsaraNames.indic.englishName = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.samvatsaraNames.sanskritNamesDiffer = false;
+		}).toThrow(TypeError);
+		const mutableCopy: { cycle: number; year: number } = { ...rabjung, cycle: 18 };
+		expect(mutableCopy.cycle).toBe(18);
+	});
+
 	it("attaches the names before the first cycle too", () => {
 		const early = rabjungFor(-20_000);
 		expect(early.cycle).toBeLessThan(1);

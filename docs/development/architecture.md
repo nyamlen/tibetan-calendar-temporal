@@ -322,23 +322,23 @@ interface TibetanDateFields {
   calendarId?: never;     // as above
 }
 
-interface Rabjung {        // frozen
-  cycle: number;          // 17 for 1987-2046
-  year: number;           // 1-60 position within the cycle
-  englishName: string;    // the Tibetan name's English, authored; what to show as the year's meaning
-  tibetanName: TibetanName;
-  samvatsaraNames: SamvatsaraNames;
+interface Rabjung {                 // frozen
+  readonly cycle: number;          // 17 for 1987-2046
+  readonly year: number;           // 1-60 position within the cycle
+  readonly englishName: string;    // the Tibetan name's English, authored; what to show as the year's meaning
+  readonly tibetanName: TibetanName;
+  readonly samvatsaraNames: SamvatsaraNames;
 }
 
-interface SamvatsaraNames {          // the cycle's Sanskrit name, as two receptions of one list carry it
-  indic: {                           // the Indic saṃvatsara list; at 20 and 50 the one reading that ships
-    englishName: string;             // glosses the Indic word, verbatim Monier-Williams (composed at 31, 57)
-    sanskritName: SanskritName;
+interface SamvatsaraNames {                   // the cycle's Sanskrit name, as two receptions of one list carry it
+  readonly indic: {                           // the Indic saṃvatsara list; at 20 and 50 the one reading that ships
+    readonly englishName: string;             // glosses the Indic word, verbatim Monier-Williams (composed at 31, 57)
+    readonly sanskritName: SanskritName;
   };
-  asWrittenInTibet: {
-    sanskritInTibetanScript: string; // Csoma §233: Sanskrit in Tibetan letters, not a Tibetan word
+  readonly asWrittenInTibet: {
+    readonly sanskritInTibetanScript: string; // Csoma §233: Sanskrit in Tibetan letters, not a Tibetan word
   };
-  sanskritNamesDiffer: boolean;      // the two names differ: true at 16, 17, 18, 20, 34 only
+  readonly sanskritNamesDiffer: boolean;      // the two names differ: true at 16, 17, 18, 20, 34 only
 }
 
 interface MonthNames {
