@@ -187,6 +187,10 @@ Before explaining a residual by a formula, check whether the source uses the sam
   `leapIndexThreshold`, and a hardcoded rule yields wrong leap months with no error. **Anything derived
   from the constants is derived per config** (`ScaledTradition.searchHalfWidth`, not a literal `3`);
   Phugpa-specific assertions belong in tests.
+- **Shifting a config's `epochYear` only renames years.** `β` has no `epochYear` term and `γ*`
+  absorbs the shift, so every month keeps its lunation and its leap status. A test config meant to
+  move months varies `intercalationIndexAtEpoch` or `epochMonth`; a search over shifted epoch years
+  for a new case can never find one.
 - **A docblock example on a function taking a `TraditionConfig` states one tradition's answer and says
   which.** Check structural claims against Bhutan, where versions diverge most (a Bhutanese leap month
   *follows* its regular month). Quote a varied figure with the constant it varies:
@@ -364,6 +368,11 @@ restore a fixture that differs only by its date stamp. Details: [docs/names/veri
 
 Published since 1.0.0 (2026-11-22), so SemVer binds: a change that breaks a consumer needs a major version.
 The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
+
+- **The nyamlen site (`D:\dev\nyamlen`) consumes this package and pins its version exactly.** Before
+  calling a validation tightening or behaviour change consumer-free, grep the site's use of the API
+  it touches, and name the site's flow in the consumer-impact review: an exact pin means a release
+  cannot break the site, but the site's upgrade inherits every change.
 
 - **Publish only through `release.yml`, never `npm publish` from a machine.** Provenance ties a
   version to the commit that built it, and the trusted publisher allows only `npm stage publish`:
