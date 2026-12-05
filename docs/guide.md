@@ -21,7 +21,7 @@ If a fourth section ever seems necessary, this guide is turning into a second RE
 
 A Tibetan month does not map cleanly onto calendar days, and any code consuming this library has
 to handle all three cases. They are common, not exotic: expect roughly one of each every couple
-of months.
+of months. The examples below use `PHUGPA`, the default; the `BHUTAN` counterparts follow them.
 
 **Skipped dates** name no calendar day at all, so there is nothing for a conversion to return.
 `tibetanToIso` throws; test first if the input is untrusted.
@@ -65,8 +65,9 @@ against published calendars.
 FPMT published the 2024 Chokhor Duchen as "July 9 or July 10", which is one doubled day, not a
 disagreement about the calendar — and its own hedge is why.
 
-**Leap months** repeat a month number, and the leap month is the **first** of the two. `month`
-alone is therefore not a unique key within a year; use `monthCode`, which is.
+**Leap months** repeat a month number. Under `PHUGPA` the leap month is the **first** of the two,
+and under `BHUTAN` the **second**: `TraditionConfig.leapMonthPosition` says which. `month` alone is
+therefore not a unique key within a year; use `monthCode`, which is.
 
 ```js
 const leap = isoToTibetan(Temporal.PlainDate.from('2024-07-06'));
@@ -84,6 +85,31 @@ day, so it needs both flags — `{ month: 6, day: 4, isLeapMonth: true, isLeapDa
 `isLeapDay: true` on a day that is **not** doubled is ignored rather than refused, so a flag carried
 over from the previous result does no harm: `{ month: 6, day: 5, isLeapMonth: true, isLeapDay: true }`
 is 11 July 2024, exactly as it is without the flag.
+
+Under `BHUTAN` the same kinds of day fall elsewhere. Its leap month 8 of 2151 follows the regular
+month and begins on 3 October 2024; its day 6 is doubled, and so is day 28 of month 9 of 2152:
+
+```js
+tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN);                    // 2024-10-03
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true, isLeapDay: true }, BHUTAN);   // 2024-10-08
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true }, BHUTAN);                    // 2024-10-09
+tibetanToIso({ year: 2152, month: 9, day: 28, isLeapDay: true }, BHUTAN);                     // 2025-11-17
+tibetanToIso({ year: 2152, month: 9, day: 28 }, BHUTAN);                                      // 2025-11-18
+```
+
+The constants matter too: under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days
+carrying day 29, not the first of those carrying day 30.
+The two Phugpa configs disagree on about one day in 4,100, and comparing their conversions over a span
+lists those days. A disagreement moves a skipped or doubled day, so it usually renames two neighbours:
+
+```js
+const key = (date) => [date.year, date.monthCode, date.day, date.isLeapDay].join(' ');
+const differ = [];
+for (let day = Temporal.PlainDate.from('2001-01-01'); day.year <= 2025; day = day.add({ days: 1 })) {
+  if (key(isoToTibetan(day)) !== key(isoToTibetan(day, PHUGPA_HENNING))) differ.push(day.toString());
+}
+differ;   // ["2001-02-10", "2006-05-09", "2006-05-10", "2025-11-18", "2025-11-19"]
+```
 
 ### Two more cases: the year's first day, and the range's edges
 
@@ -119,6 +145,22 @@ formatTibetanMonth(range.firstMonth);   // "-245591-M10"
 range.lastMonth.lastDay.toString();     // "+236311-12-11"
 range.lastYearMonths.length;            // 9
 ```
+
+**Why the range ends where it does.**
+Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
+For `PHUGPA` and `BHUTAN` that is 88,032,250 days either side; the `_HENNING` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
+
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers.
+The years are royal era, with the Western year in brackets:
+
+| Tradition | Closed forms from | To |
+|---|---|---|
+| `PHUGPA` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `PHUGPA_HENNING` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN_HENNING` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+
+Every other function taking a year or a date answers only inside the whole-month table above, or, for a single day, up to the end of the exact range.
 
 ### Why `Temporal.PlainDate`, and never `Date`
 
@@ -1182,6 +1224,10 @@ package that mentions a date fails:
 node_modules/tibetan-calendar-temporal/dist/computation/conversion.d.ts:12:34
   error TS2503: Cannot find namespace 'Temporal'.
 ```
+
+A checker that bundles TypeScript 5 or 6, as a `svelte-check` install can, fails the same way: `TS2503`
+for a `Temporal` type and `TS2304: Cannot find name 'Temporal'` for a `Temporal` value. The cause is the
+lib file, which only TypeScript 7 ships, not a misconfigured install.
 
 That is not a corner of the API. Every function signature naming `Temporal.PlainDate` is unusable
 until it resolves, which is all of them, because dates are what the package returns. **You can be on

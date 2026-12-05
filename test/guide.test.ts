@@ -19,10 +19,19 @@ import {
 	tibetanToIso,
 	tibetanWeekday,
 } from "../src/computation/conversion.js";
+import { scalingFor } from "../src/computation/scaling.js";
 import { rabjungFor, yearNameFor } from "../src/cycles.js";
 import { formatTibetanDate, formatTibetanMonth } from "../src/format.js";
 import { monthNamesFor } from "../src/month-names.js";
-import { datesFor, exactRangeFor, monthsFor, resolveMonth } from "../src/months.js";
+import {
+	datesFor,
+	exactRangeFor,
+	hasLeapMonth,
+	leapMonthNumberFor,
+	monthsFor,
+	monthsInYear,
+	resolveMonth,
+} from "../src/months.js";
 import { addMonths, nextFullMoon } from "../src/navigation.js";
 import {
 	composeObservances,
@@ -1174,6 +1183,54 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 		);
 	});
 
+	it("states why the range ends, from each tradition's own denominator", () => {
+		const scaled = Object.fromEntries(
+			Object.entries(TRADITIONS).map(([name, t]) => [name, scalingFor(t)]),
+		);
+		const comma = (n: number) => n.toLocaleString("en-US");
+		expect(guideText).toContain(
+			`that is ${comma(scaled.PHUGPA?.exactToJulianDay ?? 0)} days either side`,
+		);
+		expect(scaled.BHUTAN?.exactToJulianDay).toBe(scaled.PHUGPA?.exactToJulianDay);
+		const henning = scaled.PHUGPA_HENNING?.commonDenominator ?? 0;
+		const almanac = scaled.PHUGPA?.commonDenominator ?? 0;
+		expect(henning / almanac).toBe(15);
+		expect(guideText).toContain(`15 times larger: ${comma(henning)} against ${comma(almanac)}`);
+	});
+
+	it("tabulates the closed forms' range, which every one of the three answers at and refuses past", () => {
+		const parse = (cell: string) => {
+			const match = /^(-?[\d,]+) \((-?[\d,]+) CE\)$/.exec(cell);
+			if (match?.[1] === undefined || match[2] === undefined) throw new Error(`cell ${cell}`);
+			return [Number(match[1].replaceAll(",", "")), Number(match[2].replaceAll(",", ""))] as const;
+		};
+		const rows = tableRows("| Tradition | Closed forms from | To |");
+		const wrong: string[] = [];
+		for (const [name, tradition] of Object.entries(TRADITIONS)) {
+			const row = rows.find((r) => r[0] === `\`${name}\``);
+			if (row?.[1] === undefined || row[2] === undefined) {
+				wrong.push(`${name}: no row`);
+				continue;
+			}
+			const [from, fromCe] = parse(row[1]);
+			const [to, toCe] = parse(row[2]);
+			if (from - fromCe !== 127 || to - toCe !== 127) wrong.push(`${name}: eras`);
+			for (const f of [hasLeapMonth, leapMonthNumberFor, monthsInYear]) {
+				const code = (year: number) => thrownBy(() => f(year, tradition))?.code;
+				if (code(from) !== undefined || code(to) !== undefined)
+					wrong.push(`${name} ${f.name}: refuses an edge`);
+				if (
+					code(from - 1) !== "TCT_OUTSIDE_EXACT_RANGE" ||
+					code(to + 1) !== "TCT_OUTSIDE_EXACT_RANGE"
+				) {
+					wrong.push(`${name} ${f.name}: answers past an edge`);
+				}
+			}
+		}
+		expect(rows.length).toBe(4);
+		expect(wrong).toEqual([]);
+	});
+
 	it("exactRangeFor agrees with the galloping search, under every tradition", () => {
 		for (const tradition of Object.values(TRADITIONS)) {
 			const range = exactRangeFor(tradition);
@@ -1254,5 +1311,59 @@ describe("the year's Sanskrit names, and which English to show", () => {
 		expect(guideText).toContain("At five positions, 16, 17, 18, 20 and 34");
 		expect(rabjungFor(2133).samvatsaraNames.indic.sanskritName.iast).toBe("Vyaya");
 		expect(rabjungFor(2163).samvatsaraNames.indic.sanskritName.iast).toBe("Anala");
+	});
+});
+
+describe("three things that make this calendar hard, under the other traditions", () => {
+	it("says the examples are PHUGPA and where the leap month sits under each", () => {
+		expect(guideText).toContain("The examples below use `PHUGPA`, the default");
+		expect(guideText).toContain(
+			"Under `PHUGPA` the leap month is the **first** of the two,\nand under `BHUTAN` the **second**",
+		);
+		expect(PHUGPA.leapMonthPosition).toBe("before");
+		expect(BHUTAN.leapMonthPosition).toBe("after");
+	});
+
+	it("prints the BHUTAN dates the engine computes", () => {
+		const block = fenceStarting(
+			"js",
+			"tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN);",
+		);
+		const lines = block.trim().split("\n");
+		const wrong: string[] = [];
+		for (const line of lines) {
+			const match = /^tibetanToIso\((\{.*\}), BHUTAN\);\s+\/\/ (\S+)$/.exec(line);
+			if (match?.[1] === undefined || match[2] === undefined) {
+				wrong.push(`unparsed: ${line}`);
+				continue;
+			}
+			const fields = Function(`return ${match[1]}`)();
+			const got = tibetanToIso(fields, BHUTAN).toString();
+			if (got !== match[2]) wrong.push(`${line} gives ${got}`);
+		}
+		expect(lines.length).toBe(5);
+		expect(wrong).toEqual([]);
+	});
+
+	it("states PHUGPA_HENNING's day 29 on 19 November 2025", () => {
+		expect(guideText).toContain(
+			"under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days\ncarrying day 29",
+		);
+		const date = isoToTibetan(iso("2025-11-19"), PHUGPA_HENNING);
+		expect([date.month, date.day, date.isDoubledDay, date.isLeapDay]).toEqual([9, 29, true, false]);
+	});
+});
+
+describe("the days the two Phugpa configs disagree on", () => {
+	it("lists them as the guide prints, Janson's three dates among them", { timeout: 60_000 }, () => {
+		const block = fenceStarting("js", "const key = (date) =>");
+		const differ = runBlock(
+			block,
+			{ isoToTibetan, PHUGPA_HENNING, Temporal },
+			"differ",
+		) as string[];
+		const printed = /differ;\s+\/\/ (\[.*\])/.exec(block)?.[1];
+		expect(JSON.parse(printed ?? "null")).toEqual(differ);
+		for (const date of ["2001-02-10", "2006-05-10", "2025-11-19"]) expect(differ).toContain(date);
 	});
 });
