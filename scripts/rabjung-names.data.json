@@ -15,7 +15,8 @@
 		"english": "Lord of creatures"
 	},
 	"6": {
-		"english": "Aṅgirasa — a ṛṣi's name, transliterated not translated"
+		"english": "Aṅgirasa",
+		"note": "a ṛṣi's name, transliterated not translated"
 	},
 	"7": {
 		"english": "Glorious face"
@@ -111,7 +112,8 @@
 		"english": "Beautifying"
 	},
 	"38": {
-		"english": "Wrathful — feminine, against 59"
+		"english": "Wrathful (feminine)",
+		"note": "against 59"
 	},
 	"39": {
 		"english": "Manifold wealth"
@@ -150,7 +152,8 @@
 		"english": "Fire"
 	},
 	"51": {
-		"english": "Tawny — reddish-yellow"
+		"english": "Tawny",
+		"note": "reddish-yellow"
 	},
 	"52": {
 		"english": "Messenger of time"
@@ -174,7 +177,8 @@
 		"english": "Red-eyed"
 	},
 	"59": {
-		"english": "Wrathful — masculine, against 38"
+		"english": "Wrathful (masculine)",
+		"note": "against 38"
 	},
 	"60": {
 		"english": "Exhaustion"
