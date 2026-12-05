@@ -293,6 +293,8 @@ interface TibetanMonth {
   readonly monthCode: string;      // "M06" or "M06L" — unique within the year, unlike `month`
   readonly isLeapMonth: boolean;
   readonly days: number;           // CALENDAR days, 29 or 30 — not the date numbering, which runs 1-30
+  readonly skippedDays: readonly number[];  // date numbers no day carries, ascending; frozen, [] when none
+  readonly doubledDays: readonly number[];  // date numbers two days carry, ascending; days = 30 - skipped + doubled
   readonly firstDay: Temporal.PlainDate;
   readonly lastDay: Temporal.PlainDate;
 }

@@ -520,13 +520,54 @@ export function classifyDay(
 			? julianDayOfLunarDay(scaled, 30, monthCount - 1)
 			: julianDayOfLunarDay(scaled, day - 1, monthCount);
 
-	if (julianDay === previous) {
-		return { kind: "skipped" };
+	const kind = dayKindOfStep(previous, julianDay);
+	if (kind === "skipped") return { kind };
+	if (kind === "doubled") return { kind, julianDay, leapJulianDay: julianDay - 1 };
+	return { kind, julianDay };
+}
+
+/**
+ * The step rule of {@link classifyDay}: what a lunar day is, given the Julian day it ends in and the
+ * Julian day the lunar day before it ends in.
+ *
+ * @remarks
+ * Equal days mean two lunar days end together, so the later number is skipped; a step of two or more
+ * means a calendar day in which no lunar day ends, so the later number is doubled. The one statement
+ * of the rule, shared with the month's day lists.
+ */
+export function dayKindOfStep(previous: number, julianDay: number): DayKind {
+	if (julianDay === previous) return "skipped";
+	if (julianDay - previous >= 2) return "doubled";
+	return "normal";
+}
+
+/**
+ * The date numbers of true month `n` that no calendar day carries, and those two consecutive
+ * calendar days carry, each ascending.
+ *
+ * @remarks
+ * The forward route: one `true_date` per lunar day 1–29 of the month, with day 0 taken as the
+ * month's first day less one and day 30 as its last, so the labelling is exactly what
+ * {@link classifyDay} gives each day. `first` and `last` are the month's first and last Julian days,
+ * which the caller has computed and bounded.
+ */
+export function dayListsOfMonth(
+	scaled: ScaledTradition,
+	monthCount: number,
+	first: number,
+	last: number,
+): { skippedDays: number[]; doubledDays: number[] } {
+	const skippedDays: number[] = [];
+	const doubledDays: number[] = [];
+	let previous = first - 1;
+	for (let day = 1; day <= 30; day++) {
+		const julianDay = day === 30 ? last : julianDayOfLunarDay(scaled, day, monthCount);
+		const kind = dayKindOfStep(previous, julianDay);
+		if (kind === "skipped") skippedDays.push(day);
+		else if (kind === "doubled") doubledDays.push(day);
+		previous = julianDay;
 	}
-	if (julianDay - previous >= 2) {
-		return { kind: "doubled", julianDay, leapJulianDay: julianDay - 1 };
-	}
-	return { kind: "normal", julianDay };
+	return { skippedDays, doubledDays };
 }
 
 /**

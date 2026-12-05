@@ -632,6 +632,10 @@ export function julianDayOfFields(
  * twin that year. All three are ordinary answers about the input, which is what makes this safe to
  * point at user input.
  *
+ * `isLeapDay: true` on a day that is not doubled is ignored, as it is everywhere, so this answers
+ * whether a day exists, not whether it is doubled. To ask that, read `doubledDays` on the month from
+ * `resolveMonth` or `monthsFor`.
+ *
  * It deliberately does **not** swallow anything else. A predicate that reports "this date does not
  * exist" when the truth is "the engine broke" is worse than a throw.
  * `TCT_OUTSIDE_EXACT_RANGE` throws because past that bound the day was never computed, so `false`

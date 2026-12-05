@@ -250,6 +250,8 @@ month.year;                      // 2153
 month.yearName;                  // { element: 'fire', animal: 'horse', gender: 'male', … }
 month.monthCode;                 // "M01"
 month.days;                      // 29
+month.skippedDays;               // [7] — no day is numbered 7
+month.doubledDays;               // [] — and none twice
 month.firstDay.toString();       // "2026-02-18" — Losar
 month.lastDay.toString();        // "2026-03-18"
 ```

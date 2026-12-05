@@ -14,7 +14,8 @@
  * - {@link hasLeapMonth}, {@link leapMonthNumberFor} and {@link monthsInYear} are closed forms over
  *   the year alone. They touch no lunar arithmetic and stay exact up to the configured tradition's
  *   derivable range — far past {@link ScaledTradition.exactToJulianDay} — for a handful of integer
- *   operations against the ~26 `true_date` evaluations the list costs.
+ *   operations against the ~400 `true_date` evaluations the list costs: 31 a month, two for its
+ *   boundaries and 29 for its skipped and doubled days.
  *
  * That difference is why both exist. Deriving `hasLeapMonth(y)` from `monthsFor(y)` is correct and
  * disproportionate; a year picker rendering a century would do thousands of `true_date` evaluations
@@ -25,6 +26,7 @@
 
 import {
 	assertClosedFormYear,
+	dayListsOfMonth,
 	firstDayOfMonth,
 	isLeapYear,
 	lastDayOfMonth,
@@ -193,9 +195,12 @@ const MONTH_CACHE_YEARS = 64;
  * `year` is the **royal era**, matching the published shape, so callers holding Janson's *Y*
  * convert first. The month count is carried out as {@link TibetanMonth.lunation} rather than
  * recomputed, since it is the value this function was located by, and `days` are the month's first
- * and last Julian days, which every caller has already computed.
+ * and last Julian days, which every caller has already computed and bounded.
+ *
+ * Every month is built here, so `skippedDays` and `doubledDays` are the same on every route.
  */
 export function describeMonth(
+	scaled: ScaledTradition,
 	monthCount: number,
 	year: number,
 	month: number,
@@ -204,6 +209,12 @@ export function describeMonth(
 ): TibetanMonth {
 	const firstJulianDay = days.first;
 	const lastJulianDay = days.last;
+	const { skippedDays, doubledDays } = dayListsOfMonth(
+		scaled,
+		monthCount,
+		firstJulianDay,
+		lastJulianDay,
+	);
 	return deepFreeze({
 		year,
 		lunation: monthCount,
@@ -212,6 +223,8 @@ export function describeMonth(
 		monthCode: monthCodeOf(month, isLeapMonth),
 		isLeapMonth,
 		days: lastJulianDay - firstJulianDay + 1,
+		skippedDays,
+		doubledDays,
 		firstDay: isoFromJulianDayUnchecked(firstJulianDay),
 		lastDay: isoFromJulianDayUnchecked(lastJulianDay),
 	});
@@ -296,7 +309,7 @@ export function monthsFor(year: number, tradition: TraditionConfig = PHUGPA): Ti
 		const entry = (isLeap: boolean) => {
 			const count = trueMonthCount(tradition, y, month, isLeap);
 			const days = { first: firstDayOfMonth(scaled, count), last: lastDayOfMonth(scaled, count) };
-			return describeMonth(count, year, month, isLeap, days);
+			return describeMonth(scaled, count, year, month, isLeap, days);
 		};
 		const leap = () => months.push(entry(true));
 		if (twin && leapFirst) leap();
@@ -386,6 +399,7 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
 		// Confirms the selection above: throws if either end of the month is outside the range.
 		const days = boundedMonthDays(scaled, count, subject);
 		return describeMonth(
+			scaled,
 			count,
 			royalEraFromYear(identity.year),
 			identity.month,
@@ -423,7 +437,7 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
  * matches on the number alone.
  *
  * Equal to the corresponding entry of `monthsFor(month.year)`, computed directly rather than by
- * building the year: one `true_date` pair against the ~26 the whole list costs.
+ * building the year: 31 `true_date` evaluations against the ~400 the whole list costs.
  *
  * **Not named `monthFor`.** That differs from {@link monthsFor} by one letter, takes the same
  * first argument and returns a month-shaped thing — the collision [`docs/development/coding-standards.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/coding-standards.md)
@@ -451,13 +465,13 @@ export function resolveMonth(
 	month: TibetanMonthFields,
 	tradition: TraditionConfig = PHUGPA,
 ): TibetanMonth {
-	const { fields, monthCount, first, last } = boundedMonth(
+	const { fields, scaled, monthCount, first, last } = boundedMonth(
 		"resolveMonth",
 		month,
 		"month",
 		tradition,
 	);
-	return describeMonth(monthCount, fields.year, fields.month, fields.isLeapMonth ?? false, {
+	return describeMonth(scaled, monthCount, fields.year, fields.month, fields.isLeapMonth ?? false, {
 		first,
 		last,
 	});

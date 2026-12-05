@@ -22,6 +22,16 @@ import { datesFor, monthsFor } from "../src/months.js";
  * serialised size specifically, which is the number a consumer actually pays when persisting or
  * transmitting a year of dates, and states it rather than assumes it.
  */
+describe("a TibetanMonth, serialised", () => {
+	// No `structuredClone`: a `Temporal.PlainDate` cannot be cloned, so a month cannot either.
+	it("keeps its skipped and doubled day numbers through JSON", () => {
+		const month = monthsFor(2152).find((m) => m.month === 9);
+		const parsed = JSON.parse(JSON.stringify(month));
+		expect(parsed.skippedDays).toEqual(month?.skippedDays);
+		expect(parsed.doubledDays).toEqual([30]);
+	});
+});
+
 describe("a year of dates, serialised", () => {
 	function serialisedYear(year: number): { days: number; bytes: number } {
 		const dates = monthsFor(year).flatMap((month) => datesFor(month));

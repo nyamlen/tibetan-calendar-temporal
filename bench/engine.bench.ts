@@ -1,6 +1,7 @@
 import { bench, describe } from "vitest";
 import { isoToTibetan } from "../src/computation/conversion.js";
-import { datesFor, monthsFor } from "../src/months.js";
+import { datesFor, monthsFor, resolveMonth } from "../src/months.js";
+import { addMonths, addMonthsToDate, monthFromLunation } from "../src/navigation.js";
 import {
 	EXAMPLE_OBSERVANCES,
 	getObservances,
@@ -59,6 +60,30 @@ describe("month grid", () => {
 
 	bench("monthsFor and datesFor, one year of grids", () => {
 		for (const m of monthsFor(2153)) datesFor(m);
+	});
+});
+
+describe("single-month navigation", () => {
+	// What a month view does on each step: build one month, not a year, so `monthsFor`'s cache is not
+	// in the path. `addMonthsToDate` is here because it steps through a month it never returns.
+	const month = { year: 2153, month: 1 };
+	const lunation = resolveMonth(month).lunation;
+	const date = { year: 2153, month: 1, day: 8 };
+
+	bench("resolveMonth", () => {
+		resolveMonth(month);
+	});
+
+	bench("addMonths, one step", () => {
+		addMonths(month, 1);
+	});
+
+	bench("monthFromLunation", () => {
+		monthFromLunation(lunation);
+	});
+
+	bench("addMonthsToDate, one step", () => {
+		addMonthsToDate(date, 1);
 	});
 });
 

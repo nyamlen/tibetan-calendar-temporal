@@ -23,7 +23,12 @@
  * @packageDocumentation
  */
 
-import { assertLunation, assertMonthCountYear, monthFromCount } from "./computation/calendar.js";
+import {
+	assertLunation,
+	assertMonthCountYear,
+	type MonthIdentity,
+	monthFromCount,
+} from "./computation/calendar.js";
 import {
 	assertExactJulianDay,
 	asWesternDay,
@@ -34,7 +39,7 @@ import {
 } from "./computation/conversion.js";
 import { julianDayOfLunarDay } from "./computation/corrections.js";
 import { royalEraFromYear } from "./computation/epoch.js";
-import { scalingFor } from "./computation/scaling.js";
+import { type ScaledTradition, scalingFor } from "./computation/scaling.js";
 import {
 	assertQueryOptions,
 	assertSafeIntegerArgument,
@@ -42,6 +47,7 @@ import {
 	describe,
 	rangeError,
 } from "./errors.js";
+import { monthCodeOf } from "./format.js";
 import { boundedMonthDays, describeMonth } from "./months.js";
 import { PHUGPA } from "./traditions/phugpa.js";
 import type { TraditionConfig, TraditionOptions } from "./traditions/types.js";
@@ -149,6 +155,30 @@ export function monthFromLunation(
 
 /** Returns the month at an already-validated lunation, reporting errors under the caller's name. */
 function monthAt(name: string, lunation: number, tradition: TraditionConfig): TibetanMonth {
+	const { scaled, identity, days } = locateMonth(name, lunation, tradition);
+	return describeMonth(
+		scaled,
+		lunation,
+		royalEraFromYear(identity.year),
+		identity.month,
+		identity.isLeap,
+		days,
+	);
+}
+
+/**
+ * Locates and bounds the month at an already-validated lunation without building it: the
+ * identity, in Janson's *Y*, and its first and last Julian days.
+ *
+ * @remarks
+ * For `addMonthsToDate`, which reads only the target's identity, so a date-level step does not pay
+ * for the month's day lists.
+ */
+function locateMonth(
+	name: string,
+	lunation: number,
+	tradition: TraditionConfig,
+): { scaled: ScaledTradition; identity: MonthIdentity; days: { first: number; last: number } } {
 	const subject = () => `${name}(${lunation})`;
 	// Before monthFromCount, not after: it multiplies by 65 first, so an unbounded count loses
 	// precision and returns an identity built from noise rather than throwing.
@@ -164,14 +194,7 @@ function monthAt(name: string, lunation: number, tradition: TraditionConfig): Ti
 	// straight out of Temporal — a bare throw below the boundary, which is the shape the
 	// error-codes record exists to prevent.
 	const days = boundedMonthDays(scaled, lunation, subject);
-
-	return describeMonth(
-		lunation,
-		royalEraFromYear(identity.year),
-		identity.month,
-		identity.isLeap,
-		days,
-	);
+	return { scaled, identity, days };
 }
 
 /**
@@ -503,11 +526,16 @@ export function addMonthsToDate(
 	const subject = assertTibetanRanges("addMonthsToDate", fields, "date");
 	assertCount("addMonthsToDate", "months", months);
 
-	const target = monthAt(
+	const { identity } = locateMonth(
 		"addMonthsToDate",
 		monthCountFor(subject, tradition, fields) + months,
 		tradition,
 	);
+	const target = {
+		year: royalEraFromYear(identity.year),
+		month: identity.month,
+		isLeapMonth: identity.isLeap,
+	};
 	// Deliberately after the target: a skipped start whose target lies beyond the exact range reports
 	// the range error here, unlike addDays, which reports the skipped start. Checking first would
 	// change which failure that call names.
@@ -577,7 +605,7 @@ export function addMonthsToDate(
 	}
 	throw codedError(
 		"TCT_INTERNAL",
-		`addMonthsToDate: ${target.year}-${target.monthCode} carries neither day 1 nor day 2. ` +
+		`addMonthsToDate: ${target.year}-${monthCodeOf(target.month, target.isLeapMonth)} carries neither day 1 nor day 2. ` +
 			"A month never lacks two adjacent day numbers, so this cannot happen for a sound tradition",
 	);
 }

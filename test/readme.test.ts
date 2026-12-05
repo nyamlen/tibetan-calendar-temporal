@@ -105,6 +105,8 @@ describe("README usage examples", () => {
 		expect(month?.yearName).toMatchObject({ element: "fire", animal: "horse", gender: "male" });
 		expect(month?.monthCode).toBe("M01");
 		expect(month?.days).toBe(29);
+		expect(month?.skippedDays).toEqual([7]);
+		expect(month?.doubledDays).toEqual([]);
 		expect(month?.firstDay.toString()).toBe("2026-02-18");
 		expect(month?.lastDay.toString()).toBe("2026-03-18");
 	});

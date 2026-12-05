@@ -17,7 +17,7 @@ import {
 	monthsInYear,
 	resolveMonth,
 } from "../src/months.js";
-import { addMonths, lunationFromMonth } from "../src/navigation.js";
+import { addMonths, lunationFromMonth, monthFromLunation } from "../src/navigation.js";
 import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
 import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
 import type { TibetanMonth } from "../src/types.js";
@@ -813,5 +813,86 @@ describe("exactRangeFor", () => {
 		exactRangeFor(config);
 		// `monthsFor` returns a fresh array every call, so only element identity can show a hit.
 		expect(at(monthsFor(2100, config), 0)).toBe(saved);
+	});
+});
+
+describe("skippedDays and doubledDays", () => {
+	const isoOf = (m: TibetanMonth, day: number, isLeapDay: boolean, t: typeof PHUGPA) =>
+		tibetanToIso(
+			{ year: m.year, month: m.month, isLeapMonth: m.isLeapMonth, day, isLeapDay },
+			t,
+		).toString();
+
+	// `tibetanDateExists` with `isLeapDay: true` answers `true` for every existing day, so doubling is
+	// read as the leap form converting to a different day from the plain form.
+	it("agree with the conversions over a century", { timeout: 120_000 }, () => {
+		const bad: string[] = [];
+		let months = 0;
+		for (const t of [PHUGPA, BHUTAN]) {
+			for (let year = 2100; year <= 2200; year++) {
+				for (const m of monthsFor(year, t)) {
+					months++;
+					const fields = { year: m.year, month: m.month, isLeapMonth: m.isLeapMonth };
+					const skipped: number[] = [];
+					const doubled: number[] = [];
+					for (let day = 1; day <= 30; day++) {
+						if (!tibetanDateExists({ ...fields, day }, t)) skipped.push(day);
+						else if (isoOf(m, day, true, t) !== isoOf(m, day, false, t)) doubled.push(day);
+					}
+					const label = `${t.id} ${m.year}-${m.monthCode}`;
+					if (JSON.stringify(m.skippedDays) !== JSON.stringify(skipped))
+						bad.push(`${label} skipped`);
+					if (JSON.stringify(m.doubledDays) !== JSON.stringify(doubled))
+						bad.push(`${label} doubled`);
+					if (m.days !== 30 - skipped.length + doubled.length) bad.push(`${label} days`);
+				}
+			}
+		}
+		expect(bad).toEqual([]);
+		expect(months).toBe(2499);
+	});
+
+	it("match the almanac examples", () => {
+		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA).doubledDays).toEqual([30]);
+		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA_HENNING).doubledDays).toEqual([29]);
+		expect(resolveMonth({ year: 2152, month: 9 }, BHUTAN).doubledDays).toEqual([28]);
+		expect(resolveMonth({ year: 2151, month: 8, isLeapMonth: true }, BHUTAN).doubledDays).toEqual([
+			6, 24,
+		]);
+	});
+
+	it("are frozen", () => {
+		const m = at(monthsFor(2153), 0);
+		expect(Array.isArray(m.skippedDays) && Array.isArray(m.doubledDays)).toBe(true);
+		expect(Object.isFrozen(m.skippedDays)).toBe(true);
+		expect(Object.isFrozen(m.doubledDays)).toBe(true);
+	});
+
+	// A month built on any route carries the same fields, so filling them only in `monthsFor` fails.
+	it("are the same on every route", () => {
+		const sample: [typeof PHUGPA, { year: number; month: number; isLeapMonth?: boolean }][] = [
+			[PHUGPA, { year: 2152, month: 9 }],
+			[PHUGPA_HENNING, { year: 2152, month: 9 }],
+			[BHUTAN, { year: 2152, month: 9 }],
+			[BHUTAN, { year: 2151, month: 8, isLeapMonth: true }],
+			[PHUGPA, { year: 2151, month: 6, isLeapMonth: true }],
+			[PHUGPA, { year: 2104, month: 1 }],
+		];
+		for (const [t, fields] of sample) {
+			const listed = monthsFor(fields.year, t).find(
+				(m) => m.month === fields.month && m.isLeapMonth === (fields.isLeapMonth ?? false),
+			);
+			if (listed === undefined) throw new Error("no such month");
+			const previous = monthFromLunation(listed.lunation - 1, t);
+			expect(resolveMonth(fields, t)).toEqual(listed);
+			expect(monthFromLunation(listed.lunation, t)).toEqual(listed);
+			expect(addMonths(previous, 1, t)).toEqual(listed);
+		}
+		for (const t of [PHUGPA, BHUTAN, PHUGPA_HENNING, BHUTAN_HENNING]) {
+			const range = exactRangeFor(t);
+			for (const m of [...range.firstYearMonths, ...range.lastYearMonths]) {
+				expect(resolveMonth(m, t)).toEqual(m);
+			}
+		}
 	});
 });

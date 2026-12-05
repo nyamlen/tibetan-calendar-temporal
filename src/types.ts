@@ -730,6 +730,26 @@ export interface TibetanMonth {
 	 */
 	readonly days: number;
 
+	/**
+	 * The date numbers no calendar day of this month carries, ascending; empty when none is skipped.
+	 *
+	 * @remarks
+	 * A skipped number has no day in `datesFor`, and `tibetanToIso` throws `SkippedDayError` for it.
+	 * `days` is `30 - skippedDays.length + doubledDays.length`.
+	 */
+	readonly skippedDays: readonly number[];
+
+	/**
+	 * The date numbers two consecutive calendar days of this month carry, ascending; empty when none
+	 * is doubled.
+	 *
+	 * @remarks
+	 * The first of the two days is the one with `isLeapDay: true`. This is the way to ask whether a
+	 * number is doubled: `tibetanDateExists` with `isLeapDay: true` answers `true` for every number
+	 * that exists, doubled or not.
+	 */
+	readonly doubledDays: readonly number[];
+
 	// Computed from the previous month's last day rather than by evaluating date 1, because date 1
 	// may be skipped or doubled. Janson §8 notes that evaluating it directly is the source of errors
 	// in published tables.
