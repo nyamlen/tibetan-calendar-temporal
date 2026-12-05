@@ -737,7 +737,8 @@ describe("exactRangeFor", () => {
 	});
 
 	// No shipped edge year has a leap month in its in-range part, so these configs move the leap
-	// lunations with `intercalationIndexAtEpoch` (values found 2026-12-05 by scanning 0–64). Shifting
+	// lunations with `intercalationIndexAtEpoch` (values found 2026-12-05 by scanning 0–64), under all
+	// four traditions: the Henning pair share their base's leap rules but not its range. Shifting
 	// `epochYear` would not help: it only renames years. "Lone" is a leap month whose twin lies
 	// outside the range.
 	it.each([
@@ -757,6 +758,16 @@ describe("exactRangeFor", () => {
 			46,
 			"last",
 			["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M08L"],
+		],
+		["PHUGPA_HENNING", PHUGPA_HENNING, 49, "last", ["M01", "M02L", "M02", "M03"]],
+		["PHUGPA_HENNING, lone leap month", PHUGPA_HENNING, 45, "last", ["M01", "M02", "M03", "M04L"]],
+		["BHUTAN_HENNING", BHUTAN_HENNING, 62, "last", ["M01", "M01L", "M02"]],
+		[
+			"BHUTAN_HENNING, lone leap month",
+			BHUTAN_HENNING,
+			49,
+			"first",
+			["M03L", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"],
 		],
 	] as const)(
 		"orders a leap pair inside an edge year: %s, index %i, %s year",
