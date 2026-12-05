@@ -11,6 +11,8 @@ It has three entry points:
 - **`tibetan-calendar-temporal/astrology`** — what kind of day it is: elements, animals, the lunar mansion and the elemental yoga.
 - **`tibetan-calendar-temporal/observances`** — holy days and practice days, as rules you configure; one example config ships.
 
+If a date, a name or a value disagrees with a published almanac, please [report it](https://github.com/nyamlen/tibetan-calendar-temporal/issues/new/choose): the form asks for the date, the tradition and the source.
+
 ## Quick start
 
 ```sh

@@ -1,0 +1,65 @@
+name: A wrong date, name or value
+description: The package returns a date, a name or another value that a published source contradicts.
+title: "Wrong value: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the package against a source. A report can be acted on when it names the day, the tradition, what the package returned, and where the expected answer is printed.
+
+        Please give computed dates and published sources only. A date another library computes is a fact and welcome; its source code is not, so please do not paste or link another implementation's code.
+  - type: input
+    id: western-date
+    attributes:
+      label: Western date
+      description: The Gregorian date the report is about, as YYYY-MM-DD.
+      placeholder: "2026-02-18"
+    validations:
+      required: true
+  - type: dropdown
+    id: tradition
+    attributes:
+      label: Tradition
+      description: The tradition export you passed, or the default if you passed none.
+      options:
+        - PHUGPA (the default)
+        - PHUGPA_HENNING
+        - BHUTAN
+        - BHUTAN_HENNING
+        - a custom config
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: The function you called, and what it returned
+      description: The call as you wrote it, and its result. For a custom config, include the config.
+      render: js
+      placeholder: |
+        isoToTibetan(Temporal.PlainDate.from('2026-02-18'));
+        // { year: 2153, month: 1, day: 1, ... }
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: The date, name or value you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: The published source for the expected value
+      description: The almanac or publication, its edition or year, and the page or entry. A claim with no source cannot be checked, so this is required.
+      placeholder: "<almanac or publication>, <edition or year>, page <n>"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: From `npm ls tibetan-calendar-temporal`.
+      placeholder: "1.1.0"
+    validations:
+      required: false
