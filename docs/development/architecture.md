@@ -160,7 +160,7 @@ tibetan-calendar-temporal/
 │   ├── cycle-tables.ts             # the element and animal orderings Janson's tables index, and their one-based reader (internal)
 │   ├── names.ts                    # the frozen name vocabulary — internal; cycles.ts, epoch.ts,
 │   │                               #   conversion.ts and the astrology modules read it
-│   ├── rabjung-names.ts            # the 60 rabjung names, Tibetan only — a weaker
+│   ├── rabjung-names.ts            # the 60 rabjung names, Tibetan, English and Sanskrit — a weaker
 │   │                               #   evidence tier than names.ts, so its own module
 │   └── types.ts                    # TibetanDate, TibetanMonth, their field shapes, SkippedDayError
 ├── test/
@@ -322,10 +322,23 @@ interface TibetanDateFields {
   calendarId?: never;     // as above
 }
 
-interface Rabjung {
+interface Rabjung {        // frozen
   cycle: number;          // 17 for 1987-2046
   year: number;           // 1-60 position within the cycle
-  tibetanName: TibetanName; // the Tibetan name only — neither Sanskrit list ships
+  englishName: string;    // the Tibetan name's English, authored; what to show as the year's meaning
+  tibetanName: TibetanName;
+  samvatsaraNames: SamvatsaraNames;
+}
+
+interface SamvatsaraNames {          // the cycle's Sanskrit name, as two receptions of one list carry it
+  indic: {                           // the Indic saṃvatsara list; at 20 and 50 the one reading that ships
+    englishName: string;             // glosses the Indic word, verbatim Monier-Williams (composed at 31, 57)
+    sanskritName: SanskritName;
+  };
+  asWrittenInTibet: {
+    sanskritInTibetanScript: string; // Csoma §233: Sanskrit in Tibetan letters, not a Tibetan word
+  };
+  sanskritNamesDiffer: boolean;      // the two names differ: true at 16, 17, 18, 20, 34 only
 }
 
 interface MonthNames {
@@ -632,21 +645,22 @@ positions differ by a constant three. Splitting them makes the mistake unbuildab
 together — unlike `year` and `yearStartsIn`, each of which stands alone — and because it is where
 the Indian cycle names will go if they are ever added.
 
-### Why `rabjung.tibetanName` carries the Tibetan name and neither Sanskrit list
+### Why a rabjung carries both Sanskrit lists, labelled, and its own English
 
 `rabjung.year` is a position in two 60-year Sanskrit lists — the one Janson's Tibetan-lineage table
 descends from and the Indic saṃvatsara list — which carry **different names** at 16, 17, 18, 20 and
 34, the Tibetan following the second every time. At 34 the Indic Śārvarī, "belonging to night",
-stands against *kun ldan*, all-endowed, which renders *sarvapati*.
+stands against *kun ldan*, all-possessing, which renders *sarvapati*.
 
-`rabjung.tibetanName` therefore exposes **neither**: a type pairing one list with the Tibetan name would be
-naming something the Tibetan does not render at five of every sixty positions, and the only defence
-would be a docblock the reader has to have read. Both lists stay tabulated in
+So no field claims to be the Sanskrit of the Tibetan name. `samvatsaraNames` keys each Sanskrit name
+by the list it comes from, `sanskritNamesDiffer` says where the two name different things, and the
+English to show as the year's meaning is `rabjung.englishName`, which glosses the Tibetan;
+`samvatsaraNames.indic.englishName` glosses only the Indic word. Both lists stay tabulated in
 [names/rabjung.md](../names/rabjung.md), with [names/rabjung-sourcing.md](../names/rabjung-sourcing.md) for
-how they were arrived at. The decision, and the shape they would take if they ever return, is
-[decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md),
+how they were arrived at. The decision is
+[decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md](../decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md),
 which supersedes
-[decisions/2026-08-21-rabjung-names-carry-both.md](../decisions/2026-08-21-rabjung-names-carry-both.md).
+[decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md).
 
 This section used to be titled "why the 60 rabjung names are not included," and recorded three
 reasons for deferring them. Two turned out to be wrong, and the third was resolved by sourcing work

@@ -128,12 +128,10 @@ try {
 	// package, so an npm consumer loses nothing to the split. Nothing else in this repository sees
 	// the packed file list, so a `files` edit that dropped them would surface only for a consumer.
 	//
-	// `docs/how-it-is-calculated.md` joined them on 2026-08-24. Its reason was replaced on
-	// 2026-08-25 when the Sanskrit came off `Rabjung.name`: it now ships to answer the question the
-	// *smaller* type raises — a `Rabjung` carries a Tibetan year name and no Sanskrit one, and a
-	// consumer expecting *Prabhava* beside it needs to be told the cycle has two Sanskrit lists
-	// which disagree at five positions. That is calendar, not API, so it belongs in the document
-	// that explains the calendar.
+	// `docs/how-it-is-calculated.md` ships to explain the calendar behind the API: among other
+	// things, that the cycle has two Sanskrit name lists which disagree at five positions, which is
+	// why a `Rabjung` carries both, labelled. That is calendar, not API, so it belongs in the
+	// document that explains the calendar.
 	//
 	// Their relative links must resolve inside the tarball, because npmjs.com rewrites relative
 	// links in a README against `repository` but a file read from `node_modules` gets no such

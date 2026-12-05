@@ -324,9 +324,8 @@ export function assertTibetanWeekday(
  *
  * @remarks
  * Carried by the lunar mansion, Indian-month and six-season names of `monthNamesFor`, and by the
- * lunar mansions and elemental yogas of the `./astrology` entry point. A `TibetanDate` holds none,
- * and neither does a {@link Rabjung}: the sixty-year cycle has two Sanskrit name lists, which
- * disagree at five positions, so neither ships.
+ * lunar mansions and elemental yogas of the `./astrology` entry point, and by the Indic name in a
+ * {@link Rabjung}'s `samvatsaraNames`. A `TibetanDate` holds none.
  *
  * An object carrying both keys them `tibetanName` beside `sanskritName`, rather than calling either
  * one `name`. Instances are **shared and frozen**.

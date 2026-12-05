@@ -52,8 +52,9 @@ anywhere: it prints `Sukla`, `Vrisha`, `Kshaya` in 1924 romanisation. Its scan i
 thousands of times across its year-conversion tables, and the modal reading at each position is taken
 instead. OCR errors scatter; the true reading does not.
 
-**Monier-Williams, through the Cologne Digital Sanskrit Dictionaries**, gives the senses — 764 across
-the sixty rows, each with a printed page number, a stable record ID and his own homonym grouping.
+**Monier-Williams, through the Cologne Digital Sanskrit Dictionaries**, gives the senses — every one
+he lists for each of the sixty, counted in [rabjung.md](rabjung.md#the-english-columns) — each with a
+printed page number, a stable record ID and his own homonym grouping.
 
 **wisdomlib** gives the Bṛhat Saṃhitā's cycle position, which Varāhamihira states in words beside the
 Devanāgarī, and the per-source attribution that says which non-MW lexicons carry a headword. Only the
@@ -82,7 +83,7 @@ never looked divergent, because there the Indic list happens to hold the reading
 
 The same witness then showed where the lists *do* differ, and it was nowhere anybody had looked:
 **16, 17, 18, 20 and 34**. At 34 the Indic Śārvarī, "belonging to night", stands against *kun ldan*,
-all-endowed, which renders *sarvapati* — and nothing had ever flagged it, because the divergence
+all-possessing, which renders *sarvapati* — and nothing had ever flagged it, because the divergence
 table only ever examined rows somebody already suspected. Janson's Sanskrit column had been in the
 input the whole time and was never diffed against the Indic one over all sixty rows.
 
@@ -108,13 +109,14 @@ lexicography.
 
 ## Why the IAST column is derived rather than sourced
 
-The saṃvatsara table's romanisation disagrees with its own Devanāgarī at **twelve** positions. It
+The saṃvatsara table's romanisation disagrees with its own Devanāgarī at the positions
+[rabjung.md](rabjung.md#why-the-iast-column-is-derived) counts and lists. It
 drops the macron on `-in` stems, prints `Raudri` for रौद्र, and romanises anusvāra spellings as the
 clusters they stand for. Worst, a correction of this project's own making had written Sewell's 1924
 `Kshaya` into a column headed *IAST*, on the same page that says he carries no diacritics.
 
-So the column is computed from the Devanāgarī. The printed value is kept as a **signal**: each of the
-twelve disagreements is recorded with its reason, and a thirteenth fails the run.
+So the column is computed from the Devanāgarī. The printed value is kept as a **signal**: each
+disagreement is recorded with its reason, and one not recorded fails the run.
 
 **But a consistency check between two columns from one source cannot catch a shared error**, and four
 rows proved it — 45, 58, 4 and 9 each had *both* columns wrong together, so nothing internal
@@ -418,10 +420,11 @@ broken download rather than as a source that disagrees.
 
 ## What is still open
 
-One row of sixty carries no Sanskrit meaning, and it is closed rather than unfinished. **38 क्रोधी**:
-its adjective sense is a bare "id." — MW's *idem*, a pointer with no text — and its noun senses are
-"a buffalo", "a dog", "a rhinoceros". Resolving the pointer needs the entry printed immediately
-before it, and that was tested: Cologne's `getword.php` is keyed by headword only, there is no lookup
-by record ID, and none of the plausible preceding headwords exists. Borrowing position 59's "inclined
-to wrath" is rejected — क्रोधन is a different headword, and that is the error that put "you both" on
-position 9 and "opposition, hostility" on 23.
+Nothing in the Sanskrit meanings. All sixty positions carry one: the selected count and the two
+composed rows, 31 and 57, are in [rabjung.md](rabjung.md#the-english-columns). The last row closed was
+**38 क्रोधी**, whose adjective sense is a bare "id." — MW's *idem*, a pointer with no text — beside the
+noun senses "a buffalo", "a dog" and "a rhinoceros". "id." means the word printed directly above,
+which the scanned page shows is क्रोधालु, "passionate, violent"; the verifier takes that one entry,
+checked by hand and declared in `SENSE_CROSS_REFERENCES` in `scripts/verify-rabjung-names.mjs`. Borrowing position 59's "inclined to wrath" stays rejected —
+क्रोधन is a different headword, and that is the error that put "you both" on position 9 and
+"opposition, hostility" on 23.

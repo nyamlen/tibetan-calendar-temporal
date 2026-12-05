@@ -868,19 +868,36 @@ Month 8 is the exception that proves the rule — *khrums* names mansions 24 and
 There is no mansion index here, though a day's `lunarMansion` has one: a day is in exactly one mansion, while a month can be named for two.
 The sources and the variants not chosen are in [names/month-and-yoga-sourcing.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/month-and-yoga-sourcing.md).
 
-### The year name you may know in Sanskrit is not shipped, and that is deliberate
+### The year's Sanskrit names, and which English to show
 
-`rabjungFor(year).tibetanName` carries the Tibetan name of the year — script, Wylie and phonetics — and
-nothing else. If you were expecting *Prabhava* or *Parābhava* beside it, here is why they are absent.
+`rabjungFor(year)` carries three names for its position.
+`tibetanName` is the Tibetan name, and `englishName` is its English: show that as the year's meaning.
+`samvatsaraNames` holds the Sanskrit name the Tibetan translates, as two copies of the sixty-year list carry it.
 
-There are **two different lists** of sixty Sanskrit names for the one cycle, not two renderings of
-one. At five positions — 16, 17, 18, 20 and 34 — they carry different names, and the Tibetan follows
-the second list every time. At 34 the Tibetan *kun ldan*, all-endowed, renders *sarvapati*, while the
-Indic saṃvatsara list has शार्वरी *Śārvarī*, "belonging to night". A type that put one list beside the
-Tibetan name would therefore be naming something the Tibetan does not render, on 8% of years, with
-nothing about the output looking wrong.
+```js
+const year34 = rabjungFor(2147);                                   // 2020 CE
+year34.englishName;                                                // "All-possessing"
+year34.tibetanName.wylie;                                          // "kun ldan"
+year34.samvatsaraNames.indic.sanskritName.iast;                    // "Śārvarī"
+year34.samvatsaraNames.indic.englishName;                          // "belonging to night, nocturnal"
+year34.samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript;   // "སརྦཔཏི"
+year34.samvatsaraNames.sanskritNamesDiffer;                        // true
+```
 
-Both lists are tabulated in full, with a verdict for every divergent row, in
+`indic` is the Indic saṃvatsara list, the one you are likely to have met: *Prabhava*, *Vibhava*.
+`asWrittenInTibet` is the list the Tibetan names translate, as Csoma de Kőrös prints it: Sanskrit in Tibetan letters, not a Tibetan word.
+No Latin form of it ships, because none can be derived correctly from the script, which does not mark *b* against *v*, vowel length or *ṛ*.
+
+The two lists are not two renderings of one.
+At five positions, 16, 17, 18, 20 and 34, they carry **different names**, and `sanskritNamesDiffer` is `true`.
+At 34 the Tibetan *kun ldan*, all-possessing, renders the *Sarvapati* written in Tibet, while the Indic list has शार्वरी *Śārvarī*, "belonging to night".
+So `indic.englishName` glosses the Indic word and may differ from `englishName` at any position: show it beside the Sanskrit, never as the year's meaning.
+At 20 and 50 the Indic list prints two readings, and one ships: at 20 *Vyaya*, the reading Monier-Williams gives as that year, and at 50 *Anala*, fire, which the Tibetan *me* translates.
+
+`englishName` is authored.
+A lunar mansion has no English name because no source prints one, and no source prints English for these sixty either; the rabjung is the exception because without it the only English shipped would be the Indic gloss, which at 34 would read "belonging to night" beside *künden*.
+What is checked is that each Tibetan word is the year's: a Tibetan dictionary headword whose entry names that position.
+Every position, with the evidence for each column and a verdict for every row where the lists differ, is in
 [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md).
 See [how-it-is-calculated.md](how-it-is-calculated.md#the-sixty-year-cycle-one-cycle-two-reckonings-two-name-lists)
 for what the cycle is and why two lists exist.

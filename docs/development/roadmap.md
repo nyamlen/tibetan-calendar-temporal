@@ -665,10 +665,10 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
 - [x] **Decided: `name` is a required field on `Rabjung`**, free at `0.0.1` and breaking after
       1.0.0.
       [decisions/2026-08-21-rabjung-names-carry-both.md](../decisions/2026-08-21-rabjung-names-carry-both.md)
-- [x] **The rabjung name shape — settled 2026-08-25: "neither list".** `Rabjung` carries the
-      Tibetan name only, because the cycle has two Sanskrit lists that differ at 16, 17, 18, 20
-      and 34, and any type pairing one of them with the Tibetan name misnames 8% of years.
-      [decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md)
+- [x] **The rabjung name shape — settled 2026-08-25: "neither list"; superseded 2026-12-05.**
+      `Rabjung` carried the Tibetan name only, because the cycle has two Sanskrit lists that differ
+      at 16, 17, 18, 20 and 34. Since 1.1.0 it carries both, labelled, with a flag where they differ.
+      [decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md](../decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md)
 
 **Review passes**
 
@@ -921,17 +921,17 @@ nothing and reports success.
 
   If the reference site is not built, add a CI-tested runnable example to this repository instead.
 
-- **The 60 rabjung cycle names — SHIPPED, Tibetan only.** `rabjungFor(year).tibetanName` carries a
-  `TibetanName` at every position — script, Wylie, phonetics. **Neither** of the cycle's two Sanskrit
-  lists ships, because they carry different names at 16, 17, 18, 20 and 34 and a type pairing either
-  with the Tibetan name would misname 8% of years silently
-  ([decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md),
-  which also records the shape both lists would take if they return). The Monier-Williams glosses and
+- **The 60 rabjung cycle names — SHIPPED.** `rabjungFor(year).tibetanName` carries a
+  `TibetanName` at every position — script, Wylie, phonetics. Since 1.1.0 both of the cycle's Sanskrit
+  lists ship beside it, labelled, with a flag at 16, 17, 18, 20 and 34 where they name different
+  things, and the Tibetan name's authored English
+  ([decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md](../decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md),
+  superseding the 2026-08-25 record that shipped the Tibetan name only). The Monier-Williams glosses and
   Csoma's columns stay sourced and regenerated in `test/fixtures/rabjung-names.ts` and
   `docs/names/rabjung.md`. `tibetanName` (`name` until 2026-09-13) is a **required** field, decided against the completed table.
 
   Additive, so not a breaking change. See
-  [architecture.md](architecture.md#why-rabjungtibetanname-carries-the-tibetan-name-and-neither-sanskrit-list)
+  [architecture.md](architecture.md#why-a-rabjung-carries-both-sanskrit-lists-labelled-and-its-own-english)
   for the shape and what it does and does not promise,
   [names/rabjung-sourcing.md](../names/rabjung-sourcing.md) for the sourcing hunt — every source tried,
   the dead ends with their evidence, and the findings that changed the method — and

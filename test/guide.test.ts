@@ -19,7 +19,7 @@ import {
 	tibetanToIso,
 	tibetanWeekday,
 } from "../src/computation/conversion.js";
-import { yearNameFor } from "../src/cycles.js";
+import { rabjungFor, yearNameFor } from "../src/cycles.js";
 import { formatTibetanDate, formatTibetanMonth } from "../src/format.js";
 import { monthNamesFor } from "../src/month-names.js";
 import { datesFor, exactRangeFor, monthsFor, resolveMonth } from "../src/months.js";
@@ -1224,5 +1224,35 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 			beyond.push(before, after);
 		}
 		expect(Math.max(...beyond)).toBe(stated);
+	});
+});
+
+describe("the year's Sanskrit names, and which English to show", () => {
+	it("prints what rabjungFor returns for year 34", () => {
+		const block = fenceStarting("js", "const year34 = rabjungFor(2147);");
+		const year34 = rabjungFor(2147);
+		const { indic, asWrittenInTibet, sanskritNamesDiffer } = year34.samvatsaraNames;
+		for (const value of [
+			year34.englishName,
+			year34.tibetanName.wylie,
+			indic.sanskritName.iast,
+			indic.englishName,
+			asWrittenInTibet.sanskritInTibetanScript,
+		]) {
+			expect(block).toContain(`// "${value}"`);
+		}
+		expect(block).toContain(`// ${sanskritNamesDiffer}
+`);
+		expect(year34.year).toBe(34);
+	});
+
+	it("names the five positions where the lists differ, and the two shipped readings", () => {
+		const differing = Array.from({ length: 60 }, (_, i) => rabjungFor(2114 + i)).filter(
+			(r) => r.samvatsaraNames.sanskritNamesDiffer,
+		);
+		expect(differing.map((r) => r.year)).toEqual([16, 17, 18, 20, 34]);
+		expect(guideText).toContain("At five positions, 16, 17, 18, 20 and 34");
+		expect(rabjungFor(2133).samvatsaraNames.indic.sanskritName.iast).toBe("Vyaya");
+		expect(rabjungFor(2163).samvatsaraNames.indic.sanskritName.iast).toBe("Anala");
 	});
 });
