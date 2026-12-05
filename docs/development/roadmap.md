@@ -896,7 +896,9 @@ nothing and reports success.
   in the Pre-v1.0.0 checklist, because it freezes at 1.0.0.
 
 - **An interactive almanac page, not a prose docs site — this is the `nyamlen` website** (Andreas,
-  2026-11-22), the next client after 1.0.0, built against the published package. Besides the almanac
+  2026-11-22), the next client after 1.0.0, built against the published package. It lives at
+  [nyamlen.app](https://nyamlen.app), `package.json#homepage` since 1.1.0, and adopts 1.1.0, whose
+  additions come from its findings. Besides the almanac
   it carries a page comparing this package with the other implementations and a page on why its
   dates can be trusted. Those two draw on `docs/other-implementations.md` and
   `docs/why-trust-these-dates.md` rather than restating them: only `why-trust-these-dates.md` and

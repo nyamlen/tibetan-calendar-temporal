@@ -5,6 +5,9 @@ Compute Tibetan calendar dates in JavaScript — leap months, doubled and skippe
 It computes two calendars: **Phugpa**, the Men-Tsee-Khang standard and the basis of the almanacs most Tibetans use, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
 The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
 
+An almanac built on this package is at [nyamlen.app](https://nyamlen.app).
+To see what it computes month by month — skipped and doubled days, leap months, both traditions — open that almanac.
+
 It has three entry points:
 
 - **`tibetan-calendar-temporal`** — convert dates both ways, lay out months, step through the calendar and name years.
