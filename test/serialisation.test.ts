@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { rabjungFor } from "../src/cycles.js";
 import { datesFor, monthsFor } from "../src/months.js";
 
 /**
@@ -22,6 +23,15 @@ import { datesFor, monthsFor } from "../src/months.js";
  * serialised size specifically, which is the number a consumer actually pays when persisting or
  * transmitting a year of dates, and states it rather than assumes it.
  */
+describe("a Rabjung, serialised", () => {
+	it("keeps both Sanskrit names through JSON and structuredClone", () => {
+		const rabjung = rabjungFor(2147);
+		expect(JSON.parse(JSON.stringify(rabjung))).toEqual(rabjung);
+		expect(structuredClone(rabjung)).toEqual(rabjung);
+		expect(structuredClone(rabjung).samvatsaraNames.sanskritNamesDiffer).toBe(true);
+	});
+});
+
 describe("a TibetanMonth, serialised", () => {
 	// No `structuredClone`: a `Temporal.PlainDate` cannot be cloned, so a month cannot either.
 	it("keeps its skipped and doubled day numbers through JSON", () => {

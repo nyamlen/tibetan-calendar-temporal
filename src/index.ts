@@ -110,6 +110,7 @@ export type {
 export type {
 	ExactRange,
 	Rabjung,
+	SamvatsaraNames,
 	SanskritName,
 	TibetanAnimal,
 	TibetanDate,

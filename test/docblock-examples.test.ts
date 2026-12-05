@@ -376,10 +376,18 @@ describe("docblock examples", () => {
 			const { tibetanName } = rabjungFor(2153);
 			expect(tibetanName.tibetan).toBe("ཟིལ་གནོན");
 			expect(tibetanName.wylie).toBe("zil gnon");
-			// Neither Sanskrit list ships on this type. A consumer reaching for one gets `undefined`
-			// rather than the wrong list's name, which is the whole point of the 2026-08-25 decision.
+			// The Sanskrit names sit beside it in `samvatsaraNames`, never on the Tibetan name itself.
 			expect("sanskrit" in tibetanName).toBe(false);
 			expect("sanskritName" in rabjungFor(2153)).toBe(false);
+		});
+
+		it("rabjungFor(2147) gives the English and both Sanskrit names, which differ there", () => {
+			expect(rabjungFor(2147).englishName).toBe("All-possessing");
+			expect(rabjungFor(2147).samvatsaraNames.indic.sanskritName.iast).toBe("Śārvarī");
+			expect(rabjungFor(2147).samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript).toBe(
+				"སརྦཔཏི",
+			);
+			expect(rabjungFor(2147).samvatsaraNames.sanskritNamesDiffer).toBe(true);
 		});
 
 		it("weekdayNameFor gives Saturday as spen pa, the Saturn day", () => {

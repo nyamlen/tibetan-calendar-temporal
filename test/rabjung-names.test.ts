@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { devanagariToIast } from "../scripts/indic.ts";
 import { rabjungFromYear } from "../src/computation/epoch.js";
@@ -81,8 +82,9 @@ describe("the generated rabjung name table", () => {
 	});
 
 	it("derives every IAST from its own Devanāgarī", () => {
-		// The samvatsara table's own romanisation disagrees with its own script at twelve positions,
-		// which is why the column is derived rather than taken. This is the check that keeps it so.
+		// The samvatsara table's own romanisation disagrees with its own script at the positions
+		// `docs/names/rabjung.md` lists, which is why the column is derived rather than taken. This is
+		// the check that keeps it so.
 		const wrong = RABJUNG_NAMES.filter((row) => {
 			const derived = row.devanagari
 				.split("/")
@@ -163,10 +165,47 @@ describe("src/rabjung-names.ts matches the verified fixture", () => {
 	it.each(RABJUNG_NAMES)("position $position ($wylie) matches the shipped table", (row) => {
 		const shipped = SHIPPED_RABJUNG_NAMES[row.position - 1];
 		expect(shipped).toEqual({
-			tibetan: row.tibetan,
-			wylie: row.wylie,
-			phonetic: row.phonetic,
+			englishName: row.englishName,
+			tibetanName: { tibetan: row.tibetan, wylie: row.wylie, phonetic: row.phonetic },
+			samvatsaraNames: {
+				indic: {
+					englishName: row.selected ?? row.composed,
+					sanskritName: { iast: row.shippedIast, devanagari: row.shippedDevanagari },
+				},
+				asWrittenInTibet: { sanskritInTibetanScript: row.csomaTibetan },
+				sanskritNamesDiffer: shipped?.samvatsaraNames.sanskritNamesDiffer,
+			},
 		});
+		// Key order is the names record's: the English first.
+		expect(Object.keys(shipped ?? {})).toEqual(["englishName", "tibetanName", "samvatsaraNames"]);
+		expect(Object.keys(shipped?.samvatsaraNames.indic ?? {})).toEqual([
+			"englishName",
+			"sanskritName",
+		]);
+	});
+
+	it("ships one reading where the Indic cell prints two, at 20 and 50 only", () => {
+		const twoReadings = RABJUNG_NAMES.filter((row) => row.devanagari.includes("/"));
+		expect(twoReadings.map((row) => row.position)).toEqual([20, 50]);
+		const differing = RABJUNG_NAMES.filter(
+			(row) => row.shippedDevanagari !== row.devanagari || row.shippedIast !== row.iast,
+		);
+		expect(differing.map((row) => [row.position, row.shippedDevanagari, row.shippedIast])).toEqual([
+			[20, "व्यय", "Vyaya"],
+			[50, "अनल", "Anala"],
+		]);
+	});
+
+	it("flags the names as differing exactly where the provenance document's difference table does", () => {
+		const flagged = SHIPPED_RABJUNG_NAMES.flatMap((row, index) =>
+			row.samvatsaraNames.sanskritNamesDiffer ? [index + 1] : [],
+		);
+		expect(flagged).toEqual([16, 17, 18, 20, 34]);
+		const document = readFileSync(new URL("../docs/names/rabjung.md", import.meta.url), "utf8");
+		const marked = [...document.matchAll(/^\| (\d+) \|[^\n]*\| \*\*different-name\*\* \|/gm)].map(
+			(match) => Number(match[1]),
+		);
+		expect(marked).toEqual(flagged);
 	});
 
 	it("carries exactly sixty entries", () => {

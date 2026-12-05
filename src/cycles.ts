@@ -71,8 +71,10 @@ export function yearNameFor(year: number): TibetanYearName {
  * Returns a Tibetan year's position in the rabjung — the sixty-year cycle counted from 1027 CE.
  *
  * @remarks
- * A **numbering** plus the Tibetan name at that position: `{ cycle, year, tibetanName }`, where
- * `year` runs 1–60 and `cycle` is 0 or below for years before 1027 CE. Distinct from
+ * A **numbering** plus the names at that position: `{ cycle, year, englishName, tibetanName,
+ * samvatsaraNames }`, where `year` runs 1–60 and `cycle` is 0 or below for years before 1027 CE.
+ * Show `englishName` as the year's meaning; the Sanskrit names and the gloss of the Indic one are
+ * described on {@link Rabjung}. The result is frozen. Distinct from
  * {@link yearNameFor}, which gives the element–animal *name*; the two cycles are both sixty years
  * long and assign a given year different positions, three apart. A closed form over the year, like
  * {@link yearNameFor}, so it answers for every safe integer.
@@ -89,11 +91,15 @@ export function yearNameFor(year: number): TibetanYearName {
  * rabjungFor(2153 + 60).cycle;       // 18 — one cycle on, same position
  * rabjungFor(2153 + 60).year;        // 40
  *
- * // The Tibetan name only. The cycle has two Sanskrit name lists and neither ships on this type
- * // — see Rabjung's own docblock, and the repository's table of the 60 names, which has both:
- * // https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md
  * rabjungFor(2153).tibetanName.tibetan;     // ཟིལ་གནོན
  * rabjungFor(2153).tibetanName.wylie;       // "zil gnon"
+ *
+ * // Year 34 (2020 CE), where the Indic Sanskrit name and the one written in Tibet differ:
+ * const year34 = rabjungFor(2147);
+ * year34.englishName;                                           // "All-possessing"
+ * year34.samvatsaraNames.indic.sanskritName.iast;               // "Śārvarī"
+ * year34.samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript;  // སརྦཔཏི
+ * year34.samvatsaraNames.sanskritNamesDiffer;                   // true
  * ```
  */
 export function rabjungFor(year: number): Rabjung {

@@ -612,7 +612,7 @@ The edge cases of each code are in [the guide](docs/guide.md#what-each-code-cove
 
 #### Types
 
-Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `ExactRange`, `TibetanYearName`, `Rabjung`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
+Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `ExactRange`, `TibetanYearName`, `Rabjung`, `SamvatsaraNames`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
 
 ### `tibetan-calendar-temporal/observances`
 
