@@ -788,7 +788,7 @@ nothing and reports success.
 
 - **The Drukpa calendar — find a source for its rules, and for its Tibetan name, before modelling it.**
   Recorded 2026-11-26 at Andreas's request, from the nyamlen almanac site, which lists Drukpa in its settings as "not modelled".
-  It is a separate system, not `BHUTAN` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar — and it nearly produced a wrong answer", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
+  It is a separate system, not `BHUTAN` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar, not Bhutanese evidence", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
   Janson mentions it only in a LaTeX comment citing Berzin (a Kālacakra derivative of Tsurphu begun by Drukchen Pema Karpo in the late 16th century), with no constants, epoch or correction rules.
   **The app cannot define a model, only check one**: fitting constants to its dates and then validating against the same dates is a test that cannot fail, and the app is a single source of unknown method.
   Modelling needs (1) a published description of the rules, such as Pema Karpo's own text or a modern study, from which a config is derived as the others were, and (2) an independent Drukpa almanac, so that the app becomes a third check rather than the only one.
@@ -1048,7 +1048,10 @@ nothing and reports success.
      that lineage before counting it; see the Tsurphu section of
      [validation-sources.md](../sources/validation-sources.md).
   3. The calendar-day nine number, which Tsurphu calendars restart from the solstices, stays
-     unmodelled. It limits `./astrology`, not the dates.
+     unmodelled. It limits `./astrology`, not the dates: until the solstice rule is modelled,
+     `calendarDayAttributesFor` must return `null` for a Tsurphu config's `number` rather than the
+     Phugpa count, which would be a confident wrong answer. The internal `calendarDayAttributes`
+     takes no tradition today, so it needs one, or the public function must null the field.
 
   **Discovery, in the release that exports the config** (Andreas, 2026-11-23), not before, so the
   package does not invite the users it cannot yet serve:

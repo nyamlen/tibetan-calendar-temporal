@@ -289,7 +289,7 @@ Janson, citing Berzin:
 **Three traps in this list, all of them the same shape: a school's name is not a version's name.**
 
 - **Drukpa Kagyu is not Tsurphu**, despite being a Kagyu school. Janson, citing Berzin in a LaTeX
-  comment, records that it follows *Cahtuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun
+  comment, records that it follows *Catuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun
   by Drugchen Pemakarpo in the late 16th century.
 - **Drukpa Kagyu is not Bhutan's state calendar either**, even though it is Bhutan's state school. A
   Drukpa calendar checked in 2026-08 disagrees with the Royal Government's own publication about which
