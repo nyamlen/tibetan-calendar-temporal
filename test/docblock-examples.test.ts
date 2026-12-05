@@ -42,7 +42,13 @@ import { deriveScaling, scalingFor } from "../src/computation/scaling.js";
 import { rabjungFor, weekdayNameFor, yearNameFor } from "../src/cycles.js";
 import { formatTibetanDate } from "../src/format.js";
 import { monthNamesFor } from "../src/month-names.js";
-import { daysInMonth, leapMonthNumberFor, monthsFor, resolveMonth } from "../src/months.js";
+import {
+	daysInMonth,
+	exactRangeFor,
+	leapMonthNumberFor,
+	monthsFor,
+	resolveMonth,
+} from "../src/months.js";
 import {
 	addDays,
 	addMonths,
@@ -260,6 +266,13 @@ describe("docblock examples", () => {
 	});
 
 	describe("months.ts", () => {
+		it("exactRangeFor gives Phugpa's whole-month edges", () => {
+			const range = exactRangeFor();
+			expect(range.firstMonth.firstDay.toString()).toBe("-245737-10-29");
+			expect(range.lastMonth.lastDay.toString()).toBe("+236311-12-11");
+			expect(range.lastYearMonths.length).toBe(9);
+		});
+
 		it("monthsFor gives a common year twelve months, opening on Losar", () => {
 			expect(monthsFor(2153).length).toBe(12);
 			expect(monthsFor(2153)[0]?.firstDay.toString()).toBe("2026-02-18");

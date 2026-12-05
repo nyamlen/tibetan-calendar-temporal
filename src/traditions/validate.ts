@@ -626,6 +626,50 @@ export function assertCommonDenominatorExact(
 }
 
 /**
+ * Refuses a tradition whose epoch month, true month count 0, does not lie wholly inside its exact
+ * range.
+ *
+ * @remarks
+ * Called from `deriveScaling` once the exact range is derived. The range is centred on Julian day 0,
+ * not on the epoch, so without this a config with a large enough common denominator could be valid
+ * and hold no whole month, and `exactRangeFor` would have nothing to return.
+ *
+ * The test is conservative: each end of the month is widened from its mean date by the largest
+ * correction the tables can apply, so a month this accepts is inside the range by its true dates
+ * too.
+ *
+ * @throws RangeError with code `TCT_INVALID_TRADITION_CONFIG`.
+ */
+// In `BigInt` because a refused config is one whose arithmetic may not be exact here. The month's
+// first day is one after day 30 of month −1, whose mean date is `atEpoch`; its last is day 30 of
+// month 0, whose mean date is `atEpoch + perMonth`. `equationBound` is in sixtieths of a day.
+export function assertEpochInRange(
+	tradition: TraditionConfig,
+	meanDate: ScaledMeanMotion,
+	equationBound: number,
+	exactToJulianDay: number,
+): void {
+	const den = BigInt(meanDate.den);
+	// exact: BigInt division, adjusted to a floor for a negative numerator.
+	const floorDiv = (n: bigint) => (n >= 0n ? n / den : -((-n + den - 1n) / den));
+	// exact: BigInt, rounded up so the widening is never short.
+	const widening = (BigInt(equationBound) * den + 59n) / 60n;
+	const atEpoch = BigInt(meanDate.atEpoch);
+	const first = floorDiv(atEpoch - widening) + 1n;
+	const last = floorDiv(atEpoch + BigInt(meanDate.perMonth) + widening);
+	const bound = BigInt(exactToJulianDay);
+	if (first < -bound || last > bound) {
+		throw invalid(
+			tradition,
+			`its epoch month, Julian days ${first} to ${last} at the widest, lies outside the range ` +
+				`where its arithmetic stays exact, Julian days ${-bound} to ${bound}. That range is ` +
+				"centred on Julian day 0 and narrows as the common denominator grows: shrink the " +
+				"denominators of meanDate, meanSun and lunarAnomaly, or move meanDate.atEpoch nearer to 0",
+		);
+	}
+}
+
+/**
  * Refuses a tradition for which the lunar mansion cannot be computed exactly: the `lcm` of
  * `parts` (the mansion denominator) times 27 must be a safe integer.
  *

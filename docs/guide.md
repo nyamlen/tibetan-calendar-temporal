@@ -111,7 +111,14 @@ The years at the edges are only partly computable: `monthsFor` refuses an edge y
 The exact range itself ends inside a partial month, up to 26 days beyond the table depending on the tradition and the direction.
 `getObservances` refuses a span that reaches past it, with `TCT_OUTSIDE_EXACT_RANGE`, rather than trimming it.
 So a front end that lets a visitor go that far clamps its span to the table, which is always safe.
-Nothing exports these bounds.
+`exactRangeFor(tradition)` returns a row of the table: `firstMonth` and `lastMonth`, with `firstYearMonths` and `lastYearMonths`, the months of each edge year that `resolveMonth` answers, in calendar order.
+
+```js
+const range = exactRangeFor(BHUTAN);
+formatTibetanMonth(range.firstMonth);   // "-245591-M10"
+range.lastMonth.lastDay.toString();     // "+236311-12-11"
+range.lastYearMonths.length;            // 9
+```
 
 ### Why `Temporal.PlainDate`, and never `Date`
 

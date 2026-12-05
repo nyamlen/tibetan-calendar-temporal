@@ -12,6 +12,8 @@ import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../src/traditions/types.js";
 import { validatedTradition } from "../src/traditions/validate.js";
 import { asTibetanWeekday } from "../src/types.js";
+import { COARSE } from "./support/coarse-tradition.js";
+import { fineTradition } from "./support/fine-tradition.js";
 import { thrownBy } from "./support/thrown.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
@@ -423,6 +425,23 @@ describe("values the arithmetic cannot take", () => {
 		for (const value of [0, 61, 64]) {
 			expect(
 				thrownBy(() => validatedTradition(broken({ intercalationIndexAtEpoch: value }))),
+			).toBeUndefined();
+		}
+	});
+
+	// The exact range is centred on Julian day 0, not on the epoch, so a fine enough denominator can
+	// leave a config's own epoch outside it, and then the config holds no whole month.
+	it("refuses a config whose epoch month lies outside its exact range", () => {
+		const error = thrownBy(() =>
+			validatedTradition(fineTradition(100_003, PHUGPA.meanDate.atEpoch)),
+		);
+		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
+		expect(error?.message).toContain("epoch month");
+		expect(thrownBy(() => validatedTradition(fineTradition(100_003)))).toBeUndefined();
+		for (const config of [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING, COARSE]) {
+			expect(
+				thrownBy(() => validatedTradition(config)),
+				config.id,
 			).toBeUndefined();
 		}
 	});

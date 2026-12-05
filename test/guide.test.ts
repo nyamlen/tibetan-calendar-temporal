@@ -22,7 +22,7 @@ import {
 import { yearNameFor } from "../src/cycles.js";
 import { formatTibetanDate, formatTibetanMonth } from "../src/format.js";
 import { monthNamesFor } from "../src/month-names.js";
-import { datesFor, monthsFor, resolveMonth } from "../src/months.js";
+import { datesFor, exactRangeFor, monthsFor, resolveMonth } from "../src/months.js";
 import { addMonths, nextFullMoon } from "../src/navigation.js";
 import {
 	composeObservances,
@@ -1159,6 +1159,24 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 		expect(tableRows("| Tradition | First whole month | From | Last whole month | To |")).toEqual(
 			computed,
 		);
+	});
+
+	it("exactRangeFor agrees with the galloping search, under every tradition", () => {
+		for (const tradition of Object.values(TRADITIONS)) {
+			const range = exactRangeFor(tradition);
+			expect(range.firstMonth).toEqual(edgeMonth(tradition, -1));
+			expect(range.lastMonth).toEqual(edgeMonth(tradition, 1));
+		}
+	});
+
+	it("states exactRangeFor's answer as the guide prints it", () => {
+		const block = fenceStarting("js", "const range = exactRangeFor(BHUTAN);");
+		const range = exactRangeFor(BHUTAN);
+		expect(block).toContain(`// "${formatTibetanMonth(range.firstMonth)}"`);
+		expect(block).toContain(`// "${range.lastMonth.lastDay.toString()}"`);
+		expect(block).toContain(`// ${range.lastYearMonths.length}
+`);
+		expect(formatTibetanMonth(range.firstMonth)).toBe("-245591-M10");
 	});
 
 	it("refuses every edge year whole but answers its months, under every tradition", () => {

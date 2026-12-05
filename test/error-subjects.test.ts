@@ -13,6 +13,7 @@ import {
 	datesFor,
 	daysBetween,
 	daysInMonth,
+	exactRangeFor,
 	formatTibetanDate,
 	formatTibetanMonth,
 	hasLeapMonth,
@@ -592,6 +593,11 @@ describe("which error a doubly-bad call reports", () => {
 	] as const)("%s reports the tradition before its number", (_label, call) => {
 		expect(codeOf(() => call(1.5 as never))).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(codeOf(() => call("x" as never))).toBe("TCT_INVALID_TRADITION_CONFIG");
+	});
+
+	// Nothing but the tradition, so nothing comes before it.
+	it("exactRangeFor reports a broken tradition", () => {
+		expect(codeOf(() => exactRangeFor(brokenTradition))).toBe("TCT_INVALID_TRADITION_CONFIG");
 	});
 
 	// A count beside a month or date is a value, not a shape, so the tradition comes before it.

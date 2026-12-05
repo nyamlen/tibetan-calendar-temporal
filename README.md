@@ -472,8 +472,8 @@ The type declarations under `dist/` also describe internal modules; the `exports
 
 `year` here is the royal era, matching `TibetanDate.year` — 2153, not 2026.
 
-The first two compute month boundaries, so they evaluate the calendar and are bounded by the tradition's exact range.
-The last three are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact for any year — including ones where `monthsFor` refuses.
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact for any year — including ones where `monthsFor` refuses.
+The others compute month boundaries, so they evaluate the calendar and are bounded by the tradition's exact range.
 
 | Export | Signature | Notes |
 |---|---|---|
@@ -485,6 +485,7 @@ The last three are closed forms over the year alone: no lunar arithmetic, a hand
 | `leapMonthNumberFor` | `(year: number, tradition?) => number \| undefined` | Which month number is doubled, or `undefined` |
 | `monthsInYear` | `(year: number, tradition?) => number` | 12 or 13 |
 | `datesFor` | `(month: TibetanMonthFields, tradition?) => TibetanDate[]` | The month's calendar days, labelled — one entry per day, so a doubled number appears twice and a skipped one not at all. Bounded at 29 or 30 |
+| `exactRangeFor` | `(tradition?) => ExactRange` | The first and last whole months the tradition computes, with the months of each edge year that resolve, in calendar order |
 
 #### Navigation
 
@@ -609,7 +610,7 @@ The edge cases of each code are in [the guide](docs/guide.md#what-each-code-cove
 
 #### Types
 
-Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `TibetanYearName`, `Rabjung`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
+Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `ExactRange`, `TibetanYearName`, `Rabjung`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
 
 ### `tibetan-calendar-temporal/observances`
 

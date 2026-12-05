@@ -747,6 +747,40 @@ export interface TibetanMonth {
 }
 
 /**
+ * The whole months a tradition can compute, as `exactRangeFor` returns them.
+ *
+ * @remarks
+ * The edges are whole months. The range of days the arithmetic answers for runs a little past both
+ * ends, into a month that is only partly inside it, and `isoToTibetan` answers there; the month
+ * functions do not.
+ *
+ * The edge years are usually only partly inside the range, so `monthsFor` refuses them as a whole;
+ * {@link ExactRange.firstYearMonths} and {@link ExactRange.lastYearMonths} list the months of each
+ * that do resolve.
+ *
+ * The object and both arrays are frozen, and so is every month in them.
+ */
+export interface ExactRange {
+	/** The first month both of whose ends lie inside the exact range. */
+	readonly firstMonth: TibetanMonth;
+
+	/** The last month both of whose ends lie inside the exact range. */
+	readonly lastMonth: TibetanMonth;
+
+	/**
+	 * Every month of `firstMonth.year` inside the exact range, in calendar order, leap months
+	 * included; `firstMonth` is its first element.
+	 */
+	readonly firstYearMonths: readonly TibetanMonth[];
+
+	/**
+	 * Every month of `lastMonth.year` inside the exact range, in calendar order, leap months included;
+	 * `lastMonth` is its last element.
+	 */
+	readonly lastYearMonths: readonly TibetanMonth[];
+}
+
+/**
  * Rejects any Temporal instance passed where a Tibetan-date or Tibetan-month input is expected: a
  * `PlainDate`, `PlainDateTime` or `ZonedDateTime`, which name a Western day, and a
  * `PlainYearMonth`, `PlainMonthDay`, `PlainTime`, `Instant` or `Duration`, which name none.

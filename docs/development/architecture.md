@@ -297,6 +297,13 @@ interface TibetanMonth {
   readonly lastDay: Temporal.PlainDate;
 }
 
+interface ExactRange {             // exactRangeFor's result; frozen, fresh on every call
+  readonly firstMonth: TibetanMonth;   // the first month both of whose ends lie inside the exact range
+  readonly lastMonth: TibetanMonth;    // the last
+  readonly firstYearMonths: readonly TibetanMonth[];  // firstMonth.year's months inside the range, calendar order
+  readonly lastYearMonths: readonly TibetanMonth[];   // lastMonth.year's, likewise; lastMonth is the last
+}
+
 interface TibetanMonthFields {
   year: number;           // Royal era, like TibetanDate.year
   month: number;          // 1-12
