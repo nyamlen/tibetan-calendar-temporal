@@ -128,7 +128,8 @@ question of a Tibetan calendar had no correct public answer.
 | 1.0.2 | **Published 2026-11-22**, documentation and metadata only: README wording, the provenance paragraph on how it was built, history removed from the shipped documents, the `lunisolar-calendar` keyword. Tag `v1.0.2` on `2d512bc`, same route and attestation |
 | 1.0.3 | **Published 2026-11-23**, documentation only: the README's provenance paragraph gains the author's background, the build period and the test-suite size. Tag `v1.0.3` on `818eeea`, same route and attestation |
 | 1.0.4 | **Published 2026-11-23**, metadata only: the description now matches the GitHub About, and the keywords `mongolian` and `tsurphu` are removed until those calendars ship. The registry cut the description at 255 characters (see "Package description shortened" under Outstanding). Tag `v1.0.4` on `5d72ef5`, same route and attestation |
-| 1.0.5 | **Published 2026-11-24**, documentation and metadata only: the description shortened to 251 characters, the README restructured (one-line summary of each entry point, a Quick start, a shorter body), and the guide gains "What each code covers" and a note on shipping a Tibetan font. Tag `v1.0.5` on `499a0b1`, same route and attestation. Holds `latest` |
+| 1.0.5 | **Published 2026-11-24**, documentation and metadata only: the description shortened to 251 characters, the README restructured (one-line summary of each entry point, a Quick start, a shorter body), and the guide gains "What each code covers" and a note on shipping a Tibetan font. Tag `v1.0.5` on `499a0b1`, same route and attestation |
+| 1.1.0 | **Published 2026-12-06**, the almanac site's findings: `exactRangeFor`, `skippedDays` and `doubledDays` on every month, declared observance tags, `Rabjung` frozen and `readonly` with `englishName` and both saṃvatsara lists, the epoch-month check on tradition configs, the shipped-document and doc-comment fixes, issue forms, and the homepage nyamlen.app. Tag `v1.1.0` on `018c4fc`, same route and attestation (`npm view` shows `gitHead` `018c4fc` and an SLSA v1 provenance). Holds `latest` |
 
 The repository went public on 2026-11-22, before the 1.0.0 publish, because npm generates provenance only for a public repository.
 
@@ -977,6 +978,20 @@ nothing and reports success.
   was considered and rejected** for this repo: it duplicates Biome and `tsc`, it cannot see the
   semantic errors that actually threaten this project, and it would flag the deliberately
   repetitive generated fixtures as duplication and the correction-table symmetry as complexity.
+- **Tsurphu and Mongolian each ship in a minor release** (Andreas, 2026-12-06), which holds only if
+  adding them changes nothing a 1.x consumer already uses:
+  - The new config is a new export; that alone is additive.
+  - A rule the config cannot yet express becomes a **new optional `TraditionConfig` field whose
+    default reproduces today's behaviour** (point 6 of the seven on passing a tradition). A new
+    *required* field is breaking: the validator refuses a config missing a required field, so every
+    custom config written against 1.x would start failing.
+  - Generalising a function for the new tradition must not change its answer under the four shipped
+    configs; such a change would be a silent change and needs a major version.
+  - A function that must learn the tradition to answer correctly, as `calendarDayAttributesFor` must
+    for Tsurphu's calendar-day number (item 3 of the Tsurphu entry), takes it as a new optional last
+    parameter only while it has no other choice; a one-choice function gaining a second converts to
+    an options bag, which is breaking after 1.0.0 (point 7). Check each such function's signature
+    before scheduling the release.
 - **Tsurphu tradition** (Karma Kagyu) via a second `TraditionConfig`.
 
   **Correction, 2026-08-16: "only the constants differ" was wrong**, and stood here for three

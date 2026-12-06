@@ -224,6 +224,10 @@ Before explaining a residual by a formula, check whether the source uses the sam
   docblocks (re-count the shapes with `grep -c '^interface ' docs/development/architecture.md`).
   **`docs/development/architecture.md`'s shapes are complete — every field**; adding a field to an exported type
   includes its shape there.
+- **`readonly` goes only on a type whose objects are already frozen at runtime.** There it stops
+  compiling only writes that already fail; on an unfrozen object it breaks writes that work today,
+  and freezing the object first is a behaviour change, a CHANGELOG line. Probe every return site
+  for deep frozenness before adding it; the roadmap's readonly item records which types are frozen.
 - **Before changing a signature, count the call sites that actually break and put the number in the
   commit message.** The compiler finds them only after you have decided the change was small.
   A figure written here before the work is an estimate; re-measure it when the work lands.
@@ -384,7 +388,13 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
 - **`ci.yml` is also a reusable workflow** (`workflow_call`): `release.yml` runs it on the tagged
   commit, because required checks are not enforced on `main`. Keep the trigger.
 - **Every release adds a `CHANGELOG.md` entry** stating each change a consumer can see, a behaviour
-  change that raises no error marked as silent. The changelog does not ship.
+  change that raises no error marked as silent. The changelog does not ship. A release with code
+  changes groups its lines under `###` New, Changed (the silent changes go here), Performance,
+  Documentation and Package metadata, leaving out empty ones; state a cost in absolute figures
+  with what did not slow, not as a bare ratio.
+- **The version bump, the CHANGELOG entry and the release commit are Andreas'.** Hand him the entry
+  text in the reply; once `package.json` or `CHANGELOG.md` is changed in the working tree, commit
+  nothing in the repository, and leave other edits there for his commit.
 - **npmjs.com renders the README of the version holding `latest`**, so a README change reaches npm
   only in a release; GitHub shows it on push.
 - **A `v*` tag cannot be moved or deleted** (tag ruleset): check the commit before pushing the tag.
@@ -437,6 +447,11 @@ Gelug, prints the opposite `doubledDay`). `EXAMPLE_OBSERVANCES` has `id: "exampl
 `test/public-api.test.ts`. This is distinct from `PHUGPA`/`BHUTAN`, which name a falsifiable
 calendrical system Janson describes.
 [docs/decisions/2026-09-03-no-institution-names-in-exports.md](docs/decisions/2026-09-03-no-institution-names-in-exports.md).
+
+**The example config's rule ids are not API.** No constant exports them, because an export would
+make renaming a rule in `EXAMPLE_OBSERVANCES` a breaking change; they are readable at runtime from
+`EXAMPLE_OBSERVANCES.rules`, and a consumer that types them by hand holds them with a test against
+that list (the nyamlen site does).
 
 **A shipped name is keyed by language, and the key comes first**: `englishName`, `tibetanName`, and
 where sourced `sanskritName` — never `name`, a language code or `meaning`. Three shapes are in use, set
