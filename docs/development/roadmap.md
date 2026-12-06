@@ -187,7 +187,8 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
 - [ ] **The next minor release: every object a function returns is frozen and `readonly`** (Andreas, 2026-12-06).
       **Results are values.** Every object the package returns is frozen and typed `readonly`.
       A returned array stays mutable, so a caller can sort or filter it, and a `Temporal` object is left as Temporal makes it.
-      A caller's own inputs are never frozen: the option bags and `TibetanDateFields` stay mutable, and a consumer's config is copied, not frozen.
+      A caller's own inputs are never frozen: the option bags and the caller's `TibetanDateFields` stay mutable, and a consumer's config is copied, not frozen.
+      The package's own `TibetanDateFields` and `TibetanMonthFields` results are frozen like any other: `parseTibetanDate` and `parseTibetanMonth` return them `Readonly`, as `SkippedDayError.requested` already holds a frozen copy (Andreas, 2026-12-06, choosing no exception over keeping parse-then-edit in place).
       Writing to a result was never part of the contract, so freezing the types that were writable ships in a minor release, each one a silent change in the CHANGELOG.
       No use case for writing to a result was found: adding a field, translating a name or attaching UI state is served by a spread copy or a `WeakMap`, and a returned array stays sortable.
       **The one consumer is unaffected:** the nyamlen site, pinned to 1.1.0, passed its typecheck, its 771 tests and a browser walk-through (both traditions, both calendar views) against a copy of 1.1.0 patched to freeze every result and mark the types below `readonly` (2026-12-06).
@@ -197,7 +198,7 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       - **Frozen, `readonly` missing:** `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `Rational`, `MeanMotion`, and the fields of `SkippedDayError.requested`.
       - **`readonly`, not frozen:** `MonthNames` (its top level, `fourSeasons` and `sixSeasons`) and `Observance` (each occurrence and its `period`).
       - **Frozen in one result and not another:** `TibetanYearName`, frozen inside a `TibetanMonth` and fresh from `yearNameFor`; `LunarMansion`, frozen in `LUNAR_MANSIONS` and fresh from `lunarMansionFor`.
-      - **Neither:** `YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` (with their `tibetanNames` and `elements` blocks) and `DayAttributes`.
+      - **Neither:** `YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` (with their `tibetanNames` and `elements` blocks) and `DayAttributes`, and the results of `parseTibetanDate` and `parseTibetanMonth`.
       A test walks every export's result and fails on an unfrozen object, with a row per exported function, so a new result type cannot ship writable.
       One caveat for the CHANGELOG: `TibetanName` is also the type of `ObservanceRule.tibetanName`, so a consumer who writes into their own rule's name before passing it in stops compiling.
       Freezing `getObservances`' occurrences changes code the latest bench re-record measures, so it adds a dated section to `bench/RESULTS.md`.
