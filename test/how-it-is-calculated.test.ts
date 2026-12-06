@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { yearAttributesFor } from "../src/astrology/index.js";
 import { isoToTibetan, tibetanToIso } from "../src/computation/conversion.js";
+import { rabjungFor, yearNameFor } from "../src/cycles.js";
 import { monthNamesFor } from "../src/month-names.js";
 import { datesFor, monthsFor } from "../src/months.js";
 import { MANSION_NAMES } from "./fixtures/mansion-names.js";
@@ -174,6 +176,62 @@ describe("how-it-is-calculated claims", () => {
 			const second = isoToTibetan(Temporal.PlainDate.from("2024-07-10"));
 			expect([first.day, first.isLeapDay, first.isDoubledDay]).toEqual([4, true, true]);
 			expect([second.day, second.isLeapDay, second.isDoubledDay]).toEqual([4, false, true]);
+		});
+	});
+
+	describe("the two sixty-year cycles", () => {
+		// Royal era 1000–3000 is 873–2873 CE: thirty-three rabjungs, either side of the first.
+		const years = Array.from({ length: 2001 }, (_, i) => 1000 + i);
+		const plusThree = (position: number) => ((position + 2) % 60) + 1;
+
+		it("states the offset, and it holds in every year", () => {
+			expect(document).toContain(
+				"**a year's position in the Chinese cycle is always its rabjung position plus three**, counting round past 60.",
+			);
+			const bad = years.filter(
+				(y) => yearAttributesFor(y).cyclePosition !== plusThree(rabjungFor(y).year),
+			);
+			expect(bad).toEqual([]);
+		});
+
+		it("starts the first rabjung on a fire-rabbit year, the fourth of the Chinese cycle", () => {
+			const first = rabjungFor(1027 + 127);
+			expect([first.cycle, first.year]).toEqual([1, 1]);
+			expect(yearNameFor(1027 + 127)).toMatchObject({ element: "fire", animal: "rabbit" });
+			expect(yearAttributesFor(1027 + 127).cyclePosition).toBe(4);
+		});
+
+		it("gives the 2026 example the engine computes", () => {
+			expect(document).toContain(
+				"The year beginning in February 2026 (royal era 2153) is rabjung year 40 and position 43 of the Chinese cycle",
+			);
+			expect(rabjungFor(2153).year).toBe(40);
+			expect(yearAttributesFor(2153).cyclePosition).toBe(43);
+		});
+
+		it("makes rabjung year 41, named for a monkey, a sheep year in every cycle", () => {
+			const fortyOnes = years.filter((y) => rabjungFor(y).year === 41);
+			expect(fortyOnes.length).toBeGreaterThan(30);
+			expect(fortyOnes.filter((y) => yearNameFor(y).animal !== "sheep")).toEqual([]);
+			const name = rabjungFor(fortyOnes[0] ?? 0);
+			expect([
+				name.tibetanName.wylie,
+				name.englishName,
+				name.samvatsaraNames.indic.sanskritName.iast,
+			]).toEqual(["spre'u", "Monkey", "Plavaṅga"]);
+		});
+
+		it("finds no other year name that is an animal's word", () => {
+			expect(document).toContain(
+				"Of the sixty Tibetan year names it is the only one that is an animal's word.",
+			);
+			const animalWords = new Set(years.slice(0, 12).map((y) => yearNameFor(y).animalName.wylie));
+			expect(animalWords.size).toBe(12);
+			const positions = new Set<number>();
+			for (const y of years.slice(0, 60)) {
+				if (animalWords.has(rabjungFor(y).tibetanName.wylie)) positions.add(rabjungFor(y).year);
+			}
+			expect([...positions]).toEqual([41]);
 		});
 	});
 });

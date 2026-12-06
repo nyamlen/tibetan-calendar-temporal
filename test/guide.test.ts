@@ -1235,7 +1235,7 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 
 	it("names the three cycle functions that answer for every safe integer year", () => {
 		expect(guideText).toContain(
-			"`yearNameFor`, `rabjungFor` and `yearAttributesFor` read only the year's place in the sixty-year cycle, so they answer for every safe integer year.",
+			"`yearNameFor` and `yearAttributesFor` read only the year's place in the Chinese sixty-year cycle, and `rabjungFor` only its place in the rabjung, so they answer for every safe integer year.",
 		);
 		const wrong: string[] = [];
 		const max = Number.MAX_SAFE_INTEGER;

@@ -330,6 +330,19 @@ What Tibet adds is the **numbering** of the cycles, which is what makes the rabj
 than a rotation: a cycle number plus a position names a year unambiguously, where a bare name repeats
 every sixty years.
 
+### A second sixty-year cycle: the element–animal names
+
+A year's element–animal name, such as fire-horse or earth-sheep, comes from a different sixty-year cycle, the Chinese one: five elements, each held for two years, beside twelve animals.
+It is a name rather than a numbering, since the Tibetan calendar does not number the Chinese cycles.
+
+The two cycles are the same length but do not start together.
+1027 CE, year 1 of the first rabjung, was a fire-rabbit year, the fourth of the Chinese cycle, so **a year's position in the Chinese cycle is always its rabjung position plus three**, counting round past 60.
+The year beginning in February 2026 (royal era 2153) is rabjung year 40 and position 43 of the Chinese cycle: `rabjungFor(year).year` gives the first number and `yearAttributesFor(year).cyclePosition` the second.
+
+So a rabjung position does not index the element–animal name, and a sixty-entry table of names keyed on it would be wrong in every year.
+One name makes that easy to miss: rabjung year 41 is Plavaṅga, "a monkey", whose Tibetan name is *spre'u* and whose `englishName` is "Monkey", yet it is always a **sheep** year, because position 44 of the Chinese cycle is the sheep.
+Of the sixty Tibetan year names it is the only one that is an animal's word.
+
 ### Two Sanskrit name lists, for the one cycle
 
 There are two lists of sixty Sanskrit names in play, and a `Rabjung` carries both, side by side in

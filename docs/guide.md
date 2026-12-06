@@ -160,7 +160,7 @@ The years are royal era, with the Western year in brackets:
 | `BHUTAN` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
 | `BHUTAN_HENNING` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
 
-`yearNameFor`, `rabjungFor` and `yearAttributesFor` read only the year's place in the sixty-year cycle, so they answer for every safe integer year.
+`yearNameFor` and `yearAttributesFor` read only the year's place in the Chinese sixty-year cycle, and `rabjungFor` only its place in the rabjung, so they answer for every safe integer year.
 Every other function taking a year or a date answers only inside the whole-month table above, or, for a single day, up to the end of the exact range.
 
 ### Why `Temporal.PlainDate`, and never `Date`
