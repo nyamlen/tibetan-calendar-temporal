@@ -184,17 +184,23 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       - **Clean room:** the forms ask for computed dates and published sources, never another implementation's code; a date another library computes is a fact and welcome, its source is not.
       The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
 
-- [ ] **A later minor release: every frozen result type is `readonly`** (Andreas, 2026-12-06).
-      1.1.0 made `Rabjung` and `SamvatsaraNames` readonly; the other result types are not, so a write to a frozen result typechecks and then throws, as it did for `Rabjung` before.
-      **The safety test is runtime freezing, not the type:** `readonly` on an object that is already frozen changes nothing a program can do, because the only code it stops compiling is a write that already fails; on an unfrozen object it breaks writes that work today.
-      A probe of every exported result on 2026-12-06 (branch `release-1.1.0`, against `dist/`) found two groups:
-      - **Frozen everywhere already:** `TibetanName` (3 fields), `SanskritName` (2) and `TibetanWeekdayName` (2 of its own): all 64 places names appear in results were frozen, from the frozen name tables.
-        Also frozen: `TibetanDate`, `TibetanMonth`, `ExactRange` (already readonly) and the `ELEMENTAL_YOGAS` entries (`ElementalYoga`, `YogaAuspiciousness`, not readonly).
-      - **Not frozen at the top level:** `TibetanYearName`, `MonthNames` with `FourSeasonMonthName` and `SixSeasonMonthName`, `DayAttributes` and every attribute result under it (`YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` and their `tibetanNames` blocks), `LunarMansion`, and the occurrences `getObservances` returns.
-      For the first group the work is about an hour: the modifiers; the shapes in [architecture.md](architecture.md), which must stay complete; a write-refusal type test per type (an `@ts-expect-error` on the line before each write, as `test/cycles.test.ts` does for `Rabjung`); and a test that every name object in a result is frozen, so a future unfrozen one fails.
-      One caveat: `TibetanName` is also an input field, `ObservanceRule.tibetanName`, so a consumer who builds a rule and writes to its name before passing it in stops compiling; that object is theirs and unfrozen.
-      The second group must be frozen first, which is a behaviour change per type (a write throws in strict-mode code and is ignored in sloppy-mode CommonJS), each a CHANGELOG line; freezing `getObservances`' occurrences touches the bench figures the README, the guide and its docblock quote, so it needs a re-record.
-      Input types (`TraditionConfig`, `ObservanceConfig`, `ObservanceRule`, `ObservanceLayer`) are a separate question and not part of this item.
+- [ ] **The next minor release: every object a function returns is frozen and `readonly`** (Andreas, 2026-12-06).
+      **Results are values.** Every object the package returns is frozen and typed `readonly`.
+      A returned array stays mutable, so a caller can sort or filter it, and a `Temporal` object is left as Temporal makes it.
+      A caller's own inputs are never frozen: the option bags and `TibetanDateFields` stay mutable, and a consumer's config is copied, not frozen.
+      Writing to a result was never part of the contract, so freezing the types that were writable ships in a minor release, each one a silent change in the CHANGELOG.
+      No use case for writing to a result was found: adding a field, translating a name or attaching UI state is served by a spread copy or a `WeakMap`, and a returned array stays sortable.
+      **The one consumer is unaffected:** the nyamlen site, pinned to 1.1.0, passed its typecheck, its 771 tests and a browser walk-through (both traditions, both calendar views) against a copy of 1.1.0 patched to freeze every result and mark the types below `readonly` (2026-12-06).
+      **The safety test is runtime freezing, not the type:** `readonly` on an object that is already frozen changes nothing a program can do, because the only code it stops compiling is a write that already fails.
+      A probe on 2026-12-06 (`dist/` built at `ad125ee`, every export called twice, every object reached checked) sorted the types:
+      - **Frozen and `readonly` already, no change:** `TibetanDate`, `TibetanMonth`, `ExactRange`, `Rabjung`, `SamvatsaraNames`, `FourSeasonMonthName`, `SixSeasonMonthName`, `ElementalYoga`, `YogaAuspiciousness`, the shipped tradition configs and every `ObservanceConfig` the package returns.
+      - **Frozen, `readonly` missing:** `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `Rational`, `MeanMotion`, and the fields of `SkippedDayError.requested`.
+      - **`readonly`, not frozen:** `MonthNames` (its top level, `fourSeasons` and `sixSeasons`) and `Observance` (each occurrence and its `period`).
+      - **Frozen in one result and not another:** `TibetanYearName`, frozen inside a `TibetanMonth` and fresh from `yearNameFor`; `LunarMansion`, frozen in `LUNAR_MANSIONS` and fresh from `lunarMansionFor`.
+      - **Neither:** `YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` (with their `tibetanNames` and `elements` blocks) and `DayAttributes`.
+      A test walks every export's result and fails on an unfrozen object, with a row per exported function, so a new result type cannot ship writable.
+      One caveat for the CHANGELOG: `TibetanName` is also the type of `ObservanceRule.tibetanName`, so a consumer who writes into their own rule's name before passing it in stops compiling.
+      Freezing `getObservances`' occurrences changes code the latest bench re-record measures, so it adds a dated section to `bench/RESULTS.md`.
 
 - [ ] **Cheaper day lists for `TibetanMonth`** (measured 2026-12-06; not scheduled).
       Since 1.1.0 every month built carries `skippedDays` and `doubledDays`, which `dayListsOfMonth` finds by evaluating `true_date` for each lunar day 1–29, three `scaleTo` calls and two table interpolations each.
