@@ -141,6 +141,8 @@ describe("yearNameFor and rabjungFor", () => {
 		expect(early.cycle).toBeLessThan(1);
 		expect(early.samvatsaraNames.indic.sanskritName.iast.length).toBeGreaterThan(0);
 		expect(early.englishName.length).toBeGreaterThan(0);
+		// Six thousand years is a hundred cycles: the same position, so the same names.
+		expect(rabjungFor(2147 - 6000)).toEqual({ ...rabjungFor(2147), cycle: 17 - 100 });
 	});
 
 	it("advances the rabjung cycle every sixty years", () => {

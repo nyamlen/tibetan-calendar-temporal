@@ -222,8 +222,8 @@ function assertNoRepeats(lists: readonly (readonly [string, readonly string[]])[
  * that the base already declares, or that appears twice, is a no-op, so a layer may pass every tag
  * of the rules it adds and replaces: `addTags: [...add, ...replace].flatMap((rule) => rule.tags ?? [])`.
  * A tag in both lists is refused, and so is a tag removed while a remaining rule still carries it. A
- * rule the layer adds or replaces carrying a tag declared nowhere is refused, naming `addTags`. With no `tags` on the base and none added, the result has no
- * `tags` either.
+ * rule the layer adds or replaces carrying a tag declared nowhere is refused, naming `addTags`.
+ * With no `tags` on the base and none added, the result has no `tags` either.
  *
  * **Nothing the caller passed in is changed or frozen**, however deep: the result is built from
  * copies, so a base the caller owns stays theirs to edit, and an object in the layer is never an
@@ -242,9 +242,9 @@ function assertNoRepeats(lists: readonly (readonly [string, readonly string[]])[
  *   base declares; a level removed while a remaining rule names
  *   it; a rule naming a level that is not declared; a `removeTags` naming an undeclared tag, a tag in
  *   both `removeTags` and `addTags`, a tag repeated in `removeTags`, a tag removed while a remaining
- *   rule carries it, and a rule carrying a tag that is not declared; a `conventions` entry giving a convention its
- *   rule's form does not read, or `skippedDay: "omit"` to a `counted` rule, each refused naming the
- *   rule; and any rule or level the validator refuses.
+ *   rule carries it, and a rule carrying a tag that is not declared; a `conventions` entry giving a
+ *   convention its rule's form does not read, or `skippedDay: "omit"` to a `counted` rule, each
+ *   refused naming the rule; and any rule or level the validator refuses.
  */
 export function composeObservances(
 	base: ObservanceConfig,
@@ -429,7 +429,6 @@ function candidateFrom(base: ObservanceConfig, layer: ObservanceLayer): Observan
 		}
 	}
 
-	// Read once: the base is the caller's object until the candidate is validated.
 	const baseTagsField = base.tags;
 	const baseTags = baseTagsField === undefined ? [] : baseTagsField;
 	const baseTagSet = new Set(baseTags);

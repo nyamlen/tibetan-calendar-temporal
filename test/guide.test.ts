@@ -10,6 +10,7 @@ import {
 	ELEMENTAL_YOGAS,
 	lunarMansionFor,
 	monthAttributesFor,
+	yearAttributesFor,
 } from "../src/astrology/index.js";
 import {
 	isoToTibetan,
@@ -1215,6 +1216,7 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 			const [from, fromCe] = parse(row[1]);
 			const [to, toCe] = parse(row[2]);
 			if (from - fromCe !== 127 || to - toCe !== 127) wrong.push(`${name}: eras`);
+			if (toCe + fromCe !== 2 * tradition.epochYear) wrong.push(`${name}: asymmetry`);
 			for (const f of [hasLeapMonth, leapMonthNumberFor, monthsInYear]) {
 				const code = (year: number) => thrownBy(() => f(year, tradition))?.code;
 				if (code(from) !== undefined || code(to) !== undefined)
@@ -1228,6 +1230,22 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 			}
 		}
 		expect(rows.length).toBe(4);
+		expect(wrong).toEqual([]);
+	});
+
+	it("names the three cycle functions that answer for every safe integer year", () => {
+		expect(guideText).toContain(
+			"`yearNameFor`, `rabjungFor` and `yearAttributesFor` read only the year's place in the sixty-year cycle, so they answer for every safe integer year.",
+		);
+		const wrong: string[] = [];
+		const max = Number.MAX_SAFE_INTEGER;
+		for (const f of [yearNameFor, rabjungFor, yearAttributesFor]) {
+			const code = (year: number) => thrownBy(() => f(year))?.code;
+			if (code(max) !== undefined || code(-max) !== undefined)
+				wrong.push(`${f.name}: refuses an edge`);
+			if (code(max + 1) !== "TCT_FIELD_OUT_OF_RANGE")
+				wrong.push(`${f.name}: answers past the edge`);
+		}
 		expect(wrong).toEqual([]);
 	});
 

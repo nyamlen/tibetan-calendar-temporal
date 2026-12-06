@@ -839,6 +839,8 @@ describe("skippedDays and doubledDays", () => {
 	it("agree with the conversions over a century", { timeout: 120_000 }, () => {
 		const bad: string[] = [];
 		let months = 0;
+		// The edge cases the sweep exists for, counted so a narrowed sweep cannot quietly lose them.
+		const seen = { skipped1: 0, doubled1: 0, skipped30: 0, doubled30: 0, leapWithDoubled: 0 };
 		for (const t of [PHUGPA, BHUTAN]) {
 			for (let year = 2100; year <= 2200; year++) {
 				for (const m of monthsFor(year, t)) {
@@ -856,11 +858,23 @@ describe("skippedDays and doubledDays", () => {
 					if (JSON.stringify(m.doubledDays) !== JSON.stringify(doubled))
 						bad.push(`${label} doubled`);
 					if (m.days !== 30 - skipped.length + doubled.length) bad.push(`${label} days`);
+					if (skipped.includes(1)) seen.skipped1++;
+					if (doubled.includes(1)) seen.doubled1++;
+					if (skipped.includes(30)) seen.skipped30++;
+					if (doubled.includes(30)) seen.doubled30++;
+					if (m.isLeapMonth && doubled.length > 0) seen.leapWithDoubled++;
 				}
 			}
 		}
 		expect(bad).toEqual([]);
 		expect(months).toBe(2499);
+		expect(seen).toEqual({
+			skipped1: 124,
+			doubled1: 56,
+			skipped30: 39,
+			doubled30: 57,
+			leapWithDoubled: 46,
+		});
 	});
 
 	it("match the almanac examples", () => {

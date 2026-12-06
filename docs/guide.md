@@ -150,7 +150,7 @@ range.lastYearMonths.length;            // 9
 Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
 For `PHUGPA` and `BHUTAN` that is 88,032,250 days either side; the `_HENNING` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
 
-`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers.
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers. The code bounds a year's distance from the tradition's `epochYear`, so in Western years each lower end lies nearer to year 0 than the upper end, by twice the `epochYear`.
 The years are royal era, with the Western year in brackets:
 
 | Tradition | Closed forms from | To |
@@ -160,6 +160,7 @@ The years are royal era, with the Western year in brackets:
 | `BHUTAN` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
 | `BHUTAN_HENNING` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
 
+`yearNameFor`, `rabjungFor` and `yearAttributesFor` read only the year's place in the sixty-year cycle, so they answer for every safe integer year.
 Every other function taking a year or a date answers only inside the whole-month table above, or, for a single day, up to the end of the exact range.
 
 ### Why `Temporal.PlainDate`, and never `Date`
@@ -1016,7 +1017,7 @@ Measured on a 2026 laptop ([the harness and every figure](https://github.com/nya
 Three behaviours are worth designing around.
 
 - **`monthsFor` remembers years it has computed**, per tradition config, for the 64 years used most
-  recently. Asking for the same year again is a lookup, hundreds of times faster than the first
+  recently. Asking for the same year again is a lookup, about a thousand times faster than the first
   call, and still returns a fresh array you may sort or splice.
 - **`getObservances` takes at most ten years per call**, counted in calendar years
   (`to.year - from.year`), and refuses a wider span with `TCT_SPAN_TOO_WIDE`. At the cap a call

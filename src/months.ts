@@ -340,7 +340,7 @@ const exactRangeCache = new WeakMap<TraditionConfig, ExactRange>();
  *
  * @remarks
  * The edges are **whole months**. The range of days the arithmetic stays exact over runs past both
- * ends, up to 26 days beyond either depending on the tradition, into a month that is only partly
+ * ends, by less than a month (at most 26 days for the shipped configs), into a month that is only partly
  * inside it; `isoToTibetan` answers on those days, and the month functions refuse their month.
  *
  * The edge years are usually only partly inside the range, so `monthsFor` refuses them as a whole.
@@ -411,8 +411,9 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
 		Array.from({ length: to - from + 1 }, (_, i) => monthAt(from + i));
 	// By lunation, which is calendar order under either `leapMonthPosition`. The `min` and `max` keep
 	// each list inside the range if both edges share a year, which no valid config reaches: the
-	// lunar-mansion check caps the common denominator, and the narrowest range found that way spans
-	// about 4.6 years (Gate A probe, 2026-12-05).
+	// mansion's denominator parts include `commonDenominator · 27` and `assertMansionExact` multiplies
+	// their lcm by 27 again, so `commonDenominator ≤ MAX_SAFE_INTEGER / 729` and the exact range runs
+	// at least 729 days either side of Julian day 0, about four years in all.
 	const firstYear = monthFromCount(tradition, first).year;
 	const lastYear = monthFromCount(tradition, last).year;
 	const firstYearMonths = span(first, Math.min(lastMonthCountOfYear(tradition, firstYear), last));

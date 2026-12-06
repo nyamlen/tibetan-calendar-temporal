@@ -143,7 +143,11 @@ describe("README usage examples", () => {
 			animal: "horse",
 			gender: "male",
 		});
-		expect(rabjungFor(losar.year)).toMatchObject({ cycle: 17, year: 40 });
+		expect(rabjungFor(losar.year)).toMatchObject({
+			cycle: 17,
+			year: 40,
+			englishName: "Overwhelming",
+		});
 	});
 
 	it("shows the documented difference between the two traditions", () => {

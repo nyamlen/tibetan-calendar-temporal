@@ -4,8 +4,8 @@
  *
  * @remarks
  * Not a calendar: `PHUGPA` with its mean lunar month put over `5656 · factor` and nudged by one in the
- * numerator, so the factor cannot cancel. With `factor` 10,007 the range is about 97 years either
- * side of Julian day 0; with 100,003, about 9. `atEpoch` defaults to Phugpa's fractional part alone,
+ * numerator, so the factor cannot cancel. With `factor` 10,007 the range spans about 97 years in
+ * all around Julian day 0; with 100,003, about 9. `atEpoch` defaults to Phugpa's fractional part alone,
  * which puts the epoch at Julian day 0; passing Phugpa's own `atEpoch` puts it about 5,500 years
  * outside such a range.
  */

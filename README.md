@@ -479,7 +479,7 @@ The type declarations under `dist/` also describe internal modules; the `exports
 
 `year` here is the royal era, matching `TibetanDate.year` — 2153, not 2026.
 
-`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact for any year — including ones where `monthsFor` refuses.
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact far beyond the years `monthsFor` answers, to about ±3.75·10¹⁴; the [guide](docs/guide.md#two-more-cases-the-years-first-day-and-the-ranges-edges) tabulates each tradition's limits.
 The others compute month boundaries, so they evaluate the calendar and are bounded by the tradition's exact range.
 
 | Export | Signature | Notes |
