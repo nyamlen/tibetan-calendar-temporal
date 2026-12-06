@@ -25,7 +25,8 @@ import type { TibetanAnimal, TibetanElement, TibetanGender, TibetanName } from "
 import { type YearAttributes, yearAttributes } from "./year.js";
 
 /**
- * The eight trigrams, by the English word Janson's table gives each, in his King Wen order.
+ * The eight trigrams, the *I Ching*'s three-line figures, by the English word Janson's table gives
+ * each, in his King Wen order.
  *
  * @remarks
  * His caption notes that the numbering "is perhaps not traditional" — it is his, and it is the one

@@ -8,7 +8,7 @@
  * on the script and it read back as the same Wylie; THL supplied the phonetics; the Devanagari came
  * from the Indic samvatsara list, joined to Janson's by a Gregorian-year check that has to agree on
  * both years of all sixty rows; and the IAST is **derived from that Devanagari** rather than taken
- * from the list, whose own romanisation disagrees with its own script at twelve positions.
+ * from the list, whose own romanisation disagrees with its own script at 9 positions.
  *
  * `senses` is Monier-Williams, from the Cologne scan, uncapped and citing a printed page.
  * `attested` records only whether English Wiktionary also has a Sanskrit entry -- it is a second
@@ -27,6 +27,11 @@ export interface RabjungNameSense {
 export interface RabjungNameFixtureRow {
 	/** Position in the cycle, 1-60. */
 	position: number;
+	/**
+	 * The English of the **Tibetan** name, shipped as `Rabjung.englishName`. **Authored**, from
+	 * `scripts/rabjung-names.data.json`; what is checked is that the Tibetan headword is the year's.
+	 */
+	englishName: string;
 	tibetan: string;
 	wylie: string;
 	/** THL Simplified Phonetic Transcription. */
@@ -37,6 +42,13 @@ export interface RabjungNameFixtureRow {
 	devanagari: string;
 	/** Derived from `devanagari`, not taken from the samvatsara table. */
 	iast: string;
+	/**
+	 * The one reading the package ships. Equal to `devanagari` except where the cell prints two
+	 * readings, at 20 and 50, where it is the one the generator's `PREFERRED_ALTERNATIVE` names.
+	 */
+	shippedDevanagari: string;
+	/** `shippedDevanagari` in IAST, derived the same way as `iast`. */
+	shippedIast: string;
 	/** Gregorian years in the 16th and 17th rabjung cycles carrying this name. */
 	years: [number, number];
 	/** English Wiktionary has a Sanskrit entry at `devanagari`. A second witness, not the source. */
@@ -48,7 +60,9 @@ export interface RabjungNameFixtureRow {
 	 *
 	 * **An authored selection from sourced candidates**, never free text: the generator refuses to
 	 * emit unless this string appears verbatim inside the sense carrying `selectedSenseId`, and
-	 * unless it carries at most two gloss units. Null where no sense renders the Tibetan.
+	 * unless it carries at most two gloss units. It glosses the reading in `shippedDevanagari`, which
+	 * usually renders the Tibetan; where the two lists name different things, as at 20 and 34, it
+	 * glosses the Indic name. Null where a meaning is only `composed`.
 	 */
 	selected: string | null;
 	/** The Cologne record ID `selected` was taken from. */
@@ -99,11 +113,14 @@ export interface RabjungNameFixtureRow {
 export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	{
 		position: 1,
+		englishName: "Arising",
 		tibetan: "རབ་བྱུང",
 		wylie: "rab byung",
 		phonetic: "rapjung",
 		devanagari: "प्रभव",
 		iast: "Prabhava",
+		shippedDevanagari: "प्रभव",
+		shippedIast: "Prabhava",
 		years: [1927, 1987],
 		attested: true,
 		senses: [
@@ -139,11 +156,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 2,
+		englishName: "Full arising",
 		tibetan: "རྣམ་བྱུང",
 		wylie: "rnam byung",
 		phonetic: "namjung",
 		devanagari: "विभव",
 		iast: "Vibhava",
+		shippedDevanagari: "विभव",
+		shippedIast: "Vibhava",
 		years: [1928, 1988],
 		attested: true,
 		senses: [
@@ -192,11 +212,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 3,
+		englishName: "White",
 		tibetan: "དཀར་པོ",
 		wylie: "dkar po",
 		phonetic: "karpo",
 		devanagari: "शुक्ल",
 		iast: "Śukla",
+		shippedDevanagari: "शुक्ल",
+		shippedIast: "Śukla",
 		years: [1929, 1989],
 		attested: true,
 		senses: [
@@ -267,11 +290,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 4,
+		englishName: "Elated",
 		tibetan: "རབ་མྱོས",
 		wylie: "rab myos",
 		phonetic: "rapnyö",
 		devanagari: "प्रमोद",
 		iast: "Pramoda",
+		shippedDevanagari: "प्रमोद",
+		shippedIast: "Pramoda",
 		years: [1930, 1990],
 		attested: true,
 		senses: [
@@ -319,11 +345,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 5,
+		englishName: "Lord of creatures",
 		tibetan: "སྐྱེས་བདག",
 		wylie: "skyes bdag",
 		phonetic: "kyedak",
 		devanagari: "प्रजापति",
 		iast: "Prajāpati",
+		shippedDevanagari: "प्रजापति",
+		shippedIast: "Prajāpati",
 		years: [1931, 1991],
 		attested: true,
 		senses: [
@@ -375,11 +404,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 6,
+		englishName: "Aṅgirasa",
 		tibetan: "ཨང་གི་ར",
 		wylie: "ang gi ra",
 		phonetic: "anggira",
 		devanagari: "आङ्गिरस",
 		iast: "Āṅgirasa",
+		shippedDevanagari: "आङ्गिरस",
+		shippedIast: "Āṅgirasa",
 		years: [1932, 1992],
 		attested: false,
 		senses: [
@@ -417,11 +449,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 7,
+		englishName: "Glorious face",
 		tibetan: "དཔལ་གདོང",
 		wylie: "dpal gdong",
 		phonetic: "peldong",
 		devanagari: "श्रीमुख",
 		iast: "Śrīmukha",
+		shippedDevanagari: "श्रीमुख",
+		shippedIast: "Śrīmukha",
 		years: [1933, 1993],
 		attested: true,
 		senses: [
@@ -454,11 +489,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 8,
+		englishName: "Entity",
 		tibetan: "དངོས་པོ",
 		wylie: "dngos po",
 		phonetic: "ngöpo",
 		devanagari: "भाव",
 		iast: "Bhāva",
+		shippedDevanagari: "भाव",
+		shippedIast: "Bhāva",
 		years: [1934, 1994],
 		attested: true,
 		senses: [
@@ -574,11 +612,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 9,
+		englishName: "Youthful",
 		tibetan: "ན་ཚོད་ལྡན",
 		wylie: "na tshod ldan",
 		phonetic: "natsö den",
 		devanagari: "युवन्",
 		iast: "Yuvan",
+		shippedDevanagari: "युवन्",
+		shippedIast: "Yuvan",
 		years: [1935, 1995],
 		attested: true,
 		senses: [
@@ -623,11 +664,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 10,
+		englishName: "Holder",
 		tibetan: "འཛིན་བྱེད",
 		wylie: "'dzin byed",
 		phonetic: "dzinjé",
 		devanagari: "धातृ",
 		iast: "Dhātṛ",
+		shippedDevanagari: "धातृ",
+		shippedIast: "Dhātṛ",
 		years: [1936, 1996],
 		attested: true,
 		senses: [
@@ -668,11 +712,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 11,
+		englishName: "Mighty lord",
 		tibetan: "དབང་ཕྱུག",
 		wylie: "dbang phyug",
 		phonetic: "wangchuk",
 		devanagari: "ईश्वर",
 		iast: "Īśvara",
+		shippedDevanagari: "ईश्वर",
+		shippedIast: "Īśvara",
 		years: [1937, 1997],
 		attested: true,
 		senses: [
@@ -719,11 +766,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 12,
+		englishName: "Much grain",
 		tibetan: "འབྲུ་མང་པོ",
 		wylie: "'bru mang po",
 		phonetic: "dru mangpo",
 		devanagari: "बहुधान्य",
 		iast: "Bahudhānya",
+		shippedDevanagari: "बहुधान्य",
+		shippedIast: "Bahudhānya",
 		years: [1938, 1998],
 		attested: true,
 		senses: [
@@ -748,11 +798,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 13,
+		englishName: "Intoxicated",
 		tibetan: "མྱོས་ལྡན",
 		wylie: "myos ldan",
 		phonetic: "nyönden",
 		devanagari: "प्रमाथी",
 		iast: "Pramāthī",
+		shippedDevanagari: "प्रमाथी",
+		shippedIast: "Pramāthī",
 		years: [1939, 1999],
 		attested: false,
 		senses: [
@@ -792,11 +845,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 14,
+		englishName: "Overcoming",
 		tibetan: "རྣམ་གནོན",
 		wylie: "rnam gnon",
 		phonetic: "namnön",
 		devanagari: "विक्रम",
 		iast: "Vikrama",
+		shippedDevanagari: "विक्रम",
+		shippedIast: "Vikrama",
 		years: [1940, 2000],
 		attested: true,
 		senses: [
@@ -866,6 +922,7 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 15,
+		englishName: "Chief bull",
 		tibetan: "ཁྱུ་མཆོག",
 		wylie: "khyu mchog",
 		phonetic: "khyunchok",
@@ -873,6 +930,8 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 		phoneticCorrected: true,
 		devanagari: "वृषभ",
 		iast: "Vṛṣabha",
+		shippedDevanagari: "वृषभ",
+		shippedIast: "Vṛṣabha",
 		years: [1941, 2001],
 		attested: true,
 		senses: [
@@ -935,11 +994,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 16,
+		englishName: "Variegated",
 		tibetan: "སྣ་ཚོགས",
 		wylie: "sna tshogs",
 		phonetic: "natsok",
 		devanagari: "चित्रभानु",
 		iast: "Citrabhānu",
+		shippedDevanagari: "चित्रभानु",
+		shippedIast: "Citrabhānu",
 		years: [1942, 2002],
 		attested: true,
 		senses: [
@@ -976,11 +1038,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 17,
+		englishName: "Sun",
 		tibetan: "ཉི་མ",
 		wylie: "nyi ma",
 		phonetic: "nyima",
 		devanagari: "स्वभानु",
 		iast: "Svabhānu",
+		shippedDevanagari: "स्वभानु",
+		shippedIast: "Svabhānu",
 		years: [1943, 2003],
 		attested: false,
 		senses: [{ id: "258037", group: "H3", text: "स्व —भानु ( स्व- ), mfn. self-luminous, RV." }],
@@ -999,11 +1064,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 18,
+		englishName: "Sun-freeing",
 		tibetan: "ཉི་སྒྲོལ་བྱེད",
 		wylie: "nyi sgrol byed",
 		phonetic: "nyi dröljé",
 		devanagari: "तारण",
 		iast: "Tāraṇa",
+		shippedDevanagari: "तारण",
+		shippedIast: "Tāraṇa",
 		years: [1944, 2004],
 		attested: true,
 		senses: [
@@ -1039,11 +1107,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 19,
+		englishName: "Earth-protector",
 		tibetan: "ས་སྐྱོང",
 		wylie: "sa skyong",
 		phonetic: "sakyong",
 		devanagari: "पार्थिव",
 		iast: "Pārthiva",
+		shippedDevanagari: "पार्थिव",
+		shippedIast: "Pārthiva",
 		years: [1945, 2005],
 		attested: true,
 		senses: [
@@ -1097,47 +1168,53 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 20,
+		englishName: "Inexhaustible",
 		tibetan: "མི་ཟད",
 		wylie: "mi zad",
 		phonetic: "mizé",
 		devanagari: "अव्यय/व्यय",
 		iast: "Avyaya/Vyaya",
+		shippedDevanagari: "व्यय",
+		shippedIast: "Vyaya",
 		years: [1946, 2006],
 		attested: true,
 		senses: [
 			{
-				id: "19307",
-				group: "H1",
-				text: "1. अव्यय or rarely अव्यय [only RV. viii, 97, 2 and ix, 86, 34 ] mfn. ( अवि ) made of sheep's skin (as the woollen Soma strainer), RV.",
-			},
-			{ id: "19307", group: "H1", text: "belonging to or consisting of sheep, RV. viii, 97, 2." },
-			{
-				id: "19308",
-				group: "H1",
-				text: "2. अ-व्यय mf( आ )n. not liable to change, imperishable, undecaying, Up. ; Mn. &c.",
-			},
-			{ id: "19309", group: "H1", text: "‘not spending’, parsimonious" },
-			{ id: "19310", group: "H1", text: "अ-व्यय m. N. of Viṣṇu or Śiva , L." },
-			{ id: "19311", group: "H1", text: "of a son of Manu Raivata , Hariv. 433" },
-			{ id: "19312", group: "H1", text: "of a Nāga demon, MBh. i, 2157 ( ed. Bomb. )" },
-			{ id: "19313", group: "H1", text: "the non-spending, parsimony" },
-			{
-				id: "19314",
-				group: "H1",
-				text: "अ-व्यय n. [or m. , L. ] an indeclinable word, particle, Pāṇ. ; APrāt. &c.",
+				id: "208871",
+				group: "H2",
+				text: "व्यय mfn. (or व्य्-अय , fr. 3. वि + √ 5. इ ) passing away, mutable, liable to change or decay (only as opp. to or connected with अ-व्यय ), Mn. ; MBh. ; Pur.",
 			},
 			{
-				id: "19315",
-				group: "H1",
-				text: "अ-व्यय n. (in Vedānta ) a member or corporeal part of an organized body, L.",
+				id: "208872",
+				group: "H2",
+				text: "व्यय m. ( ifc. f( आ ). ) disappearance, decay, ruin, loss, MBh. ; Kāv. &c.",
 			},
+			{
+				id: "208873",
+				group: "H2",
+				text: "व्यय m. spending, expense, outlay, disbursement ( opp. to आय , ‘income’, and often with कोशस्य , वित्तस्य , धनस्य &c.; without a gen. = ‘extravagance, waste, prodigality’; with loc. or ifc. = ‘outlay for or in’), Mn. ; MBh. &c.",
+			},
+			{
+				id: "208874",
+				group: "H2",
+				text: "cost, sacrifice of ( gen. or comp. ; व्ययेन ifc. = ‘at the cost of’), R. ; Kālid.",
+			},
+			{ id: "208875", group: "H2", text: "wealth, money, Yājñ. ii, 276" },
+			{ id: "208876", group: "H2", text: "(in gram. ) inflection, declension, Nir." },
+			{
+				id: "208877",
+				group: "H2",
+				text: "N. of the 20th (or 54th) year of Jupiter's cycle, VarBṛS. of a serpent-demon, MBh.",
+			},
+			{ id: "208878", group: "H2", text: "of Pradhāna , MW." },
+			{ id: "208879", group: "H2", text: "व्यय m. or n. = -गृह , VarBṛS." },
 		],
-		selected: "not liable to change, imperishable",
-		selectedSenseId: "19308",
+		selected: "disappearance, decay",
+		selectedSenseId: "208872",
 		composed: null,
 		composedFrom: [],
-		mwPage: "111",
-		mwQueriedAs: "अव्यय",
+		mwPage: "1032",
+		mwQueriedAs: "व्यय",
 		mwRung: "as printed",
 		brihatSamhitaPosition: null,
 		corroborators: ["Shabda-Sagara", "Benfey", "Yates", "Wilson"],
@@ -1147,11 +1224,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 21,
+		englishName: "All-taming",
 		tibetan: "ཐམས་ཅད་འདུལ",
 		wylie: "thams cad 'dul",
 		phonetic: "tamché dül",
 		devanagari: "सर्वजित्",
 		iast: "Sarvajit",
+		shippedDevanagari: "सर्वजित्",
+		shippedIast: "Sarvajit",
 		years: [1947, 2007],
 		attested: true,
 		senses: [
@@ -1178,11 +1258,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 22,
+		englishName: "All-holding",
 		tibetan: "ཀུན་འཛིན",
 		wylie: "kun 'dzin",
 		phonetic: "kündzin",
 		devanagari: "सर्वधारी",
 		iast: "Sarvadhārī",
+		shippedDevanagari: "सर्वधारी",
+		shippedIast: "Sarvadhārī",
 		years: [1948, 2008],
 		attested: true,
 		senses: [
@@ -1208,11 +1291,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 23,
+		englishName: "Opposition",
 		tibetan: "འགལ་བ",
 		wylie: "'gal ba",
 		phonetic: "gelwa",
 		devanagari: "विरोधी",
 		iast: "Virodhī",
+		shippedDevanagari: "विरोधी",
+		shippedIast: "Virodhī",
 		years: [1949, 2009],
 		attested: false,
 		senses: [
@@ -1263,6 +1349,7 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 24,
+		englishName: "Transformed",
 		tibetan: "རྣམ་འགྱུར",
 		wylie: "rnam 'gyur",
 		phonetic: "namgyur",
@@ -1270,6 +1357,8 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 		phoneticCorrected: true,
 		devanagari: "विकृति",
 		iast: "Vikṛti",
+		shippedDevanagari: "विकृति",
+		shippedIast: "Vikṛti",
 		years: [1950, 2010],
 		attested: true,
 		senses: [
@@ -1308,11 +1397,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 25,
+		englishName: "Donkey",
 		tibetan: "བོང་བུ",
 		wylie: "bong bu",
 		phonetic: "bongbu",
 		devanagari: "खर",
 		iast: "Khara",
+		shippedDevanagari: "खर",
+		shippedIast: "Khara",
 		years: [1951, 2011],
 		attested: true,
 		senses: [
@@ -1403,11 +1495,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 26,
+		englishName: "Joy",
 		tibetan: "དགའ་བ",
 		wylie: "dga' ba",
 		phonetic: "gawa",
 		devanagari: "नन्दन",
 		iast: "Nandana",
+		shippedDevanagari: "नन्दन",
+		shippedIast: "Nandana",
 		years: [1952, 2012],
 		attested: false,
 		senses: [
@@ -1461,11 +1556,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 27,
+		englishName: "Complete victory",
 		tibetan: "རྣམ་རྒྱལ",
 		wylie: "rnam rgyal",
 		phonetic: "namgyel",
 		devanagari: "विजय",
 		iast: "Vijaya",
+		shippedDevanagari: "विजय",
+		shippedIast: "Vijaya",
 		years: [1953, 2013],
 		attested: true,
 		senses: [
@@ -1590,11 +1688,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 28,
+		englishName: "Victory",
 		tibetan: "རྒྱལ་བ",
 		wylie: "rgyal ba",
 		phonetic: "gyelwa",
 		devanagari: "जय",
 		iast: "Jaya",
+		shippedDevanagari: "जय",
+		shippedIast: "Jaya",
 		years: [1954, 2014],
 		attested: true,
 		senses: [
@@ -1701,11 +1802,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 29,
+		englishName: "Intoxicating",
 		tibetan: "མྱོས་བྱེད",
 		wylie: "myos byed",
 		phonetic: "nyöjé",
 		devanagari: "मन्मथ",
 		iast: "Manmatha",
+		shippedDevanagari: "मन्मथ",
+		shippedIast: "Manmatha",
 		years: [1955, 2015],
 		attested: true,
 		senses: [
@@ -1738,11 +1842,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 30,
+		englishName: "Ill-faced",
 		tibetan: "གདོང་ངན",
 		wylie: "gdong ngan",
 		phonetic: "dongngen",
 		devanagari: "दुर्मुख",
 		iast: "Durmukha",
+		shippedDevanagari: "दुर्मुख",
+		shippedIast: "Durmukha",
 		years: [1956, 2016],
 		attested: false,
 		senses: [
@@ -1779,11 +1886,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 31,
+		englishName: "Hanging gold",
 		tibetan: "གསེར་འཕྱང",
 		wylie: "gser 'phyang",
 		phonetic: "senchang",
 		devanagari: "हेमलम्ब",
 		iast: "Hemalamba",
+		shippedDevanagari: "हेमलम्ब",
+		shippedIast: "Hemalamba",
 		years: [1957, 2017],
 		attested: true,
 		senses: [
@@ -1811,6 +1921,7 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 32,
+		englishName: "Hanging down",
 		tibetan: "རྣམ་འཕྱང",
 		wylie: "rnam 'phyang",
 		phonetic: "namchang",
@@ -1818,6 +1929,8 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 		phoneticCorrected: true,
 		devanagari: "विळम्बि",
 		iast: "Viḷambi",
+		shippedDevanagari: "विळम्बि",
+		shippedIast: "Viḷambi",
 		years: [1958, 2018],
 		attested: false,
 		senses: [
@@ -1857,11 +1970,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 33,
+		englishName: "Transforming",
 		tibetan: "སྒྱུར་བྱེད",
 		wylie: "sgyur byed",
 		phonetic: "gyurjé",
 		devanagari: "विकारि",
 		iast: "Vikāri",
+		shippedDevanagari: "विकारि",
+		shippedIast: "Vikāri",
 		years: [1959, 2019],
 		attested: false,
 		senses: [
@@ -1904,11 +2020,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 34,
+		englishName: "All-possessing",
 		tibetan: "ཀུན་ལྡན",
 		wylie: "kun ldan",
 		phonetic: "künden",
 		devanagari: "शार्वरी",
 		iast: "Śārvarī",
+		shippedDevanagari: "शार्वरी",
+		shippedIast: "Śārvarī",
 		years: [1960, 2020],
 		attested: false,
 		senses: [
@@ -1936,11 +2055,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 35,
+		englishName: "Leaping",
 		tibetan: "འཕར་བ",
 		wylie: "'phar ba",
 		phonetic: "parwa",
 		devanagari: "प्लव",
 		iast: "Plava",
+		shippedDevanagari: "प्लव",
+		shippedIast: "Plava",
 		years: [1961, 2021],
 		attested: true,
 		senses: [
@@ -2018,11 +2140,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 36,
+		englishName: "Virtue-making",
 		tibetan: "དགེ་བྱེད",
 		wylie: "dge byed",
 		phonetic: "gejé",
 		devanagari: "शुभकृत्",
 		iast: "Śubhakṛt",
+		shippedDevanagari: "शुभकृत्",
+		shippedIast: "Śubhakṛt",
 		years: [1962, 2022],
 		attested: false,
 		senses: [
@@ -2048,11 +2173,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 37,
+		englishName: "Beautifying",
 		tibetan: "མཛེས་བྱེད",
 		wylie: "mdzes byed",
 		phonetic: "dzejé",
 		devanagari: "शोभन",
 		iast: "Śobhana",
+		shippedDevanagari: "शोभन",
+		shippedIast: "Śobhana",
 		years: [1963, 2023],
 		attested: true,
 		senses: [
@@ -2118,11 +2246,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 38,
+		englishName: "Wrathful (feminine)",
 		tibetan: "ཁྲོ་མོ",
 		wylie: "khro mo",
 		phonetic: "tromo",
 		devanagari: "क्रोधी",
 		iast: "Krodhī",
+		shippedDevanagari: "क्रोधी",
+		shippedIast: "Krodhī",
 		years: [1964, 2024],
 		attested: false,
 		senses: [{ id: "58286", group: "H2", text: "क्रोधालु mfn. passionate, violent, Suśr. vi." }],
@@ -2141,11 +2272,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 39,
+		englishName: "Manifold wealth",
 		tibetan: "སྣ་ཚོགས་དབྱིག",
 		wylie: "sna tshogs dbyig",
 		phonetic: "natsok yik",
 		devanagari: "विश्वावसु",
 		iast: "Viśvāvasu",
+		shippedDevanagari: "विश्वावसु",
+		shippedIast: "Viśvāvasu",
 		years: [1965, 2025],
 		attested: false,
 		senses: [
@@ -2194,11 +2328,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 40,
+		englishName: "Overwhelming",
 		tibetan: "ཟིལ་གནོན",
 		wylie: "zil gnon",
 		phonetic: "zilnön",
 		devanagari: "पराभव",
 		iast: "Parābhava",
+		shippedDevanagari: "पराभव",
+		shippedIast: "Parābhava",
 		years: [1966, 2026],
 		attested: true,
 		senses: [
@@ -2233,11 +2370,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 41,
+		englishName: "Monkey",
 		tibetan: "སྤྲེའུ",
 		wylie: "spre'u",
 		phonetic: "treu",
 		devanagari: "प्लवङ्ग",
 		iast: "Plavaṅga",
+		shippedDevanagari: "प्लवङ्ग",
+		shippedIast: "Plavaṅga",
 		years: [1967, 2027],
 		attested: false,
 		senses: [
@@ -2270,11 +2410,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 42,
+		englishName: "Peg",
 		tibetan: "ཕུར་བུ",
 		wylie: "phur bu",
 		phonetic: "purbu",
 		devanagari: "कीलक",
 		iast: "Kīlaka",
+		shippedDevanagari: "कीलक",
+		shippedIast: "Kīlaka",
 		years: [1968, 2028],
 		attested: true,
 		senses: [
@@ -2310,11 +2453,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 43,
+		englishName: "Peaceful",
 		tibetan: "ཞི་བ",
 		wylie: "zhi ba",
 		phonetic: "zhiwa",
 		devanagari: "सौम्य",
 		iast: "Saumya",
+		shippedDevanagari: "सौम्य",
+		shippedIast: "Saumya",
 		years: [1969, 2029],
 		attested: true,
 		senses: [
@@ -2419,11 +2565,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 44,
+		englishName: "Common",
 		tibetan: "ཐུན་མོང",
 		wylie: "thun mong",
 		phonetic: "tünmong",
 		devanagari: "साधारण",
 		iast: "Sādhāraṇa",
+		shippedDevanagari: "साधारण",
+		shippedIast: "Sādhāraṇa",
 		years: [1970, 2030],
 		attested: true,
 		senses: [
@@ -2485,11 +2634,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 45,
+		englishName: "Opposition-making",
 		tibetan: "འགལ་བྱེད",
 		wylie: "'gal byed",
 		phonetic: "geljé",
 		devanagari: "विरोधकृत",
 		iast: "Virodhakṛta",
+		shippedDevanagari: "विरोधकृत",
+		shippedIast: "Virodhakṛta",
 		years: [1971, 2031],
 		attested: false,
 		senses: [
@@ -2516,6 +2668,7 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 46,
+		englishName: "Wholly-holding",
 		tibetan: "ཡོངས་འཛིན",
 		wylie: "yongs 'dzin",
 		phonetic: "yongdzin",
@@ -2523,6 +2676,8 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 		phoneticCorrected: true,
 		devanagari: "परिधावी",
 		iast: "Paridhāvī",
+		shippedDevanagari: "परिधावी",
+		shippedIast: "Paridhāvī",
 		years: [1972, 2032],
 		attested: false,
 		senses: [
@@ -2547,11 +2702,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 47,
+		englishName: "Heedless",
 		tibetan: "བག་མེད",
 		wylie: "bag med",
 		phonetic: "bakmé",
 		devanagari: "प्रमादी",
 		iast: "Pramādī",
+		shippedDevanagari: "प्रमादी",
+		shippedIast: "Pramādī",
 		years: [1973, 2033],
 		attested: false,
 		senses: [
@@ -2584,11 +2742,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 48,
+		englishName: "Complete joy",
 		tibetan: "ཀུན་དགའ",
 		wylie: "kun dga'",
 		phonetic: "künga",
 		devanagari: "आनंद",
 		iast: "Ānaṃda",
+		shippedDevanagari: "आनंद",
+		shippedIast: "Ānaṃda",
 		years: [1974, 2034],
 		attested: false,
 		senses: [
@@ -2646,11 +2807,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 49,
+		englishName: "Demon",
 		tibetan: "སྲིན་བུ",
 		wylie: "srin bu",
 		phonetic: "sinbu",
 		devanagari: "राक्षस",
 		iast: "Rākṣasa",
+		shippedDevanagari: "राक्षस",
+		shippedIast: "Rākṣasa",
 		years: [1975, 2035],
 		attested: true,
 		senses: [
@@ -2710,11 +2874,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 50,
+		englishName: "Fire",
 		tibetan: "མེ",
 		wylie: "me",
 		phonetic: "mé",
 		devanagari: "नल/अनल",
 		iast: "Nala/Anala",
+		shippedDevanagari: "अनल",
+		shippedIast: "Anala",
 		years: [1976, 2036],
 		attested: true,
 		senses: [
@@ -2752,11 +2919,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 51,
+		englishName: "Tawny",
 		tibetan: "དམར་སེར་ཅན",
 		wylie: "dmar ser can",
 		phonetic: "marser chen",
 		devanagari: "पिंगल",
 		iast: "Piṃgala",
+		shippedDevanagari: "पिंगल",
+		shippedIast: "Piṃgala",
 		years: [1977, 2037],
 		attested: false,
 		senses: [
@@ -2832,11 +3002,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 52,
+		englishName: "Messenger of time",
 		tibetan: "དུས་ཀྱི་ཕོ་ཉ",
 		wylie: "dus kyi pho nya",
 		phonetic: "dükyi ponya",
 		devanagari: "कालयुक्त",
 		iast: "Kālayukta",
+		shippedDevanagari: "कालयुक्त",
+		shippedIast: "Kālayukta",
 		years: [1978, 2038],
 		attested: true,
 		senses: [
@@ -2866,11 +3039,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 53,
+		englishName: "Aim accomplished",
 		tibetan: "དོན་གྲུབ",
 		wylie: "don grub",
 		phonetic: "döndrup",
 		devanagari: "सिद्धार्थी",
 		iast: "Siddhārthī",
+		shippedDevanagari: "सिद्धार्थी",
+		shippedIast: "Siddhārthī",
 		years: [1979, 2039],
 		attested: false,
 		senses: [
@@ -2931,11 +3107,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 54,
+		englishName: "Fierce",
 		tibetan: "དྲག་པོ",
 		wylie: "drag po",
 		phonetic: "drakpo",
 		devanagari: "रौद्र",
 		iast: "Raudra",
+		shippedDevanagari: "रौद्र",
+		shippedIast: "Raudra",
 		years: [1980, 2040],
 		attested: true,
 		senses: [
@@ -3012,6 +3191,7 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 55,
+		englishName: "Ill-minded",
 		tibetan: "བློ་ངན",
 		wylie: "blo ngan",
 		phonetic: "lo-ngen",
@@ -3019,6 +3199,8 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 		phoneticCorrected: true,
 		devanagari: "दुर्मति",
 		iast: "Durmati",
+		shippedDevanagari: "दुर्मति",
+		shippedIast: "Durmati",
 		years: [1981, 2041],
 		attested: true,
 		senses: [
@@ -3061,11 +3243,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 56,
+		englishName: "Great drum",
 		tibetan: "རྔ་ཆེན",
 		wylie: "rnga chen",
 		phonetic: "ngachen",
 		devanagari: "दुन्दुभि",
 		iast: "Dundubhi",
+		shippedDevanagari: "दुन्दुभि",
+		shippedIast: "Dundubhi",
 		years: [1982, 2042],
 		attested: true,
 		senses: [
@@ -3116,11 +3301,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 57,
+		englishName: "Blood-spitting",
 		tibetan: "ཁྲག་སྐྱུག",
 		wylie: "khrag skyug",
 		phonetic: "trakkyuk",
 		devanagari: "रुधिरोद्गारी",
 		iast: "Rudhirodgārī",
+		shippedDevanagari: "रुधिरोद्गारी",
+		shippedIast: "Rudhirodgārī",
 		years: [1983, 2043],
 		attested: false,
 		senses: [
@@ -3145,11 +3333,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 58,
+		englishName: "Red-eyed",
 		tibetan: "མིག་དམར",
 		wylie: "mig dmar",
 		phonetic: "mikmar",
 		devanagari: "रक्ताक्ष",
 		iast: "Raktākṣa",
+		shippedDevanagari: "रक्ताक्ष",
+		shippedIast: "Raktākṣa",
 		years: [1984, 2044],
 		attested: true,
 		senses: [
@@ -3187,11 +3378,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 59,
+		englishName: "Wrathful (masculine)",
 		tibetan: "ཁྲོ་བོ",
 		wylie: "khro bo",
 		phonetic: "trowo",
 		devanagari: "क्रोधन",
 		iast: "Krodhana",
+		shippedDevanagari: "क्रोधन",
+		shippedIast: "Krodhana",
 		years: [1985, 2045],
 		attested: true,
 		senses: [
@@ -3245,11 +3439,14 @@ export const RABJUNG_NAMES: readonly RabjungNameFixtureRow[] = [
 	},
 	{
 		position: 60,
+		englishName: "Exhaustion",
 		tibetan: "ཟད་པ",
 		wylie: "zad pa",
 		phonetic: "zepa",
 		devanagari: "क्षय",
 		iast: "Kṣaya",
+		shippedDevanagari: "क्षय",
+		shippedIast: "Kṣaya",
 		years: [1986, 2046],
 		attested: true,
 		senses: [

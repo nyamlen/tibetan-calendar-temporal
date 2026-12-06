@@ -109,8 +109,8 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 		 * in 4,100 days — Janson counts 9 divergences in 1900–1999 CE and 8 in 2000–2099 CE, though
 		 * 16 in the single 65-year cycle 1027–1091 CE, so the rate is not uniform.
 		 *
-		 * Janson gives 10 February 2001 and 10 May 2006 as recent divergence dates, and 19 November
-		 * 2025 as the next. Because published validation sources straddle this fork, changing
+		 * Janson gives 10 February 2001, 10 May 2006 and 19 November 2025 as divergence dates.
+		 * Because published validation sources straddle this fork, changing
 		 * this value will make a handful of fixtures fail in a way that looks like an arithmetic
 		 * bug and is not.
 		 */
@@ -160,8 +160,8 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  *
  * Janson's estimate of the disagreement is one day in 4,100. His computer search found 9
  * divergences in 1900–1999 CE and 8 in 2000–2099 CE, though 16 in the single 65-year cycle
- * 1027–1091 CE, so the rate is not uniform. He gives 10 February 2001 and 10 May 2006 as recent
- * divergence dates, and 19 November 2025 as the next.
+ * 1027–1091 CE, so the rate is not uniform. He gives 10 February 2001, 10 May 2006 and
+ * 19 November 2025 as divergence dates.
  *
  * What it is checked against, with the windows in
  * [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md):

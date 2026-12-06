@@ -437,8 +437,9 @@ for (const c of CORRECTIONS) {
 //
 // Its printed value is kept and REPORTED where it disagrees, because a disagreement is a signal
 // about the Devanagari -- it is what surfaced position 54, where रौद्र was printed as `Raudri`.
-// The twelve known disagreements are an allowlist rather than a report nobody must act on: a
-// thirteenth fails the run, and an allowlisted row that stops disagreeing fails too.
+// The known disagreements are an allowlist rather than a report nobody must act on: one not listed
+// fails the run, and an allowlisted row that stops disagreeing fails too. The provenance document
+// prints how many there are, from this map.
 // ---------------------------------------------------------------------------------------------
 
 /** Positions where the samvatsara table's own IAST does not transliterate its own Devanagari. */
@@ -613,7 +614,7 @@ for (const r of rows) {
 /**
  * The chosen sense per position: **an authored selection from sourced candidates.**
  *
- * Monier-Williams gives many senses per headword -- 764 across the sixty rows -- often from
+ * Monier-Williams gives many senses per headword -- the provenance document counts them -- often from
  * different roots, so which one applies is an editorial judgement no source makes for us. Taking the
  * first is not a policy, it is an accident: क्षय's first sense is a cross-reference and its second is
  * "dominion" (from क्षि, to rule), where the one matching `zad pa` is "destruction, decay" (from क्षि,
@@ -661,7 +662,10 @@ const SELECTED_SENSES = {
 	17: { id: "258037", text: "self-luminous" }, // Svabhanu, `nyi ma` sun
 	18: { id: "84334", text: "liberating, saving" }, // Tarana, `nyi sgrol byed`
 	19: { id: "122897", text: "a lord of the earth" }, // Parthiva, `sa skyong` earth-protector
-	20: { id: "19308", text: "not liable to change, imperishable" }, // Avyaya, `mi zad` inexhaustible
+	// Vyaya, the reading Monier-Williams attests as the 20th year (see PREFERRED_ALTERNATIVE). Its
+	// senses gloss loss and decay, the opposite of `mi zad` inexhaustible, so like 13 and 34 this
+	// glosses the Indic name rather than the Tibetan; the noun sense, as the other year names take.
+	20: { id: "208872", text: "disappearance, decay" },
 	21: { id: "238261", text: "all-conquering" }, // Sarvajit, `thams cad 'dul` all-taming
 	// Virodhin, `'gal ba` opposition. Taken from the ADJECTIVE's own entry. It read
 	// "opposition, hostility" until 2026-08-22, which is विरोध the noun -- the lookup had been
@@ -1016,15 +1020,22 @@ async function monierWilliamsEntry(devanagari) {
  * Which alternative a compound cell means, where the first that resolves is the wrong one.
  *
  * The samvatsara table records two readings at some positions, and taking the first that resolves is
- * a coin toss dressed as a rule. At 50 it lands on नल, "a species of reed", where the Tibetan `me`
- * is fire -- which is अनल, the second. Both are attested and नल's own entry claims position 50, so
- * neither is *wrong*; the Tibetan is what decides which one this position means, and that is a
- * judgement, so it is written down with its evidence rather than left to ordering.
+ * a coin toss dressed as a rule. Which reading a position means is a judgement, so it is written down
+ * with its evidence rather than left to ordering, and the reading chosen here is also the one the
+ * package ships. The evidence differs by position, and each entry's `why` states it. At 50 the first
+ * lands on नल, "a species of reed", where the Tibetan `me` is fire -- which is अनल, the second; both
+ * are attested and नल's own entry claims position 50, so the Tibetan decides. At 20 the rule is the
+ * one Andreas set on 2026-12-05: ship the reading Monier-Williams attests as that year, which is व्यय,
+ * not the अव्यय the cell prints first, though व्यय's senses render the Tibetan less well.
  *
  * This is not a correction: the table still prints the cell as the source gives it, both readings
- * and all. It changes only which one is looked up.
+ * and all. It changes only which one is looked up and shipped.
  */
 const PREFERRED_ALTERNATIVE = {
+	20: {
+		devanagari: "व्यय",
+		why: "Monier-Williams attests व्यय as 'the 20th (or 54th) year of Jupiter's cycle'; अव्यय he does not",
+	},
 	50: {
 		devanagari: "अनल",
 		why: "the Tibetan `me` is fire, which is अनल; नल is a reed",
@@ -1725,7 +1736,7 @@ const NAME_DIFFERENCES = [
 		janson: "aksaya",
 		csoma: "Akshaya",
 		type: "different-name",
-		note: "Three names for one year, and Monier-Williams attests two of them at this position: Vyaya, the second reading of the Indic cell, and Akṣaya, which is what both witnesses of the Tibetan-side list carry. The Tibetan `mi zad`, inexhaustible, is akṣaya and equally avyaya — so the cell's first reading, not the attested second.",
+		note: "Three names for one year, and Monier-Williams attests two of them at this position: Vyaya, the second reading of the Indic cell, and Akṣaya, which is what both witnesses of the Tibetan-side list carry. The Tibetan `mi zad`, inexhaustible, is akṣaya and equally avyaya — the cell's first reading, not the attested second. The package ships the attested one, Vyaya, whose senses gloss decay rather than the Tibetan.",
 	},
 	{
 		n: 26,
@@ -1746,7 +1757,7 @@ const NAME_DIFFERENCES = [
 		janson: "sarvavati",
 		csoma: "Sarvapati",
 		type: "different-name",
-		note: "Sarvapati, a lord of everything, against Śārvarī, belonging to night — and Monier-Williams attests neither at this position. The Tibetan `kun ldan`, all-endowed, has nothing to do with night, so the Indic form is the odd one out on every axis except the one that matters least.",
+		note: "Sarvapati, a lord of everything, against Śārvarī, belonging to night — and Monier-Williams attests neither at this position. The Tibetan `kun ldan`, all-possessing, has nothing to do with night, so the Indic form is the odd one out on every axis except the one that matters least.",
 	},
 	{
 		n: 35,
@@ -2548,6 +2559,39 @@ if (problems.length > 0) {
 
 const quote = (s) => JSON.stringify(s);
 
+/**
+ * The authored column: the English of each **Tibetan** name, which ships as `Rabjung.englishName`,
+ * and a note the provenance document prints beside it and the package never ships. Not sourced; see
+ * the provenance table.
+ */
+const AUTHORED = JSON.parse(
+	readFileSync(join(dirname(fileURLToPath(import.meta.url)), "rabjung-names.data.json"), "utf8"),
+);
+for (const r of rows) {
+	const authored = AUTHORED[String(r.n)];
+	const keys = Object.keys(authored ?? {});
+	if (typeof authored?.english !== "string" || authored.english.length === 0) {
+		fail(`position ${r.n}: rabjung-names.data.json has no English`);
+	} else if (/[—;]/.test(authored.english)) {
+		fail(
+			`position ${r.n}: the shipped English "${authored.english}" carries a note; move it to "note"`,
+		);
+	}
+	if (keys.some((key) => key !== "english" && key !== "note")) {
+		fail(`position ${r.n}: rabjung-names.data.json has a key other than english and note`);
+	}
+}
+/** The reading the package ships: the cell as printed, or the preferred one of its two. */
+const shippedDevanagari = (r) => PREFERRED_ALTERNATIVE[r.n]?.devanagari ?? r.devanagari;
+const shippedIast = (r) => {
+	const derived = devanagariToIast(shippedDevanagari(r));
+	return derived.charAt(0).toUpperCase() + derived.slice(1);
+};
+if (problems.length > 0) {
+	for (const problem of problems) console.error(`  - ${problem}`);
+	process.exit(1);
+}
+
 writeFileSync(
 	join(root, "test", "fixtures", "rabjung-names.ts"),
 	`/**
@@ -2560,7 +2604,7 @@ writeFileSync(
  * on the script and it read back as the same Wylie; THL supplied the phonetics; the Devanagari came
  * from the Indic samvatsara list, joined to Janson's by a Gregorian-year check that has to agree on
  * both years of all sixty rows; and the IAST is **derived from that Devanagari** rather than taken
- * from the list, whose own romanisation disagrees with its own script at twelve positions.
+ * from the list, whose own romanisation disagrees with its own script at ${IAST_DISAGREEMENTS.size} positions.
  *
  * \`senses\` is Monier-Williams, from the Cologne scan, uncapped and citing a printed page.
  * \`attested\` records only whether English Wiktionary also has a Sanskrit entry -- it is a second
@@ -2579,6 +2623,11 @@ export interface RabjungNameSense {
 export interface RabjungNameFixtureRow {
 	/** Position in the cycle, 1-60. */
 	position: number;
+	/**
+	 * The English of the **Tibetan** name, shipped as \`Rabjung.englishName\`. **Authored**, from
+	 * \`scripts/rabjung-names.data.json\`; what is checked is that the Tibetan headword is the year's.
+	 */
+	englishName: string;
 	tibetan: string;
 	wylie: string;
 	/** THL Simplified Phonetic Transcription. */
@@ -2589,6 +2638,13 @@ export interface RabjungNameFixtureRow {
 	devanagari: string;
 	/** Derived from \`devanagari\`, not taken from the samvatsara table. */
 	iast: string;
+	/**
+	 * The one reading the package ships. Equal to \`devanagari\` except where the cell prints two
+	 * readings, at 20 and 50, where it is the one the generator's \`PREFERRED_ALTERNATIVE\` names.
+	 */
+	shippedDevanagari: string;
+	/** \`shippedDevanagari\` in IAST, derived the same way as \`iast\`. */
+	shippedIast: string;
 	/** Gregorian years in the 16th and 17th rabjung cycles carrying this name. */
 	years: [number, number];
 	/** English Wiktionary has a Sanskrit entry at \`devanagari\`. A second witness, not the source. */
@@ -2600,7 +2656,9 @@ export interface RabjungNameFixtureRow {
 	 *
 	 * **An authored selection from sourced candidates**, never free text: the generator refuses to
 	 * emit unless this string appears verbatim inside the sense carrying \`selectedSenseId\`, and
-	 * unless it carries at most two gloss units. Null where no sense renders the Tibetan.
+	 * unless it carries at most two gloss units. It glosses the reading in \`shippedDevanagari\`, which
+	 * usually renders the Tibetan; where the two lists name different things, as at 20 and 34, it
+	 * glosses the Indic name. Null where a meaning is only \`composed\`.
 	 */
 	selected: string | null;
 	/** The Cologne record ID \`selected\` was taken from. */
@@ -2659,8 +2717,10 @@ ${rows
 			.join(", ");
 		const optional = (value) => (value ? quote(value) : "null");
 		return (
-			`\t{ position: ${r.n}, tibetan: ${quote(r.tibetan)}, wylie: ${quote(r.wylie)}, ` +
+			`\t{ position: ${r.n}, englishName: ${quote(AUTHORED[String(r.n)].english)}, ` +
+			`tibetan: ${quote(r.tibetan)}, wylie: ${quote(r.wylie)}, ` +
 			`phonetic: ${quote(r.phonetic)}, ${r.phoneticCorrected ? `thlPhonetic: ${quote(r.thl)}, phoneticCorrected: true, ` : ""}devanagari: ${quote(r.devanagari)}, iast: ${quote(r.iast)}, ` +
+			`shippedDevanagari: ${quote(shippedDevanagari(r))}, shippedIast: ${quote(shippedIast(r))}, ` +
 			`years: [${r.years[0]}, ${r.years[1]}], attested: ${r.attested}, senses: [${senses}], ` +
 			`selected: ${optional(r.selected)}, selectedSenseId: ${optional(r.selectedSenseId)}, ` +
 			`composed: ${optional(r.composed)}, composedFrom: [${(r.composedFrom ?? [])
@@ -2685,10 +2745,11 @@ ${rows
 // The provenance document.
 // ---------------------------------------------------------------------------------------------
 
-/** Authored English glosses of the TIBETAN names. Not sourced; see the provenance table. */
-const AUTHORED = JSON.parse(
-	readFileSync(join(dirname(fileURLToPath(import.meta.url)), "rabjung-names.data.json"), "utf8"),
-);
+/** The authored English and, where there is one, its note, as the document prints them. */
+const authoredCell = (n) => {
+	const { english, note } = AUTHORED[String(n)];
+	return cell(note === undefined ? english : `${english} — ${note}`);
+};
 
 const cell = (s) => String(s ?? "").replace(/\|/g, "\\|");
 const anchorFor = (r) => `sanskrit-senses-at-position-${r.n}`;
@@ -2761,7 +2822,7 @@ const docRow = (r) =>
 	`| ${r.n} | ${r.tibetan} | \`${mark(r.wylie, r.wylieCorrectedFrom)}\` | *${r.phonetic}* | ` +
 	`${r.csomaTibetan} | ${r.csomaRoman.split("|").join(" or ")} | ` +
 	`${mark(r.devanagari, r.devanagariCorrectedFrom)} | ${mark(r.iast, r.devanagariCorrectedFrom)} | ` +
-	`${cell(AUTHORED[String(r.n)]?.english)} | ${senseCell(r)} | ${meaningCell(r)} | ` +
+	`${authoredCell(r.n)} | ${senseCell(r)} | ${meaningCell(r)} | ` +
 	`${evidenceTier(r)} | ${r.years[0]}, ${r.years[1]} |`;
 
 /** One block per row that resolved, carrying the full sense list untruncated. */
@@ -2861,7 +2922,7 @@ const differenceRow = (d) => {
 				: "no year sense";
 	return (
 		`| ${d.n} | \`${r?.jansonSanskrit}\` | ${r?.csomaTibetan} ${r?.csomaRoman.split("|").join(" or ")} | ${r?.devanagari} ${r?.iast} | ` +
-		`${cell(AUTHORED[String(d.n)]?.english)} | **${d.type}** | ${attested} | ${d.note} |`
+		`${authoredCell(d.n)} | **${d.type}** | ${attested} | ${d.note} |`
 	);
 };
 
@@ -3043,6 +3104,10 @@ They gloss **different names**, which is the point of showing them side by side.
   run unless the chosen gloss appears verbatim inside the sense carrying its recorded Cologne ID, and
   unless it carries at most two gloss units. So the editorial step is visible and machine-checked; it
   can select, never invent. ${rows.filter((r) => r.selected).length} of the 60 carry one.
+  The other ${rows.filter((r) => !r.selected).length}, at ${rows
+		.filter((r) => !r.selected)
+		.map((r) => r.n)
+		.join(" and ")}, carry a meaning composed from the entries for the word's parts, marked ‡.
 
 **Why a selection is needed at all.** Entries carry many senses, often from different roots, and
 taking the first is an accident rather than a policy. \`क्षय\` opens with a cross-reference and then

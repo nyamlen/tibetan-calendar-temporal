@@ -264,8 +264,8 @@ The whole file was run once, and each mean is that run's.
 | `isoToTibetan`, one year of days | 3.40 ms | | ±11.3% |
 | `datesFor`, one month | 0.135 ms | | the month grid; ±4.0% |
 | `monthsFor` and `datesFor`, one year of grids | 1.65 ms | | twelve or thirteen grids; ±4.5% |
-| `monthsFor`, cold | 0.0522 ms | | |
-| `monthsFor`, warm | 0.0002 ms | | **about 260x faster than cold** |
+| `monthsFor`, cold | 0.0522 ms | | **superseded**: about 0.19 ms since `skippedDays`, see the section below |
+| `monthsFor`, warm | 0.0002 ms | | about 1,000x faster than cold since `skippedDays` |
 | `getObservances`, 10 years (the cap), every form | 18.4 ms | | min 16.1, max 25.1 |
 | `getObservances`, 10 years (the cap), `EXAMPLE_OBSERVANCES` | 22.6 ms | | min 19.5, max 29.9 |
 | `getObservances`, 2 years, every form (planning chunk) | 3.66 ms | 100 ms | |
@@ -283,6 +283,29 @@ month-grid and year-view figures from this table, the year as "2–3 ms" because
 is 2.01 ms and `EXAMPLE_OBSERVANCES` 2.57 ms.
 The "one year of days" row includes one `PlainDate.add` per iteration, so it measures the loop as
 well as the conversions.
+
+## `skippedDays` and `doubledDays`, 2026-12-05
+
+Every `TibetanMonth` now carries its skipped and doubled day numbers, which costs 29 `true_date`
+evaluations more per month built: 31 instead of 2. Measured on the harness of the re-record above
+(same machine, Node v26.11.1, Vitest 4.1.12), alternating `main` at `e03353b` and the branch twice:
+`main`, branch, `main`, branch. The navigation rows are new and were run on `main` with the new
+bench file copied in. Each cell gives the two runs' means.
+
+| Case | Before | After | |
+|---|---|---|---|
+| `resolveMonth` | 0.0041, 0.0041 ms | 0.0168, 0.0135 ms | new row; about 3.5x |
+| `addMonths`, one step | 0.0044, 0.0045 ms | 0.0147, 0.0147 ms | new row; about 3.3x |
+| `monthFromLunation` | 0.0040, 0.0042 ms | 0.0138, 0.0134 ms | new row; about 3.3x |
+| `addMonthsToDate`, one step | 0.0148, 0.0152 ms | 0.0127, 0.0114 ms | new row; **faster**: it no longer builds the target month |
+| `monthsFor`, cold | 0.0476, 0.0511 ms | 0.2125, 0.1742 ms | about 4x |
+| `monthsFor`, warm | 0.0002, 0.0002 ms | 0.0002, 0.0002 ms | unchanged |
+| `monthsFor` and `datesFor`, one year of grids | 1.54, 1.60 ms | 1.66, 1.53 ms | no measurable change: the year comes from the cache |
+| `getObservances`, 1 year, `EXAMPLE_OBSERVANCES` | 2.20, 2.41 ms | 2.35, 2.46 ms | no measurable change: the observance walk builds no `TibetanMonth` |
+
+Every other row moved by less than its own run-to-run spread. The figures the README and the
+guide quote, conversion, the month grid, a year of grids and the observance views, are unchanged,
+so they still cite the re-record above.
 
 ## What is deliberately not here
 

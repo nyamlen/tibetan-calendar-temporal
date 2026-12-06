@@ -359,7 +359,10 @@ restore a fixture that differs only by its date stamp. Details: [docs/names/veri
 - **`bench`** lives in `bench/`, not `test/`: a directory under `test/` must mirror one under `src/`
   (plus `validation`, `fixtures`, `support`). **A performance number may be quoted only with its
   harness** in `bench/RESULTS.md`. **The README, the guide's "The cost in time" and `getObservances`'
-  docblock quote the latest re-record**: a re-record updates all three. Compare by alternating twice —
+  docblock quote the latest re-record**: a re-record updates all three. **That re-record's own table
+  says "Quote these", so it is quoted too**: a change that moves any of its rows adds a dated section
+  to `bench/RESULTS.md` and marks the row superseded, even when none of the three quoted figures
+  moves. Compare by alternating twice —
   before, after, before, after — and read adjacent runs: drift on a busy machine runs one way, so a
   single before/after/before still reads it as a cost. No regression threshold, not in CI. `package.json#files` excludes `bench/`; `tsconfig.json` and
   `biome.json` include it deliberately.

@@ -108,12 +108,17 @@ export type TibetanGender = "male" | "female";
  * appendix) — so indexing one cycle's name table with the other's number is wrong for every year,
  * and wrong quietly.
  *
- * `tibetanName` is the Tibetan name attached to the position, and **only** that. The cycle has two
- * Sanskrit name lists, which carry different names at positions 16, 17, 18, 20 and 34; neither
- * ships here, because a type pairing one of them with the Tibetan name would name something the
- * Tibetan does not render at five of every sixty years, silently. Both lists are tabulated in
- * [`docs/names/rabjung.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md). See [`docs/decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md),
- * which also records the shape they would take if they ever return.
+ * The position carries three names. `tibetanName` is the Tibetan tradition's, and `englishName` is
+ * its English: **show `englishName` as the year's meaning.** `samvatsaraNames` holds the cycle's
+ * Sanskrit name, as the two receptions of one list carry it: the Indic list, and the Sanskrit
+ * written in Tibet. The two name different things at positions 16, 17, 18, 20 and 34, and
+ * `sanskritNamesDiffer` says where. `samvatsaraNames.indic.englishName` glosses the Indic word only,
+ * so it may differ from `englishName` at any position (at 34 it is "belonging to night, nocturnal"
+ * beside "All-possessing"); show it beside the Sanskrit, never as the year's meaning. All sixty
+ * positions, with the evidence for each, are in
+ * [`docs/names/rabjung.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md).
+ *
+ * The result is frozen, and so is every name in it.
  *
  * @see {@link TibetanYearName} for the element–animal name, which is what practitioners
  * normally use.
@@ -126,7 +131,7 @@ export interface Rabjung {
 	 * Cycle 17 runs 1987–2046. Computed as `⌈(Y − 1026) / 60⌉` where `Y` is
 	 * {@link TibetanDate.yearStartsIn}.
 	 */
-	cycle: number;
+	readonly cycle: number;
 
 	/**
 	 * Position within the cycle, 1–60, where 1 is *rab byung* (Prabhava) itself.
@@ -135,10 +140,69 @@ export interface Rabjung {
 	 * Computed as `(Y − 1026) amod 60`. Do not assume this indexes the element–animal name — it
 	 * does not, and the offset is three.
 	 */
-	year: number;
+	readonly year: number;
 
-	/** The Tibetan tradition's name at this position. No Sanskrit — see the note above. */
-	tibetanName: TibetanName;
+	/**
+	 * The English of the Tibetan name: what to show as the year's meaning.
+	 *
+	 * @remarks
+	 * **Authored**: no source publishes English for these sixty that may be reproduced here. What is
+	 * checked is that the word glossed is the right one, a Tibetan dictionary headword whose entry
+	 * names this year, as [`docs/names/rabjung.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md) describes.
+	 */
+	readonly englishName: string;
+
+	/** The Tibetan tradition's name at this position. */
+	readonly tibetanName: TibetanName;
+
+	/** The cycle's Sanskrit name at this position, as the Indic list and as Tibet wrote it. */
+	readonly samvatsaraNames: SamvatsaraNames;
+}
+
+/**
+ * The Sanskrit name of a rabjung position, as two receptions of the one sixty-year list carry it.
+ *
+ * @remarks
+ * The Tibetan names translate a Sanskrit list, and two copies of that list survive: the Indic one,
+ * and the one written in Tibet in Tibetan letters. At five positions, 16, 17, 18, 20 and 34, they
+ * carry different names, and {@link SamvatsaraNames.sanskritNamesDiffer} is `true` there.
+ *
+ * Neither entry is the Tibetan name's meaning; that is {@link Rabjung.englishName}.
+ */
+export interface SamvatsaraNames {
+	/**
+	 * The name in the Indic list, with an English gloss of that word.
+	 *
+	 * @remarks
+	 * `englishName` is Monier-Williams' wording, verbatim, at every position but two: at 31 and 57
+	 * it is **composed** from his entries for the word's parts, since he glosses no entry for the
+	 * whole. It glosses the Indic word, so it can differ from {@link Rabjung.englishName} at any
+	 * position, and at 34 the two have nothing in common.
+	 *
+	 * At 20 and 50 the Indic list prints two readings, अव्यय/व्यय and नल/अनल. One ships: at 20,
+	 * Vyaya व्यय, the reading Monier-Williams gives as this year; at 50, Anala अनल, fire, which the
+	 * Tibetan *me* translates.
+	 */
+	readonly indic: { readonly englishName: string; readonly sanskritName: SanskritName };
+
+	/**
+	 * The name as the list written in Tibet carries it: Sanskrit in Tibetan letters.
+	 *
+	 * @remarks
+	 * `sanskritInTibetanScript` is **Sanskrit written in Tibetan script, not a Tibetan word**, as
+	 * Csoma de Kőrös prints it. No Latin form ships, because none can be derived correctly: the
+	 * script does not distinguish *b* from *v*, long vowels from short, or *ṛ*, and drops voicing.
+	 */
+	readonly asWrittenInTibet: { readonly sanskritInTibetanScript: string };
+
+	/**
+	 * Whether the two receptions carry different names: `true` at positions 16, 17, 18, 20 and 34.
+	 *
+	 * @remarks
+	 * It compares names, not glosses. Where the names agree, the Tibetan can still translate a
+	 * reading the Indic list did not take, as at 29 and 52.
+	 */
+	readonly sanskritNamesDiffer: boolean;
 }
 
 /**
@@ -260,9 +324,8 @@ export function assertTibetanWeekday(
  *
  * @remarks
  * Carried by the lunar mansion, Indian-month and six-season names of `monthNamesFor`, and by the
- * lunar mansions and elemental yogas of the `./astrology` entry point. A `TibetanDate` holds none,
- * and neither does a {@link Rabjung}: the sixty-year cycle has two Sanskrit name lists, which
- * disagree at five positions, so neither ships.
+ * lunar mansions and elemental yogas of the `./astrology` entry point, and by the Indic name in a
+ * {@link Rabjung}'s `samvatsaraNames`. A `TibetanDate` holds none.
  *
  * An object carrying both keys them `tibetanName` beside `sanskritName`, rather than calling either
  * one `name`. Instances are **shared and frozen**.
@@ -275,16 +338,18 @@ export interface SanskritName {
 	 * Devanāgarī.
 	 *
 	 * @remarks
-	 * Transliterated from the IAST by the verification scripts, never typed by hand, so the two
-	 * fields always spell the same word. Where Monier-Williams heads the word with a different
+	 * Derived from the other field by the verification scripts, never typed by hand, so the two
+	 * fields always spell the same word. Usually transliterated from the IAST; for a rabjung name the
+	 * IAST is derived from this instead. Where Monier-Williams heads the word with a different
 	 * orthography — *saṃpanna* संपन्न against his सम्पन्न — this follows the IAST, so a lookup
 	 * in his dictionary needs the other spelling.
 	 */
 	devanagari: string;
 }
 
-// This package ships no translations because authoring them would mean writing content in
-// languages nobody here reads.
+// This package ships no translations into other languages because authoring them would mean
+// writing content in languages nobody here reads. English is the one exception, and only where a
+// name has no English identity elsewhere, as the rabjung positions do not.
 /**
  * A name in Tibetan, in three renderings: script, Wylie and phonetics.
  *
@@ -298,9 +363,8 @@ export interface SanskritName {
  * would duplicate it. Those unions are the i18n contract: they are stable lowercase identifiers, and
  * a consumer's message catalogue keys off them to produce French, Russian or anything else. This
  * package ships no translations. A rabjung position is a bare integer 1–60 with no sibling union to
- * carry an English identity, and is not answered here either: the English for those sixty is
- * authored rather than sourced, so it lives in [`docs/names/rabjung.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md), where a reader can see
- * which columns are which.
+ * carry an English identity, so its English sits beside this name, as {@link Rabjung.englishName},
+ * marked as authored.
  *
  * Every shipped value is checked against sources by a verification script, and the evidence for
  * each family is in `docs/names/`. For the weekday, element, gender and animal vocabulary, two
@@ -730,6 +794,26 @@ export interface TibetanMonth {
 	 */
 	readonly days: number;
 
+	/**
+	 * The date numbers no calendar day of this month carries, ascending; empty when none is skipped.
+	 *
+	 * @remarks
+	 * A skipped number has no day in `datesFor`, and `tibetanToIso` throws `SkippedDayError` for it.
+	 * `days` is `30 - skippedDays.length + doubledDays.length`.
+	 */
+	readonly skippedDays: readonly number[];
+
+	/**
+	 * The date numbers two consecutive calendar days of this month carry, ascending; empty when none
+	 * is doubled.
+	 *
+	 * @remarks
+	 * The first of the two days is the one with `isLeapDay: true`. This is the way to ask whether a
+	 * number is doubled: `tibetanDateExists` with `isLeapDay: true` answers `true` for every number
+	 * that exists, doubled or not.
+	 */
+	readonly doubledDays: readonly number[];
+
 	// Computed from the previous month's last day rather than by evaluating date 1, because date 1
 	// may be skipped or doubled. Janson §8 notes that evaluating it directly is the source of errors
 	// in published tables.
@@ -744,6 +828,40 @@ export interface TibetanMonth {
 
 	/** The Western calendar day this month ends on. */
 	readonly lastDay: Temporal.PlainDate;
+}
+
+/**
+ * The whole months a tradition can compute, as `exactRangeFor` returns them.
+ *
+ * @remarks
+ * The edges are whole months. The range of days the arithmetic answers for runs a little past both
+ * ends, into a month that is only partly inside it, and `isoToTibetan` answers there; the month
+ * functions do not.
+ *
+ * The edge years are usually only partly inside the range, so `monthsFor` refuses them as a whole;
+ * {@link ExactRange.firstYearMonths} and {@link ExactRange.lastYearMonths} list the months of each
+ * that do resolve.
+ *
+ * The object and both arrays are frozen, and so is every month in them.
+ */
+export interface ExactRange {
+	/** The first month both of whose ends lie inside the exact range. */
+	readonly firstMonth: TibetanMonth;
+
+	/** The last month both of whose ends lie inside the exact range. */
+	readonly lastMonth: TibetanMonth;
+
+	/**
+	 * Every month of `firstMonth.year` inside the exact range, in calendar order, leap months
+	 * included; `firstMonth` is its first element.
+	 */
+	readonly firstYearMonths: readonly TibetanMonth[];
+
+	/**
+	 * Every month of `lastMonth.year` inside the exact range, in calendar order, leap months included;
+	 * `lastMonth` is its last element.
+	 */
+	readonly lastYearMonths: readonly TibetanMonth[];
 }
 
 /**

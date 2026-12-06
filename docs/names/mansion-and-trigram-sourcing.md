@@ -243,7 +243,7 @@ Rows 22 and 23 give the Sanskrit in the Henning and Das pairing; the Mahāvyutpa
    All three dictionaries give "n. of a lunar mansion" or "N. of a Nakṣatra"; every candidate above is either a sense of the word or a description of the stars.
 2. **Column 1 is the fullest — 20 of 27 printed — and pairs English with a Tibetan name it does not render.**
    *mchu* "lip" would sit beside "a gift, reward, bounty", and *nag pa* "black" beside "conspicuous, excellent".
-   That is the failure [2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md) refuses: a type that silently pairs a Tibetan name with a name it does not translate.
+   That is the failure [2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md) refused, and its successor still refuses by labelling each name with the list it comes from: a type that silently pairs a Tibetan name with a name it does not translate.
    Some senses would also read as nonsense for a mansion — *dhaniṣṭha* "very swift", and Śravaṇa filed under "limping, lame".
 3. **Column 2 is printed for 7 of 27.**
    Most Tibetan mansion names are words with no other sense in either dictionary, and where one exists it rarely matches the Sanskrit: *lag* "hand" at Ārdrā "moist", while the mansion whose Sanskrit means "hand", Hastā, is *me bzhi*.

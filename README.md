@@ -5,11 +5,16 @@ Compute Tibetan calendar dates in JavaScript — leap months, doubled and skippe
 It computes two calendars: **Phugpa**, the Men-Tsee-Khang standard and the basis of the almanacs most Tibetans use, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
 The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
 
+An almanac built on this package is at [nyamlen.app](https://nyamlen.app).
+To see what it computes month by month — skipped and doubled days, leap months, both traditions — open that almanac.
+
 It has three entry points:
 
 - **`tibetan-calendar-temporal`** — convert dates both ways, lay out months, step through the calendar and name years.
 - **`tibetan-calendar-temporal/astrology`** — what kind of day it is: elements, animals, the lunar mansion and the elemental yoga.
 - **`tibetan-calendar-temporal/observances`** — holy days and practice days, as rules you configure; one example config ships.
+
+If a date, a name or a value disagrees with a published almanac, please [report it](https://github.com/nyamlen/tibetan-calendar-temporal/issues/new/choose): the form asks for the date, the tradition and the source.
 
 ## Quick start
 
@@ -250,6 +255,8 @@ month.year;                      // 2153
 month.yearName;                  // { element: 'fire', animal: 'horse', gender: 'male', … }
 month.monthCode;                 // "M01"
 month.days;                      // 29
+month.skippedDays;               // [7] — no day is numbered 7
+month.doubledDays;               // [] — and none twice
 month.firstDay.toString();       // "2026-02-18" — Losar
 month.lastDay.toString();        // "2026-03-18"
 ```
@@ -311,7 +318,7 @@ const losar = isoToTibetan(Temporal.PlainDate.from('2026-02-18'));
 
 formatTibetanDate(losar);        // "2153-M01-01"  — Losar, Tibetan New Year
 yearNameFor(losar.year);         // { element: 'fire', animal: 'horse', gender: 'male', … }
-rabjungFor(losar.year);          // { cycle: 17, year: 40, tibetanName: { … } }
+rabjungFor(losar.year);          // { cycle: 17, year: 40, englishName: "Overwhelming", tibetanName: { … }, samvatsaraNames: { … } }
 ```
 
 **Year naming is a lookup, not a field on the date.**
@@ -472,8 +479,8 @@ The type declarations under `dist/` also describe internal modules; the `exports
 
 `year` here is the royal era, matching `TibetanDate.year` — 2153, not 2026.
 
-The first two compute month boundaries, so they evaluate the calendar and are bounded by the tradition's exact range.
-The last three are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact for any year — including ones where `monthsFor` refuses.
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year alone: no lunar arithmetic, a handful of integer operations, and exact far beyond the years `monthsFor` answers, to about ±3.75·10¹⁴; the [guide](docs/guide.md#two-more-cases-the-years-first-day-and-the-ranges-edges) tabulates each tradition's limits.
+The others compute month boundaries, so they evaluate the calendar and are bounded by the tradition's exact range.
 
 | Export | Signature | Notes |
 |---|---|---|
@@ -485,6 +492,7 @@ The last three are closed forms over the year alone: no lunar arithmetic, a hand
 | `leapMonthNumberFor` | `(year: number, tradition?) => number \| undefined` | Which month number is doubled, or `undefined` |
 | `monthsInYear` | `(year: number, tradition?) => number` | 12 or 13 |
 | `datesFor` | `(month: TibetanMonthFields, tradition?) => TibetanDate[]` | The month's calendar days, labelled — one entry per day, so a doubled number appears twice and a skipped one not at all. Bounded at 29 or 30 |
+| `exactRangeFor` | `(tradition?) => ExactRange` | The first and last whole months the tradition computes, with the months of each edge year that resolve, in calendar order |
 
 #### Navigation
 
@@ -521,7 +529,7 @@ Closed forms over the year alone — no lunar arithmetic, no config, and exact f
 | Export | Signature | Notes |
 |---|---|---|
 | `yearNameFor` | `(year: number) => TibetanYearName` | `{ element, animal, gender }`. Element and gender repeat every ten years, the animal every twelve, the whole name every sixty; plus `elementName`, `genderName` and `animalName` in Tibetan script, Wylie and phonetics — which is why there are no separate lookups for those three |
-| `rabjungFor` | `(year: number) => Rabjung` | `{ cycle, year, tibetanName }` — `cycle`/`year` are the sixty-year numbering from 1027 CE, a *numbering* rather than a name (rabjung year 1 is the fourth year of the element–animal cycle, Fire Rabbit), and `tibetanName` is the **Tibetan** name at that position. No Sanskrit: the cycle has two Sanskrit name lists disagreeing at five positions, so pairing either with the Tibetan would misname 8% of years — see [docs/how-it-is-calculated.md](docs/how-it-is-calculated.md) |
+| `rabjungFor` | `(year: number) => Rabjung` | `{ cycle, year, englishName, tibetanName, samvatsaraNames }` — `cycle`/`year` are the sixty-year numbering from 1027 CE, a *numbering* rather than a name (rabjung year 1 is the fourth year of the element–animal cycle, Fire Rabbit). `tibetanName` is the **Tibetan** name at that position and `englishName` its English, the one to show as the year's meaning. `samvatsaraNames` holds the Sanskrit name as the Indic list and the list written in Tibet carry it; they name different things at five positions, which `sanskritNamesDiffer` flags — see [the guide](docs/guide.md#the-years-sanskrit-names-and-which-english-to-show) |
 | `weekdayNameFor` | `(weekday: TibetanWeekday, tradition?) => TibetanWeekdayName` | Tibetan name of a weekday. Takes the **Tibetan** numbering, 0 = Saturday. Takes a tradition because Bhutan names its days one planet ahead. `monthNamesFor` takes one too; `yearNameFor` and `rabjungFor` take none |
 | `asTibetanWeekday` | `(value: number) => TibetanWeekday` | Validates 0–6 and brands. The way in for a number this package did not produce — parsed JSON, a form field. `weekdayNameFor(date.dayOfWeek)` is a **compile error**: ISO runs 1–7 from Monday, Tibetan 0–6 from Saturday |
 
@@ -609,7 +617,7 @@ The edge cases of each code are in [the guide](docs/guide.md#what-each-code-cove
 
 #### Types
 
-Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `TibetanYearName`, `Rabjung`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
+Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `TibetanMonth`, `TibetanMonthFields`, `ExactRange`, `TibetanYearName`, `Rabjung`, `SamvatsaraNames`, `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanWeekdayElement`, `TibetanWeekday`, `TibetanPlanet`, `TibetanElement`, `TibetanAnimal`, `TibetanGender`, `TraditionConfig`, `TraditionNaming`, `TraditionMonthAnimals`, `TraditionNineNumbers`, `MeanMotion`, `Rational`, `TibetanCalendarErrorCode`, `MonthOverflow`, `AddMonthsToDateOptions`, `MonthNames`, `FourSeasonMonthName`, `SixSeasonMonthName`.
 
 ### `tibetan-calendar-temporal/observances`
 

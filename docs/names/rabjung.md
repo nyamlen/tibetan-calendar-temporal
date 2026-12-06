@@ -144,10 +144,10 @@ there are 5 of them.
 | 17 | `bhanu` | བྷནུ Bhanu | स्वभानु Svabhānu | Sun | **different-name** | no year sense | Bhānu against Svabhānu, and Monier-Williams attests **neither** at this position. The Tibetan `nyi ma` is the sun, which is bhānu bare; the Indic list's sva- has nothing answering to it. |
 | 18 | `bhanutara` | བྷནུཏར Bhanutara | तारण Tāraṇa | Sun-freeing | **different-name** | attested here | Bhānutāra against Tāraṇa. Monier-Williams does attest the Indic form here, though it reads as a contradiction until his notation is: 'the 3rd year of the 4th Jupiter cycle' is the 18th year, by the lustra of five that Varāhamihira counts in — this row was written up as a flat contradiction here before that was noticed. The Tibetan `nyi sgrol byed`, sun-carrying, renders bhānu-tāra element for element, where Tāraṇa alone leaves `nyi`, the sun, unaccounted for. |
 | 19 | `virthapa` | པིརྠཔ Pirthapa | पार्थिव Pārthiva | Earth-protector | **transcription** | attested here | Pārthiva through transcription, p written v and a metathesised cluster. Monier-Williams attests Pārthiva here, and `sa skyong`, earth-protector, is his 'a lord of the earth'. |
-| 20 | `aksaya` | ཨཀྵཡ Akshaya | अव्यय/व्यय Avyaya/Vyaya | Inexhaustible | **different-name** | no year sense | Three names for one year, and Monier-Williams attests two of them at this position: Vyaya, the second reading of the Indic cell, and Akṣaya, which is what both witnesses of the Tibetan-side list carry. The Tibetan `mi zad`, inexhaustible, is akṣaya and equally avyaya — so the cell's first reading, not the attested second. |
+| 20 | `aksaya` | ཨཀྵཡ Akshaya | अव्यय/व्यय Avyaya/Vyaya | Inexhaustible | **different-name** | attested here | Three names for one year, and Monier-Williams attests two of them at this position: Vyaya, the second reading of the Indic cell, and Akṣaya, which is what both witnesses of the Tibetan-side list carry. The Tibetan `mi zad`, inexhaustible, is akṣaya and equally avyaya — the cell's first reading, not the attested second. The package ships the attested one, Vyaya, whose senses gloss decay rather than the Tibetan. |
 | 26 | `nanda` | ནནྡ Nanda | नन्दन Nandana | Joy | **stem** | attested here | Nanda against Nandana, joy against gladdening; Monier-Williams attests Nandana here. `dga' ba` renders either. |
 | 29 | `mada` | མད Mada or Manmatha | मन्मथ Manmatha | Intoxicating | **variant** | attested here | Csoma prints both, braced to one Tibetan name, so this was never two traditions naming different things. Madana and Manmatha are two epithets of Kāma — Monier-Williams glosses मदन 'passion, love or the god of love' and also 'the act of intoxicating', and derives मन्मथ from man + math, 'agitating' the mind. Csoma's own numerical glossary (p. 157) equates `myos byed` with Madana and Kāma Deva outright. The Indic list carries Manmatha, which he attests here; the Tibetan renders the other reading. |
-| 34 | `sarvavati` | སརྦཔཏི Sarvapati | शार्वरी Śārvarī | All-possessing | **different-name** | no year sense | Sarvapati, a lord of everything, against Śārvarī, belonging to night — and Monier-Williams attests neither at this position. The Tibetan `kun ldan`, all-endowed, has nothing to do with night, so the Indic form is the odd one out on every axis except the one that matters least. |
+| 34 | `sarvavati` | སརྦཔཏི Sarvapati | शार्वरी Śārvarī | All-possessing | **different-name** | no year sense | Sarvapati, a lord of everything, against Śārvarī, belonging to night — and Monier-Williams attests neither at this position. The Tibetan `kun ldan`, all-possessing, has nothing to do with night, so the Indic form is the odd one out on every axis except the one that matters least. |
 | 35 | `slava` | སླབ Plava or Sava | प्लव Plava | Leaping | **variant** | attested here | Csoma braces both. The Indic list carries Plava, which Monier-Williams attests here, and `'phar ba`, to leap, takes it. |
 | 39 | `visvabandhu` | བིཤྭབནྡྷུ Vishwabandhu or Viswavasu | विश्वावसु Viśvāvasu | Manifold wealth | **variant** | attested here | Recorded as open for months on the guess that Janson's ASCII was corrupt here. It is not: Csoma prints both readings braced to one Tibetan name. The Indic list carries Viśvāvasu, attested here, and `sna tshogs dbyig` — dbyig is wealth, vasu — takes that one. |
 | 41 | `pravamga` | པྲབངྒ Pravanga or Plavanga | प्लवङ्ग Plavaṅga | Monkey | **variant** | attested here | Csoma braces both. Monier-Williams attests Plavaṅga here, and `spre'u` is a monkey. |
@@ -227,12 +227,13 @@ They gloss **different names**, which is the point of showing them side by side.
   whose entry names **the same year this table gives them**. See
   [What stands behind the authored English](#what-stands-behind-the-authored-english).
 - **Sanskrit senses** are **sourced**: every sense Monier-Williams lists for that headword, uncapped
-  — 781 of them across the sixty rows.
+  — 780 of them across the sixty rows.
   The table shows the first; the rest are in the detail section below, untruncated.
 - **Selected** is an **authored choice from those sourced candidates**, and the generator refuses to
   run unless the chosen gloss appears verbatim inside the sense carrying its recorded Cologne ID, and
   unless it carries at most two gloss units. So the editorial step is visible and machine-checked; it
   can select, never invent. 58 of the 60 carry one.
+  The other 2, at 31 and 57, carry a meaning composed from the entries for the word's parts, marked ‡.
 
 **Why a selection is needed at all.** Entries carry many senses, often from different roots, and
 taking the first is an accident rather than a policy. `क्षय` opens with a cross-reference and then
@@ -340,7 +341,7 @@ the difference table above, which is where that is argued row by row.
 | 17 | ཉི་མ | `nyi ma` | *nyima* | བྷནུ | Bhanu | स्वभानु | Svabhānu | Sun | स्व —भानु ( स्व- ), mfn. self-luminous, RV. | self-luminous | MW as printed; position: Bṛhat Saṃhitā | 1943, 2003 |
 | 18 | ཉི་སྒྲོལ་བྱེད | `nyi sgrol byed` | *nyi dröljé* | བྷནུཏར | Bhanutara | तारण | Tāraṇa | Sun-freeing | तारण mf( ई )n. causing or enabling to cross, helping over a difficulty, liberating, saving, MBh. xiii, 1232 (Śiva ) and 6986 (Viṣṇu ), Hariv. 7022 and 7941 ; Kathās. lxvii, 1 ([+7 more](#sanskrit-senses-at-position-18)) | liberating, saving | MW as printed; Wiktionary; 5 other lexicon(s); position: Bṛhat Saṃhitā | 1944, 2004 |
 | 19 | ས་སྐྱོང | `sa skyong` | *sakyong* | པིརྠཔ | Pirthapa | पार्थिव | Pārthiva | Earth-protector | पार्थिव mf( ई or आ ; cf. Pāṇ. iv, 1, 85 , Vārtt. 2)n. ( fr. पृथिवी f. of पृथु ) earthen, earthy, earthly, being in or relating to or coming from the earth, terrestrial, RV. &c. &c. ([+13 more](#sanskrit-senses-at-position-19)) | a lord of the earth | MW as printed; Wiktionary; 4 other lexicon(s); position: Bṛhat Saṃhitā | 1945, 2005 |
-| 20 | མི་ཟད | `mi zad` | *mizé* | ཨཀྵཡ | Akshaya | अव्यय/व्यय | Avyaya/Vyaya | Inexhaustible | 1. अव्यय or rarely अव्यय [only RV. viii, 97, 2 and ix, 86, 34 ] mfn. ( अवि ) made of sheep's skin (as the woollen Soma strainer), RV. ([+9 more](#sanskrit-senses-at-position-20)) | not liable to change, imperishable | MW as printed; Wiktionary; 4 other lexicon(s); position: unstated | 1946, 2006 |
+| 20 | མི་ཟད | `mi zad` | *mizé* | ཨཀྵཡ | Akshaya | अव्यय/व्यय | Avyaya/Vyaya | Inexhaustible | व्यय mfn. (or व्य्-अय , fr. 3. वि + √ 5. इ ) passing away, mutable, liable to change or decay (only as opp. to or connected with अ-व्यय ), Mn. ; MBh. ; Pur. ([+8 more](#sanskrit-senses-at-position-20)) | disappearance, decay | MW as printed; Wiktionary; 4 other lexicon(s); position: unstated | 1946, 2006 |
 | 21 | ཐམས་ཅད་འདུལ | `thams cad 'dul` | *tamché dül* | སརྦཛིཏ | Sarvajit | सर्वजित् | Sarvajit | All-taming | सर्व —जित् mfn. all-conquering, L. ([+6 more](#sanskrit-senses-at-position-21)) | all-conquering | MW as printed; Wiktionary; 4 other lexicon(s); position: Wiktionary + Bṛhat Saṃhitā | 1947, 2007 |
 | 22 | ཀུན་འཛིན | `kun 'dzin` | *kündzin* | སརྦདྷརི | Sarvadhari | सर्वधारी | Sarvadhārī | All-holding | सर्व —धारिन् m. ‘all-holder’, N. of Śiva , MBh. ([+1 more](#sanskrit-senses-at-position-22)) | all-holder | MW via -in stem; Wiktionary; 3 other lexicon(s); position: Wiktionary | 1948, 2008 |
 | 23 | འགལ་བ | `'gal ba` | *gelwa* | བིརོདྷི | Virodhi | विरोधी | Virodhī | Opposition | वि-रोधिन् mfn. opposing, hindering, preventing, obstructing, excluding, disturbing, Gobh. ; Mn. &c. ([+10 more](#sanskrit-senses-at-position-23)) | opposing, hindering | MW via -in stem; 4 other lexicon(s); position: Bṛhat Saṃhitā | 1949, 2009 |
@@ -358,7 +359,7 @@ the difference table above, which is where that is argued row by row.
 | 35 | འཕར་བ | `'phar ba` | *parwa* | སླབ | Plava or Sava | प्लव | Plava | Leaping | प्लव mf( आ )n. swimming, floating, ŚāṅkhGṛ. ; Suśr. ([+25 more](#sanskrit-senses-at-position-35)) | jumping, leaping | MW as printed; Wiktionary; 4 other lexicon(s); position: Wiktionary + Bṛhat Saṃhitā | 1961, 2021 |
 | 36 | དགེ་བྱེད | `dge byed` | *gejé* | ཤུབྷཀྲིད | Shubhakrit | शुभकृत् | Śubhakṛt | Virtue-making | शुभ —कर mfn. causing welfare, auspicious, fortunate, VarBṛS. ([+1 more](#sanskrit-senses-at-position-36)) | causing welfare, auspicious | MW via cross-reference from शुभकृत्; 1 other lexicon(s); position: unstated | 1962, 2022 |
 | 37 | མཛེས་བྱེད | `mdzes byed` | *dzejé* | ཤོབྷན | Shobhana | शोभन † | Śobhana † | Beautifying | शोभन mf( आ or ई )n. brilliant, splendid, beautiful (at end of comp. = ‘beautiful by reason of’), ŚBr. ; Kauś. ; MBh. &c. ([+21 more](#sanskrit-senses-at-position-37)) | brilliant, splendid | MW as printed; Wiktionary; 5 other lexicon(s); position: Bṛhat Saṃhitā | 1963, 2023 |
-| 38 | ཁྲོ་མོ | `khro mo` | *tromo* | ཁྲོདྷི | Khrodhi | क्रोधी | Krodhī | Wrathful — feminine, against 59 | क्रोधालु mfn. passionate, violent, Suśr. vi. | passionate, violent | MW via cross-reference from क्रोधिन्; 2 other lexicon(s); position: Bṛhat Saṃhitā | 1964, 2024 |
+| 38 | ཁྲོ་མོ | `khro mo` | *tromo* | ཁྲོདྷི | Khrodhi | क्रोधी | Krodhī | Wrathful (feminine) — against 59 | क्रोधालु mfn. passionate, violent, Suśr. vi. | passionate, violent | MW via cross-reference from क्रोधिन्; 2 other lexicon(s); position: Bṛhat Saṃhitā | 1964, 2024 |
 | 39 | སྣ་ཚོགས་དབྱིག | `sna tshogs dbyig` | *natsok yik* | བིཤྭབནྡྷུ | Vishwabandhu or Viswavasu | विश्वावसु | Viśvāvasu | Manifold wealth | विश्वा —वसु ( विश्वा- ), mfn. beneficent to all (said of Viṣṇu ), MBh. ([+12 more](#sanskrit-senses-at-position-39)) | beneficent to all | MW as printed; 4 other lexicon(s); position: Bṛhat Saṃhitā | 1965, 2025 |
 | 40 | ཟིལ་གནོན | `zil gnon` | *zilnön* | པརཱབྷབ | Parabhava | पराभव | Parābhava | Overwhelming | परा-भव m. vanishing, disappearance, dissolution, separation, R. ([+2 more](#sanskrit-senses-at-position-40)) | overthrow, defeat | MW as printed; Wiktionary; 3 other lexicon(s); position: Wiktionary + Bṛhat Saṃhitā | 1966, 2026 |
 | 41 | སྤྲེའུ | `spre'u` | *treu* | པྲབངྒ | Pravanga or Plavanga | प्लवङ्ग | Plavaṅga | Monkey | प्लव —ं-ग mfn. ‘moving by jumps’, flickering (said of fire), MBh. ([+4 more](#sanskrit-senses-at-position-41)) | a monkey | MW via cluster → anusvāra; 3 other lexicon(s); position: Bṛhat Saṃhitā | 1967, 2027 |
@@ -379,7 +380,7 @@ the difference table above, which is where that is argued row by row.
 | 56 | རྔ་ཆེན | `rnga chen` | *ngachen* | དུནདུབྷི | Dundubhi | दुन्दुभि † | Dundubhi † | Great drum | दुन्दुभि m. f. a sort of large kettledrum, RV. ; Br. ; MBh. ; Kāv. &c. ([+10 more](#sanskrit-senses-at-position-56)) | a sort of large kettledrum | MW as printed; Wiktionary; 5 other lexicon(s); position: Bṛhat Saṃhitā | 1982, 2042 |
 | 57 | ཁྲག་སྐྱུག | `khrag skyug` | *trakkyuk* | རུདྷིརུདྒར | Rudhirura or Rudirodgari | रुधिरोद्गारी † | Rudhirodgārī † | Blood-spitting | रुधिरो द्गारिन् mf( इणी )n. ‘emitting b˚ ’, N. of the 57th year in Jupiter's cycle of 60 years, Cat. | emitting blood ‡ | MW via -in stem; position: unstated | 1983, 2043 |
 | 58 | མིག་དམར | `mig dmar` | *mikmar* | རཀྟཀྵི | Raktakshi | रक्ताक्ष † | Raktākṣa † | Red-eyed | रक्ता क्ष mf( ई )n. red-eyed, having red or blood-shot eyes, R. ; BhP. ( -ता f. , Dharmaś. ) ([+9 more](#sanskrit-senses-at-position-58)) | red-eyed | MW as printed; Wiktionary; 3 other lexicon(s); position: Wiktionary | 1984, 2044 |
-| 59 | ཁྲོ་བོ | `khro bo` | *trowo* | ཀྲོདྷན | Krodhana | क्रोधन | Krodhana | Wrathful — masculine, against 38 | क्रोधन mf( आ )n. ( Pāṇ. iii, 2, 151 ) inclined to wrath, passionate, angry (with loc. Yājñ. i, 333 ), MBh. &c. ([+9 more](#sanskrit-senses-at-position-59)) | inclined to wrath, passionate | MW as printed; Wiktionary; 4 other lexicon(s); position: Wiktionary + Bṛhat Saṃhitā | 1985, 2045 |
+| 59 | ཁྲོ་བོ | `khro bo` | *trowo* | ཀྲོདྷན | Krodhana | क्रोधन | Krodhana | Wrathful (masculine) — against 38 | क्रोधन mf( आ )n. ( Pāṇ. iii, 2, 151 ) inclined to wrath, passionate, angry (with loc. Yājñ. i, 333 ), MBh. &c. ([+9 more](#sanskrit-senses-at-position-59)) | inclined to wrath, passionate | MW as printed; Wiktionary; 4 other lexicon(s); position: Wiktionary + Bṛhat Saṃhitā | 1985, 2045 |
 | 60 | ཟད་པ | `zad pa` | *zepa* | ཀྵཡ | Kshaya or Kshayaka | क्षय † | Kṣaya † | Exhaustion | 1. क्षय m. ‘dominion’, Sāy. (on, RV. vii, 46, 2 ). ([+19 more](#sanskrit-senses-at-position-60)) | destruction, decay | MW as printed; Wiktionary; 5 other lexicon(s); position: unstated | 1986, 2046 |
 
 ## The senses in full
@@ -755,18 +756,17 @@ Monier-Williams, printed page 621, queried as `पार्थिव` (as printe
 
 अव्यय/व्यय Avyaya/Vyaya
 
-Monier-Williams, printed page 111, queried as `अव्यय` (as printed). Also carried by Shabda-Sagara, Benfey, Yates, Wilson.
+Monier-Williams, printed page 1032, queried as `व्यय` (as printed). Also carried by Shabda-Sagara, Benfey, Yates, Wilson.
 
-- 1\. अव्यय or rarely अव्यय [only RV. viii, 97, 2 and ix, 86, 34 ] mfn. ( अवि ) made of sheep's skin (as the woollen Soma strainer), RV. *(H1 · 19307)*
-- belonging to or consisting of sheep, RV. viii, 97, 2. *(H1 · 19307)*
-- **2\. अ-व्यय mf( आ )n. not liable to change, imperishable, undecaying, Up. ; Mn. &c.** *(H1 · 19308)*
-- ‘not spending’, parsimonious *(H1 · 19309)*
-- अ-व्यय m. N. of Viṣṇu or Śiva , L. *(H1 · 19310)*
-- of a son of Manu Raivata , Hariv. 433 *(H1 · 19311)*
-- of a Nāga demon, MBh. i, 2157 ( ed. Bomb. ) *(H1 · 19312)*
-- the non-spending, parsimony *(H1 · 19313)*
-- अ-व्यय n. [or m. , L. ] an indeclinable word, particle, Pāṇ. ; APrāt. &c. *(H1 · 19314)*
-- अ-व्यय n. (in Vedānta ) a member or corporeal part of an organized body, L. *(H1 · 19315)*
+- व्यय mfn. (or व्य्-अय , fr. 3. वि + √ 5. इ ) passing away, mutable, liable to change or decay (only as opp. to or connected with अ-व्यय ), Mn. ; MBh. ; Pur. *(H2 · 208871)*
+- **व्यय m. ( ifc. f( आ ). ) disappearance, decay, ruin, loss, MBh. ; Kāv. &c.** *(H2 · 208872)*
+- व्यय m. spending, expense, outlay, disbursement ( opp. to आय , ‘income’, and often with कोशस्य , वित्तस्य , धनस्य &c.; without a gen. = ‘extravagance, waste, prodigality’; with loc. or ifc. = ‘outlay for or in’), Mn. ; MBh. &c. *(H2 · 208873)*
+- cost, sacrifice of ( gen. or comp. ; व्ययेन ifc. = ‘at the cost of’), R. ; Kālid. *(H2 · 208874)*
+- wealth, money, Yājñ. ii, 276 *(H2 · 208875)*
+- (in gram. ) inflection, declension, Nir. *(H2 · 208876)*
+- N. of the 20th (or 54th) year of Jupiter's cycle, VarBṛS. of a serpent-demon, MBh. *(H2 · 208877)*
+- of Pradhāna , MW. *(H2 · 208878)*
+- व्यय m. or n. = -गृह , VarBṛS. *(H2 · 208879)*
 
 ### Sanskrit senses at position 21
 

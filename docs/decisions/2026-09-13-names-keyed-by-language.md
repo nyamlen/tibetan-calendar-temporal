@@ -47,6 +47,16 @@ authored one, when an identifier already keys it: `LunarMansion` carries `index`
 `sanskritName`. The evidence is in
 [names/mansion-and-trigram-sourcing.md](../names/mansion-and-trigram-sourcing.md).
 
+**Amended 2026-12-05: the rabjung is an exception, and a fourth shape.** Decided by Andreas.
+`Rabjung.englishName` ships, authored, although `Rabjung.year` keys the position: without it the only
+English shipped would gloss the Indic Sanskrit name, which reads as the Tibetan name's meaning and at
+position 34 says "belonging to night" beside *künden*. The mansions have no second list whose English
+could be mistaken for theirs, so `LunarMansion` keeps shipping none. The rabjung's Sanskrit is a fourth
+shape, `samvatsaraNames: { indic: { englishName, sanskritName }, asWrittenInTibet: {
+sanskritInTibetanScript }, sanskritNamesDiffer }`: one object per reception of a single list, and a flag
+relating them. Its reasons are in
+[2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md).
+
 **Amended 2026-11-19, two clarifications.** Decided by Andreas after the adversarial review.
 
 - **`TraditionConfig.name` is a display label, not a name keyed by language.** It holds whatever form
@@ -100,6 +110,6 @@ reached through a stated normalisation rule, and the name is not changed to matc
 
 ## Scope
 
-This governs names. It does not reach the rabjung's two Sanskrit lists, which are not a
-`SanskritName` and would return, if ever, in the structure recorded in
-[2026-08-25-rabjung-ships-the-tibetan-name-only.md](2026-08-25-rabjung-ships-the-tibetan-name-only.md).
+This governs names. The rabjung's two Sanskrit lists ship in the fourth shape above, the Indic name
+as a `SanskritName` and the one written in Tibet as a string in Tibetan script; see
+[2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md).

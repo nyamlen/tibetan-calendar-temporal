@@ -180,7 +180,7 @@ twenty-five days. The open question is a choice between two values that differ o
 one day in 4,100, and `BHUTAN` resolves it the same way Phugpa's evidence does — toward almanac
 practice.
 
-### The Drukpa Kagyu app is a different calendar — and it nearly produced a wrong answer
+### The Drukpa Kagyu app is a different calendar, not Bhutanese evidence
 
 Resolved 2026-08-17. **A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
 as Bhutanese evidence. The overlap test settles it, on a date the Royal Government also publishes:
@@ -199,7 +199,7 @@ agree with the government; the app agrees with neither.
 The difference is **narrow and specific**: Losar and the month structure match, so the divergence is
 in the day-level corrections rather than the month arithmetic. That is consistent with Janson's note,
 citing Berzin in a passage present only as a LaTeX comment, that Drukpa Kagyu follows
-*Cahtuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun by Drugchen Pemakarpo in the late
+*Catuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun by Drugchen Pemakarpo in the late
 16th century. Modelling it is out of scope; recognising it is not.
 
 **Why this entry is the most useful one in the file.** Before the overlap test, the app matched

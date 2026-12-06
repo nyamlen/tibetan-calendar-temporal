@@ -72,6 +72,79 @@ describe("yearNameFor and rabjungFor", () => {
 		}
 	});
 
+	it("gives position 34 both Sanskrit names and the Tibetan name's English", () => {
+		// 2020 CE, cycle 17, year 34: the Indic name and the one written in Tibet differ here.
+		expect(rabjungFor(2147)).toEqual({
+			cycle: 17,
+			year: 34,
+			englishName: "All-possessing",
+			tibetanName: { tibetan: "ཀུན་ལྡན", wylie: "kun ldan", phonetic: "künden" },
+			samvatsaraNames: {
+				indic: {
+					englishName: "belonging to night, nocturnal",
+					sanskritName: { iast: "Śārvarī", devanagari: "शार्वरी" },
+				},
+				asWrittenInTibet: { sanskritInTibetanScript: "སརྦཔཏི" },
+				sanskritNamesDiffer: true,
+			},
+		});
+	});
+
+	it("ships one reading at the two positions whose Indic cell prints two", () => {
+		// Royal era 2133 is year 20 of cycle 17 (2006 CE), and 2163 year 50 (2036 CE).
+		expect(rabjungFor(2133).year).toBe(20);
+		expect(rabjungFor(2133).samvatsaraNames.indic).toEqual({
+			englishName: "disappearance, decay",
+			sanskritName: { iast: "Vyaya", devanagari: "व्यय" },
+		});
+		expect(rabjungFor(2163).year).toBe(50);
+		expect(rabjungFor(2163).samvatsaraNames.indic).toEqual({
+			englishName: "fire",
+			sanskritName: { iast: "Anala", devanagari: "अनल" },
+		});
+	});
+
+	it("freezes the result and everything in it", () => {
+		const frozen: unknown[] = [];
+		const walk = (value: unknown) => {
+			if (typeof value !== "object" || value === null) return;
+			frozen.push(Object.isFrozen(value));
+			for (const child of Object.values(value)) walk(child);
+		};
+		walk(rabjungFor(2147));
+		walk(rabjungFor(2147 + 6000));
+		expect(frozen.length).toBeGreaterThan(10);
+		expect(frozen.every(Boolean)).toBe(true);
+	});
+
+	// Type tests: a write is refused at compile time as well as at runtime, and nothing else is.
+	it("types every field readonly, and still lets a reader spread or pass it on", () => {
+		const rabjung = rabjungFor(2147);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.cycle = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.samvatsaraNames.indic.englishName = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			rabjung.samvatsaraNames.sanskritNamesDiffer = false;
+		}).toThrow(TypeError);
+		const mutableCopy: { cycle: number; year: number } = { ...rabjung, cycle: 18 };
+		expect(mutableCopy.cycle).toBe(18);
+	});
+
+	it("attaches the names before the first cycle too", () => {
+		const early = rabjungFor(-20_000);
+		expect(early.cycle).toBeLessThan(1);
+		expect(early.samvatsaraNames.indic.sanskritName.iast.length).toBeGreaterThan(0);
+		expect(early.englishName.length).toBeGreaterThan(0);
+		// Six thousand years is a hundred cycles: the same position, so the same names.
+		expect(rabjungFor(2147 - 6000)).toEqual({ ...rabjungFor(2147), cycle: 17 - 100 });
+	});
+
 	it("advances the rabjung cycle every sixty years", () => {
 		const here = rabjungFor(2153);
 		const later = rabjungFor(2153 + 60);

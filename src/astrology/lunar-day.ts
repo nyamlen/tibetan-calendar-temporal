@@ -11,10 +11,11 @@
  * a **skipped** lunar day as readily as for any other — the day no calendar day carries still has an
  * animal and an element. That is the reason this layer takes fields rather than a date.
  *
- * Three of the four attributes reach back through the month, so all four refuse for a tradition
- * whose month attributes are unsourced. The refusal is deliberately **coarse**: the animal alone is
- * tradition-free — `(D + 6M + 8) amod 12` reads only the two numbers — and could be answered for
- * the Bhutanese configs.
+ * All four refuse for a tradition whose month attributes are unsourced. Both reasons are stated once,
+ * on the public `lunarDayAttributesFor`: three of the four reach back through the month, and the
+ * leap-month rule fits only a tradition whose leap month comes first. The refusal is deliberately
+ * **coarse**: the animal alone is tradition-free — `(D + 6M + 8) amod 12` reads only the two
+ * numbers — and could be answered for the Bhutanese configs.
  *
  * @packageDocumentation
  */
@@ -70,8 +71,8 @@ export interface LunarDayAttributes {
  * same order in the leap month and the following regular month, with a discontinuity between the two.
  * A leap month shares its number with its regular twin, so these formulas give the pair identical
  * labels — which is exactly the stated rule for a tradition whose leap month *precedes* the regular
- * one. It is not the rule for a tradition whose leap month follows, and that is one of the two
- * reasons the Bhutanese configs refuse here rather than returning something plausible.
+ * one. It is not the rule for a tradition whose leap month follows, which is one of the two reasons
+ * `lunarDayAttributesFor` gives for refusing the Bhutanese configs.
  *
  * @example
  * ```ts

@@ -1,6 +1,6 @@
 ---
 date: 2026-08-25
-status: accepted
+status: superseded
 ---
 
 # `Rabjung.name` carries the Tibetan name and neither Sanskrit list
@@ -12,6 +12,11 @@ list ships in the type. `RabjungName` and `SanskritName` come off the public sur
 `scripts/verify-rabjung-names.mjs`. This supersedes
 [2026-08-21-rabjung-names-carry-both.md](2026-08-21-rabjung-names-carry-both.md).
 **Amended 2026-09-13, corrected 2026-09-14:** the field is now `Rabjung.tibetanName`, and if the Sanskrit returns it sits beside that field in the two-list shape below — see [the amendment](#amended-2026-09-13-the-field-is-tibetanname-and-the-two-lists-would-sit-beside-it).
+
+> **Superseded on 2026-12-05 by [2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md):**
+> `Rabjung` now ships both Sanskrit lists, labelled by the list each comes from, with a flag where
+> they name different things and the Tibetan name's English beside them. The rule below, that a type
+> must not mislead a reader who has not read a document, stands and is kept by that labelling.
 
 ## The rule this follows
 
@@ -121,8 +126,8 @@ The data is what keeps the path above cheap, and none of it is reachable from `s
 - `test/fixtures/rabjung-names.ts` keeps **every** column — `devanagari`, `iast`, `senses`,
   `selected`, `composed`, `csomaTibetan`, `csomaRoman` and the evidence fields. The fixture is
   deliberately fuller than the shipped type; that is not drift.
-- `scripts/verify-rabjung-names.mjs` keeps re-deriving all of it, and its nine corrections keep
-  self-invalidating.
+- `scripts/verify-rabjung-names.mjs` keeps re-deriving all of it, and its ten corrections, nine to
+  the Devanāgarī and one to the Wylie, keep self-invalidating.
 - `docs/names/rabjung.md` keeps tabulating both lists, and
   [names/rabjung-sourcing.md](../names/rabjung-sourcing.md) keeps the hunt.
 

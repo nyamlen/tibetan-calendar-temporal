@@ -147,6 +147,18 @@ Two rules that are easy to violate accidentally:
 - **No hardcoded tradition constants.** Anything Phugpa-specific belongs in a
   `TraditionConfig`, so Tsurphu can be added later without touching the algorithm.
 
+## Reporting a wrong date or a problem
+
+Open an issue through one of the two [issue forms](https://github.com/nyamlen/tibetan-calendar-temporal/issues/new/choose).
+
+- **A wrong date, name or value**: the form asks for the Western date, the tradition export, the call and what it returned, what you expected, and the published source for it — the almanac or publication, its edition or year, and the page.
+  The source is required, because a claim with no source cannot be checked.
+- **An API or documentation problem**: an export that behaves differently from its documentation, an unclear error, or a document that is wrong or incomplete.
+
+Give computed dates and published sources only.
+A date another library computes is a fact and welcome; its source code is not, for the reason in the clean-room constraint at the top of this file.
+A vulnerability is reported privately instead, as [SECURITY.md](SECURITY.md) says.
+
 ## Contributing validation data
 
 The most useful contribution. Fixtures are TypeScript modules under `test/fixtures/`,

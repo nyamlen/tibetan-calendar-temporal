@@ -194,6 +194,11 @@ describe("EXAMPLE_OBSERVANCES", () => {
 });
 
 describe("the example's tags", () => {
+	it("declares exactly the tags its rules use, in the order they first use them", () => {
+		const used = [...new Set(EXAMPLE_OBSERVANCES.rules.flatMap((r) => r.tags ?? []))];
+		expect(EXAMPLE_OBSERVANCES.tags).toEqual(used);
+	});
+
 	it("tags every rule", () => {
 		expect(EXAMPLE_OBSERVANCES.rules.filter((r) => !r.tags?.length).map((r) => r.id)).toEqual([]);
 	});

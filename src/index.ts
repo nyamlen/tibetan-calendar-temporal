@@ -76,6 +76,7 @@ export { monthNamesFor } from "./month-names.js";
 export {
 	datesFor,
 	daysInMonth,
+	exactRangeFor,
 	hasLeapMonth,
 	leapMonthNumberFor,
 	monthsFor,
@@ -107,7 +108,9 @@ export type {
 	TraditionNineNumbers,
 } from "./traditions/types.js";
 export type {
+	ExactRange,
 	Rabjung,
+	SamvatsaraNames,
 	SanskritName,
 	TibetanAnimal,
 	TibetanDate,

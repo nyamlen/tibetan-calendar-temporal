@@ -14,7 +14,8 @@
  * - {@link hasLeapMonth}, {@link leapMonthNumberFor} and {@link monthsInYear} are closed forms over
  *   the year alone. They touch no lunar arithmetic and stay exact up to the configured tradition's
  *   derivable range — far past {@link ScaledTradition.exactToJulianDay} — for a handful of integer
- *   operations against the ~26 `true_date` evaluations the list costs.
+ *   operations against the ~400 `true_date` evaluations the list costs: 31 a month, two for its
+ *   boundaries and 29 for its skipped and doubled days.
  *
  * That difference is why both exist. Deriving `hasLeapMonth(y)` from `monthsFor(y)` is correct and
  * disproportionate; a year picker rendering a century would do thousands of `true_date` evaluations
@@ -25,11 +26,13 @@
 
 import {
 	assertClosedFormYear,
+	dayListsOfMonth,
 	firstDayOfMonth,
 	isLeapYear,
 	lastDayOfMonth,
 	lastMonthCountOfYear,
 	leapMonthOfYear as leapMonthOfYearY,
+	monthFromCount,
 	sharesNumberWithLeapMonth,
 	trueMonthCount,
 } from "./computation/calendar.js";
@@ -39,15 +42,16 @@ import {
 	monthCountFor,
 	tibetanFromJulianDay,
 } from "./computation/conversion.js";
-import { yearFromRoyalEra, yearNameFromYear } from "./computation/epoch.js";
+import { royalEraFromYear, yearFromRoyalEra, yearNameFromYear } from "./computation/epoch.js";
 import { type ScaledTradition, scalingFor } from "./computation/scaling.js";
-import { assertSafeYear, describe } from "./errors.js";
+import { assertInternal, assertSafeYear, describe } from "./errors.js";
 import { monthCodeOf } from "./format.js";
 import { deepFreeze } from "./freeze.js";
 import { PHUGPA } from "./traditions/phugpa.js";
 import type { TraditionConfig } from "./traditions/types.js";
 import { validatedTradition } from "./traditions/validate.js";
 import type {
+	ExactRange,
 	TibetanDate,
 	TibetanDateFields,
 	TibetanDateSnapshot,
@@ -191,9 +195,12 @@ const MONTH_CACHE_YEARS = 64;
  * `year` is the **royal era**, matching the published shape, so callers holding Janson's *Y*
  * convert first. The month count is carried out as {@link TibetanMonth.lunation} rather than
  * recomputed, since it is the value this function was located by, and `days` are the month's first
- * and last Julian days, which every caller has already computed.
+ * and last Julian days, which every caller has already computed and bounded.
+ *
+ * Every month is built here, so `skippedDays` and `doubledDays` are the same on every route.
  */
 export function describeMonth(
+	scaled: ScaledTradition,
 	monthCount: number,
 	year: number,
 	month: number,
@@ -202,6 +209,12 @@ export function describeMonth(
 ): TibetanMonth {
 	const firstJulianDay = days.first;
 	const lastJulianDay = days.last;
+	const { skippedDays, doubledDays } = dayListsOfMonth(
+		scaled,
+		monthCount,
+		firstJulianDay,
+		lastJulianDay,
+	);
 	return deepFreeze({
 		year,
 		lunation: monthCount,
@@ -210,6 +223,8 @@ export function describeMonth(
 		monthCode: monthCodeOf(month, isLeapMonth),
 		isLeapMonth,
 		days: lastJulianDay - firstJulianDay + 1,
+		skippedDays,
+		doubledDays,
 		firstDay: isoFromJulianDayUnchecked(firstJulianDay),
 		lastDay: isoFromJulianDayUnchecked(lastJulianDay),
 	});
@@ -294,7 +309,7 @@ export function monthsFor(year: number, tradition: TraditionConfig = PHUGPA): Ti
 		const entry = (isLeap: boolean) => {
 			const count = trueMonthCount(tradition, y, month, isLeap);
 			const days = { first: firstDayOfMonth(scaled, count), last: lastDayOfMonth(scaled, count) };
-			return describeMonth(count, year, month, isLeap, days);
+			return describeMonth(scaled, count, year, month, isLeap, days);
 		};
 		const leap = () => months.push(entry(true));
 		if (twin && leapFirst) leap();
@@ -315,6 +330,105 @@ export function monthsFor(year: number, tradition: TraditionConfig = PHUGPA): Ti
 	return [...months];
 }
 
+// One entry per config, keyed like `monthCache` on the validated copy. Each entry is a handful of
+// frozen months, so the `WeakMap` alone bounds it.
+const exactRangeCache = new WeakMap<TraditionConfig, ExactRange>();
+
+/**
+ * Returns the first and last whole months a tradition can compute, with the months of the two edge
+ * years that lie inside that range.
+ *
+ * @remarks
+ * The edges are **whole months**. The range of days the arithmetic stays exact over runs past both
+ * ends, by less than a month (at most 26 days for the shipped configs), into a month that is only partly
+ * inside it; `isoToTibetan` answers on those days, and the month functions refuse their month.
+ *
+ * The edge years are usually only partly inside the range, so `monthsFor` refuses them as a whole.
+ * `firstYearMonths` lists every month of `firstMonth.year` that `resolveMonth` answers, in calendar
+ * order, so `firstMonth` is `firstYearMonths[0]`; `lastYearMonths` likewise, so `lastMonth` is
+ * `lastYearMonths.at(-1)`.
+ *
+ * The result and its two arrays are frozen, and a fresh object is returned on every call.
+ *
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ *
+ * @throws RangeError with code `TCT_INVALID_TRADITION_CONFIG` if `tradition` is not a valid config.
+ *
+ * @example
+ * ```ts
+ * // PHUGPA, the default config:
+ * const range = exactRangeFor();
+ * range.firstMonth.firstDay.toString();  // "-245737-10-29"
+ * range.lastMonth.lastDay.toString();    // "+236311-12-11"
+ * range.lastYearMonths.length;           // 9
+ * ```
+ */
+export function exactRangeFor(tradition: TraditionConfig = PHUGPA): ExactRange {
+	tradition = validatedTradition(tradition);
+	let range = exactRangeCache.get(tradition);
+	if (range === undefined) {
+		range = computeExactRange(scalingFor(tradition));
+		exactRangeCache.set(tradition, range);
+	}
+	return Object.freeze({
+		firstMonth: range.firstMonth,
+		lastMonth: range.lastMonth,
+		firstYearMonths: Object.freeze([...range.firstYearMonths]),
+		lastYearMonths: Object.freeze([...range.lastYearMonths]),
+	});
+}
+
+// Located from the Julian-day bound directly, never by walking `monthsFor`: the public `monthsFor`
+// would fill the consumer's 64-year LRU with two edge years, and the bound is symmetric about Julian
+// day 0, not about any year.
+function computeExactRange(scaled: ScaledTradition): ExactRange {
+	const tradition = scaled.tradition;
+	const bound = scaled.exactToJulianDay;
+	const subject = () => "exactRangeFor()";
+	// The months holding the range's two end days; each is whole only if its far end is inside too.
+	let first = tibetanFromJulianDay(-bound, tradition).lunation;
+	if (firstDayOfMonth(scaled, first) < -bound) first++;
+	let last = tibetanFromJulianDay(bound, tradition).lunation;
+	if (lastDayOfMonth(scaled, last) > bound) last--;
+	// The tradition validator refuses a config whose epoch month lies outside its exact range, so
+	// every valid config has at least one whole month.
+	assertInternal(first <= last ? true : undefined, "a validated tradition holds a whole month");
+
+	const monthAt = (count: number): TibetanMonth => {
+		const identity = monthFromCount(tradition, count);
+		// Confirms the selection above: throws if either end of the month is outside the range.
+		const days = boundedMonthDays(scaled, count, subject);
+		return describeMonth(
+			scaled,
+			count,
+			royalEraFromYear(identity.year),
+			identity.month,
+			identity.isLeap,
+			days,
+		);
+	};
+	const span = (from: number, to: number) =>
+		Array.from({ length: to - from + 1 }, (_, i) => monthAt(from + i));
+	// By lunation, which is calendar order under either `leapMonthPosition`. The `min` and `max` keep
+	// each list inside the range if both edges share a year, which no valid config reaches: the
+	// mansion's denominator parts include `commonDenominator · 27` and `assertMansionExact` multiplies
+	// their lcm by 27 again, so `commonDenominator ≤ MAX_SAFE_INTEGER / 729` and the exact range runs
+	// at least 729 days either side of Julian day 0, about four years in all.
+	const firstYear = monthFromCount(tradition, first).year;
+	const lastYear = monthFromCount(tradition, last).year;
+	const firstYearMonths = span(first, Math.min(lastMonthCountOfYear(tradition, firstYear), last));
+	const lastYearMonths = span(
+		Math.max(lastMonthCountOfYear(tradition, lastYear - 1) + 1, first),
+		last,
+	);
+	return {
+		firstMonth: assertInternal(firstYearMonths[0], "the first edge year holds firstMonth"),
+		lastMonth: assertInternal(lastYearMonths.at(-1), "the last edge year holds lastMonth"),
+		firstYearMonths,
+		lastYearMonths,
+	};
+}
+
 /**
  * Returns the one {@link TibetanMonth} named by `month`, resolved from its identifying fields.
  *
@@ -326,7 +440,7 @@ export function monthsFor(year: number, tradition: TraditionConfig = PHUGPA): Ti
  * matches on the number alone.
  *
  * Equal to the corresponding entry of `monthsFor(month.year)`, computed directly rather than by
- * building the year: one `true_date` pair against the ~26 the whole list costs.
+ * building the year: 31 `true_date` evaluations against the ~400 the whole list costs.
  *
  * **Not named `monthFor`.** That differs from {@link monthsFor} by one letter, takes the same
  * first argument and returns a month-shaped thing — the collision [`docs/development/coding-standards.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/coding-standards.md)
@@ -354,13 +468,13 @@ export function resolveMonth(
 	month: TibetanMonthFields,
 	tradition: TraditionConfig = PHUGPA,
 ): TibetanMonth {
-	const { fields, monthCount, first, last } = boundedMonth(
+	const { fields, scaled, monthCount, first, last } = boundedMonth(
 		"resolveMonth",
 		month,
 		"month",
 		tradition,
 	);
-	return describeMonth(monthCount, fields.year, fields.month, fields.isLeapMonth ?? false, {
+	return describeMonth(scaled, monthCount, fields.year, fields.month, fields.isLeapMonth ?? false, {
 		first,
 		last,
 	});
@@ -468,8 +582,9 @@ export function leapMonthNumberFor(
  * Returns how many months the Tibetan year `year` has: 12, or 13 in a year with a leap month.
  *
  * @remarks
- * Equal to `monthsFor(year).length`, and exact up to the configured tradition's derivable range
- * where that is not.
+ * Equal to `monthsFor(year).length` wherever `monthsFor` answers, and exact up to the configured
+ * tradition's derivable range beyond it. At the two edge years, which `monthsFor` refuses, it counts
+ * the whole year, of which only the months in `exactRangeFor`'s lists resolve.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` if `year` is not a safe integer, a value
  * that is not a number included; `TCT_OUTSIDE_EXACT_RANGE` if it falls beyond the tradition's

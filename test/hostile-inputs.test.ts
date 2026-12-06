@@ -17,6 +17,7 @@ import {
 	datesFor,
 	daysBetween,
 	daysInMonth,
+	exactRangeFor,
 	formatTibetanDate,
 	formatTibetanMonth,
 	hasLeapMonth,
@@ -228,6 +229,7 @@ const CONFIG: readonly Row[] = [
 	["losarFor(year, tradition)", (x) => losarFor(2153, v(x))],
 	["weekdayNameFor(weekday, tradition)", (x) => weekdayNameFor(v(0), v(x))],
 	["monthsFor(year, tradition)", (x) => monthsFor(2153, v(x))],
+	["exactRangeFor(tradition)", (x) => exactRangeFor(v(x))],
 	["resolveMonth(monthFields, tradition)", (x) => resolveMonth(MONTH, v(x))],
 	["daysInMonth(monthFields, tradition)", (x) => daysInMonth(MONTH, v(x))],
 	["hasLeapMonth(year, tradition)", (x) => hasLeapMonth(2153, v(x))],
@@ -456,7 +458,13 @@ const RULE_FIELD: readonly Row[] = [
 	],
 	[
 		"getObservances(…, config) tags element",
-		(x) => getObservances(ISO, ISO, withRule({ tags: [x] })),
+		(x) =>
+			getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: [x], rules: [{ ...RULE, tags: [x] }] })),
+		STRING_OK,
+	],
+	[
+		"getObservances(…, config) declared tags element",
+		(x) => getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: [x] })),
 		STRING_OK,
 	],
 	["getObservances(…, config) rule level", (x) => getObservances(ISO, ISO, withRule({ level: x }))],
@@ -502,6 +510,8 @@ const RULE_OBJECT: readonly Row[] = [
 		"removeLevels",
 		"replaceLevels",
 		"addLevels",
+		"removeTags",
+		"addTags",
 		"conventions",
 	].flatMap((field): Row[] => [
 		[
@@ -514,6 +524,8 @@ const RULE_OBJECT: readonly Row[] = [
 					[
 						`composeObservances(base, layer) layer.${field} entry`,
 						(x: unknown) => composeObservances(EXAMPLE_OBSERVANCES, layerWith({ [field]: [x] })),
+						// A new tag no rule carries is a valid declaration, so the string that is one answers.
+						field === "addTags" ? STRING_OK : undefined,
 					],
 				] as Row[])),
 	]),
@@ -538,6 +550,10 @@ const RULE_OBJECT: readonly Row[] = [
 		(x) => getObservances(ISO, ISO, withWhen({ type: "annual", dates: [x] })),
 	],
 	["getObservances(…, config) tags", (x) => getObservances(ISO, ISO, withRule({ tags: x }))],
+	[
+		"getObservances(…, config) declared tags",
+		(x) => getObservances(ISO, ISO, v({ ...LEVEL_CONFIG, tags: x })),
+	],
 	[
 		"getObservances(…, config) counted anchor itself",
 		(x) => getObservances(ISO, ISO, withWhen({ ...COUNTED, anchor: x })),
@@ -763,6 +779,15 @@ describe("a consumer config whose arithmetic outruns Temporal", () => {
 			.map(([name, run]) => [name, thrownBy(run)?.code ?? "no coded throw"] as const)
 			.filter(([, code]) => code !== OUTSIDE);
 		expect(wrong).toEqual([]);
+	});
+
+	// The one config whose exact range Temporal clamps, so its edges are Temporal's, not exactness's.
+	it("exactRangeFor answers, with both edges inside Temporal's range", () => {
+		const range = exactRangeFor(COARSE);
+		const earliest = Temporal.PlainDate.from("-271821-04-19");
+		const latest = Temporal.PlainDate.from("+275760-09-13");
+		expect(Temporal.PlainDate.compare(range.firstMonth.firstDay, earliest)).toBe(1);
+		expect(Temporal.PlainDate.compare(range.lastMonth.lastDay, latest)).toBe(-1);
 	});
 });
 

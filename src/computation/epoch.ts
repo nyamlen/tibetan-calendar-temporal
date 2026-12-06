@@ -112,7 +112,14 @@ export function yearFromRoyalEra(royalEraYear: number): number {
 export function rabjungFromYear(year: number): Rabjung {
 	const elapsed = year - (FIRST_RABJUNG_YEAR - 1);
 	const position = amod(elapsed, 60);
-	return { cycle: ceilDiv(elapsed, 60), year: position, tibetanName: rabjungNameOf(position) };
+	const { englishName, tibetanName, samvatsaraNames } = rabjungNameOf(position);
+	return Object.freeze({
+		cycle: ceilDiv(elapsed, 60),
+		year: position,
+		englishName,
+		tibetanName,
+		samvatsaraNames,
+	});
 }
 
 /**
@@ -177,7 +184,7 @@ export function rabjungFromRoyalEra(royalEraYear: number): Rabjung {
 	// separately: shifting the year by 60·q shifts the cycle by exactly q.
 	const wholeCycles = floorDiv(royalEraYear, NAME_PERIOD);
 	const reduced = rabjungFromYear(yearFromRoyalEra(mod(royalEraYear, NAME_PERIOD)));
-	return { ...reduced, cycle: reduced.cycle + wholeCycles };
+	return Object.freeze({ ...reduced, cycle: reduced.cycle + wholeCycles });
 }
 
 /**

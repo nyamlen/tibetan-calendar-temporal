@@ -21,7 +21,7 @@ If a fourth section ever seems necessary, this guide is turning into a second RE
 
 A Tibetan month does not map cleanly onto calendar days, and any code consuming this library has
 to handle all three cases. They are common, not exotic: expect roughly one of each every couple
-of months.
+of months. The examples below use `PHUGPA`, the default; the `BHUTAN` counterparts follow them.
 
 **Skipped dates** name no calendar day at all, so there is nothing for a conversion to return.
 `tibetanToIso` throws; test first if the input is untrusted.
@@ -65,8 +65,9 @@ against published calendars.
 FPMT published the 2024 Chokhor Duchen as "July 9 or July 10", which is one doubled day, not a
 disagreement about the calendar — and its own hedge is why.
 
-**Leap months** repeat a month number, and the leap month is the **first** of the two. `month`
-alone is therefore not a unique key within a year; use `monthCode`, which is.
+**Leap months** repeat a month number. Under `PHUGPA` the leap month is the **first** of the two,
+and under `BHUTAN` the **second**: `TraditionConfig.leapMonthPosition` says which. `month` alone is
+therefore not a unique key within a year; use `monthCode`, which is.
 
 ```js
 const leap = isoToTibetan(Temporal.PlainDate.from('2024-07-06'));
@@ -84,6 +85,31 @@ day, so it needs both flags — `{ month: 6, day: 4, isLeapMonth: true, isLeapDa
 `isLeapDay: true` on a day that is **not** doubled is ignored rather than refused, so a flag carried
 over from the previous result does no harm: `{ month: 6, day: 5, isLeapMonth: true, isLeapDay: true }`
 is 11 July 2024, exactly as it is without the flag.
+
+Under `BHUTAN` the same kinds of day fall elsewhere. Its leap month 8 of 2151 follows the regular
+month and begins on 3 October 2024; its day 6 is doubled, and so is day 28 of month 9 of 2152:
+
+```js
+tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN);                    // 2024-10-03
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true, isLeapDay: true }, BHUTAN);   // 2024-10-08
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true }, BHUTAN);                    // 2024-10-09
+tibetanToIso({ year: 2152, month: 9, day: 28, isLeapDay: true }, BHUTAN);                     // 2025-11-17
+tibetanToIso({ year: 2152, month: 9, day: 28 }, BHUTAN);                                      // 2025-11-18
+```
+
+The constants matter too: under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days
+carrying day 29, not the first of those carrying day 30.
+The two Phugpa configs disagree on about one day in 4,100, and comparing their conversions over a span
+lists those days. A disagreement moves a skipped or doubled day, so it usually renames two neighbours:
+
+```js
+const key = (date) => [date.year, date.monthCode, date.day, date.isLeapDay].join(' ');
+const differ = [];
+for (let day = Temporal.PlainDate.from('2001-01-01'); day.year <= 2025; day = day.add({ days: 1 })) {
+  if (key(isoToTibetan(day)) !== key(isoToTibetan(day, PHUGPA_HENNING))) differ.push(day.toString());
+}
+differ;   // ["2001-02-10", "2006-05-09", "2006-05-10", "2025-11-18", "2025-11-19"]
+```
 
 ### Two more cases: the year's first day, and the range's edges
 
@@ -111,7 +137,31 @@ The years at the edges are only partly computable: `monthsFor` refuses an edge y
 The exact range itself ends inside a partial month, up to 26 days beyond the table depending on the tradition and the direction.
 `getObservances` refuses a span that reaches past it, with `TCT_OUTSIDE_EXACT_RANGE`, rather than trimming it.
 So a front end that lets a visitor go that far clamps its span to the table, which is always safe.
-Nothing exports these bounds.
+`exactRangeFor(tradition)` returns a row of the table: `firstMonth` and `lastMonth`, with `firstYearMonths` and `lastYearMonths`, the months of each edge year that `resolveMonth` answers, in calendar order.
+
+```js
+const range = exactRangeFor(BHUTAN);
+formatTibetanMonth(range.firstMonth);   // "-245591-M10"
+range.lastMonth.lastDay.toString();     // "+236311-12-11"
+range.lastYearMonths.length;            // 9
+```
+
+**Why the range ends where it does.**
+Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
+For `PHUGPA` and `BHUTAN` that is 88,032,250 days either side; the `_HENNING` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
+
+`hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers. The code bounds a year's distance from the tradition's `epochYear`, so in Western years each lower end lies nearer to year 0 than the upper end, by twice the `epochYear`.
+The years are royal era, with the Western year in brackets:
+
+| Tradition | Closed forms from | To |
+|---|---|---|
+| `PHUGPA` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `PHUGPA_HENNING` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN_HENNING` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+
+`yearNameFor`, `rabjungFor` and `yearAttributesFor` read only the year's place in the sixty-year cycle, so they answer for every safe integer year.
+Every other function taking a year or a date answers only inside the whole-month table above, or, for a single day, up to the end of the exact range.
 
 ### Why `Temporal.PlainDate`, and never `Date`
 
@@ -390,7 +440,8 @@ duchen.rule.level;           // 'everyone'
 
 `tags` is an array of strings, each its own entry, and the engine never acts on one — it is yours to
 filter by. Write `rule.tags?.includes('duchen')` rather than splitting a string: a string given where
-the array belongs is refused. A rule's `level` names one of the config's `levels`, which the config
+the array belongs is refused. Every tag a rule carries must be declared in the config's `tags`, as a
+level must be in its `levels`, so `EXAMPLE_OBSERVANCES.tags` is the list of filters to offer. A rule's `level` names one of the config's `levels`, which the config
 declares in display order, so a front end can group a month and give each practice its own switch:
 
 ```js
@@ -429,6 +480,7 @@ it stands:
   "skippedDay": "preceding",
   "leapMonth": "leap",
   "levels": [{ "id": "everyone", "englishName": "Open to all" }],
+  "tags": ["puja"],
   "rules": [
     {
       "id": "tara",
@@ -452,13 +504,14 @@ it stands:
 | `doubledDay`, `skippedDay`, `leapMonth` | yes | [The three conventions](#the-three-conventions), the defaults for every rule |
 | `rules` | yes | The rules, in the order a day's list should open with: results come back in date order and, within one day, in the order of the rules |
 | `levels` | no | The groups rules may name; a rule naming one that is not declared is refused |
+| `tags` | no | The tags rules may carry, distinct and non-empty; a rule carrying one that is not declared is refused |
 | `tibetanName` | no | A `TibetanName`, as everywhere else |
 
 | Field of a rule | Required | |
 |---|---|---|
 | `id`, `englishName`, `when` | yes | `id` is unique within the config; `when` is one of six forms, below |
 | `level` | no | The `id` of one of the config's `levels`; a rule without one belongs to no group |
-| `tags` | no | An array of distinct, non-empty strings the engine never acts on |
+| `tags` | no | An array of distinct strings, each declared in the config's `tags`; the engine never acts on one |
 | `doubledDay`, `skippedDay`, `leapMonth` | no | This rule's own value in place of the config's default |
 | `tibetanName` | no | A `TibetanName` |
 
@@ -513,6 +566,8 @@ The package does not freeze the object it was handed, and the config that
 
 `EXAMPLE_OBSERVANCES` holds these nineteen rules, in this order.
 The ids are what a layer's `remove`, `replace` and `conventions` take, and *own settings* are the conventions a rule carries itself, which the config's defaults do not reach.
+Its tags are declared in `EXAMPLE_OBSERVANCES.tags`, in the order the rules first use them: `duchen`, `merit-multiplying`, `anniversary`, `practice`, `from-restricted-practice`, `tsok`.
+They and the levels are authored, and the tags are unsourced: no publisher found groups its days by these words.
 
 | id | English name | form | level | tags | own settings |
 |---|---|---|---|---|---|
@@ -577,9 +632,11 @@ const taraFirstHalf = composeObservances(EXAMPLE_OBSERVANCES, {
 A `conventions` entry takes `id` and at least one of `doubledDay`, `skippedDay` and `leapMonth`, and nothing else.
 To change anything other than those three, use `replace`, which takes complete rules, not a set of changed fields: spread the base rule and override what differs.
 
-A layer can also remove, replace and add rules and levels, each by `id` (`remove`, `replace` and `add` for rules, `removeLevels`, `replaceLevels` and `addLevels` for levels), and they are changed in that order: removed, then replaced (a replacement keeps the position of what it replaces), then added at the end; a `conventions` entry changes its rule in place.
+A layer can also remove, replace and add rules and levels, each by `id` (`remove`, `replace` and `add` for rules, `removeLevels`, `replaceLevels` and `addLevels` for levels), and remove and add tags (`removeTags`, `addTags`), and they are changed in that order: removed, then replaced (a replacement keeps the position of what it replaces), then added at the end; a `conventions` entry changes its rule in place.
 That is also the order of same-day results.
 An `id` may appear **once** in a layer's rule lists (`remove`, `replace`, `add` and `conventions`), and once in its level lists, so a rule is never removed and added back to land at the end — `replace` is how to change a rule and keep its place.
+A rule the layer adds or replaces may carry only a declared tag, so declare new ones in `addTags`; a tag there that the base already declares, or one named twice, is a no-op, so `addTags: [...add, ...replace].flatMap((rule) => rule.tags ?? [])` is always enough.
+A tag in both `removeTags` and `addTags` is refused, and so is removing a tag a remaining rule still carries.
 A name the base does not have in `remove`, `replace` or `conventions`, or one it does have in `add`, is refused, as is a key the layer does not have: a misspelt `doubleDay` throws `TCT_INVALID_OBSERVANCE_CONFIG` naming it rather than doing nothing.
 
 ```js
@@ -854,19 +911,36 @@ Month 8 is the exception that proves the rule — *khrums* names mansions 24 and
 There is no mansion index here, though a day's `lunarMansion` has one: a day is in exactly one mansion, while a month can be named for two.
 The sources and the variants not chosen are in [names/month-and-yoga-sourcing.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/month-and-yoga-sourcing.md).
 
-### The year name you may know in Sanskrit is not shipped, and that is deliberate
+### The year's Sanskrit names, and which English to show
 
-`rabjungFor(year).tibetanName` carries the Tibetan name of the year — script, Wylie and phonetics — and
-nothing else. If you were expecting *Prabhava* or *Parābhava* beside it, here is why they are absent.
+`rabjungFor(year)` carries three names for its position.
+`tibetanName` is the Tibetan name, and `englishName` is its English: show that as the year's meaning.
+`samvatsaraNames` holds the Sanskrit name the Tibetan translates, as two copies of the sixty-year list carry it.
 
-There are **two different lists** of sixty Sanskrit names for the one cycle, not two renderings of
-one. At five positions — 16, 17, 18, 20 and 34 — they carry different names, and the Tibetan follows
-the second list every time. At 34 the Tibetan *kun ldan*, all-endowed, renders *sarvapati*, while the
-Indic saṃvatsara list has शार्वरी *Śārvarī*, "belonging to night". A type that put one list beside the
-Tibetan name would therefore be naming something the Tibetan does not render, on 8% of years, with
-nothing about the output looking wrong.
+```js
+const year34 = rabjungFor(2147);                                   // 2020 CE
+year34.englishName;                                                // "All-possessing"
+year34.tibetanName.wylie;                                          // "kun ldan"
+year34.samvatsaraNames.indic.sanskritName.iast;                    // "Śārvarī"
+year34.samvatsaraNames.indic.englishName;                          // "belonging to night, nocturnal"
+year34.samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript;   // "སརྦཔཏི"
+year34.samvatsaraNames.sanskritNamesDiffer;                        // true
+```
 
-Both lists are tabulated in full, with a verdict for every divergent row, in
+`indic` is the Indic saṃvatsara list, the one you are likely to have met: *Prabhava*, *Vibhava*.
+`asWrittenInTibet` is the list the Tibetan names translate, as Csoma de Kőrös prints it: Sanskrit in Tibetan letters, not a Tibetan word.
+No Latin form of it ships, because none can be derived correctly from the script, which does not mark *b* against *v*, vowel length or *ṛ*.
+
+The two lists are not two renderings of one.
+At five positions, 16, 17, 18, 20 and 34, they carry **different names**, and `sanskritNamesDiffer` is `true`.
+At 34 the Tibetan *kun ldan*, all-possessing, renders the *Sarvapati* written in Tibet, while the Indic list has शार्वरी *Śārvarī*, "belonging to night".
+So `indic.englishName` glosses the Indic word and may differ from `englishName` at any position: show it beside the Sanskrit, never as the year's meaning.
+At 20 and 50 the Indic list prints two readings, and one ships: at 20 *Vyaya*, the reading Monier-Williams gives as that year, and at 50 *Anala*, fire, which the Tibetan *me* translates.
+
+`englishName` is authored.
+A lunar mansion has no English name because no source prints one, and no source publishes English for these sixty that may be reproduced here; the rabjung is the exception because without it the only English shipped would be the Indic gloss, which at 34 would read "belonging to night" beside *künden*.
+What is checked is that each Tibetan word is the year's: a Tibetan dictionary headword whose entry names that position.
+Every position, with the evidence for each column and a verdict for every row where the lists differ, is in
 [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md).
 See [how-it-is-calculated.md](how-it-is-calculated.md#the-sixty-year-cycle-one-cycle-two-reckonings-two-name-lists)
 for what the cycle is and why two lists exist.
@@ -943,7 +1017,7 @@ Measured on a 2026 laptop ([the harness and every figure](https://github.com/nya
 Three behaviours are worth designing around.
 
 - **`monthsFor` remembers years it has computed**, per tradition config, for the 64 years used most
-  recently. Asking for the same year again is a lookup, hundreds of times faster than the first
+  recently. Asking for the same year again is a lookup, about a thousand times faster than the first
   call, and still returns a fresh array you may sort or splice.
 - **`getObservances` takes at most ten years per call**, counted in calendar years
   (`to.year - from.year`), and refuses a wider span with `TCT_SPAN_TOO_WIDE`. At the cap a call
@@ -1151,6 +1225,10 @@ package that mentions a date fails:
 node_modules/tibetan-calendar-temporal/dist/computation/conversion.d.ts:12:34
   error TS2503: Cannot find namespace 'Temporal'.
 ```
+
+A checker that bundles TypeScript 5 or 6, as a `svelte-check` install can, fails the same way: `TS2503`
+for a `Temporal` type and `TS2304: Cannot find name 'Temporal'` for a `Temporal` value. The cause is the
+lib file, which only TypeScript 7 ships, not a misconfigured install.
 
 That is not a corner of the API. Every function signature naming `Temporal.PlainDate` is unusable
 until it resolves, which is all of them, because dates are what the package returns. **You can be on

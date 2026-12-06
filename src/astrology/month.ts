@@ -42,6 +42,9 @@ export interface MonthAttributes {
 	 * One of the nine numbers, or `null` where the tradition does not number its months.
 	 *
 	 * @remarks
+	 * The nine numbers are not a ranking: they arrange into a 3×3 magic square whose rows, columns
+	 * and diagonals all sum to 15, and each carries a direction from that square.
+	 *
 	 * `null` for Phugpa, and that is a **sourced** answer rather than a gap: Janson states that only
 	 * Tsurphu calendars carry it. A tradition whose month attributes are unsourced altogether throws
 	 * instead of reporting nulls.

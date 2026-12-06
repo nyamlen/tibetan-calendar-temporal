@@ -194,9 +194,13 @@ export function monthAttributesFor(
  * say everything — and it is what lets a **skipped** lunar day be asked about at all: the day no
  * calendar day carries still has an animal and an element, but `TibetanDate` cannot represent one.
  *
- * Three of the four labels reach back through the month, so all four refuse together where the
- * month's are unsourced. The refusal is coarse by exactly one field — the animal alone is
- * tradition-free.
+ * **Under a tradition with no sourced month attributes, such as `BHUTAN` and `BHUTAN_HENNING`, all
+ * four refuse**, for two reasons. Three of the four reach back through the month: the element counts
+ * on from the one after the month's own element, and the trigram and the number from the month's
+ * animal, and no source gives those for such a tradition. And the formulas give a leap month the
+ * same labels as its regular twin, which Janson states only for a tradition whose leap month comes
+ * first; Bhutan's comes second. The refusal is coarse by exactly one field: the animal reads only
+ * the month and day numbers.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` for a `year`, `month` or `day` that is a
  * number but not an integer or is out of range;

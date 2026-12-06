@@ -101,6 +101,7 @@ const CONFIG_KEYS = keysOf<ObservanceConfig>({
 	skippedDay: true,
 	leapMonth: true,
 	levels: true,
+	tags: true,
 	rules: true,
 });
 const RULE_KEYS = keysOf<ObservanceRule>({
@@ -600,6 +601,15 @@ function validateObservanceConfig(config: ObservanceConfig, caller: ObservanceCa
 		}
 	}
 
+	// Read once, so the tags checked are the tags rules are checked against.
+	const declaredTags = config.tags;
+	assertTags(declaredTags, subject);
+	const tagIds = new Set<string>(declaredTags === undefined ? [] : (declaredTags as string[]));
+	// Through `composeObservances` the config is the layer's result, so the place to declare a tag is
+	// the layer's `addTags`, and the refusal says so.
+	const declareIn =
+		caller === "composeObservancesLayer" ? "; declare it in the layer's addTags" : "";
+
 	if (!Array.isArray(config.rules)) {
 		throw rangeError(
 			CODE,
@@ -644,7 +654,17 @@ function validateObservanceConfig(config: ObservanceConfig, caller: ObservanceCa
 				);
 			}
 		}
-		assertTags(rule.tags, ruleSubject);
+		// The shape first, so a tag that is not a string is refused as that, not as undeclared.
+		const tags = rule.tags;
+		assertTags(tags, ruleSubject);
+		for (const tag of (tags ?? []) as string[]) {
+			if (!tagIds.has(tag)) {
+				throw rangeError(
+					CODE,
+					`${ruleSubject}: tag "${tag}" is not declared in the config's tags${declareIn}`,
+				);
+			}
+		}
 		assertWhen(rule.when, ruleSubject);
 
 		assertOptionalChoice(rule.doubledDay, DOUBLED_DAY_CHOICES, `${ruleSubject} doubledDay`);

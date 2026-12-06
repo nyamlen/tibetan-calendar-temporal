@@ -332,8 +332,8 @@ every sixty years.
 
 ### Two Sanskrit name lists, for the one cycle
 
-There are two lists of sixty Sanskrit names in play, and this package ships **neither** — a
-`Rabjung` carries the Tibetan name only. Both are tabulated in
+There are two lists of sixty Sanskrit names in play, and a `Rabjung` carries both, side by side in
+`samvatsaraNames`, beside the Tibetan name and its English. Both are tabulated in
 [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md).
 
 - The **Indic saṃvatsara list** — Varāhamihira's lineage, attested name by name in Monier-Williams
@@ -342,8 +342,8 @@ There are two lists of sixty Sanskrit names in play, and this package ships **ne
   table is Henning's.
 
 They agree at most positions and carry **different names** at five — 16, 17, 18, 20 and 34 — where
-the Tibetan follows the second list every time. So a Tibetan year name is not always a translation of
-the Sanskrit name printed beside it. [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md) tabulates both lists with a
+the Tibetan follows the second list every time, and `samvatsaraNames.sanskritNamesDiffer` is `true`
+there. So a Tibetan year name is not always a translation of the Indic Sanskrit name printed beside it. [names/rabjung.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung.md) tabulates both lists with a
 verdict for every row where they differ, and [names/rabjung-sourcing.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/names/rabjung-sourcing.md)
 records how that was established.
 

@@ -42,7 +42,13 @@ import { deriveScaling, scalingFor } from "../src/computation/scaling.js";
 import { rabjungFor, weekdayNameFor, yearNameFor } from "../src/cycles.js";
 import { formatTibetanDate } from "../src/format.js";
 import { monthNamesFor } from "../src/month-names.js";
-import { daysInMonth, leapMonthNumberFor, monthsFor, resolveMonth } from "../src/months.js";
+import {
+	daysInMonth,
+	exactRangeFor,
+	leapMonthNumberFor,
+	monthsFor,
+	resolveMonth,
+} from "../src/months.js";
 import {
 	addDays,
 	addMonths,
@@ -260,6 +266,13 @@ describe("docblock examples", () => {
 	});
 
 	describe("months.ts", () => {
+		it("exactRangeFor gives Phugpa's whole-month edges", () => {
+			const range = exactRangeFor();
+			expect(range.firstMonth.firstDay.toString()).toBe("-245737-10-29");
+			expect(range.lastMonth.lastDay.toString()).toBe("+236311-12-11");
+			expect(range.lastYearMonths.length).toBe(9);
+		});
+
 		it("monthsFor gives a common year twelve months, opening on Losar", () => {
 			expect(monthsFor(2153).length).toBe(12);
 			expect(monthsFor(2153)[0]?.firstDay.toString()).toBe("2026-02-18");
@@ -363,10 +376,18 @@ describe("docblock examples", () => {
 			const { tibetanName } = rabjungFor(2153);
 			expect(tibetanName.tibetan).toBe("ཟིལ་གནོན");
 			expect(tibetanName.wylie).toBe("zil gnon");
-			// Neither Sanskrit list ships on this type. A consumer reaching for one gets `undefined`
-			// rather than the wrong list's name, which is the whole point of the 2026-08-25 decision.
+			// The Sanskrit names sit beside it in `samvatsaraNames`, never on the Tibetan name itself.
 			expect("sanskrit" in tibetanName).toBe(false);
 			expect("sanskritName" in rabjungFor(2153)).toBe(false);
+		});
+
+		it("rabjungFor(2147) gives the English and both Sanskrit names, which differ there", () => {
+			expect(rabjungFor(2147).englishName).toBe("All-possessing");
+			expect(rabjungFor(2147).samvatsaraNames.indic.sanskritName.iast).toBe("Śārvarī");
+			expect(rabjungFor(2147).samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript).toBe(
+				"སརྦཔཏི",
+			);
+			expect(rabjungFor(2147).samvatsaraNames.sanskritNamesDiffer).toBe(true);
 		});
 
 		it("weekdayNameFor gives Saturday as spen pa, the Saturn day", () => {

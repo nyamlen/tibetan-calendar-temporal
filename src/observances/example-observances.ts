@@ -20,6 +20,12 @@
  * assignments are authored except where [`docs/observances.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/observances.md) cites a publisher's notice. The
  * engine never acts on a level.
  *
+ * ## Tags
+ *
+ * Six, declared in `tags` in the order the rules first use them: `duchen`, `merit-multiplying`,
+ * `anniversary`, `practice`, `from-restricted-practice` and `tsok`. They are authored and unsourced:
+ * no publisher found groups its days by these words. The engine never acts on a tag.
+ *
  * ## English names
  *
  * The four great days and the seven anniversaries carry FPMT's own labels, word for word, each
@@ -73,6 +79,9 @@ import type { ObservanceConfig } from "./types.js";
  * throws instead of adding the rule for every caller in the process. To extend it, spread it:
  * `{ ...EXAMPLE_OBSERVANCES, rules: [...EXAMPLE_OBSERVANCES.rules, mine] }`, or use
  * `composeObservances`.
+ *
+ * Its levels and tags are authored. The tags in particular are unsourced: no publisher found groups
+ * its days by these words, so filter on them as this package's grouping, not a tradition's.
  */
 export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 	id: "example",
@@ -100,6 +109,15 @@ export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 		{ id: "everyone", englishName: "For everyone" },
 		{ id: "no-empowerment", englishName: "Practitioners, no empowerment needed" },
 		{ id: "empowerment", englishName: "Practitioners, empowerment required" },
+	],
+
+	tags: [
+		"duchen",
+		"merit-multiplying",
+		"anniversary",
+		"practice",
+		"from-restricted-practice",
+		"tsok",
 	],
 
 	rules: [

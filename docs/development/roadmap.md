@@ -183,6 +183,24 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       - **Clean room:** the forms ask for computed dates and published sources, never another implementation's code; a date another library computes is a fact and welcome, its source is not.
       The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
 
+- [ ] **A later minor release: every frozen result type is `readonly`** (Andreas, 2026-12-06).
+      1.1.0 made `Rabjung` and `SamvatsaraNames` readonly; the other result types are not, so a write to a frozen result typechecks and then throws, as it did for `Rabjung` before.
+      **The safety test is runtime freezing, not the type:** `readonly` on an object that is already frozen changes nothing a program can do, because the only code it stops compiling is a write that already fails; on an unfrozen object it breaks writes that work today.
+      A probe of every exported result on 2026-12-06 (branch `release-1.1.0`, against `dist/`) found two groups:
+      - **Frozen everywhere already:** `TibetanName` (3 fields), `SanskritName` (2) and `TibetanWeekdayName` (2 of its own): all 64 places names appear in results were frozen, from the frozen name tables.
+        Also frozen: `TibetanDate`, `TibetanMonth`, `ExactRange` (already readonly) and the `ELEMENTAL_YOGAS` entries (`ElementalYoga`, `YogaAuspiciousness`, not readonly).
+      - **Not frozen at the top level:** `TibetanYearName`, `MonthNames` with `FourSeasonMonthName` and `SixSeasonMonthName`, `DayAttributes` and every attribute result under it (`YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` and their `tibetanNames` blocks), `LunarMansion`, and the occurrences `getObservances` returns.
+      For the first group the work is about an hour: the modifiers; the shapes in [architecture.md](architecture.md), which must stay complete; a write-refusal type test per type (an `@ts-expect-error` on the line before each write, as `test/cycles.test.ts` does for `Rabjung`); and a test that every name object in a result is frozen, so a future unfrozen one fails.
+      One caveat: `TibetanName` is also an input field, `ObservanceRule.tibetanName`, so a consumer who builds a rule and writes to its name before passing it in stops compiling; that object is theirs and unfrozen.
+      The second group must be frozen first, which is a behaviour change per type (a write throws in strict-mode code and is ignored in sloppy-mode CommonJS), each a CHANGELOG line; freezing `getObservances`' occurrences touches the bench figures the README, the guide and its docblock quote, so it needs a re-record.
+      Input types (`TraditionConfig`, `ObservanceConfig`, `ObservanceRule`, `ObservanceLayer`) are a separate question and not part of this item.
+
+- [ ] **Cheaper day lists for `TibetanMonth`** (measured 2026-12-06; not scheduled).
+      Since 1.1.0 every month built carries `skippedDays` and `doubledDays`, which `dayListsOfMonth` finds by evaluating `true_date` for each lunar day 1–29, three `scaleTo` calls and two table interpolations each.
+      The mean date and both anomalies are linear in the day, so they can be computed once per month and stepped by their per-day increment, with the scaling factors computed once.
+      A scratch prototype doing that matched the shipped lists on 6,000 months, 1,500 under each shipped config, and was clearly faster; the figures are not quoted here because its harness is not in `bench/`.
+      Before adopting it: add a `bench/` row for a single month and re-record, test the stepped values against `trueDate` at both ends of each config's exact range, and keep `trueDate` the one statement of Janson's formula (§7), with the stepped form derived from it in a comment.
+
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
       field. `rabjung` was split out of `yearName` because the Indian cycle is a numbering and the
@@ -665,10 +683,10 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
 - [x] **Decided: `name` is a required field on `Rabjung`**, free at `0.0.1` and breaking after
       1.0.0.
       [decisions/2026-08-21-rabjung-names-carry-both.md](../decisions/2026-08-21-rabjung-names-carry-both.md)
-- [x] **The rabjung name shape — settled 2026-08-25: "neither list".** `Rabjung` carries the
-      Tibetan name only, because the cycle has two Sanskrit lists that differ at 16, 17, 18, 20
-      and 34, and any type pairing one of them with the Tibetan name misnames 8% of years.
-      [decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md)
+- [x] **The rabjung name shape — settled 2026-08-25: "neither list"; superseded 2026-12-05.**
+      `Rabjung` carried the Tibetan name only, because the cycle has two Sanskrit lists that differ
+      at 16, 17, 18, 20 and 34. Since 1.1.0 it carries both, labelled, with a flag where they differ.
+      [decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md](../decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md)
 
 **Review passes**
 
@@ -788,7 +806,7 @@ nothing and reports success.
 
 - **The Drukpa calendar — find a source for its rules, and for its Tibetan name, before modelling it.**
   Recorded 2026-11-26 at Andreas's request, from the nyamlen almanac site, which lists Drukpa in its settings as "not modelled".
-  It is a separate system, not `BHUTAN` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar — and it nearly produced a wrong answer", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
+  It is a separate system, not `BHUTAN` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar, not Bhutanese evidence", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
   Janson mentions it only in a LaTeX comment citing Berzin (a Kālacakra derivative of Tsurphu begun by Drukchen Pema Karpo in the late 16th century), with no constants, epoch or correction rules.
   **The app cannot define a model, only check one**: fitting constants to its dates and then validating against the same dates is a test that cannot fail, and the app is a single source of unknown method.
   Modelling needs (1) a published description of the rules, such as Pema Karpo's own text or a modern study, from which a config is derived as the others were, and (2) an independent Drukpa almanac, so that the app becomes a third check rather than the only one.
@@ -896,7 +914,9 @@ nothing and reports success.
   in the Pre-v1.0.0 checklist, because it freezes at 1.0.0.
 
 - **An interactive almanac page, not a prose docs site — this is the `nyamlen` website** (Andreas,
-  2026-11-22), the next client after 1.0.0, built against the published package. Besides the almanac
+  2026-11-22), the next client after 1.0.0, built against the published package. It lives at
+  [nyamlen.app](https://nyamlen.app), `package.json#homepage` since 1.1.0, and adopts 1.1.0, whose
+  additions come from its findings. Besides the almanac
   it carries a page comparing this package with the other implementations and a page on why its
   dates can be trusted. Those two draw on `docs/other-implementations.md` and
   `docs/why-trust-these-dates.md` rather than restating them: only `why-trust-these-dates.md` and
@@ -921,17 +941,17 @@ nothing and reports success.
 
   If the reference site is not built, add a CI-tested runnable example to this repository instead.
 
-- **The 60 rabjung cycle names — SHIPPED, Tibetan only.** `rabjungFor(year).tibetanName` carries a
-  `TibetanName` at every position — script, Wylie, phonetics. **Neither** of the cycle's two Sanskrit
-  lists ships, because they carry different names at 16, 17, 18, 20 and 34 and a type pairing either
-  with the Tibetan name would misname 8% of years silently
-  ([decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md](../decisions/2026-08-25-rabjung-ships-the-tibetan-name-only.md),
-  which also records the shape both lists would take if they return). The Monier-Williams glosses and
+- **The 60 rabjung cycle names — SHIPPED.** `rabjungFor(year).tibetanName` carries a
+  `TibetanName` at every position — script, Wylie, phonetics. Since 1.1.0 both of the cycle's Sanskrit
+  lists ship beside it, labelled, with a flag at 16, 17, 18, 20 and 34 where they name different
+  things, and the Tibetan name's authored English
+  ([decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md](../decisions/2026-12-05-rabjung-ships-both-sanskrit-lists.md),
+  superseding the 2026-08-25 record that shipped the Tibetan name only). The Monier-Williams glosses and
   Csoma's columns stay sourced and regenerated in `test/fixtures/rabjung-names.ts` and
   `docs/names/rabjung.md`. `tibetanName` (`name` until 2026-09-13) is a **required** field, decided against the completed table.
 
   Additive, so not a breaking change. See
-  [architecture.md](architecture.md#why-rabjungtibetanname-carries-the-tibetan-name-and-neither-sanskrit-list)
+  [architecture.md](architecture.md#why-a-rabjung-carries-both-sanskrit-lists-labelled-and-its-own-english)
   for the shape and what it does and does not promise,
   [names/rabjung-sourcing.md](../names/rabjung-sourcing.md) for the sourcing hunt — every source tried,
   the dead ends with their evidence, and the findings that changed the method — and
@@ -1048,7 +1068,10 @@ nothing and reports success.
      that lineage before counting it; see the Tsurphu section of
      [validation-sources.md](../sources/validation-sources.md).
   3. The calendar-day nine number, which Tsurphu calendars restart from the solstices, stays
-     unmodelled. It limits `./astrology`, not the dates.
+     unmodelled. It limits `./astrology`, not the dates: until the solstice rule is modelled,
+     `calendarDayAttributesFor` must return `null` for a Tsurphu config's `number` rather than the
+     Phugpa count, which would be a confident wrong answer. The internal `calendarDayAttributes`
+     takes no tradition today, so it needs one, or the public function must null the field.
 
   **Discovery, in the release that exports the config** (Andreas, 2026-11-23), not before, so the
   package does not invite the users it cannot yet serve:

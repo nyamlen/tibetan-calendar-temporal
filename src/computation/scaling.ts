@@ -29,6 +29,7 @@ import {
 	assertArgumentsFit,
 	assertCommonDenominatorExact,
 	assertDerivable,
+	assertEpochInRange,
 	assertMansionExact,
 	assertMeanMotionExact,
 	validatedTradition,
@@ -207,8 +208,8 @@ const TEMPORAL_JULIAN_DAY_BOUND = 97_559_412;
  * @throws RangeError with code `TCT_INVALID_TRADITION_CONFIG` if a mean motion cannot be put over
  * one safe-integer denominator, if the common denominator is not a safe integer or is too large for
  * the lunar mansion to be computed exactly, if the correction tables imply a search window wider than
- * the engine accepts (30 lunar days), or if a table argument could leave the exactly representable
- * integers within the exact range.
+ * the engine accepts (30 lunar days), if the epoch month does not lie inside the exact range, or if a
+ * table argument could leave the exactly representable integers within the exact range.
  *
  * @example
  * ```ts
@@ -291,6 +292,7 @@ export function deriveScaling(tradition: TraditionConfig): ScaledTradition {
 		Math.floor(Number.MAX_SAFE_INTEGER / commonDenominator),
 		TEMPORAL_JULIAN_DAY_BOUND,
 	);
+	assertEpochInRange(tradition, meanDate, equationBound, exactToJulianDay);
 	assertArgumentsFit(tradition, exactToJulianDay, meanDate, [
 		{ motion: lunarAnomaly, factor: moonTabArgFactor, name: "lunarAnomaly" },
 		{ motion: meanSun, factor: sunTabArgFactor, name: "meanSun" },
