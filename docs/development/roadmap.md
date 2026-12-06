@@ -183,6 +183,24 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       - **Clean room:** the forms ask for computed dates and published sources, never another implementation's code; a date another library computes is a fact and welcome, its source is not.
       The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
 
+- [ ] **A later minor release: every frozen result type is `readonly`** (Andreas, 2026-12-06).
+      1.1.0 made `Rabjung` and `SamvatsaraNames` readonly; the other result types are not, so a write to a frozen result typechecks and then throws, as it did for `Rabjung` before.
+      **The safety test is runtime freezing, not the type:** `readonly` on an object that is already frozen changes nothing a program can do, because the only code it stops compiling is a write that already fails; on an unfrozen object it breaks writes that work today.
+      A probe of every exported result on 2026-12-06 (branch `release-1.1.0`, against `dist/`) found two groups:
+      - **Frozen everywhere already:** `TibetanName` (3 fields), `SanskritName` (2) and `TibetanWeekdayName` (2 of its own): all 64 places names appear in results were frozen, from the frozen name tables.
+        Also frozen: `TibetanDate`, `TibetanMonth`, `ExactRange` (already readonly) and the `ELEMENTAL_YOGAS` entries (`ElementalYoga`, `YogaAuspiciousness`, not readonly).
+      - **Not frozen at the top level:** `TibetanYearName`, `MonthNames` with `FourSeasonMonthName` and `SixSeasonMonthName`, `DayAttributes` and every attribute result under it (`YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes` and their `tibetanNames` blocks), `LunarMansion`, and the occurrences `getObservances` returns.
+      For the first group the work is about an hour: the modifiers; the shapes in [architecture.md](architecture.md), which must stay complete; a write-refusal type test per type (an `@ts-expect-error` on the line before each write, as `test/cycles.test.ts` does for `Rabjung`); and a test that every name object in a result is frozen, so a future unfrozen one fails.
+      One caveat: `TibetanName` is also an input field, `ObservanceRule.tibetanName`, so a consumer who builds a rule and writes to its name before passing it in stops compiling; that object is theirs and unfrozen.
+      The second group must be frozen first, which is a behaviour change per type (a write throws in strict-mode code and is ignored in sloppy-mode CommonJS), each a CHANGELOG line; freezing `getObservances`' occurrences touches the bench figures the README, the guide and its docblock quote, so it needs a re-record.
+      Input types (`TraditionConfig`, `ObservanceConfig`, `ObservanceRule`, `ObservanceLayer`) are a separate question and not part of this item.
+
+- [ ] **Cheaper day lists for `TibetanMonth`** (measured 2026-12-06; not scheduled).
+      Since 1.1.0 every month built carries `skippedDays` and `doubledDays`, which `dayListsOfMonth` finds by evaluating `true_date` for each lunar day 1–29, three `scaleTo` calls and two table interpolations each.
+      The mean date and both anomalies are linear in the day, so they can be computed once per month and stepped by their per-day increment, with the scaling factors computed once.
+      A scratch prototype doing that matched the shipped lists on 6,000 months, 1,500 under each shipped config, and was clearly faster; the figures are not quoted here because its harness is not in `bench/`.
+      Before adopting it: add a `bench/` row for a single month and re-record, test the stepped values against `trueDate` at both ends of each config's exact range, and keep `trueDate` the one statement of Janson's formula (§7), with the stepped form derived from it in a comment.
+
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
       field. `rabjung` was split out of `yearName` because the Indian cycle is a numbering and the
