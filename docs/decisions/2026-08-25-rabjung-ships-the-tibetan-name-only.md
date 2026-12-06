@@ -13,10 +13,10 @@ list ships in the type. `RabjungName` and `SanskritName` come off the public sur
 [2026-08-21-rabjung-names-carry-both.md](2026-08-21-rabjung-names-carry-both.md).
 **Amended 2026-09-13, corrected 2026-09-14:** the field is now `Rabjung.tibetanName`, and if the Sanskrit returns it sits beside that field in the two-list shape below — see [the amendment](#amended-2026-09-13-the-field-is-tibetanname-and-the-two-lists-would-sit-beside-it).
 
->**Superseded on 2026-12-05 by [2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md):**
->`Rabjung` now ships both Sanskrit lists, labelled by the list each comes from, with a flag where
->they name different things and the Tibetan name's English beside them. The rule below, that a type
->must not mislead a reader who has not read a document, stands and is kept by that labelling.
+> **Superseded on 2026-12-05 by [2026-12-05-rabjung-ships-both-sanskrit-lists.md](2026-12-05-rabjung-ships-both-sanskrit-lists.md):**
+> `Rabjung` now ships both Sanskrit lists, labelled by the list each comes from, with a flag where
+> they name different things and the Tibetan name's English beside them. The rule below, that a type
+> must not mislead a reader who has not read a document, stands and is kept by that labelling.
 
 ## The rule this follows
 
