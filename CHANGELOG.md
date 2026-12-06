@@ -3,6 +3,52 @@
 Every release states each change a consumer can see.
 A change in behaviour that raises no error is marked **Silent change**, because nothing in your code will tell you about it.
 
+## 1.1.0 — 2026-12-06
+
+### New
+
+- `exactRangeFor(tradition)` returns the first and last whole months a tradition can compute, and the months of the two edge years that lie inside that range, in calendar order. Its result type, `ExactRange`, is exported.
+- Every `TibetanMonth` carries `skippedDays` and `doubledDays`: the day numbers no calendar day carries, and those two calendar days carry, each ascending.
+- Observance configs declare their tags: `ObservanceConfig.tags` lists them, and `ObservanceLayer.addTags` and `removeTags` change them in `composeObservances`. `EXAMPLE_OBSERVANCES` declares its six tags.
+- `Rabjung` gains `englishName`, the English of the Tibetan year name, and `samvatsaraNames`, both Sanskrit lists: the Indic name with its English, the Sanskrit as written in Tibet, and `sanskritNamesDiffer` where the two name different things.
+
+### Changed
+
+- A config whose rules carry a tag it does not declare is now refused with `TCT_INVALID_OBSERVANCE_CONFIG`, naming the tag. That includes a copy of `EXAMPLE_OBSERVANCES` given a rule with a new tag, and a composition that adds or replaces such a rule without naming the tag in `addTags`.
+- A custom `TraditionConfig` whose epoch month lies outside its own exact range is now refused with `TCT_INVALID_TRADITION_CONFIG`. The four shipped configs are unaffected.
+- **Silent change:** the object `rabjungFor` returns is now frozen, and its fields are `readonly` in the types. In 1.0.5 its top-level fields (`cycle`, `year`) could be overwritten. Now a write throws a `TypeError` in strict-mode code, which includes every ES module, and is silently ignored in sloppy-mode CommonJS. An object literal typed `Rabjung` needs the two new fields.
+- **Silent change:** results carry new keys, so anything that serialises them, lists their keys or compares them with stored output sees a difference. The new keys are `skippedDays` and `doubledDays` on every `TibetanMonth`, `englishName` and `samvatsaraNames` on every `Rabjung`, `tags` on `EXAMPLE_OBSERVANCES`, and `tags` on every `composeObservances` result built on a config that declares tags.
+
+### Performance
+
+- To find each month's skipped and doubled days, the package now checks each lunar day of a month when it builds the month. That costs about 10 µs more for a month looked up on its own (`resolveMonth`, `addMonths`, `monthFromLunation`) and about 0.14 ms more for a year's first `monthsFor` call. Year grids and observance views take the same time as before, and `addMonthsToDate` is faster.
+
+### Documentation
+
+- The guide:
+  - says the leap month is the first of the two under `PHUGPA` and the second under `BHUTAN`;
+  - says its awkward-date examples are `PHUGPA` and gives the `BHUTAN` counterparts, with a note on 19 November 2025 under `PHUGPA_HENNING`;
+  - shows how to list the days on which `PHUGPA` and `PHUGPA_HENNING` disagree;
+  - says why the exact range ends where it does, tabulates how far `hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` answer, and says that `yearNameFor`, `rabjungFor` and `yearAttributesFor` answer for every safe integer year;
+  - explains the TS2503 and TS2304 errors a TypeScript 5 or 6 checker reports for `Temporal`;
+  - describes both Sanskrit lists in "The year's Sanskrit names, and which English to show".
+- The guide and how-it-is-calculated.md describe the year names as `Rabjung` now ships them.
+- Doc comments:
+  - `PHUGPA_HENNING` lists its divergence dates without calling one "the next";
+  - `YearAttributes` says what the year's three numbers are used for, and `MonthAttributes.number` what the nine numbers are;
+  - `lunarDayAttributesFor` gives both reasons it refuses under Bhutan in one place;
+  - `TibetanTrigram` says the eight are the I Ching's three-line figures;
+  - `ObservanceLevel` says why levels are the config's to declare, and `EXAMPLE_OBSERVANCES` says its tags are authored and unsourced;
+  - `monthsInYear` says what it counts at the two edge years.
+- The README:
+  - shows `rabjungFor`'s English name;
+  - says the closed-form year functions are exact to about ±3.75·10¹⁴ years, linking to the guide's table;
+  - links the almanac at nyamlen.app and the new issue forms for reporting a wrong date or an API or documentation problem.
+
+### Package metadata
+
+- The package's homepage is [nyamlen.app](https://nyamlen.app).
+
 ## 1.0.5 — 2026-11-24
 
 Documentation and package metadata only; no code changed.

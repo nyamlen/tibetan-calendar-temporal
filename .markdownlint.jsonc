@@ -26,6 +26,10 @@
   // Listed rather than disabled, so unexpected HTML is still caught.
   "MD033": { "allowed_elements": ["details", "summary", "strong"] },
 
+  // Repeated headings only among siblings. CHANGELOG.md gives each release the same
+  // subsections (New, Changed, Documentation), which repeat under every version.
+  "MD024": { "siblings_only": true },
+
   // Carried over from the user-level VS Code settings so behaviour does not change
   // when this file takes precedence.
   "MD031": false,
