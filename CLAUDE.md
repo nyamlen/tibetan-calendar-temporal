@@ -413,6 +413,10 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
 
 ## Documents
 
+- **Write for a developer new to the calendar**: the first sentence says what the thing is in plain
+  words, the almanac checks lead, a figure below full agreement is followed at once by its evidence,
+  two valid constants "differ", and a source's quotation is never replaced.
+  [docs/decisions/2026-12-12-documentation-language.md](docs/decisions/2026-12-12-documentation-language.md).
 - **The README is a landing page**; new consumer prose goes in `docs/guide.md`.
   [docs/decisions/2026-08-23-readme-is-the-landing-page.md](docs/decisions/2026-08-23-readme-is-the-landing-page.md).
 - **A document goes where its reader is**: a consumer document at the top of `docs/`, shipped or
