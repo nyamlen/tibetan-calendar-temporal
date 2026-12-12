@@ -56,7 +56,7 @@ tibetanToIso({ year: 2152, month: 9, day: 30 });                    // 2025-11-2
 ```
 
 Which of the two an observance falls on is a convention, not a calculation, and the published
-sources disagree. [FPMT's dharma-dates guidance](https://fpmt.org/media/resources/dharma-dates/dates-explained/)
+sources differ. [FPMT's dharma-dates guidance](https://fpmt.org/media/resources/dharma-dates/dates-explained/)
 says such days are "usually celebrated on the second day, but may be celebrated on the first day if
 it is more convenient"; Janson §11, holidays, following Berzin, gives the opposite rule — the
 first, the leap day, the one almanacs mark "Extra". Janson adds that he has not checked those rules
@@ -99,8 +99,8 @@ tibetanToIso({ year: 2152, month: 9, day: 28 }, BHUTAN);                        
 
 The constants matter too: under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days
 carrying day 29, not the first of those carrying day 30.
-The two Phugpa configs disagree on about one day in 4,100, and comparing their conversions over a span
-lists those days. A disagreement moves a skipped or doubled day, so it usually renames two neighbours:
+The two Phugpa configs differ on about one day in 4,100, and comparing their conversions over a span lists those days.
+A difference moves a skipped or doubled day, so it usually renames two neighbours:
 
 ```js
 const key = (date) => [date.year, date.monthCode, date.day, date.isLeapDay].join(' ');
@@ -114,7 +114,7 @@ differ;   // ["2001-02-10", "2006-05-09", "2006-05-10", "2025-11-18", "2025-11-1
 ### Two more cases: the year's first day, and the range's edges
 
 **A year can open on day 2.**
-Day 1 of the first month is skipped in some years, 1928 among them under `PHUGPA`, so Losar is not `{ month: 1, day: 1 }`, which throws there; ask `losarFor`.
+Day 1 of the first month is skipped in some years, 1928 among them under `PHUGPA`, so Losar, the Tibetan New Year, is not `{ month: 1, day: 1 }`, which throws there; ask `losarFor`.
 Where the first month is doubled, the traditions differ.
 Under `PHUGPA` the leap month comes first of its pair, so Losar falls in it; under `BHUTAN` the leap month follows, and Losar stays in the regular month:
 
@@ -147,6 +147,7 @@ range.lastYearMonths.length;            // 9
 ```
 
 **Why the range ends where it does.**
+The package gives only exact answers, and its exact arithmetic has ends.
 Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
 For `PHUGPA` and `BHUTAN` that is 88,032,250 days either side; the `_HENNING` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
 
@@ -233,8 +234,8 @@ type that cannot represent this calendar anyway.
 
 ### Where a day begins
 
-Every result labels a **whole proleptic-Gregorian calendar day**. The package models no instants
-and picks no time zone, so there is no moment at which a returned date "starts".
+Every result labels a **whole day of the Western (Gregorian) calendar**, extended back before that calendar was adopted ("proleptic").
+The package models no instants and picks no time zone, so there is no moment at which a returned date "starts".
 
 The calendar's own rule is that a day takes the number of the lunar day running at **daybreak** —
 about 5 a.m. Tibetan local mean solar time, which Henning specifies and Janson reports. That offset
@@ -257,7 +258,7 @@ is a fixed convention on a fixed meridian, so this calendar is fully determined 
 
 ### Reading a date back
 
-`parseTibetanDate` is the inverse of `formatTibetanDate`, and an exact one.
+`parseTibetanDate` reads a Tibetan date back from the text `formatTibetanDate` writes, and loses nothing on the way.
 
 ```js
 import { formatTibetanDate, parseTibetanDate, tibetanToIso } from 'tibetan-calendar-temporal';
@@ -312,7 +313,7 @@ same code, and the message names the function you called and its own signature.
 | **Contains** | Astronomical constants — mean motions, correction tables, epoch | Rules, the levels that group them, and three convention defaults |
 | **Import from** | `tibetan-calendar-temporal` | `tibetan-calendar-temporal/observances` |
 | **Shipped** | `PHUGPA` (default), `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING` | `EXAMPLE_OBSERVANCES` (an example, never a default) |
-| **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug | **Convention** — published sources legitimately disagree. A difference is a difference, not a bug |
+| **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug | **Convention** — published sources legitimately differ. A difference is a difference, not a bug |
 | **Wrong value gives** | A wrong calendar | A different institution's calendar |
 | **Named** | `tradition` — the parameter's name everywhere, and the key in every bag | `config` — the second positional parameter of `observancesOn`, the third of `getObservances` and `nextObservance` |
 
@@ -393,8 +394,8 @@ computed here. The sun plays no part in the elemental yoga.
 
 **Three things about this layer are worth knowing before you display any of it.**
 
-*A day carries two sets of labels that disagree, and that is the calendar rather than a bug.* The
-lunar day is a thirtieth of a lunation; the calendar day runs sunrise to sunrise. So `lunarDay` and
+*A day carries two sets of labels that differ, and that is the calendar rather than a bug.* The
+lunar day is a thirtieth of the month from new moon to new moon; the calendar day runs sunrise to sunrise. So `lunarDay` and
 `calendarDay` give different animals for the same date, and an almanac prints both. On a **doubled**
 date the two halves share `year`, `month` and `lunarDay` — there is one lunar day — while
 `calendarDay` differs, because there are two calendar days. `yoga` and `lunarMansion` can differ
@@ -431,8 +432,8 @@ as a table rather than as configuration, because no source disagrees with FPMT a
 
 ### Customising observances
 
-An `ObservanceConfig` is plain data, so it can live in a JSON file: rules, the three convention
-defaults below, and optionally the **levels** the rules are grouped under.
+An `ObservanceConfig` is the list of days a centre marks, written as plain data, so it can live in a JSON file:
+rules, the three convention defaults below, and optionally the **levels** the rules are grouped under.
 Every call names one — there is no default — so write the config argument in every call:
 
 ```js
@@ -696,6 +697,8 @@ birthday.age;   // 76
 #### The three conventions
 
 Three convention fields decide what happens when a rule's day is not an ordinary one.
+They are choices about where a day goes, not something the calendar calculates,
+and they apply when its date occurs twice in a month or not at all, or when its month occurs twice.
 Each can be set on the config as a default and overridden per rule, and each is used only by the
 forms it makes sense for — a value a rule's form does not use is refused, so a setting never looks
 effective while doing nothing:
@@ -849,8 +852,9 @@ tibetanWeekday(julianDayFromIso(Temporal.PlainDate.from('2026-08-12')));   // 4 
 
 ### A month as one sortable integer
 
-It also carries `lunation`, its position in the unbroken count of lunations since the tradition's
-epoch. Every Tibetan month is one lunation and every month counts once, leap months included, so
+Every `TibetanDate` and `TibetanMonth` also carries `lunation`, a running number for its month.
+A lunation is one month from new moon to new moon, and `lunation` counts them from the tradition's epoch, its fixed starting point.
+Every Tibetan month is one lunation and every month counts once, leap months included, so
 this rises by exactly one per month and continues across Losar without a gap. That makes it the
 month's identity as a **single sortable integer** — useful as a database or cache key, where
 `(year, month, isLeapMonth)` cannot serve, because a leap month comes *before* the regular month it
@@ -885,7 +889,7 @@ names.sixSeasons.month3EarlySpring.sanskritName.iast;   // "śiśira"
 ```
 
 **Choose a system; the package does not choose one for you.**
-The seasonal names have been matched to the months in several ways, the sources disagree about which one a tradition uses, and so there is no default.
+The seasonal names have been matched to the months in several ways, the sources differ about which one a tradition uses, and so there is no default.
 Each system is named for the rule that defines it:
 
 | Month | `mansion` | Tibetan | Phonetic | Sanskrit | `indianMonth` | `month1LateWinter` | `month1EarlySpring` | `tigerEarlySpring`, Phugpa | `sixSeasons.month3EarlySpring` |
@@ -921,6 +925,8 @@ The sources and the variants not chosen are in [names/month-and-yoga-sourcing.md
 
 ### The year's Sanskrit names, and which English to show
 
+Each year also has a name from the rabjung, the Indian cycle of sixty years whose cycles Tibet numbers.
+It is not the Chinese cycle that gives the year its element–animal name.
 `rabjungFor(year)` carries three names for its position.
 `tibetanName` is the Tibetan name, and `englishName` is its English: show that as the year's meaning.
 `samvatsaraNames` holds the Sanskrit name the Tibetan translates, as two copies of the sixty-year list carry it.
@@ -935,7 +941,7 @@ year34.samvatsaraNames.asWrittenInTibet.sanskritInTibetanScript;   // "སརྦ
 year34.samvatsaraNames.sanskritNamesDiffer;                        // true
 ```
 
-`indic` is the Indic saṃvatsara list, the one you are likely to have met: *Prabhava*, *Vibhava*.
+`indic` is the Indic saṃvatsara list, the list of year names used in India and the one you are likely to have met: *Prabhava*, *Vibhava*.
 `asWrittenInTibet` is the list the Tibetan names translate, as Csoma de Kőrös prints it: Sanskrit in Tibetan letters, not a Tibetan word.
 No Latin form of it ships, because none can be derived correctly from the script, which does not mark *b* against *v*, vowel length or *ṛ*.
 
