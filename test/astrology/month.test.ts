@@ -319,3 +319,17 @@ describe("the month element is Janson's formula for every Tiger month", () => {
 		expect(wrong).toEqual([]);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on month attributes", () => {
+		const month = monthAttributes(PHUGPA, 2026, 1);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			month.gender = "male";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			month.tibetanNames.animal = month.tibetanNames.element;
+		}).toThrow(TypeError);
+	});
+});

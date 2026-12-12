@@ -36,18 +36,18 @@ import { monthAnimalNumber, monthElementNumber } from "./month.js";
 /** What a lunar day carries in the Chinese system. */
 export interface LunarDayAttributes {
 	/** The day's animal, on the twelve-day cycle. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 	/** The day's element, cycling inside the month from the one after the month's own. */
-	element: TibetanElement;
+	readonly element: TibetanElement;
 	/** The day's trigram, on the eight-day cycle. */
-	trigram: TibetanTrigram;
+	readonly trigram: TibetanTrigram;
 	/** The day's number, 1–9. */
-	number: number;
+	readonly number: number;
 	/** The Tibetan name of every labelled attribute above, keyed by the field it names. */
-	tibetanNames: {
-		animal: TibetanName;
-		element: TibetanName;
-		trigram: TibetanName;
+	readonly tibetanNames: {
+		readonly animal: TibetanName;
+		readonly element: TibetanName;
+		readonly trigram: TibetanName;
 	};
 }
 
@@ -104,15 +104,15 @@ export function lunarDayAttributes(
 		"lunar-day trigram",
 	);
 
-	return {
+	return Object.freeze({
 		animal,
 		element,
 		trigram,
 		number: amod(day + 3 * animalNumber, 9),
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			element: elementNameOf(element),
 			trigram: TRIGRAM_NAMES[trigram],
-		},
-	};
+		}),
+	});
 }

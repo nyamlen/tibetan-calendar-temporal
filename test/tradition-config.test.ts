@@ -983,3 +983,21 @@ describe("an array where the tradition validator expects a record", () => {
 		expect(monthsInYear(2153, tradition as TraditionConfig)).toBeGreaterThanOrEqual(12);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a shipped config's rationals and mean motions", () => {
+		const { meanDate } = PHUGPA;
+		expect(() => {
+			// @ts-expect-error -- readonly
+			meanDate.perMonth.num = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			meanDate.atEpoch.den = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			meanDate.perDay = meanDate.perMonth;
+		}).toThrow(TypeError);
+	});
+});

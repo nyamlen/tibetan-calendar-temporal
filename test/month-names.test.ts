@@ -357,13 +357,15 @@ describe("the guard", () => {
 });
 
 describe("what a call hands out", () => {
-	it("shares only frozen leaves, so one caller cannot corrupt the next", () => {
+	it("is frozen all the way down, so a write throws and the next call is unchanged", () => {
 		const names = namesOf(1);
 		expect(Object.isFrozen(names.mansion.tibetanName)).toBe(true);
 		expect(Object.isFrozen(names.fourSeasons.month1EarlySpring)).toBe(true);
 		expect(Object.isFrozen(names.sixSeasons.month3EarlySpring.sanskritName)).toBe(true);
 
-		(names.fourSeasons as { month1LateWinter: unknown }).month1LateWinter = "overwritten";
+		expect(() => {
+			(names.fourSeasons as { month1LateWinter: unknown }).month1LateWinter = "overwritten";
+		}).toThrow(TypeError);
 		expect(namesOf(1).fourSeasons.month1LateWinter.season).toBe("winter");
 	});
 });

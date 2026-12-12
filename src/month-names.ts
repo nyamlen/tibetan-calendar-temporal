@@ -340,9 +340,9 @@ export function monthsAfterTigerMonth(tradition: TraditionConfig, month: number)
  * the tradition. Janson's Bhutan appendix says only that month names "exist as in Tibet, … but are
  * usually not used", and does not say which seasonal version.
  *
- * The result and its `fourSeasons` and `sixSeasons` groups are new objects on each call; the name
- * entries inside them (`mansion`, `indianMonth` and each season entry) are frozen and shared between
- * calls.
+ * The result is frozen. It and its `fourSeasons` and `sixSeasons` groups are new objects on each
+ * call; the name entries inside them (`mansion`, `indianMonth` and each season entry) are shared
+ * between calls.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` for a `year` or `month` that is a number but
  * not an integer or is out of range;
@@ -378,17 +378,17 @@ export function monthNamesFor(
 	const m = fields.month;
 	const tigerSteps = monthsAfterTigerMonth(scaled.tradition, m);
 
-	return {
+	return Object.freeze({
 		mansion: at(MANSIONS, m - 1, "mansion"),
 		indianMonth: at(INDIAN_MONTHS, m - 1, "indianMonth"),
-		fourSeasons: {
+		fourSeasons: Object.freeze({
 			month1LateWinter: at(FOUR_SEASONS, mod(m - 2, 12), "month1LateWinter"),
 			month1EarlySpring: at(FOUR_SEASONS, mod(m - 1, 12), "month1EarlySpring"),
 			tigerEarlySpring:
 				tigerSteps === null ? null : at(FOUR_SEASONS, tigerSteps, "tigerEarlySpring"),
-		},
-		sixSeasons: {
+		}),
+		sixSeasons: Object.freeze({
 			month3EarlySpring: at(SIX_SEASON_MONTHS, mod(m - 3, 12), "month3EarlySpring"),
-		},
-	};
+		}),
+	});
 }

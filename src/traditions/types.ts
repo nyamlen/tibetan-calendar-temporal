@@ -41,9 +41,9 @@
  */
 export interface Rational {
 	/** Numerator. May be negative. */
-	num: number;
+	readonly num: number;
 	/** Denominator. Must be positive. */
-	den: number;
+	readonly den: number;
 }
 
 /**
@@ -56,11 +56,11 @@ export interface Rational {
  */
 export interface MeanMotion {
 	/** Increment per month — Janson's `m₁`, `s₁` or `a₁`. */
-	perMonth: Rational;
+	readonly perMonth: Rational;
 	/** Increment per lunar day — Janson's `m₂`, `s₂` or `a₂`. */
-	perDay: Rational;
+	readonly perDay: Rational;
 	/** Value at the epoch — Janson's `m₀`, `s₀` or `a₀`. */
-	atEpoch: Rational;
+	readonly atEpoch: Rational;
 }
 
 /**

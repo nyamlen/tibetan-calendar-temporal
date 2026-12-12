@@ -307,6 +307,30 @@ Every other row moved by less than its own run-to-run spread. The figures the RE
 guide quote, conversion, the month grid, a year of grids and the observance views, are unchanged,
 so they still cite the re-record above.
 
+## Frozen results, 2026-12-12
+
+Every object a function returns is now frozen; on a measured path that is each observance occurrence and its `period`.
+`npm run bench` was run four times, alternating `main` (`ded0414`) and the branch (`e641d3a`), on the machine of the record above.
+
+**These figures are not comparable with that record, and no row of it is superseded.**
+The machine ran three to four times slower than on 2026-11-18, on `main` as much as on the branch,
+so only the four adjacent runs can be read against each other.
+
+| Case, mean in ms | `main` | branch | `main` | branch |
+|---|---|---|---|---|
+| `getObservances`, 10 years, every form | 64.2 | 63.7 | 57.5 | 56.2 |
+| `getObservances`, 10 years, `EXAMPLE_OBSERVANCES` | 91.2 | 72.8 | 70.1 | 66.3 |
+| `getObservances`, 2 years, every form | 12.8 | 12.7 | 11.1 | 12.0 |
+| `getObservances`, 1 year, every form | 6.92 | 6.50 | 6.06 | 6.33 |
+| `getObservances`, 1 month, every form | 1.68 | 1.72 | 1.65 | 1.70 |
+| `observancesOn`, 1 day, every form | 1.41 | 1.35 | 1.31 | 1.33 |
+| `getObservances`, 1 year, `EXAMPLE_OBSERVANCES` | 8.56 | 7.74 | 7.39 | 7.89 |
+
+No cost is measurable: no branch mean is above the higher of the two `main` means,
+except the month view's, by 0.04 ms.
+The table shows the everyday observance rows; the counted-rule and `nextObservance` rows run
+through the same freeze and are not shown.
+
 ## What is deliberately not here
 
 No regression thresholds, and `bench` is **not** in CI. Shared runners vary enough that a threshold

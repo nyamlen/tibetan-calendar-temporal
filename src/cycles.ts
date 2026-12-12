@@ -42,7 +42,8 @@ import { assertTibetanWeekday } from "./types.js";
  * the whole name every sixty. It needs no calendar, so it answers for every safe integer, where a
  * conversion refuses outside the tradition's exact range.
  *
- * A new object on each call; its `elementName`, `genderName` and `animalName` are frozen and shared.
+ * The result is frozen. A new object on each call; its `elementName`, `genderName` and `animalName`
+ * are shared between calls.
  *
  * These are **not** the Chinese celestial stems renamed. See {@link TibetanElement}: the Tibetan
  * cycle names the year by element and gender directly, and renders *lcags* as **iron** where the

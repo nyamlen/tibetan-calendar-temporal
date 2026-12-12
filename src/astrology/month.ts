@@ -30,14 +30,14 @@ const TIGER = 3;
 /** What a calendar month carries in the Chinese system. */
 export interface MonthAttributes {
 	/** The month's animal. Phugpa's month 1 is Dragon; Tsurphu's is Tiger. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 	/**
 	 * The gender of the month's animal: male for odd-numbered months, female for even, in every
 	 * attested tradition.
 	 */
-	gender: TibetanGender;
+	readonly gender: TibetanGender;
 	/** The month's element, two months to each in Janson's standard order. */
-	element: TibetanElement;
+	readonly element: TibetanElement;
 	/**
 	 * One of the nine numbers, or `null` where the tradition does not number its months.
 	 *
@@ -49,12 +49,12 @@ export interface MonthAttributes {
 	 * Tsurphu calendars carry it. A tradition whose month attributes are unsourced altogether throws
 	 * instead of reporting nulls.
 	 */
-	number: number | null;
+	readonly number: number | null;
 	/** The Tibetan name of every labelled attribute above, keyed by the field it names. */
-	tibetanNames: {
-		animal: TibetanName;
-		gender: TibetanName;
-		element: TibetanName;
+	readonly tibetanNames: {
+		readonly animal: TibetanName;
+		readonly gender: TibetanName;
+		readonly element: TibetanName;
 	};
 }
 
@@ -207,7 +207,7 @@ export function monthAttributes(
 	const gender: TibetanGender = animalNumber % 2 === 1 ? "male" : "female";
 	const element = oneBasedAt(ELEMENTS, monthElementNumber(tradition, year, month), "month element");
 
-	return {
+	return Object.freeze({
 		animal,
 		gender,
 		element,
@@ -222,10 +222,10 @@ export function monthAttributes(
 		// but if a config ever pairs `"descending"` with a different Tiger month, find a source for the
 		// phase rather than trusting this literal.
 		number: numbered ? amod(3 - (12 * year + month), 9) : null,
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			gender: genderNameOf(gender),
 			element: elementNameOf(element),
-		},
-	};
+		}),
+	});
 }

@@ -178,7 +178,9 @@ Before explaining a residual by a formula, check whether the source uses the sam
 - **Pure stateless functions**, measured by what a **caller** can observe. Memoising is allowed
   (`scalingFor`, the config validators, `monthsFor`); do not delete a cache for offending the word
   "stateless". A cache must **key on the config, not just the year**; **never hand out shared mutable
-  state** (return fresh arrays of frozen elements — every `TibetanMonth` is frozen by `describeMonth`, every `TibetanDate` by `buildDate`);
+  state**: every object a function returns, and every object reachable from it, is frozen and typed
+  `readonly`; only the array a function itself returns is fresh and the caller's to sort or splice,
+  and a `Temporal` object is left as Temporal makes it (`test/frozen-results.test.ts`);
   and **be bounded** (`monthsFor` keeps 64 years per config, LRU, pinned by identity in
   `test/months.test.ts`).
 - **Tradition constants are injected** via `TraditionConfig`, never hardcoded. v1 ships `PHUGPA`,
@@ -224,10 +226,13 @@ Before explaining a residual by a formula, check whether the source uses the sam
   docblocks (re-count the shapes with `grep -c '^interface ' docs/development/architecture.md`).
   **`docs/development/architecture.md`'s shapes are complete — every field**; adding a field to an exported type
   includes its shape there.
-- **`readonly` goes only on a type whose objects are already frozen at runtime.** There it stops
-  compiling only writes that already fail; on an unfrozen object it breaks writes that work today,
-  and freezing the object first is a behaviour change, a CHANGELOG line. Probe every return site
-  for deep frozenness before adding it; the roadmap's readonly item records which types are frozen.
+- **A type the package returns is frozen and `readonly`.** The exported constants are deeply frozen,
+  the package never freezes an object you pass in (it copies or reads it), and
+  `SkippedDayError.requested` is a frozen copy when the package throws it. On a type that is also an
+  input, such as `TibetanName`, `Rational` or `MeanMotion`, `readonly` means the package never
+  writes to it, and adding it is a compile break listed in the CHANGELOG; the input bags stay
+  mutable. `test/frozen-results.test.ts` holds both halves, at runtime and at typecheck, and a new
+  export needs a row in it.
 - **Before changing a signature, count the call sites that actually break and put the number in the
   commit message.** The compiler finds them only after you have decided the change was small.
   A figure written here before the work is an estimate; re-measure it when the work lands.

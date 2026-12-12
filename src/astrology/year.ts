@@ -76,36 +76,36 @@ const BODY_BY_DIFFERENCE: readonly TibetanElement[] = ["iron", "water", "fire", 
  */
 export interface YearAttributes {
 	/** Position in the Chinese sixty-year cycle, 1–60. */
-	cyclePosition: number;
+	readonly cyclePosition: number;
 	/** The year's animal. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 	/** Power element *dbang thang* — the one that appears in the year's name. */
-	power: TibetanElement;
+	readonly power: TibetanElement;
 	/** Life element *srog*, fixed by the animal. */
-	life: TibetanElement;
+	readonly life: TibetanElement;
 	/** Body element *lus*, on a thirty-year cycle. */
-	body: TibetanElement;
+	readonly body: TibetanElement;
 	/** Fortune element *klung rta*; earth never appears. */
-	fortune: TibetanElement;
+	readonly fortune: TibetanElement;
 	/** Spirit element *bla*, the element preceding the life element. */
-	spirit: TibetanElement;
+	readonly spirit: TibetanElement;
 	/**
 	 * Central number, also called the body or birth number, 1–9. It decreases by one each year, so
 	 * it repeats every nine.
 	 */
-	central: number;
+	readonly central: number;
 	/** Life number, 1–9: the central number less three, on the same nine-year cycle. */
-	lifeNumber: number;
+	readonly lifeNumber: number;
 	/** Power number, 1–9: the central number plus three, on the same nine-year cycle. */
-	powerNumber: number;
+	readonly powerNumber: number;
 	/** The Tibetan name of every labelled attribute above, keyed by the field it names. */
-	tibetanNames: {
-		animal: TibetanName;
-		power: TibetanName;
-		life: TibetanName;
-		body: TibetanName;
-		fortune: TibetanName;
-		spirit: TibetanName;
+	readonly tibetanNames: {
+		readonly animal: TibetanName;
+		readonly power: TibetanName;
+		readonly life: TibetanName;
+		readonly body: TibetanName;
+		readonly fortune: TibetanName;
+		readonly spirit: TibetanName;
 	};
 }
 
@@ -143,7 +143,7 @@ export function yearAttributes(year: number): YearAttributes {
 	const difference = mod(ELEMENTS.indexOf(power) - ELEMENTS.indexOf(intermediate), 5);
 	const body = oneBasedAt(BODY_BY_DIFFERENCE, difference + 1, "body element");
 
-	return {
+	return Object.freeze({
 		cyclePosition,
 		animal,
 		power,
@@ -154,13 +154,13 @@ export function yearAttributes(year: number): YearAttributes {
 		central: amod(2 - year, 9),
 		lifeNumber: amod(8 - year, 9),
 		powerNumber: amod(5 - year, 9),
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			power: elementNameOf(power),
 			life: elementNameOf(life),
 			body: elementNameOf(body),
 			fortune: elementNameOf(fortune),
 			spirit: elementNameOf(spirit),
-		},
-	};
+		}),
+	});
 }

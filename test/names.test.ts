@@ -13,6 +13,8 @@
  */
 
 import { describe, expect, it } from "vitest";
+import { yearNameFor } from "../src/cycles.js";
+import { monthNamesFor } from "../src/month-names.js";
 import {
 	animalNameOf,
 	elementNameOf,
@@ -157,5 +159,28 @@ describe("the shipped config", () => {
 		// and the assertion is on the offset, which is the field this suite is about. An absent offset
 		// and an absent block both mean 0, and `weekdayNameFor` reads `naming?.weekdayOffset ?? 0`.
 		expect(PHUGPA.naming?.weekdayOffset).toBeUndefined();
+	});
+});
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a Tibetan name and a Sanskrit name", () => {
+		const { elementName } = yearNameFor(2153);
+		const { sanskritName } = monthNamesFor({ year: 2153, month: 1 }).indianMonth;
+		expect(() => {
+			// @ts-expect-error -- readonly
+			elementName.tibetan = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			elementName.phonetic = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			sanskritName.iast = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			sanskritName.devanagari = "x";
+		}).toThrow(TypeError);
 	});
 });

@@ -156,14 +156,14 @@ export function yearNameFromYear(year: number): TibetanYearName {
 		"animal index derives from an amod result in 1..12, so it lands in 0..11",
 	);
 	const gender = tenYearPosition % 2 === 1 ? "male" : "female";
-	return {
+	return Object.freeze({
 		element,
 		animal,
 		gender,
 		elementName: elementNameOf(element),
 		genderName: genderNameOf(gender),
 		animalName: animalNameOf(animal),
-	};
+	});
 }
 
 // The year-only closed forms below take the royal era straight from a caller who may pass any safe

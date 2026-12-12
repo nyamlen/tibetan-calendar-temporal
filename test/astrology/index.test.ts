@@ -5,6 +5,7 @@ import {
 	calendarDayAttributesFor,
 	elementalYoga,
 	elementalYogaFor,
+	LUNAR_MANSIONS,
 	lunarDayAttributesFor,
 	lunarMansionFor,
 	monthAttributesFor,
@@ -334,6 +335,13 @@ describe("the lunar mansion for a date", () => {
 		}
 	});
 
+	it("hands out the LUNAR_MANSIONS entry itself, from both accessors", () => {
+		const day = iso("2026-09-01");
+		const mansion = lunarMansionFor(day);
+		expect(mansion).toBe(LUNAR_MANSIONS[mansion.index]);
+		expect(attributesFor(day).lunarMansion).toBe(mansion);
+	});
+
 	it("refuses loose fields, which name neither calendar", () => {
 		expect(thrownBy(() => lunarMansionFor({ year: 2153, month: 1, day: 1 } as never))?.code).toBe(
 			"TCT_INVALID_ARGUMENT",
@@ -422,5 +430,28 @@ describe("yearAttributesFor at the extreme safe integers", () => {
 			for (let y = 1900; y < 2080 && !differs; y++) differs = key(y) !== key(y + d);
 			expect(differs, `period ${d}`).toBe(true);
 		}
+	});
+});
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a lunar mansion and the composed day", () => {
+		const day = attributesFor(iso("2026-09-01"));
+		const mansion = lunarMansionFor(iso("2026-09-01"));
+		expect(() => {
+			// @ts-expect-error -- readonly
+			mansion.index = 0;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			mansion.tibetanName.wylie = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.yoga = null;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.lunarMansion.index = 0;
+		}).toThrow(TypeError);
 	});
 });

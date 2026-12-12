@@ -140,3 +140,17 @@ describe("calendar-day attributes", () => {
 		expect(calendarDayAttributes.length).toBe(1);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on year attributes", () => {
+		const year = yearAttributes(2026);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			year.power = "fire";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			year.tibetanNames.life = year.tibetanNames.body;
+		}).toThrow(TypeError);
+	});
+});

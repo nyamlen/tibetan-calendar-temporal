@@ -227,12 +227,12 @@ not exist. `check:conventions` rule 13 compares the README's *type lists* agains
 cannot see a field, so this stays a hand sweep.
 
 ```typescript
-interface Rational { num: number; den: number }
+interface Rational { readonly num: number; readonly den: number }
 
 interface MeanMotion {
-  perMonth: Rational;     // Janson's m1 / s1 / a1
-  perDay: Rational;       // m2 / s2 / a2
-  atEpoch: Rational;      // m0 / s0 / a0
+  readonly perMonth: Rational;     // Janson's m1 / s1 / a1
+  readonly perDay: Rational;       // m2 / s2 / a2
+  readonly atEpoch: Rational;      // m0 / s0 / a0
 }
 
 interface TraditionConfig {
@@ -252,18 +252,18 @@ interface TraditionConfig {
 }
 
 interface TraditionNaming {
-  weekdayOffset?: number;              // Absent means 0 — Tibet's naming; Bhutan is 1
-  monthAnimals?: TraditionMonthAnimals; // Absent means NOT SOURCED, and the astrology refuses
-  nineNumbers?: TraditionNineNumbers;  // Absent means unnumbered — Janson: "only Tsurphu"
+  readonly weekdayOffset?: number;              // Absent means 0 — Tibet's naming; Bhutan is 1
+  readonly monthAnimals?: TraditionMonthAnimals; // Absent means NOT SOURCED, and the astrology refuses
+  readonly nineNumbers?: TraditionNineNumbers;  // Absent means unnumbered — Janson: "only Tsurphu"
 }
 
 interface TraditionMonthAnimals {
-  tigerMonth: number;                  // 11 Phugpa, 1 Tsurphu/Mongolia — anchors animal AND element
-  elementRule: "son-of-year" | "continuous";  // Restart from the year's element, or run on
+  readonly tigerMonth: number;                  // 11 Phugpa, 1 Tsurphu/Mongolia — anchors animal AND element
+  readonly elementRule: "son-of-year" | "continuous";  // Restart from the year's element, or run on
 }
 
 interface TraditionNineNumbers {
-  months?: "unnumbered" | "descending"; // Default "unnumbered"; "descending" is Tsurphu's
+  readonly months?: "unnumbered" | "descending"; // Default "unnumbered"; "descending" is Tsurphu's
 }
 
 interface TibetanDate {             // every returned date is frozen; spread to change one
@@ -342,54 +342,54 @@ interface SamvatsaraNames {                   // the cycle's Sanskrit name, as t
 }
 
 interface MonthNames {
-  mansion: {
-    tibetanName: TibetanName;    // mchu … rgyal, bare — mchu is also "lip"
-    sanskritName: SanskritName;  // the mansion's: maghā, not the month māgha. No index: month 8 names two
+  readonly mansion: {
+    readonly tibetanName: TibetanName;    // mchu … rgyal, bare — mchu is also "lip"
+    readonly sanskritName: SanskritName;  // the mansion's: maghā, not the month māgha. No index: month 8 names two
   };
-  indianMonth: {
-    sanskritName: SanskritName;  // the month's: māgha. No Tibetan (the month is called by its mansion); month 5 jyeṣṭha
+  readonly indianMonth: {
+    readonly sanskritName: SanskritName;  // the month's: māgha. No Tibetan (the month is called by its mansion); month 5 jyeṣṭha
   };
-  fourSeasons: {
-    month1LateWinter: FourSeasonMonthName;         // the original Kālacakra identification
-    month1EarlySpring: FourSeasonMonthName;        // Phugpa's; Janson's "seasonal I"
-    tigerEarlySpring: FourSeasonMonthName | null;  // counts from the Tiger month; null for Bhutan
+  readonly fourSeasons: {
+    readonly month1LateWinter: FourSeasonMonthName;         // the original Kālacakra identification
+    readonly month1EarlySpring: FourSeasonMonthName;        // Phugpa's; Janson's "seasonal I"
+    readonly tigerEarlySpring: FourSeasonMonthName | null;  // counts from the Tiger month; null for Bhutan
   };
-  sixSeasons: {
-    month3EarlySpring: SixSeasonMonthName;         // Henning pp. 358–359
+  readonly sixSeasons: {
+    readonly month3EarlySpring: SixSeasonMonthName;         // Henning pp. 358–359
   };
 }
 
 interface FourSeasonMonthName {
-  season: 'spring' | 'summer' | 'autumn' | 'winter';
-  part: 'early' | 'middle' | 'late';
-  tibetanName: TibetanName;  // དཔྱིད་ཟླ་ར་བ *dpyid zla ra ba* for early spring
+  readonly season: 'spring' | 'summer' | 'autumn' | 'winter';
+  readonly part: 'early' | 'middle' | 'late';
+  readonly tibetanName: TibetanName;  // དཔྱིད་ཟླ་ར་བ *dpyid zla ra ba* for early spring
 }
 
 interface SixSeasonMonthName {
-  season: 'spring' | 'summer' | 'rains' | 'autumn' | 'cold' | 'dewy';
-  part: 'early' | 'late';
-  tibetanName: TibetanName;    // the season's name — དགུན་སྨད *dgun smad* for dewy
-  sanskritName: SanskritName;  // śiśira शिशिर
+  readonly season: 'spring' | 'summer' | 'rains' | 'autumn' | 'cold' | 'dewy';
+  readonly part: 'early' | 'late';
+  readonly tibetanName: TibetanName;    // the season's name — དགུན་སྨད *dgun smad* for dewy
+  readonly sanskritName: SanskritName;  // śiśira शिशिर
 }
 
 interface TibetanYearName {
-  element: TibetanElement;  // 'wood' | 'fire' | 'earth' | 'iron' | 'water'
-  animal: TibetanAnimal;    // 'mouse' | 'ox' | 'tiger' | ... | 'pig'
-  gender: TibetanGender;    // 'male' | 'female' — redundant with animal, stored as printed
-  elementName: TibetanName; // ཤིང *shing* for wood, མེ *me* for fire
-  genderName: TibetanName;  // ཕོ *pho* for male, མོ *mo* for female
-  animalName: TibetanName;  // རྟ *rta* for horse, སྟག *stag* for tiger
+  readonly element: TibetanElement;  // 'wood' | 'fire' | 'earth' | 'iron' | 'water'
+  readonly animal: TibetanAnimal;    // 'mouse' | 'ox' | 'tiger' | ... | 'pig'
+  readonly gender: TibetanGender;    // 'male' | 'female' — redundant with animal, stored as printed
+  readonly elementName: TibetanName; // ཤིང *shing* for wood, མེ *me* for fire
+  readonly genderName: TibetanName;  // ཕོ *pho* for male, མོ *mo* for female
+  readonly animalName: TibetanName;  // རྟ *rta* for horse, སྟག *stag* for tiger
 }
 
 interface TibetanName {
-  tibetan: string;   // Tibetan script, no final tsheg
-  wylie: string;     // Extended Wylie
-  phonetic: string;  // THL Simplified Phonetic
+  readonly tibetan: string;   // Tibetan script, no final tsheg
+  readonly wylie: string;     // Extended Wylie
+  readonly phonetic: string;  // THL Simplified Phonetic
 }
 
 interface SanskritName {
-  iast: string;        // IAST with full diacritics
-  devanagari: string;  // transliterated from the IAST by a verifier, never typed
+  readonly iast: string;        // IAST with full diacritics
+  readonly devanagari: string;  // transliterated from the IAST by a verifier, never typed
 }
 
 type TibetanElement = 'wood' | 'fire' | 'earth' | 'iron' | 'water';
@@ -406,8 +406,8 @@ type TibetanPlanet = 'saturn' | 'sun' | 'moon' | 'mars' | 'mercury' | 'jupiter' 
 type TibetanWeekdayElement = 'earth' | 'fire' | 'water' | 'wind';
 
 interface TibetanWeekdayName extends TibetanName {
-  planet: TibetanPlanet;            // shifted with the name by weekdayOffset
-  element: TibetanWeekdayElement;   // the day's astrological element; `wind` is possible
+  readonly planet: TibetanPlanet;            // shifted with the name by weekdayOffset
+  readonly element: TibetanWeekdayElement;   // the day's astrological element; `wind` is possible
 }
 
 interface TraditionOptions {
@@ -421,14 +421,14 @@ interface AddMonthsToDateOptions extends TraditionOptions {
 }
 
 interface TibetanMonthDay {
-  month: number;   // 1-12; a leap month is chosen by the leapMonth convention
-  day: number;     // 1-30
+  readonly month: number;   // 1-12; a leap month is chosen by the leapMonth convention
+  readonly day: number;     // 1-30
 }
 
 interface ObservanceLevel {
-  id: string;            // named by a rule's `level`; unique within a config
-  englishName: string;
-  tibetanName?: TibetanName;
+  readonly id: string;            // named by a rule's `level`; unique within a config
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
 }
 
 type DoubledDayChoice = 'first' | 'second' | 'both';
@@ -452,50 +452,50 @@ type ObservanceWhen =                    // open to additions: a consumer handle
       exclude?: readonly TibetanMonthDay[] };                          // counted occurrences on these resolved days are dropped
 
 interface ObservanceRule {
-  id: string;                             // unique within a config
-  englishName: string;
-  tibetanName?: TibetanName;
-  level?: string;                         // the id of one of the config's levels
-  tags?: readonly string[];               // distinct, each declared in the config's tags; the engine never acts on one
-  when: ObservanceWhen;
-  doubledDay?: DoubledDayChoice;          // each of the three overrides the config default for this rule alone
-  skippedDay?: SkippedDayChoice;
-  leapMonth?: LeapMonthChoice;
+  readonly id: string;                             // unique within a config
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly level?: string;                         // the id of one of the config's levels
+  readonly tags?: readonly string[];               // distinct, each declared in the config's tags; the engine never acts on one
+  readonly when: ObservanceWhen;
+  readonly doubledDay?: DoubledDayChoice;          // each of the three overrides the config default for this rule alone
+  readonly skippedDay?: SkippedDayChoice;
+  readonly leapMonth?: LeapMonthChoice;
 }
 
 interface ObservanceConfig {
-  id: string;
-  englishName: string;
-  tibetanName?: TibetanName;
-  doubledDay: DoubledDayChoice;           // required: no config is the default
-  skippedDay: SkippedDayChoice;
-  leapMonth: LeapMonthChoice;
-  levels?: readonly ObservanceLevel[];
-  tags?: readonly string[];               // the tags rules may carry; a rule's undeclared tag is refused
-  rules: readonly ObservanceRule[];       // their order is the order of same-day results
+  readonly id: string;
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly doubledDay: DoubledDayChoice;           // required: no config is the default
+  readonly skippedDay: SkippedDayChoice;
+  readonly leapMonth: LeapMonthChoice;
+  readonly levels?: readonly ObservanceLevel[];
+  readonly tags?: readonly string[];               // the tags rules may carry; a rule's undeclared tag is refused
+  readonly rules: readonly ObservanceRule[];       // their order is the order of same-day results
 }
 
 interface ObservanceLayer {            // the differences composeObservances applies to a base config
-  id: string;                          // id, englishName and tibetanName name the result, never read from the base
-  englishName: string;
-  tibetanName?: TibetanName;
-  remove?: readonly string[];          // ids of base rules to drop
-  replace?: readonly ObservanceRule[]; // take the position of the base rule with the same id
-  add?: readonly ObservanceRule[];     // appended after the base's, in the order given
-  removeLevels?: readonly string[];    // ids of base levels to drop; refused while a remaining rule names one
-  replaceLevels?: readonly ObservanceLevel[]; // take the position of the base level with the same id
-  addLevels?: readonly ObservanceLevel[];     // appended after the base's remaining ones
-  removeTags?: readonly string[];      // base tags to drop; refused while a remaining rule carries one
-  addTags?: readonly string[];         // appended; one already declared, or named twice, is a no-op
-  conventions?: readonly {             // per base rule, in place; the rule's other fields stay the base's
-    id: string;                        // a base rule; once across remove, replace, add and conventions
-    doubledDay?: DoubledDayChoice;     // at least one of the three; any other key refused
-    skippedDay?: SkippedDayChoice;
-    leapMonth?: LeapMonthChoice;
+  readonly id: string;                          // id, englishName and tibetanName name the result, never read from the base
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly remove?: readonly string[];          // ids of base rules to drop
+  readonly replace?: readonly ObservanceRule[]; // take the position of the base rule with the same id
+  readonly add?: readonly ObservanceRule[];     // appended after the base's, in the order given
+  readonly removeLevels?: readonly string[];    // ids of base levels to drop; refused while a remaining rule names one
+  readonly replaceLevels?: readonly ObservanceLevel[]; // take the position of the base level with the same id
+  readonly addLevels?: readonly ObservanceLevel[];     // appended after the base's remaining ones
+  readonly removeTags?: readonly string[];      // base tags to drop; refused while a remaining rule carries one
+  readonly addTags?: readonly string[];         // appended; one already declared, or named twice, is a no-op
+  readonly conventions?: readonly {             // per base rule, in place; the rule's other fields stay the base's
+    readonly id: string;                        // a base rule; once across remove, replace, add and conventions
+    readonly doubledDay?: DoubledDayChoice;     // at least one of the three; any other key refused
+    readonly skippedDay?: SkippedDayChoice;
+    readonly leapMonth?: LeapMonthChoice;
   }[];
-  doubledDay?: DoubledDayChoice;       // each convention replaces the base's; absent means no change
-  skippedDay?: SkippedDayChoice;
-  leapMonth?: LeapMonthChoice;
+  readonly doubledDay?: DoubledDayChoice;       // each convention replaces the base's; absent means no change
+  readonly skippedDay?: SkippedDayChoice;
+  readonly leapMonth?: LeapMonthChoice;
 }
 
 type ObservanceResolution =              // open to additions in a minor release: a consumer keeps a fallback
@@ -504,82 +504,106 @@ type ObservanceResolution =              // open to additions in a minor release
   | 'counted';                         // a landing of a `counted` rule; its anchor keeps its own resolution
 
 interface Observance {                 // one occurrence of one rule on one calendar day
-  date: TibetanDate;                   // always a real calendar day
-  rule: ObservanceRule;                // the engine's frozen copy of the config's rule, not the caller's object
-  resolution: ObservanceResolution;
-  age?: number;                        // years since the rule's ageFromYear, in the form's own calendar (an annual date's Tibetan year is the one it stands for); absent without one
-  period?: { first: TibetanDate; last: TibetanDate };  // a `period` rule's whole span; absent on every other form
+  readonly date: TibetanDate;                   // always a real calendar day
+  readonly rule: ObservanceRule;                // the engine's frozen copy of the config's rule, not the caller's object
+  readonly resolution: ObservanceResolution;
+  readonly age?: number;                        // years since the rule's ageFromYear, in the form's own calendar (an annual date's Tibetan year is the one it stands for); absent without one
+  readonly period?: { readonly first: TibetanDate; readonly last: TibetanDate };  // a `period` rule's whole span; absent on every other form
 }
 
 interface YearAttributes {
-  cyclePosition: number;   // 1-60 in the Chinese cycle
-  animal: TibetanAnimal;
-  power: TibetanElement;   // the one the year's NAME carries
-  life: TibetanElement;    // srog, fixed by the animal
-  body: TibetanElement;    // lus, on a 30-year cycle
-  fortune: TibetanElement; // klung rta; never earth
-  spirit: TibetanElement;  // bla, the element preceding life
-  central: number;         // 1-9
-  lifeNumber: number;      // 1-9
-  powerNumber: number;     // 1-9
-  tibetanNames: { animal, power, life, body, fortune, spirit: TibetanName };  // last, keyed by the field named
+  readonly cyclePosition: number;   // 1-60 in the Chinese cycle
+  readonly animal: TibetanAnimal;
+  readonly power: TibetanElement;   // the one the year's NAME carries
+  readonly life: TibetanElement;    // srog, fixed by the animal
+  readonly body: TibetanElement;    // lus, on a 30-year cycle
+  readonly fortune: TibetanElement; // klung rta; never earth
+  readonly spirit: TibetanElement;  // bla, the element preceding life
+  readonly central: number;         // 1-9
+  readonly lifeNumber: number;      // 1-9
+  readonly powerNumber: number;     // 1-9
+  readonly tibetanNames: {                // last, keyed by the field named
+    readonly animal: TibetanName;
+    readonly power: TibetanName;
+    readonly life: TibetanName;
+    readonly body: TibetanName;
+    readonly fortune: TibetanName;
+    readonly spirit: TibetanName;
+  };
 }
 
 interface MonthAttributes {
-  animal: TibetanAnimal;
-  gender: TibetanGender;
-  element: TibetanElement;
-  number: number | null;   // null where the tradition does not number months — Phugpa
-  tibetanNames: { animal, gender, element: TibetanName };
+  readonly animal: TibetanAnimal;
+  readonly gender: TibetanGender;
+  readonly element: TibetanElement;
+  readonly number: number | null;   // null where the tradition does not number months — Phugpa
+  readonly tibetanNames: {
+    readonly animal: TibetanName;
+    readonly gender: TibetanName;
+    readonly element: TibetanName;
+  };
 }
 
 interface LunarDayAttributes {
-  animal: TibetanAnimal;
-  element: TibetanElement;
-  trigram: TibetanTrigram; // Janson's English: fire earth iron sky water mountain wood wind
-  number: number;          // 1-9
-  tibetanNames: { animal, element, trigram: TibetanName };
+  readonly animal: TibetanAnimal;
+  readonly element: TibetanElement;
+  readonly trigram: TibetanTrigram; // Janson's English: fire earth iron sky water mountain wood wind
+  readonly number: number;          // 1-9
+  readonly tibetanNames: {
+    readonly animal: TibetanName;
+    readonly element: TibetanName;
+    readonly trigram: TibetanName;
+  };
 }
 
 interface CalendarDayAttributes {
-  element: TibetanElement;
-  gender: TibetanGender;
-  animal: TibetanAnimal;
-  trigram: TibetanTrigram;
-  number: number;          // 1-9
-  elements: Pick<YearAttributes, 'life' | 'body' | 'fortune' | 'spirit'>;
-  tibetanNames: { element, gender, animal, trigram, life, body, fortune, spirit: TibetanName };
+  readonly element: TibetanElement;
+  readonly gender: TibetanGender;
+  readonly animal: TibetanAnimal;
+  readonly trigram: TibetanTrigram;
+  readonly number: number;          // 1-9
+  readonly elements: Pick<YearAttributes, 'life' | 'body' | 'fortune' | 'spirit'>;
+  readonly tibetanNames: {
+    readonly element: TibetanName;
+    readonly gender: TibetanName;
+    readonly animal: TibetanName;
+    readonly trigram: TibetanName;
+    readonly life: TibetanName;
+    readonly body: TibetanName;
+    readonly fortune: TibetanName;
+    readonly spirit: TibetanName;
+  };
 }
 
 interface ElementalYoga {
-  englishName: string;        // the yoga's name in English, Henning's translation — first, as the key
-  tibetanName: TibetanName;   // Henning's, two spellings corrected; script derived and verified
-  sanskritName: SanskritName; // Henning's IAST, with Devanāgarī transliterated from it
-  elements: readonly [TibetanWeekdayElement, TibetanWeekdayElement];  // as Henning prints the pair
-  favorable: boolean;      // FPMT's claim, in neither Janson nor Henning
-  auspiciousness: YogaAuspiciousness;  // the tshig mdzod chen mo's grading; membership read by list order
+  readonly englishName: string;        // the yoga's name in English, Henning's translation — first, as the key
+  readonly tibetanName: TibetanName;   // Henning's, two spellings corrected; script derived and verified
+  readonly sanskritName: SanskritName; // Henning's IAST, with Devanāgarī transliterated from it
+  readonly elements: readonly [TibetanWeekdayElement, TibetanWeekdayElement];  // as Henning prints the pair
+  readonly favorable: boolean;      // FPMT's claim, in neither Janson nor Henning
+  readonly auspiciousness: YogaAuspiciousness;  // the tshig mdzod chen mo's grading; membership read by list order
 }
 
 interface YogaAuspiciousness {
-  englishName: 'good' | 'restorative' | 'bad' | 'worst';  // good, bad printed; worst via Sanskrit adhama; restorative composed
-  tibetanName: TibetanName;   // bzang po, gso thub, ngan, tha chad, as the entry prints them
+  readonly englishName: 'good' | 'restorative' | 'bad' | 'worst';  // good, bad printed; worst via Sanskrit adhama; restorative composed
+  readonly tibetanName: TibetanName;   // bzang po, gso thub, ngan, tha chad, as the entry prints them
 }
 
 interface DayAttributes {
-  date: TibetanDate;
-  year: YearAttributes;
-  month: MonthAttributes | null;       // null for the Bhutanese configs
-  lunarDay: LunarDayAttributes | null; // likewise
-  calendarDay: CalendarDayAttributes;
-  lunarMansion: LunarMansion;
-  yoga: ElementalYoga | null;          // null where the weekday is shifted (the Bhutanese configs)
+  readonly date: TibetanDate;
+  readonly year: YearAttributes;
+  readonly month: MonthAttributes | null;       // null for the Bhutanese configs
+  readonly lunarDay: LunarDayAttributes | null; // likewise
+  readonly calendarDay: CalendarDayAttributes;
+  readonly lunarMansion: LunarMansion;
+  readonly yoga: ElementalYoga | null;          // null where the weekday is shifted (the Bhutanese configs)
 }
 
 interface LunarMansion {
-  index: number;                  // 0-26, Aśvinī to Revatī; Janson's 27, Henning's 28 without Abhijit
-  tibetanName: TibetanName;       // the Mahāvyutpatti's; no englishName, because no source prints one
-  sanskritName: SanskritName;     // the Mahāvyutpatti's form as a stem; 22 and 23 paired as Das pairs them
-  element: TibetanWeekdayElement; // Henning's table
+  readonly index: number;                  // 0-26, Aśvinī to Revatī; Janson's 27, Henning's 28 without Abhijit
+  readonly tibetanName: TibetanName;       // the Mahāvyutpatti's; no englishName, because no source prints one
+  readonly sanskritName: SanskritName;     // the Mahāvyutpatti's form as a stem; 22 and 23 paired as Das pairs them
+  readonly element: TibetanWeekdayElement; // Henning's table
 }
 ```
 

@@ -583,6 +583,9 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
     `src/astrology/types.ts` cites Henning's Appendix I (index column from 0) beside his web list
     (Abhijit is the 23rd entry), consistent on a careful read; row X13 sits before X12 in
     `test/check-conventions.mutations.ts`.
+  - **Accepted** (frozen-results review, 2026-12-12): error objects are not frozen, so `code`,
+    `requested` and `cause` can be reassigned. An error is thrown, not returned, and nothing the
+    package holds is shared through it.
 - [x] **Composable/additive `ObservanceConfig`s — decide before 1.0.0, not after.** Done: a
       configuration differs from another by a layer, validated and frozen, with no silent drop of
       a convention field. The names in the original entry (`DEFAULT_OBSERVANCES`, `ObservanceKind`,

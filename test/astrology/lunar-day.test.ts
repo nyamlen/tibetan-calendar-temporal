@@ -244,3 +244,17 @@ describe("every lunar day number answers, skipped ones included", () => {
 		expect(bad).toEqual([]);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on lunar-day attributes", () => {
+		const day = lunarDayAttributes(PHUGPA, 2026, 1, 1);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.number = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.tibetanNames.trigram = day.tibetanNames.element;
+		}).toThrow(TypeError);
+	});
+});

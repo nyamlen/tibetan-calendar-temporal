@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { TRIGRAM_NAMES, TRIGRAMS } from "../../src/astrology/calendar-day.js";
+import {
+	calendarDayAttributes,
+	TRIGRAM_NAMES,
+	TRIGRAMS,
+} from "../../src/astrology/calendar-day.js";
 import { TRIGRAM_NAMES as VERIFIED } from "../fixtures/trigram-names.js";
 
 /**
@@ -29,5 +33,23 @@ describe("the trigrams", () => {
 	it("are frozen", () => {
 		expect(Object.isFrozen(TRIGRAM_NAMES)).toBe(true);
 		expect(Object.isFrozen(TRIGRAM_NAMES.fire)).toBe(true);
+	});
+});
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on calendar-day attributes", () => {
+		const day = calendarDayAttributes(2461080);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.number = 1;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.elements.life = "fire";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.tibetanNames.spirit = day.tibetanNames.body;
+		}).toThrow(TypeError);
 	});
 });

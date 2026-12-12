@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { isoToTibetan, tibetanToIso } from "../src/computation/conversion.js";
 import { formatTibetanDate, formatTibetanMonth } from "../src/format.js";
+import { resolveMonth } from "../src/months.js";
 import { parseTibetanDate, parseTibetanMonth } from "../src/parse.js";
-import { SkippedDayError } from "../src/types.js";
+import { SkippedDayError, type TibetanDateFields } from "../src/types.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
@@ -188,5 +189,33 @@ describe("the date and month grammars agree", () => {
 			return month.month !== date.month || month.isLeapMonth !== date.isLeapMonth;
 		});
 		expect(broken).toEqual([]);
+	});
+});
+
+describe("a parse result is frozen", () => {
+	it("refuses a write at compile time and at run time", () => {
+		const date = parseTibetanDate("2153-M12-08");
+		const month = parseTibetanMonth("2153-M12");
+		expect(() => {
+			// @ts-expect-error -- readonly
+			date.day = 9;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			month.month = 1;
+		}).toThrow(TypeError);
+	});
+
+	it("still passes to tibetanToIso and resolveMonth without a cast", () => {
+		expect(tibetanToIso(parseTibetanDate("2153-M12-08")).toString()).toBe("2027-01-15");
+		expect(resolveMonth(parseTibetanMonth("2153-M12")).month).toBe(12);
+	});
+
+	it("compiles a write through a mutable variable, which then throws", () => {
+		// TypeScript does not check `readonly` on assignment, so this path type-checks.
+		const fields: TibetanDateFields = parseTibetanDate("2153-M12-08");
+		expect(() => {
+			fields.day = 9;
+		}).toThrow(TypeError);
 	});
 });
