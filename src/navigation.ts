@@ -423,7 +423,7 @@ export interface AddMonthsToDateOptions extends TraditionOptions {
 }
 
 /**
- * Returns the date `months` lunations after `date`, keeping the day number where the month carries it.
+ * Returns the date `months` months after `date`, keeping the day number where the month carries it.
  *
  * @remarks
  * The date-tier counterpart of {@link addMonths}, and the answer to "the same day next month" —

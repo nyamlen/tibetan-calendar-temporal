@@ -28,7 +28,8 @@ import { deepFreeze } from "../freeze.js";
 import type { SanskritName, TibetanName, TibetanWeekdayElement } from "../types.js";
 
 /**
- * One of the four groups the *tshig mdzod chen mo* grades the ten yogas into.
+ * One of the four grades, from good to worst, that a large Tibetan dictionary, the *tshig mdzod chen mo*,
+ * gives the ten yogas.
  *
  * @remarks
  * The entry closes its list of the ten with "three good, three restorative, three bad, one worst" —
@@ -59,7 +60,7 @@ export interface YogaAuspiciousness {
 	readonly tibetanName: TibetanName;
 }
 
-/** One of the ten pairings, with its names and how auspicious it is held to be. */
+/** One of the ten pairings of two elements, with its names and how auspicious it is held to be. */
 export interface ElementalYoga {
 	/**
 	 * The yoga's name in English — eight of the ten Henning's translation (p. 204), two a dictionary's.

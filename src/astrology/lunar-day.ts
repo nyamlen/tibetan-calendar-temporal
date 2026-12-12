@@ -1,6 +1,6 @@
 /**
- * The attributes a *lunar day* carries — the thirtieth of a lunation, not the sunrise-to-sunrise
- * day.
+ * The labels an almanac prints for a *lunar day*, one thirtieth of the moon's month from new moon to new moon,
+ * not the day from sunrise to sunrise.
  *
  * @remarks
  * These are the labels an almanac prints against the Tibetan day **number**, and they are a
@@ -33,7 +33,7 @@ import type { TibetanAnimal, TibetanElement, TibetanName } from "../types.js";
 import { type TibetanTrigram, TRIGRAM_NAMES, TRIGRAMS } from "./calendar-day.js";
 import { monthAnimalNumber, monthElementNumber } from "./month.js";
 
-/** What a lunar day carries in the Chinese system. */
+/** The labels a lunar day has in the Chinese system: animal, element, trigram and number. */
 export interface LunarDayAttributes {
 	/** The day's animal, on the twelve-day cycle. */
 	readonly animal: TibetanAnimal;

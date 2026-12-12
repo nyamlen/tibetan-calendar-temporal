@@ -75,13 +75,13 @@ const BODY_BY_DIFFERENCE: readonly TibetanElement[] = ["iron", "water", "fire", 
  * life and power numbers are each read for.
  */
 export interface YearAttributes {
-	/** Position in the Chinese sixty-year cycle, 1–60. */
+	/** The year's place, 1–60, in the Chinese sixty-year cycle of element and animal names, not its rabjung place. */
 	readonly cyclePosition: number;
 	/** The year's animal. */
 	readonly animal: TibetanAnimal;
-	/** Power element *dbang thang* — the one that appears in the year's name. */
+	/** The element that appears in the year's name, the power element (*dbang thang*). */
 	readonly power: TibetanElement;
-	/** Life element *srog*, fixed by the animal. */
+	/** The life element (*srog*), fixed by the animal. */
 	readonly life: TibetanElement;
 	/** Body element *lus*, on a thirty-year cycle. */
 	readonly body: TibetanElement;
