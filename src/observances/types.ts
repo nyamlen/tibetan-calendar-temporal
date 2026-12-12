@@ -152,11 +152,13 @@ export type TibetanMonthDay = { readonly month: number; readonly day: number };
  *   dropped. Every step is 13-16 days, a fortnight's, and is checked. Results are `"counted"`,
  *   except an anchor, which keeps its own resolution (`"exact"`, `"firstOfDoubled"`, ...). A result
  *   carries no interval: a consumer recovers a 14-day fortnight from the previous occurrence.
- *   **The rule is inferred, not sourced.** It is the fit that reproduces Rabten Choeling's published
- *   sojong schedule exactly — anchor 1/15, 15 days waxing, 14 waning in an odd month and 15 in an even
- *   one, `exclude` 1/1, with `leapMonth: "leap"`, `doubledDay: "first"` and `skippedDay: "following"` —
- *   and Rabten states no method. FPMT's calendar departs from it for one run in 2022, which this
- *   form does not express. How far the rule agrees with Rabten's calendar, and over which years, is
+ *   **Each part of the sojong rule rests on a source.** The fortnight lengths, 15 days waxing, 14 waning
+ *   in an odd month and 15 in an even one, are Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes.
+ *   The yearly anchor, 1/15, and `exclude` 1/1 (no sojong on Losar), with `leapMonth: "leap"`,
+ *   `doubledDay: "first"` and `skippedDay: "following"`, are read from Rabten Choeling's schedule,
+ *   which states no method and which the rule reproduces in full.
+ *   FPMT's calendar departs from the rule for one run in 2022, which this form does not express.
+ *   How far the rule agrees with Rabten's calendar, and the years measured, are
  *   in `docs/why-trust-these-dates.md`. **`skippedDay: "omit"`
  *   is refused**, set on the rule or inherited from the config: an omitted anchor leaves that year
  *   with no anchor and the schedule undefined, so a query's answer would depend on where its range
@@ -253,7 +255,7 @@ export interface ObservanceLevel {
 	readonly tibetanName?: TibetanName;
 }
 
-/** One observance rule. */
+/** One observance: what it is called and when it falls. */
 export interface ObservanceRule {
 	/** Stable identifier, e.g. `"chokhor-duchen"`. Unique within a config. */
 	readonly id: string;
@@ -292,7 +294,8 @@ export interface ObservanceRule {
 }
 
 /**
- * A named set of observance rules with the conventions to resolve them.
+ * The days a centre marks, as a named set of rules, with the conventions for a date that is doubled,
+ * skipped or in a leap month.
  *
  * @remarks
  * Plain data, like `PHUGPA`, so an institution that differs spreads one rather than subclassing:

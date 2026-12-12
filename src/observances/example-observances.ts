@@ -1,5 +1,5 @@
 /**
- * An example observance config: how to populate one, with FPMT's published conventions.
+ * An example list of holy days and practice days, showing how to write one, with FPMT's published conventions.
  *
  * @remarks
  * Plain data, like `PHUGPA`, so an institution that differs spreads it, or writes a layer for
@@ -55,15 +55,19 @@
  *   qualify a day — an elemental favourability, a "no medical procedure" advice — and are not
  *   observances. The elemental ones (`FD-*`, `UD-*`) are computed, on the `./astrology` subpath.
  *
- * ## The two inferred rules
+ * ## Sojong and the fire puja
  *
- * **Sojong** (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is a `counted` rule, inferred and not
- * sourced: it is the fit that reproduces Rabten Choeling's schedule exactly, and Rabten states no
- * method. It overrides the config's conventions with `doubledDay: "first"` and
- * `skippedDay: "following"`, the pair that fit. FPMT departs from it for one run in 2022 CE.
+ * **Sojong** (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is a `counted` rule, and each part of it
+ * rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's
+ * notes, the yearly anchor and the Losar exclusion on Rabten Choeling's schedule, which states no
+ * method and which the rule reproduces in full.
+ * It overrides the config's conventions with `doubledDay: "first"` and `skippedDay: "following"`,
+ * the pair that reproduces that schedule. FPMT departs from it for one run in 2022 CE.
  *
- * The **fire puja** is the `lunarDayPlusWeekdayMod4` formula, which agrees with FPMT's labels on
- * most days and misses some; how many, and over which years, is in `docs/why-trust-these-dates.md`.
+ * The **fire puja** is the `lunarDayPlusWeekdayMod4` formula: Lama Zopa Rinpoche's published rule,
+ * applied as he gives it. FPMT's calendar also adjusts it around doubled and skipped days in a way
+ * the published advice mentions but doesn't spell out; how often the two differ, and the years measured,
+ * are in `docs/why-trust-these-dates.md`.
  *
  * @packageDocumentation
  */

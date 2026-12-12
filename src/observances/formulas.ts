@@ -15,11 +15,12 @@
  * those where `(day + weekday) % 4` is 1 or 2, which is what this computes. The formula therefore
  * *holds* on the days the page calls good for a fire puja.
  *
- * **How far it agrees** with FPMT's printed "Fire puja" labels, on the engine's own Tibetan dates,
- * and over which years, is reported in `docs/why-trust-these-dates.md`. The page tells the reader to
- * check for added or omitted days and does not say how the count is adjusted for one, so **how it
- * should be adjusted is unknown** and nothing here guesses. Each calendar day is tested on its own
- * number, which treats a doubled date's two halves as two days.
+ * This is Lama Zopa Rinpoche's published rule, applied as he gives it.
+ * FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice
+ * mentions but doesn't spell out, and nothing here guesses at it: each calendar day is tested on its own number,
+ * which treats a doubled date's two halves as two days.
+ * How often the two differ, on FPMT's printed "Fire puja" labels and the engine's own Tibetan dates,
+ * and the years measured, are reported in `docs/why-trust-these-dates.md`.
  *
  * **One lineage.** FPMT's own teacher is explaining FPMT's own days, so agreement with FPMT's
  * calendars is not independent corroboration of the rule.
