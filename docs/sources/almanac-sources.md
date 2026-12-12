@@ -312,7 +312,7 @@ All 2,490 of its sojongs are reproduced, with none missed and none extra, by thi
 ### Where the fortnight lengths come from
 
 An oral teaching, supplied on 2026-08-28, gives a rule rather than a fixed day.
-It is Geshe Gyaltsen's explanation (Andreas' attribution), in notes by Thubten Chöying (Sarah Brooks), who states plainly that any errors are hers:
+It is Geshe Gyaltsen's explanation, in notes by Thubten Chöying (Sarah Brooks), who states plainly that any errors are hers:
 
 - 24 Sojongs occur in a normal year; one is replaced by *gaye*, the end-of-rains-retreat observance,
   leaving 23.
