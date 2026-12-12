@@ -313,7 +313,7 @@ same code, and the message names the function you called and its own signature.
 | **Contains** | Astronomical constants — mean motions, correction tables, epoch | Rules, the levels that group them, and three convention defaults |
 | **Import from** | `tibetan-calendar-temporal` | `tibetan-calendar-temporal/observances` |
 | **Shipped** | `PHUGPA` (default), `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING` | `EXAMPLE_OBSERVANCES` (an example, never a default) |
-| **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug | **Convention** — published sources legitimately differ. A difference is a difference, not a bug |
+| **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug in one of the two | **Convention** — published sources legitimately differ. A difference is a difference, not a bug |
 | **Wrong value gives** | A wrong calendar | A different institution's calendar |
 | **Named** | `tradition` — the parameter's name everywhere, and the key in every bag | `config` — the second positional parameter of `observancesOn`, the third of `getObservances` and `nextObservance` |
 

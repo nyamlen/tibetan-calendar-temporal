@@ -435,7 +435,7 @@ FPMT's calendar also adjusts it around doubled and skipped days in a way the pub
 [What each is checked against](docs/why-trust-these-dates.md), and how often FPMT's calendar differs, is stated there, with its window.
 
 It is a separate import for a reason.
-Everything on the root export makes a **falsifiable** claim: a constant checks against Janson, a date against an almanac, and a disagreement is a bug.
+Everything on the root export makes a **falsifiable** claim: a constant checks against Janson, a date against an almanac, and a disagreement is a bug in one of the two.
 Nothing here does.
 Which half of a doubled day an observance falls on, and whether it is kept in a leap month at all, are **conventions**, and the published sources differ — Janson, following Berzin, says the first of a doubled pair; FPMT says the second.
 So the conventions are injected data, cited in its docblocks and docs, never logic, and a consumer who only wants date conversion never inherits anyone's.

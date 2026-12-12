@@ -141,6 +141,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 /**
  * Phugpa with Edward Henning's more precise value for one number of the moon's motion:
  * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
+ * The traditional Tibetan almanacs do not use it: use this configuration only to conform to Henning's calendars.
  *
  * @remarks
  * Identical to {@link PHUGPA} except for the lunar anomaly's increment per lunar day, which uses the
