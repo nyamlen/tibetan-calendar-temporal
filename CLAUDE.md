@@ -339,6 +339,9 @@ Node's erase-only type stripping (`erasableSyntaxOnly` catches violations at typ
 `npm run lint`, `lint:md`, `check:links`, `check:conventions`, `test:conventions`, `typecheck`,
 `build`, `test`, `check:publish`, `test:pack` — CI runs all ten in that order.
 
+**A git worktree under `.claude/worktrees/` makes `npm run lint` fail on the main checkout**: Biome finds its
+`biome.json` as a second root configuration. Remove a merged worktree before reading a lint failure on `main`.
+
 - **`check:conventions`** enforces the rules lint, typecheck and the suite cannot see; what each rule
   covers is in [docs/development/coding-standards.md](docs/development/coding-standards.md). When you add a rule here, check
   whether the script can hold it, and write the failing case first. **Judge it by its exit code**:

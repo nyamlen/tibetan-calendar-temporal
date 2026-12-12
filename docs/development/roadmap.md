@@ -925,6 +925,15 @@ nothing and reports success.
   refusal is honest in the meantime. The API-shape half of this question is **not** here — it sits
   in the Pre-v1.0.0 checklist, because it freezes at 1.0.0.
 
+- **Establish which `a₂` Bhutan's government calendar uses** (Andreas, 2026-12-12).
+  The expectation is that it is not Henning's exact value, but nothing shows it:
+  `BHUTAN` and `BHUTAN_HENNING` agree on all 25 days in `test/fixtures/rgob.ts`.
+  One government calendar cell settles it: on 23 April 2020, `BHUTAN` prints day 1 of month 3 and `BHUTAN_HENNING` day 30 of month 2.
+  10 December 2001 and 10 April 2004 would do as well; see [validation-sources.md](../sources/validation-sources.md), section "The dates that would settle it".
+  Web searches on 2026-12-12 found no government calendar for 2001, 2004 or 2020.
+  Untried: a paper copy from a library, archive or monastery, a request to the Ministry of Home Affairs,
+  or a Dzongkha newspaper or government letter dated 22 or 23 April 2020, if it prints the Bhutanese date.
+
 - **An interactive almanac page, not a prose docs site — this is the `nyamlen` website** (Andreas,
   2026-11-22), the next client after 1.0.0, built against the published package. It lives at
   [nyamlen.app](https://nyamlen.app), `package.json#homepage` since 1.1.0, and adopts 1.1.0, whose
