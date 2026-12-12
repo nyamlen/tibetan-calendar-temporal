@@ -3,7 +3,7 @@
  *
  * @remarks
  * A year's name gives one element — Fire Horse — and that is only the **power** element. Four more
- * sit behind it, each on its own cycle, and they routinely disagree with the name and with each
+ * sit behind it, each on its own cycle, and they routinely differ from the name and with each
  * other. The appendix "Further astrological calculations" of Janson's paper gives all five.
  *
  * **Nothing here takes a `TraditionConfig`.** Every formula is a function of the Gregorian year

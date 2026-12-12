@@ -256,8 +256,9 @@ export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 
 		// ---- Counted and computed schedules ----
 		{
-			// Inferred from Rabten Choeling's published schedule, which states no method. The two
-			// overrides are the pair that fit it; FPMT's calendar departs for one run in 2022 CE.
+			// Fortnight lengths: Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes. Anchor,
+			// exclusion and the two overrides: Rabten Choeling's schedule, which states no method.
+			// FPMT's calendar departs for one run in 2022 CE.
 			id: "sojong",
 			englishName: "Sojong (vow renewal)",
 			tibetanName: { tibetan: "གསོ་སྦྱོང", wylie: "gso sbyong", phonetic: "sojong" },

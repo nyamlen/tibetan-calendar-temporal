@@ -41,11 +41,11 @@ import type { TraditionConfig } from "./types.js";
  * `docs/why-trust-these-dates.md` states over which years and with what independence; the day counts
  * are in [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md).
  *
- * **A disagreement this does not resolve.** Janson records that Bhutan's *government calendar* gives
+ * **A difference this does not resolve.** Janson records that Bhutan's *government calendar* gives
  * New Year 2003 as 3 March, with day 1 of month 1 repeated, while his own calculations and Henning's
  * software give 3 March as a repeated day 30 of the leap month 12 and New Year on 4 March. He writes
  * "I have no explanation for this discrepancy." This config follows the computed line, so it
- * disagrees with the government calendar on that date. Neither side is ours to overrule.
+ * differs from the government calendar on that date. Neither side is ours to overrule.
  *
  * **Deeply frozen**, correction tables included — see the remarks on
  * {@link ../traditions/phugpa.PHUGPA}, which this is spread from.
@@ -142,7 +142,7 @@ export const BHUTAN: TraditionConfig = deepFreeze({
  *
  * **This is the variant the validation data supports, and that is worth stating plainly.** The only
  * day-by-day Bhutanese calendar available descends from Henning's own software, so it follows
- * Henning's `a₂` — with the rounded value, some days of the swept window disagree
+ * Henning's `a₂` — with the rounded value, some days of the swept window differ
  * ([`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md) has its extent). Concluding from that which value *Bhutanese almanacs* print
  * would be circular, and Janson gives no Bhutanese statement on the fork. {@link BHUTAN} therefore
  * keeps the rounded `1/28` the Tibetan almanacs use, exactly as {@link ../traditions/phugpa.PHUGPA}

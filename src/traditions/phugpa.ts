@@ -106,7 +106,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 		 *
 		 * This is a **known fork in the tradition**. Henning instead uses the mathematically more
 		 * natural `(1 + a₁)/30 = 3781/105840`, proposed by Minling Lochen Dharmashri
-		 * (1654–1717 CE), and his computed calendars follow it. The two disagree on roughly one day
+		 * (1654–1717 CE), and his computed calendars follow it. The two differ on roughly one day
 		 * in 4,100 days — Janson counts 9 divergences in 1900–1999 CE and 8 in 2000–2099 CE, though
 		 * 16 in the single 65-year cycle 1027–1091 CE, so the rate is not uniform.
 		 *
@@ -157,10 +157,10 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * - This claims *these are the dates Henning's line produces*, which is what most public Tibetan
  *   calendar data descends from.
  *
- * So reach for it when a source disagrees with {@link PHUGPA} on about one day in 4,100 — that is
+ * So reach for it when a source differs from {@link PHUGPA} on about one day in 4,100 — that is
  * the fork, and this identifies it. If you do not know which you want, you want {@link PHUGPA}.
  *
- * Janson's estimate of the disagreement is one day in 4,100. His computer search found 9
+ * Janson's estimate of the difference is one day in 4,100. His computer search found 9
  * divergences in 1900–1999 CE and 8 in 2000–2099 CE, though 16 in the single 65-year cycle
  * 1027–1091 CE, so the rate is not uniform. He gives 10 February 2001, 10 May 2006 and
  * 19 November 2025 as divergence dates.
@@ -174,7 +174,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  *   arithmetic does, so they are not external.
  * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar side with
  *   {@link PHUGPA} on the divergence dates they cover, and the suites assert that this config
- *   disagrees with them there.
+ *   differs from them there.
  *
  * @see `docs/how-it-is-calculated.md` for what `a₂` is and why a difference of one part in 105,840
  * moves a date at all.

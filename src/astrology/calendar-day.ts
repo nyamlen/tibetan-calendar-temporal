@@ -11,7 +11,7 @@
  * astronomical winter solstice, counting up, and 4 after the summer solstice, counting down. That
  * rule is not modelled; the number here is the Julian-day congruence every shipped tradition uses.
  *
- * **A single day carries two sets of labels that disagree** — these, and the lunar day's. That is
+ * **A single day carries two sets of labels that differ** — these, and the lunar day's. That is
  * not a defect to reconcile; almanacs print both. See [`docs/astrology.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/astrology.md).
  *
  * @packageDocumentation

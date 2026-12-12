@@ -5,7 +5,7 @@
  * @remarks
  * **Every system is returned, and none is chosen.** Janson's month-names section says almanacs "often
  * give two or several different versions", and the two authorities who attribute a system to Tsurphu
- * disagree about which one (Janson the late-winter identification, Henning p. 196 the early-spring
+ * differ about which one (Janson the late-winter identification, Henning p. 196 the early-spring
  * one). So there is no selector and no tradition default: picking a system is a property read.
  *
  * Every Tibetan string here, and every Indian month name, was verified by

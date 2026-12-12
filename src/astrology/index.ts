@@ -17,7 +17,7 @@
  * day.yoga?.englishName;     // "death" — the least auspicious of the ten
  * ```
  *
- * **A day carries two sets of labels that disagree**, and that is not a defect to reconcile:
+ * **A day carries two sets of labels that differ**, and that is not a defect to reconcile:
  * almanacs print both. The lunar day is the thirtieth of a lunation; the calendar day is
  * sunrise-to-sunrise. On a **doubled** date the two halves share one lunar day and so share
  * `lunarDay`, while `calendarDay` differs and `yoga` can — see {@link attributesFor}.
@@ -123,7 +123,7 @@ export const LUNAR_MANSIONS: readonly LunarMansion[] = deepFreeze(
  * century can call it a hundred times without touching the astronomy.
  *
  * The year's name gives one of the five elements. The other four sit on their own cycles and
- * routinely disagree with it: 2153 is a Fire Horse year whose life element is fire but whose body
+ * routinely differ from it: 2153 is a Fire Horse year whose life element is fire but whose body
  * element is water.
  *
  * @param year - Royal-era year, matching {@link TibetanDate.year}.

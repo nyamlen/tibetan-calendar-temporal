@@ -164,7 +164,7 @@ lunar-day rules awkward.
 Where a year needs a table because it carries five elements at once, a calendar day carries one of
 each.
 
-**So a single day carries two sets of labels that disagree**, one for the lunar day and one for the
+**So a single day carries two sets of labels that differ**, one for the lunar day and one for the
 calendar day.
 That is not a defect to reconcile; almanacs print both, and a consumer needs to know which is which.
 
@@ -257,7 +257,7 @@ Facts, not API. Each is checkable against the source named beside it.
 |---|---|---|---|---|
 | wood | water | iron | wood | iron |
 
-Four of the five disagree with the name, which is the point of the section above.
+Four of the five differ from the name, which is the point of the section above.
 
 **A weekday's element.**
 1 September 2026 has Julian day 2,461,285, and `(JD + 2) mod 7 = 3` — Tuesday, whose element is fire.

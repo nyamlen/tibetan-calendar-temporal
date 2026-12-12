@@ -10,7 +10,7 @@
  *
  * Nothing here does. Which days an institution observes, which half of a doubled day it keeps,
  * and whether it observes at all in a leap month are **conventions**, and the published sources
- * disagree about them. Janson's holidays section, following Berzin, says an observance falling on
+ * differ about them. Janson's holidays section, following Berzin, says an observance falling on
  * a doubled date is kept on the first of the pair — while noting he had not checked that against
  * published calendars. FPMT says the second, and its own calendars place the 2024 Chokhor Duchen
  * there, on 10 July. Kopan Monastery observed the same Chokhor Duchen on the 9th.

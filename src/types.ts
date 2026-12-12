@@ -69,7 +69,7 @@ export type TibetanElement = "wood" | "fire" | "earth" | "iron" | "water";
  * The English renderings are Janson's, following Henning. Common variants are Mouse/Rat,
  * Bird/Rooster and Sheep/Goat.
  *
- * These are the *year* animals, which Phugpa and Tsurphu share. The traditions disagree about
+ * These are the *year* animals, which Phugpa and Tsurphu share. The traditions differ about
  * animal names for **months** — Phugpa sets month 11 = Tiger, Tsurphu month 1 = Tiger. The month's
  * animal is computed by `monthAttributesFor`, from the `./astrology` entry point, for a config
  * carrying `naming.monthAnimals` (`PHUGPA` and `PHUGPA_HENNING`); under a config without one, such
@@ -550,7 +550,7 @@ export interface TibetanDate {
 	 * rather than one because a consumer must be able to answer both "is this number shared" and
 	 * "which of the two is this", and no single flag says both.
 	 *
-	 * Which of the two an observance falls on is a **convention, and the sources disagree**. FPMT's
+	 * Which of the two an observance falls on is a **convention, and the sources differ**. FPMT's
 	 * dharma-dates guidance says such days are "usually celebrated on the second day, but may be
 	 * celebrated on the first day if it is more convenient". Janson §11, holidays, following Berzin,
 	 * gives the opposite rule — the first, this leap day — while noting he has not checked it

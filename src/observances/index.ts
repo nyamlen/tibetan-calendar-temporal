@@ -3,7 +3,7 @@
  *
  * @remarks
  * Unlike the date arithmetic, nothing here is derived from Janson, and no almanac settles it: which
- * days a centre observes is a convention the published sources disagree about. So the conventions
+ * days a centre observes is a convention the published sources differ about. So the conventions
  * are injected as data, in an {@link ObservanceConfig}, and never fixed in the engine.
  *
  * @example
