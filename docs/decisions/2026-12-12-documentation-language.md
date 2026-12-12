@@ -22,8 +22,9 @@ Other contributor documents adopt it when next edited; there is no sweep.
    A term the text cannot avoid is explained where it first appears, as `docs/how-it-is-calculated.md` gives `a₂` as how far the moon advances, in one day, through its cycle of speeding up and slowing down, before using the symbol.
    The names rules still govern how a term is written: IAST, Devanāgarī, Tibetan script and phonetics.
 4. **Lead with the strength.**
-   The dates are checked day by day against almanacs published by the traditional calendar authorities, a separate line from Janson's paper, and against independent implementations; a trust account says so before it says anything else.
+   The dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities, which do not come from Janson's paper, and against independent implementations; a trust account says so before it says anything else.
    Say what each source is by its lineage, never how its authority computes: nothing on record says how they do.
+   FPMT is not a calendar authority: its monthly calendars are prepared from the Men-Tsee-Khang almanac, and the Royal Government of Bhutan's calendar is checked on chosen days, not day by day.
 5. **A figure below full agreement is followed at once, in the same paragraph, by what the evidence shows about it**, so a reader never has to leave the page to learn which side a difference is on.
    Say a source is wrong only where the evidence shows it; where no cause is shown, say what was tested and what the independent sources do.
    Every rule names its source: Lama Zopa Rinpoche for the fire puja, Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes, with Rabten Choeling's schedule, for sojong, Janson for the arithmetic, Henning for the lunar mansions' elements.
