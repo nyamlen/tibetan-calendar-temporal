@@ -173,8 +173,8 @@ Calendar days also pick up the same four derived elements as years — life, for
 
 ## The elemental yoga — the one that needs astronomy
 
-Everything above can be worked out with a calculator and a table.
-This cannot.
+The elemental yoga pairs the weekday's element with the element of the star group the moon is in.
+Unlike everything above, which a calculator and a table will do, it needs astronomy.
 
 A day's **elemental yoga** (*khams kyi sbyor ba*, also *'byung 'phrod*) is the pairing of two
 elements from the Indian set of four.
@@ -186,8 +186,8 @@ It names **the pairing**, not either half: the mansion is one input, not the thi
 **It is not the yoga of the "five components".** An almanac also prints one of 27 *astronomical*
 yogas, found from the sum of the sun's and the moon's longitudes, under a different list of names
 (Viṣkambha … Vaidhṛti); that one is not computed here, and the sun plays no part in the elemental
-yoga. Both are called *yoga*, and both lists contain a Siddhi, which is the homograph a verifier must
-not match.
+yoga. Both are called *yoga*, and both lists contain a Siddhi, a same-spelled word a name check must
+not confuse.
 
 The two elements are:
 
@@ -312,6 +312,7 @@ It does not tell anyone what to do about it.
 
 ## What varies between traditions, and one gap
 
+Some of a day's labels are the same in every tradition and some are not.
 The year and calendar-day attributes are the same everywhere.
 The **month** and **lunar-day** attributes depend on the tradition.
 So does the yoga, in two ways: through the mansion, which the engine computes
