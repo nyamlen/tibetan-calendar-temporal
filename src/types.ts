@@ -1371,7 +1371,7 @@ export class SkippedDayError extends Error {
 	 * @remarks
 	 * When this package throws it, a frozen copy of the fields that were read from the argument, equal
 	 * to it in value but not the same object: extra keys the caller's object carried are dropped, and
-	 * assigning to it throws in strict mode. An error a caller constructs with `new SkippedDayError`
+	 * assigning to one of its fields throws in strict mode. An error a caller constructs with `new SkippedDayError`
 	 * holds whatever object it was given.
 	 */
 	readonly requested: Readonly<TibetanDateFields>;

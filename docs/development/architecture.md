@@ -252,18 +252,18 @@ interface TraditionConfig {
 }
 
 interface TraditionNaming {
-  weekdayOffset?: number;              // Absent means 0 — Tibet's naming; Bhutan is 1
-  monthAnimals?: TraditionMonthAnimals; // Absent means NOT SOURCED, and the astrology refuses
-  nineNumbers?: TraditionNineNumbers;  // Absent means unnumbered — Janson: "only Tsurphu"
+  readonly weekdayOffset?: number;              // Absent means 0 — Tibet's naming; Bhutan is 1
+  readonly monthAnimals?: TraditionMonthAnimals; // Absent means NOT SOURCED, and the astrology refuses
+  readonly nineNumbers?: TraditionNineNumbers;  // Absent means unnumbered — Janson: "only Tsurphu"
 }
 
 interface TraditionMonthAnimals {
-  tigerMonth: number;                  // 11 Phugpa, 1 Tsurphu/Mongolia — anchors animal AND element
-  elementRule: "son-of-year" | "continuous";  // Restart from the year's element, or run on
+  readonly tigerMonth: number;                  // 11 Phugpa, 1 Tsurphu/Mongolia — anchors animal AND element
+  readonly elementRule: "son-of-year" | "continuous";  // Restart from the year's element, or run on
 }
 
 interface TraditionNineNumbers {
-  months?: "unnumbered" | "descending"; // Default "unnumbered"; "descending" is Tsurphu's
+  readonly months?: "unnumbered" | "descending"; // Default "unnumbered"; "descending" is Tsurphu's
 }
 
 interface TibetanDate {             // every returned date is frozen; spread to change one
@@ -421,14 +421,14 @@ interface AddMonthsToDateOptions extends TraditionOptions {
 }
 
 interface TibetanMonthDay {
-  month: number;   // 1-12; a leap month is chosen by the leapMonth convention
-  day: number;     // 1-30
+  readonly month: number;   // 1-12; a leap month is chosen by the leapMonth convention
+  readonly day: number;     // 1-30
 }
 
 interface ObservanceLevel {
-  id: string;            // named by a rule's `level`; unique within a config
-  englishName: string;
-  tibetanName?: TibetanName;
+  readonly id: string;            // named by a rule's `level`; unique within a config
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
 }
 
 type DoubledDayChoice = 'first' | 'second' | 'both';
@@ -452,50 +452,50 @@ type ObservanceWhen =                    // open to additions: a consumer handle
       exclude?: readonly TibetanMonthDay[] };                          // counted occurrences on these resolved days are dropped
 
 interface ObservanceRule {
-  id: string;                             // unique within a config
-  englishName: string;
-  tibetanName?: TibetanName;
-  level?: string;                         // the id of one of the config's levels
-  tags?: readonly string[];               // distinct, each declared in the config's tags; the engine never acts on one
-  when: ObservanceWhen;
-  doubledDay?: DoubledDayChoice;          // each of the three overrides the config default for this rule alone
-  skippedDay?: SkippedDayChoice;
-  leapMonth?: LeapMonthChoice;
+  readonly id: string;                             // unique within a config
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly level?: string;                         // the id of one of the config's levels
+  readonly tags?: readonly string[];               // distinct, each declared in the config's tags; the engine never acts on one
+  readonly when: ObservanceWhen;
+  readonly doubledDay?: DoubledDayChoice;          // each of the three overrides the config default for this rule alone
+  readonly skippedDay?: SkippedDayChoice;
+  readonly leapMonth?: LeapMonthChoice;
 }
 
 interface ObservanceConfig {
-  id: string;
-  englishName: string;
-  tibetanName?: TibetanName;
-  doubledDay: DoubledDayChoice;           // required: no config is the default
-  skippedDay: SkippedDayChoice;
-  leapMonth: LeapMonthChoice;
-  levels?: readonly ObservanceLevel[];
-  tags?: readonly string[];               // the tags rules may carry; a rule's undeclared tag is refused
-  rules: readonly ObservanceRule[];       // their order is the order of same-day results
+  readonly id: string;
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly doubledDay: DoubledDayChoice;           // required: no config is the default
+  readonly skippedDay: SkippedDayChoice;
+  readonly leapMonth: LeapMonthChoice;
+  readonly levels?: readonly ObservanceLevel[];
+  readonly tags?: readonly string[];               // the tags rules may carry; a rule's undeclared tag is refused
+  readonly rules: readonly ObservanceRule[];       // their order is the order of same-day results
 }
 
 interface ObservanceLayer {            // the differences composeObservances applies to a base config
-  id: string;                          // id, englishName and tibetanName name the result, never read from the base
-  englishName: string;
-  tibetanName?: TibetanName;
-  remove?: readonly string[];          // ids of base rules to drop
-  replace?: readonly ObservanceRule[]; // take the position of the base rule with the same id
-  add?: readonly ObservanceRule[];     // appended after the base's, in the order given
-  removeLevels?: readonly string[];    // ids of base levels to drop; refused while a remaining rule names one
-  replaceLevels?: readonly ObservanceLevel[]; // take the position of the base level with the same id
-  addLevels?: readonly ObservanceLevel[];     // appended after the base's remaining ones
-  removeTags?: readonly string[];      // base tags to drop; refused while a remaining rule carries one
-  addTags?: readonly string[];         // appended; one already declared, or named twice, is a no-op
-  conventions?: readonly {             // per base rule, in place; the rule's other fields stay the base's
-    id: string;                        // a base rule; once across remove, replace, add and conventions
-    doubledDay?: DoubledDayChoice;     // at least one of the three; any other key refused
-    skippedDay?: SkippedDayChoice;
-    leapMonth?: LeapMonthChoice;
+  readonly id: string;                          // id, englishName and tibetanName name the result, never read from the base
+  readonly englishName: string;
+  readonly tibetanName?: TibetanName;
+  readonly remove?: readonly string[];          // ids of base rules to drop
+  readonly replace?: readonly ObservanceRule[]; // take the position of the base rule with the same id
+  readonly add?: readonly ObservanceRule[];     // appended after the base's, in the order given
+  readonly removeLevels?: readonly string[];    // ids of base levels to drop; refused while a remaining rule names one
+  readonly replaceLevels?: readonly ObservanceLevel[]; // take the position of the base level with the same id
+  readonly addLevels?: readonly ObservanceLevel[];     // appended after the base's remaining ones
+  readonly removeTags?: readonly string[];      // base tags to drop; refused while a remaining rule carries one
+  readonly addTags?: readonly string[];         // appended; one already declared, or named twice, is a no-op
+  readonly conventions?: readonly {             // per base rule, in place; the rule's other fields stay the base's
+    readonly id: string;                        // a base rule; once across remove, replace, add and conventions
+    readonly doubledDay?: DoubledDayChoice;     // at least one of the three; any other key refused
+    readonly skippedDay?: SkippedDayChoice;
+    readonly leapMonth?: LeapMonthChoice;
   }[];
-  doubledDay?: DoubledDayChoice;       // each convention replaces the base's; absent means no change
-  skippedDay?: SkippedDayChoice;
-  leapMonth?: LeapMonthChoice;
+  readonly doubledDay?: DoubledDayChoice;       // each convention replaces the base's; absent means no change
+  readonly skippedDay?: SkippedDayChoice;
+  readonly leapMonth?: LeapMonthChoice;
 }
 
 type ObservanceResolution =              // open to additions in a minor release: a consumer keeps a fallback

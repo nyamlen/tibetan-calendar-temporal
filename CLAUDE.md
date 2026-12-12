@@ -229,7 +229,7 @@ Before explaining a residual by a formula, check whether the source uses the sam
 - **A type the package returns is frozen and `readonly`.** The exported constants are deeply frozen,
   the package never freezes an object you pass in (it copies or reads it), and
   `SkippedDayError.requested` is a frozen copy when the package throws it. On a type that is also an
-  input (`TibetanName`, `SanskritName`, `Rational`, `MeanMotion`), `readonly` means the package never
+  input, such as `TibetanName`, `Rational` or `MeanMotion`, `readonly` means the package never
   writes to it, and adding it is a compile break listed in the CHANGELOG; the input bags stay
   mutable. `test/frozen-results.test.ts` holds both halves, at runtime and at typecheck, and a new
   export needs a row in it.

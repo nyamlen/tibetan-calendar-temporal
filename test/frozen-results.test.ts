@@ -78,13 +78,17 @@ import { thrownBy } from "./support/thrown.js";
 // What a type looks like with every field `readonly`, all the way down. It stops at a `Temporal`
 // date (immutable by design) and at the branded weekday number, and it distributes over a union,
 // so `Observance | null` and an optional field's `| undefined` keep their arms.
-type DeepReadonly<T> = T extends Temporal.PlainDate | TibetanWeekday
-	? T
-	: T extends (...args: never) => unknown
-		? T
-		: T extends object
-			? { readonly [K in keyof T]: DeepReadonly<T[K]> }
-			: T;
+type DeepReadonly<T> = 0 extends 1 & T
+	? never
+	: unknown extends T
+		? never
+		: T extends Temporal.PlainDate | TibetanWeekday
+			? T
+			: T extends (...args: never) => unknown
+				? T
+				: T extends object
+					? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+					: T;
 
 // A function's own array is the caller's, so only its elements must be readonly.
 type ReadonlyResult<T> = T extends unknown[] ? DeepReadonly<T[number]>[] : DeepReadonly<T>;
@@ -94,6 +98,10 @@ type ReadonlyResult<T> = T extends unknown[] ? DeepReadonly<T[number]>[] : DeepR
 type Equals<X, Y> =
 	(<G>() => G extends X ? 1 : 2) extends <G>() => G extends Y ? 1 : 2 ? true : false;
 
+// An `any` or `unknown` anywhere in a type fails. Two limits are not caught: an overloaded export is
+// checked on its last signature only, and a generic one on its constraint. No export is either
+// today; give one that becomes so its own assertion.
+//
 // How to read a failure: "Type 'false' is not assignable to type 'true'" on a row's `typed` line
 // means that export's return type, or a type reachable from it, has a field that is not `readonly`.
 // Add the modifier to the type; never loosen this check.
@@ -366,7 +374,11 @@ const ROWS: Record<string, Row> = {
 	getObservances: {
 		kind: "object",
 		typed: readonlyReturn(getObservances),
-		calls: () => [OCCURRENCES, getObservances(FROM, TO, CONFIG, BHUTAN)],
+		calls: () => [
+			OCCURRENCES,
+			getObservances(FROM, TO, CONFIG, BHUTAN),
+			getObservances(FROM, TO, structuredClone(CONFIG)),
+		],
 	},
 	nextObservance: {
 		kind: "object",
@@ -403,9 +415,9 @@ const isObject = (value: unknown): value is object =>
 function unfrozenPaths(value: unknown, path: string, ownArray: boolean, out: Set<string>): void {
 	if (!isObject(value) || typeof value === "function" || temporalTypeNameOf(value) !== null) return;
 	if (!(ownArray && Array.isArray(value)) && !Object.isFrozen(value)) out.add(path);
-	for (const key of Object.keys(value)) {
-		const step = Array.isArray(value) ? "[i]" : `.${key}`;
-		unfrozenPaths((value as Record<string, unknown>)[key], `${path}${step}`, false, out);
+	for (const key of Reflect.ownKeys(value)) {
+		const step = Array.isArray(value) ? "[i]" : `.${String(key)}`;
+		unfrozenPaths((value as Record<PropertyKey, unknown>)[key], `${path}${step}`, false, out);
 	}
 }
 
@@ -447,6 +459,7 @@ describe("the calls reach every shape that builds an object", () => {
 		expect(reached("period").some((o) => o.period !== undefined)).toBe(true);
 		expect(reached("annual").some((o) => o.age !== undefined)).toBe(true);
 		expect(reached("western").some((o) => o.age !== undefined)).toBe(true);
+		expect(reached("annual").some((o) => o.age === undefined)).toBe(true);
 		for (const type of ["monthly", "formula", "counted"]) {
 			expect(reached(type).length, type).toBeGreaterThan(0);
 		}
@@ -540,6 +553,10 @@ describe("every object a function returns is frozen", () => {
 		expect(thrown).toBeInstanceOf(SkippedDayError);
 		const bad = new Set<string>();
 		unfrozenPaths((thrown as SkippedDayError).requested, "requested", false, bad);
+		// The other construction path: the snapshot of the caller's own fields.
+		const input = thrownBy(() => tibetanToIso({ year: 2153, month: 3, day: 5 }));
+		expect(input).toBeInstanceOf(SkippedDayError);
+		unfrozenPaths((input as SkippedDayError).requested, "requested (input)", false, bad);
 		expect([...bad]).toEqual([]);
 	});
 });

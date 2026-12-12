@@ -328,6 +328,8 @@ so only the four adjacent runs can be read against each other.
 
 No cost is measurable: no branch mean is above the higher of the two `main` means,
 except the month view's, by 0.04 ms.
+The table shows the everyday observance rows; the counted-rule and `nextObservance` rows run
+through the same freeze and are not shown.
 
 ## What is deliberately not here
 

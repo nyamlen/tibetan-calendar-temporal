@@ -11,9 +11,10 @@ A `Temporal` object is left as Temporal makes it.
 The exported constants are deeply frozen.
 The package never freezes an object you pass in: it copies or reads it.
 `SkippedDayError.requested` is a frozen copy when the package throws the error, and is your own object when you construct one.
-On a type that is also your input (`TibetanName`, `SanskritName`, `Rational`, `MeanMotion`), `readonly` means the package never writes to it.
+On a type that is also your input, such as `TibetanName`, `Rational` or `MeanMotion`, `readonly` means the package never writes to it.
 
-`test/frozen-results.test.ts` enforces it for every export of the three entry points: it walks real results at runtime, and `readonly` on a new export is enforced at typecheck by a type assertion in the same table.
+`test/frozen-results.test.ts` enforces it for every export of the three entry points: it walks real results at runtime, and `readonly` on a new export is enforced at typecheck by a type assertion in the same table,
+which checks an overloaded export on its last signature only and a generic one on its constraint.
 A new export or exported constant without a row fails its completeness tests.
 
 ## Consequences

@@ -210,9 +210,9 @@ Three further consequences follow, and each of them is load-bearing rather than 
   The package never freezes an object you pass in: it copies or reads it.
   `SkippedDayError.requested` is a frozen copy when the package throws the error,
   and is your own object when you construct one.
-  On a type that is also your input (`TibetanName`, `SanskritName`, `Rational`, `MeanMotion`),
+  On a type that is also your input, such as `TibetanName`, `Rational` or `MeanMotion`,
   `readonly` means the package never writes to it.
-  So one result cannot be changed through another: assigning to a field throws in strict mode.
+  So assigning to a field of a result throws in strict mode.
   To change one, spread it, as in `{ ...date, day: 9 }`.
 - **Correct arithmetic.** `date.add({ days: 1 })` means the next calendar day. The `Date` idiom —
   adding 86,400,000 milliseconds — is wrong twice a year in any zone with daylight saving, and the
