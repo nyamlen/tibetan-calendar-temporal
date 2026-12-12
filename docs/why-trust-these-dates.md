@@ -175,7 +175,7 @@ FPMT's own calendar departs from it for one run of 17 sojongs in 2022, and that 
 
 The fire-puja rule agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
 This is Lama Zopa Rinpoche's published rule, applied as he gives it.
-FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out, so on 40 days in five years the two differ.
+FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out; in five years, 39 of the 40 days where the two differ fall in a month holding a doubled or skipped day.
 
 ## What is not established
 

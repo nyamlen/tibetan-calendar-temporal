@@ -787,10 +787,35 @@ const CLAIMS: readonly Claim[] = [
 	},
 	{
 		// The approved wording, with the window it may carry only on this page and in testing.md.
+		// "A month holding a doubled or skipped day" is the engine's Tibetan month: one of its day
+		// numbers is carried by two calendar days, or one of 1–30 is missing.
 		what: "the fire puja's differing days, in the approved wording",
 		pattern:
-			/This is Lama Zopa Rinpoche's published rule, applied as he gives it\. FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out, so on (\d+) days in (\w+) years the two differ\./,
-		expected: () => [FIRE_PUJA_MISSES, word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1)],
+			/This is Lama Zopa Rinpoche's published rule, applied as he gives it\. FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out; in (\w+) years, (\d+) of the (\d+) days where the two differ fall in a month holding a doubled or skipped day\./,
+		expected: () => {
+			const days = LABEL_RESIDUALS.filter((r) => r.includes(" fire-puja: ")).map((r) =>
+				r.slice(0, 10),
+			);
+			const irregular = days.filter((iso) => {
+				const date = isoToTibetan(plain(iso));
+				const month = [];
+				for (let offset = -31; offset <= 31; offset++) {
+					const other = isoToTibetan(plain(iso).add({ days: offset }));
+					if (
+						other.year === date.year &&
+						other.month === date.month &&
+						other.isLeapMonth === date.isLeapMonth
+					)
+						month.push(other);
+				}
+				return month.some((d) => d.isLeapDay) || new Set(month.map((d) => d.day)).size < 30;
+			});
+			return [
+				word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1),
+				irregular.length,
+				FIRE_PUJA_MISSES,
+			];
+		},
 	},
 
 	// What is not established
