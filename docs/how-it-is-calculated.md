@@ -187,14 +187,14 @@ It decides the moon's correction, so `a₂` helps decide the exact moment a luna
 
 The cycle takes slightly *less* than one lunar month.
 In one month the moon therefore goes once round it and a little further, `1 + a₁` circles, where `a₁` is that extra.
-Divide by the 30 lunar days in a month and you get the exact daily figure:
+Divide by the 30 lunar days in a month and you get the exact figure for one lunar day:
 
 ```text
 exact:    (1 + a₁)/30 = 3781/105840
 rounded:         1/28 = 3780/105840
 ```
 
-They differ by **one part in 105,840 of a circle per day**, a hair.
+They differ by **one part in 105,840 of a circle per lunar day**, a hair.
 `1/28` is a rounded figure, much easier to work with, and it is what Tibetan almanacs use.
 The exact value was proposed by **Minling Lochen Dharmashri** སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717), and Edward Henning uses it in his computed calendars.
 

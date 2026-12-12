@@ -59,7 +59,7 @@
  *
  * **Sojong** (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is a `counted` rule, and each part of it
  * rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's
- * notes, the yearly anchor and the Losar exclusion on Rabten Choeling's schedule, which states no
+ * notes, the yearly anchor, the Losar exclusion and how a leap month counts on Rabten Choeling's schedule, which states no
  * method and which the rule reproduces in full.
  * It overrides the config's conventions with `doubledDay: "first"` and `skippedDay: "following"`,
  * the pair that reproduces that schedule. FPMT departs from it for one run in 2022 CE.
@@ -256,8 +256,8 @@ export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 
 		// ---- Counted and computed schedules ----
 		{
-			// Fortnight lengths: Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes. Anchor,
-			// exclusion and the two overrides: Rabten Choeling's schedule, which states no method.
+			// Fortnight lengths: Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes. Leap-month
+			// parity, anchor, exclusion and the two overrides: Rabten Choeling's schedule, which states no method.
 			// FPMT's calendar departs for one run in 2022 CE.
 			id: "sojong",
 			englishName: "Sojong (vow renewal)",

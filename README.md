@@ -374,7 +374,7 @@ formatTibetanDate(isoToTibetan(day));                   // "2152-M09-30 (leap)"
 formatTibetanDate(isoToTibetan(day, PHUGPA_HENNING));   // "2152-M09-29"
 ```
 
-The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
+The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 `PHUGPA` uses `a₂ = 1/28`, the value almanacs use, and is the right default unless you need to match Henning's calendars.
 `PHUGPA_HENNING` uses Henning's exact `3781/105840`.
 `BHUTAN` and `BHUTAN_HENNING` split the same way.
@@ -429,7 +429,7 @@ The `rule` is the engine's own deeply frozen copy, made when the config was firs
 **`EXAMPLE_OBSERVANCES` ships nineteen rules**, as an example of how to populate a config and not as any institution's calendar: the four great days (tagged `duchen`), seven persons' days (tagged `anniversary`), the whole of Saga Dawa, sojong, the fire puja, and the monthly Medicine Buddha, Tara, Heruka, Ḍākinī and Dharma Protector days.
 Each rule names a `level` the config declares, so a front end can group what is for everyone apart from what needs an empowerment, and fourteen carry a verified Tibetan name.
 Sojong is a **counted schedule** — each Tibetan year's count starts on the full moon of month 1, and a fortnight is 14 or 15 days.
-How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes; where each year's count starts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which the rule reproduces.
+How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes; where each year's count starts, how a leap month counts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which the rule reproduces.
 The fire puja is Lama Zopa Rinpoche's published rule, a formula over the day number and the weekday, applied as he gives it.
 FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out.
 [What each is checked against](docs/why-trust-these-dates.md), and how often FPMT's calendar differs, is stated there, with its window.

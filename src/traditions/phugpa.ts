@@ -143,7 +143,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
  *
  * @remarks
- * Identical to {@link PHUGPA} except for the lunar anomaly's per-day increment, which uses the
+ * Identical to {@link PHUGPA} except for the lunar anomaly's increment per lunar day, which uses the
  * exact `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The exact value was proposed by
  * Minling Lochen Dharmashri སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717 CE); Edward Henning uses it in his
  * computed calendars.

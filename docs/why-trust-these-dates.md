@@ -169,7 +169,7 @@ engine's.
 
 Sojong follows a counted fortnightly schedule, and each part of the rule rests on a source.
 How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes.
-Where each year's count starts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which states no method.
+Where each year's count starts, how a leap month counts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which states no method.
 The rule reproduces that schedule from 19 February 2000 to 31 December 2100, 2,490 days, in both directions.
 FPMT's own calendar departs from it for one run of 17 sojongs in 2022, and that run breaks the notes' own fortnight rule where it begins and where it ends.
 

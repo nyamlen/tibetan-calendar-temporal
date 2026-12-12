@@ -167,7 +167,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > **The `a₂` fork is settled — these sources do not straddle it.** Resolved 2026-08-12; see
 > [decisions/2026-08-12-lunar-anomaly-a2-default.md](../decisions/2026-08-12-lunar-anomaly-a2-default.md).
 >
-> Janson §7 records two values for the lunar anomaly's daily increment `a₂`: almanacs use
+> Janson §7 records two values for the lunar anomaly's increment per lunar day, `a₂`: almanacs use
 > `1/28`, while Henning uses the exact `3781/105840`. They differ on roughly one day in 4,100 days
 > — Janson counts 9 divergences in 1900–1999 CE (Tibetan 2027–2126) and 8 in 2000–2099 CE (Tibetan 2127–2226), but 16 in the single cycle
 > 1027–1091 CE (Tibetan 1154–1218), so the rate is not uniform and back-projection is worse.

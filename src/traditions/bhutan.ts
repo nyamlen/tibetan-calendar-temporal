@@ -134,7 +134,7 @@ export const BHUTAN: TraditionConfig = deepFreeze({
  * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
  *
  * @remarks
- * Identical to {@link BHUTAN} except for the lunar anomaly's per-day increment, which uses the exact
+ * Identical to {@link BHUTAN} except for the lunar anomaly's increment per lunar day, which uses the exact
  * `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The same fork
  * {@link ../traditions/phugpa.PHUGPA_HENNING} records for Tibet, and it is **one fork, not two**:
  * Janson states `a₂` is the same in every version, so the choice is between almanac practice and

@@ -325,7 +325,7 @@ It is Geshe Gyaltsen's explanation, in notes by Thubten Chöying (Sarah Brooks),
 
 The counts are of days since the previous sojong, not of the Tibetan dates 29 and 30: the notes' last line says that
 "there is math that can be learned as to why there are 14 or 15 days between the Sojongs".
-Read as dates, the rule matches the divergence table in [roadmap.md](../development/roadmap.md) on 4 of 7 rows with "month" as the nominal number,
+Read as dates, the rule matched 4 of 7 rows of a divergence table roadmap.md held on 2026-09-04, with "month" as the nominal number,
 and on 2 of 7 with it as the lunation or the position from Losar, so do not retry it that way.
 On 2026-06-14/15, for instance, it predicts sojong on the 30th and none on the 29th, and FPMT prints the reverse.
 Read as a count, it reproduces 95 of the 98 intervals between FPMT's 99 sojongs of 2022–2025
