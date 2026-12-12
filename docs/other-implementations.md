@@ -12,8 +12,8 @@ competing implementation would compromise that.
 
 Figures accessed **2026-08-23**, except the npm versions and download counts, re-measured
 **2026-11-22**, the languages and module formats, read from the npm manifests and tarball file
-listings on **2026-11-24**, the Zurkhai entry, gathered **2026-09-10** and **2026-09-24**, and the Rabten Choeling
-entry, gathered **2026-09-24**; each carries its own date.
+listings on **2026-11-24**, the Zurkhai entry, gathered **2026-09-10** and **2026-09-24**, the Rabten Choeling
+entry, gathered **2026-09-24**, and the `caltib` and Tibetan Calendar Study entries, gathered **2026-12-12**; each carries its own date.
 Download counts are the npm registry's last-30-day figures.
 How this package's API compares with these and with general-purpose calendar libraries is recorded for
 contributors in [api-shape-comparison.md](development/api-shape-comparison.md).
@@ -67,7 +67,7 @@ legitimate while reading the code is not.
 - One runtime dependency: `astronomia`
 - 543,230 downloads in the 30 days to 2026-11-22, against ~146 a month in August (see above); 4 stars on 2026-08-23
 
-**Its strengths.** It is the only other library covering more than one tradition: Tibetan (Phugpa),
+**Its strengths.** It covers more than one tradition: Tibetan (Phugpa),
 Mongolian and Bhutanese, as three classes. It converts to and from Gregorian dates and Julian Day
 numbers, tracks the sixty-year rabjung cycle, and is the most direct route to a Mongolian date in
 JavaScript — something this package can express but deliberately does not ship, because no Mongolian
@@ -92,6 +92,25 @@ this package can express the Mongolian calendar and deliberately does not ship i
 has validated a Mongolian date here. `@hnw/date-tibetan` reproduces Janson's Mongolian leap months
 for every year checked, so it is a faithful implementation of the same paper.
 
+## `caltib`
+
+- PyPI [`caltib`](https://pypi.org/project/caltib/), latest **0.3.9**, published 2026-11-22; first published 2026-03-25
+- MIT, by Tsogtgerel Gantumur
+- Python 3.9 or later, with no dependencies in its core; optional extras add diagnostics and a modern ephemeris
+- Its repository, [gantemur/caltib](https://github.com/gantemur/caltib), describes it as covering the Tibetan, Bhutanese and Mongolian
+  calendars; its package page names the Phugpa, Mongolian and Tsurphu engines
+- A [web calendar](https://gantemur.github.io/caltib/app.html) runs it in the browser through WebAssembly
+
+Accessed **2026-12-12**, from the package page, the registry metadata and the repository description.
+It has not been run here.
+
+**Its strengths.** It offers Tsurphu and Mongolian, which this package does not ship.
+It also goes beyond the traditional calendars: its "reform" engines replace the traditional approximations with progressively more accurate astronomy, and its diagnostic tools measure how far the calendar has drifted from the sky.
+If you work in Python, or study the calendar's astronomy, start there.
+
+**Where this package differs.** It is a JavaScript and TypeScript package, where `caltib` is a Python one.
+The `caltib` package page mentions no observance layer and no names in Tibetan script, and states no range of years over which its output has been checked against an almanac.
+
 ## Edward Henning's open-source calendar software
 
 - C source plus a Win32 command-line program, at
@@ -113,6 +132,8 @@ should start here, and there is nothing else to point them to.
 
 It is also the ancestor of the Bhutanese calendar data this project validates against, and thereby
 of most Bhutanese calendar applications in circulation.
+Thupten Chakrishar's [Tibetan Calendar Study](https://vajradog.github.io/tibetancalendar/about) is a browser calculator that ports
+Henning's C code to TypeScript, according to its About page (accessed **2026-12-12**).
 
 **Where this package differs.** It is a program, not a library: it writes text files to disk, so
 consuming it from an application means parsing its output or porting its arithmetic. It is Windows
@@ -135,8 +156,8 @@ The website figures were accessed **2026-09-10**. The App Store figures come fro
 [`itunes.apple.com/lookup?id=6772695315&country=us`](https://itunes.apple.com/lookup?id=6772695315&country=us),
 accessed **2026-09-24**, after `apps.apple.com` returned HTTP 429 on both attempts on 2026-09-10.
 
-**It is listed here for the opposite reason to the others.** The three above are libraries a
-developer might install instead of this one; Zurkhai is a finished consumer product and cannot be
+**It is listed here for the opposite reason to the others.** The four above are software a
+developer might use instead of this one; Zurkhai is a finished consumer product and cannot be
 imported. Someone arriving from a search for "Tibetan calendar" will meet it first, so the useful
 thing this entry does is say plainly that it is not an alternative to a package — and that if what
 you want is a calendar to *read* rather than one to *compute with*, it is very likely the better
@@ -192,7 +213,8 @@ measurement, and why it is not corroboration, is in
 | An astrological almanac — planets, lunar mansions, eclipses | Henning's software |
 | A calendar to read rather than compute with, on a phone | Zurkhai |
 | A calendar to read with the Gelug and Rabten-lineage anniversaries, 2000–2100 | Rabten Choeling's calendar |
-| A Mongolian date, today | `@hnw/date-tibetan` |
+| A Mongolian date in JavaScript, today | `@hnw/date-tibetan` |
+| Tsurphu or Mongolian dates in Python, or a study of the calendar's astronomy | `caltib` |
 | A Tibetan date in a few lines, on legacy `Date` | `tibetan-date-calculator` |
 | A calendar application: month grids, observances, year names, Bhutan | this package |
 | Dates you can cite a validated range for | this package |
@@ -204,7 +226,7 @@ no users, and none of the incidental robustness that comes from years of people 
 in public. It requires Node 26 or a polyfill, which none of the others do. And its astrological layer
 is a fraction of Henning's: attributes, the mansion and the yoga, with no planets and no eclipses.
 
-What it does offer that the others do not is an observance layer whose conventions are configuration
+What it does offer, and the others' published descriptions do not mention, is an observance layer whose conventions are configuration
 rather than assumption, tradition constants injected as data rather than hardcoded, and — the part
 that matters most — a statement, for every claim it makes, of the range of years over which that
 claim has been checked. See [why you can trust these dates](why-trust-these-dates.md).

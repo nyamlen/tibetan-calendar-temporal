@@ -217,7 +217,7 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       Chinese cycle is a name. See
       [architecture.md](architecture.md#why-rabjung-is-separate-from-yearname).
 
-Setup work, all done. The two app-launch items (the `www` CNAME and the extra domains) are under "Does not gate a release" in the checklist below.
+Setup work, all done.
 
 - [x] **Node 26** installed — v26.7.0, verified 2026-08-11 by a Vitest smoke test reading
       `Temporal.PlainDate` with no polyfill present
@@ -1100,6 +1100,12 @@ nothing and reports success.
      Phugpa count, which would be a confident wrong answer. The internal `calendarDayAttributes`
      takes no tradition today, so it needs one, or the public function must null the field.
 
+  **A cross-check candidate, lineage unknown (2026-12-12).**
+  [`caltib`](https://pypi.org/project/caltib/) (Python, MIT) has a Tsurphu engine.
+  Its README names no source for it and no almanac it was checked against, so until its author says,
+  agreement is evidence about the arithmetic at most.
+  Compare computed dates only, installed outside the repository, and do not read its source.
+
   **Discovery, in the release that exports the config** (Andreas, 2026-11-23), not before, so the
   package does not invite the users it cannot yet serve:
   - restore the keyword `tsurphu` to `package.json#keywords` and to the GitHub topics, beside
@@ -1137,6 +1143,12 @@ nothing and reports success.
      publications); and Zurkhai's own Hural list, whose 2027 dates follow Mongolian month
      numbering — months only, lineage unknown, and three of its Hurals fit neither version. See
      [almanac-sources.md](../sources/almanac-sources.md)'s Zurkhai lineage question.
+     **A further arithmetic check, lineage unknown (2026-12-12):** the Mongolian engine of
+     [`caltib`](https://pypi.org/project/caltib/) (Python, MIT), which would test the astronomy of
+     item 1.
+     Its README names no source and no almanac, so it is not one of the two lineages above until its
+     author says what it rests on.
+     Compare computed dates only, installed outside the repository, and do not read its source.
   4. **Observances are a separate question.** Buryat Hurals are their own calendar of holy days,
      not `EXAMPLE_OBSERVANCES`, whose conventions are FPMT's; that belongs to the `./observances` work, not to the
      config.

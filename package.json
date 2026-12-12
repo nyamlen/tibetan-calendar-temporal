@@ -24,7 +24,9 @@
     "bhutanese",
     "dzongkha",
     "kalacakra",
-    "rabjung"
+    "rabjung",
+    "svante-janson",
+    "typescript"
   ],
   "exports": {
     ".": {

@@ -43,7 +43,7 @@ describe("README usage examples", () => {
 	// The quickstart, which is the most-read code in the repository and was the one example nothing
 	// asserted. It states five values in the README's first 40 lines; a reader who copies it and gets
 	// a different answer concludes the library is broken before reaching anything else.
-	it("produces the quickstart's five values", () => {
+	it("produces the quickstart's values", () => {
 		const day = isoToTibetan(iso("2026-08-23"));
 
 		expect(formatTibetanDate(day)).toBe("2153-M07-11");
@@ -52,6 +52,8 @@ describe("README usage examples", () => {
 		expect(rabjungFor(day.year).year).toBe(40);
 		expect(day.weekdayName.tibetan).toBe("ཉི་མ");
 		expect(day.weekdayName.phonetic).toBe("nyima");
+		expect(tibetanToIso({ year: 2153, month: 7, day: 11 }).toString()).toBe("2026-08-23");
+		expect(losarFor(2153).isoDate.toString()).toBe("2026-02-18");
 	});
 
 	it("converts a Western date", () => {

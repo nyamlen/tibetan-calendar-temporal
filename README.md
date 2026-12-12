@@ -25,7 +25,7 @@ npm install tibetan-calendar-temporal
 It needs Node 26 or later, where `Temporal` is built in, or a polyfill — see [Requirements](#requirements).
 
 ```js
-import { isoToTibetan, formatTibetanDate, yearNameFor, rabjungFor } from 'tibetan-calendar-temporal';
+import { isoToTibetan, tibetanToIso, losarFor, formatTibetanDate, yearNameFor, rabjungFor } from 'tibetan-calendar-temporal';
 
 const day = isoToTibetan(Temporal.PlainDate.from('2026-08-23'));
 
@@ -34,6 +34,9 @@ day.weekdayName.tibetan;         // "ཉི་མ"
 day.weekdayName.phonetic;        // "nyima"       — Sunday, the sun's day
 yearNameFor(day.year).element;   // "fire"        — Fire Male Horse year
 rabjungFor(day.year);            // { cycle: 17, year: 40, … }
+
+tibetanToIso({ year: 2153, month: 7, day: 11 }).toString();   // "2026-08-23" — and back again
+losarFor(2153).isoDate.toString();                            // "2026-02-18" — Tibetan New Year
 ```
 
 Zero runtime dependencies, MIT licensed, built on [Temporal](https://tc39.es/proposal-temporal/docs/).
