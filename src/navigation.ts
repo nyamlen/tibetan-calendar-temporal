@@ -1,6 +1,6 @@
 /**
- * Moving between Tibetan dates and months: the lunation coordinate, month and day arithmetic, and
- * the moon phases.
+ * Moving between Tibetan dates and months: a running number for every month, month and day arithmetic,
+ * and the full and new moons.
  *
  * @remarks
  * ## Two coordinates, and why arithmetic lives in them
@@ -72,7 +72,8 @@ function assertCount(subject: string, name: string, value: number): void {
 }
 
 /**
- * Returns the month's position in the unbroken count of lunations since the tradition's epoch.
+ * Returns the month's number in one running count of months, new moon to new moon,
+ * from the tradition's starting point (its epoch).
  *
  * @remarks
  * Janson calls this the true month count. Every Tibetan month counts once — **leap months
@@ -198,7 +199,7 @@ function locateMonth(
 }
 
 /**
- * Returns the month `months` lunations after `month`. Negative counts step backwards.
+ * Returns the month `months` months after `month`. Negative counts step backwards.
  *
  * @remarks
  * **Month in, month out — and therefore total.** It never places a day number, so it never meets a
@@ -256,7 +257,7 @@ export function addMonths(
 }
 
 /**
- * Returns how many lunations separate two months, signed.
+ * Returns how many months separate two months, signed.
  *
  * @remarks
  * Positive when `to` follows `from`, matching `getObservances(from, to)`. Counting **lunations**
@@ -297,7 +298,8 @@ export function monthsBetween(
 }
 
 /**
- * Returns the Tibetan date `days` **solar days** after `date`. Negative counts step backwards.
+ * Returns the Tibetan date `days` **calendar days** (solar days, sunrise to sunrise) after `date`.
+ * Negative counts step backwards.
  *
  * @remarks
  * Solar days, not lunar ones, and the distinction is the whole point. A Tibetan date *number* is a

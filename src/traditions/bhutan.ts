@@ -1,5 +1,5 @@
 /**
- * Defines the Bhutanese constants, from Janson's Bhutan appendix with epoch JD 2361807.
+ * Defines the numbers of the Bhutanese calendar, from Janson's Bhutan appendix with epoch JD 2361807.
  *
  * @remarks
  * Bhutan uses a version of the Tibetan calendar as an official state calendar, in Dzongkha. It is
@@ -30,7 +30,8 @@ import { PHUGPA } from "./phugpa.js";
 import type { TraditionConfig } from "./types.js";
 
 /**
- * The Bhutanese configuration, epoch JD 2361807 — Monday, 22 April 1754 (Gregorian).
+ * The Bhutanese calendar, Bhutan's own version of the Tibetan calendar.
+ * Its starting point is JD 2361807, Monday, 22 April 1754 (Gregorian).
  *
  * @remarks
  * **Not swept day by day.** What is checked is 25 government-published days of the Royal
@@ -129,7 +130,8 @@ export const BHUTAN: TraditionConfig = deepFreeze({
 });
 
 /**
- * Bhutan with Henning's value for `a₂`.
+ * The Bhutanese calendar with Edward Henning's more precise value for one number of the moon's motion:
+ * how far it moves each day through its cycle of speeding up and slowing down (`a₂`).
  *
  * @remarks
  * Identical to {@link BHUTAN} except for the lunar anomaly's per-day increment, which uses the exact

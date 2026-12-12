@@ -1,6 +1,6 @@
 /**
- * The names of a Tibetan month: its lunar mansion, its Indian month name, and its season in each of
- * the four seasonal systems Janson enumerates.
+ * The names of a Tibetan month: its lunar mansion (one of the 27 star groups along the moon's path),
+ * its Indian month name, and its season in each of the four seasonal systems Janson enumerates.
  *
  * @remarks
  * **Every system is returned, and none is chosen.** Janson's month-names section says almanacs "often
@@ -53,7 +53,8 @@ export interface SixSeasonMonthName {
 	/** Which of the season's two months. */
 	readonly part: "early" | "late";
 	/**
-	 * The **season's** name, not the month's — *dgun smad*, not a month compound.
+	 * The **season's** name, not the month's: for month 1, the Tibetan for late winter (*dgun smad*),
+	 * not a month name.
 	 *
 	 * @remarks
 	 * No source gives a six-season month compound, so none is composed. The literal sense can clash
@@ -68,7 +69,8 @@ export interface SixSeasonMonthName {
 /** Every name a Tibetan month carries, one member per naming system. */
 export interface MonthNames {
 	/**
-	 * The lunar mansion the month is named for, where its full moon approximately falls.
+	 * The month's name from a lunar mansion, one of the 27 star groups along the moon's path:
+	 * the one near which its full moon used to fall. The name no longer follows the sky.
 	 *
 	 * @remarks
 	 * Bare, as Janson, Henning and the Mahāvyutpatti all print it — *mchu*, not *mchu zla ba* — which
@@ -108,7 +110,8 @@ export interface MonthNames {
 		/** Month 1 is early spring: the Phugpa version of the Kālacakra system, Janson's "seasonal I". */
 		readonly month1EarlySpring: FourSeasonMonthName;
 		/**
-		 * The Tiger month is early spring, as in the Chinese calendar — Janson's "seasonal II" under Phugpa.
+		 * The month that the calendar counts as the Tiger month is early spring, as in the Chinese calendar:
+		 * Janson's "seasonal II" under Phugpa.
 		 *
 		 * @remarks
 		 * `null` where the tradition's month animals are unsourced, which is `BHUTAN` and
@@ -119,7 +122,7 @@ export interface MonthNames {
 	};
 	/** The Indian system of six seasons with two months each. */
 	readonly sixSeasons: {
-		/** Month 3, *nag pa*, is early spring: Janson's two statements, and Henning pp. 358–359 for all twelve. */
+		/** The reading in which month 3 is early spring: Janson's two statements, and Henning pp. 358–359 for all twelve. */
 		readonly month3EarlySpring: SixSeasonMonthName;
 	};
 }

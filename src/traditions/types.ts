@@ -1,5 +1,5 @@
 /**
- * Declares the shape of a Tibetan calendar tradition.
+ * Declares the numbers, rules and names that make up one version of the Tibetan calendar.
  *
  * @remarks
  * Everything that varies by tradition lives here, so that a further tradition is a new
@@ -47,8 +47,8 @@ export interface Rational {
 }
 
 /**
- * The three linear coefficients Janson's astronomical-functions section (§7) gives for each mean
- * quantity.
+ * The three numbers that describe one steadily advancing quantity: its value at the starting point,
+ * and how far it advances in a month and in a lunar day, as Janson's astronomical-functions section (§7) gives them.
  *
  * @remarks
  * Each mean function has the form `f(d, n) = n · perMonth + d · perDay + atEpoch`, where `n` is
@@ -64,7 +64,7 @@ export interface MeanMotion {
 }
 
 /**
- * A complete parameterisation of one Tibetan calendar tradition.
+ * Everything that defines one version of the Tibetan calendar.
  */
 export interface TraditionConfig {
 	/** Stable machine identifier, e.g. `"phugpa"`. */
@@ -114,7 +114,8 @@ export interface TraditionConfig {
 	// leap rule reads the index mod 65, so no leap month moves, while `β` moves by 65 and `m₀` stays,
 	// so every date moves a whole month. Hence the refusal rather than a normalisation.
 	/**
-	 * Janson's `β*` — the intercalation index at the epoch.
+	 * Where the calendar stood in its leap-month pattern at the starting point: Janson's `β*`,
+	 * the intercalation index at the epoch.
 	 *
 	 * @remarks
 	 * 61 for `PHUGPA` at E806 and 2 for `BHUTAN`. With `leapIndexThreshold` it positions the whole
@@ -140,7 +141,8 @@ export interface TraditionConfig {
 	// `{ ...BHUTAN, leapIndexThreshold: 59 }` differs from `BHUTAN` on 177 of the 3,650 days from
 	// 2020-01-01 (CE), the first on 2022-02-02.
 	/**
-	 * The intercalation index at which a leap month is inserted — Janson's leap-month rule.
+	 * The point in the leap-month pattern (the intercalation index) at which a leap month is inserted:
+	 * Janson's leap-month rule.
 	 *
 	 * @remarks
 	 * A month number has a leap month when its intercalation index is **this value or this value
@@ -213,18 +215,21 @@ export interface TraditionConfig {
 	 */
 	readonly leapMonthPosition: "before" | "after";
 
-	/** Mean date — Janson's `m₁`, `m₂`, `m₀`. Yields a Julian day number when `m₀` includes the
-	 * epoch's JD offset. */
+	/** The day a lunar day would end if everything moved steadily (the mean date): Janson's `m₁`, `m₂`, `m₀`.
+	 * Yields a Julian day number when `m₀` includes the epoch's JD offset. */
 	readonly meanDate: MeanMotion;
 
-	/** Mean solar longitude — Janson's `s₁`, `s₂`, `s₀`, in units of full circles. */
+	/** The sun's average position around the year (mean solar longitude): Janson's `s₁`, `s₂`, `s₀`,
+	 * in units of full circles. */
 	readonly meanSun: MeanMotion;
 
-	/** Lunar anomaly — Janson's `a₁`, `a₂`, `a₀`, in units of full circles. */
+	/** Where the moon is in its cycle of speeding up and slowing down (the lunar anomaly):
+	 * Janson's `a₁`, `a₂`, `a₀`, in units of full circles. */
 	readonly lunarAnomaly: MeanMotion;
 
 	/**
-	 * The moon equation table of Janson's astronomical-functions section (§7), for arguments 0…7.
+	 * The table of corrections for the moon's uneven speed: the moon equation table of Janson's
+	 * astronomical-functions section (§7), for arguments 0…7.
 	 *
 	 * @remarks
 	 * Extended by the symmetries `tab(14 − i) = tab(i)` and `tab(14 + i) = −tab(i)`, giving
@@ -233,7 +238,8 @@ export interface TraditionConfig {
 	readonly moonTab: readonly number[];
 
 	/**
-	 * The sun equation table of Janson's astronomical-functions section (§7), for arguments 0…3.
+	 * The table of corrections for the sun's uneven speed: the sun equation table of Janson's
+	 * astronomical-functions section (§7), for arguments 0…3.
 	 *
 	 * @remarks
 	 * Extended by `tab(6 − i) = tab(i)` and `tab(6 + i) = −tab(i)`, giving period 12, with

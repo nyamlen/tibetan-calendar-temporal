@@ -69,7 +69,8 @@ export function yearNameFor(year: number): TibetanYearName {
 }
 
 /**
- * Returns a Tibetan year's position in the rabjung — the sixty-year cycle counted from 1027 CE.
+ * Returns a Tibetan year's place in the rabjung, the Indian cycle of sixty years that Tibet numbers from 1027 CE,
+ * which is not the Chinese element–animal cycle.
  *
  * @remarks
  * A **numbering** plus the names at that position: `{ cycle, year, englishName, tibetanName,

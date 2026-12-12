@@ -231,7 +231,8 @@ export function describeMonth(
 }
 
 /**
- * Returns the months of the Tibetan year beginning at Losar of `year`, in calendar order.
+ * Returns the months of the Tibetan year beginning at Losar, the Tibetan New Year, of `year`,
+ * in calendar order.
  *
  * @remarks
  * Twelve entries, or thirteen when the year carries a leap month. They tile the year exactly:

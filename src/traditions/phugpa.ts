@@ -1,5 +1,5 @@
 /**
- * Defines the Phugpa (*phug-lugs*) constants, from Janson's astronomical-functions section (§7)
+ * Defines the numbers of the Phugpa (*phug-lugs*) calendar, from Janson's astronomical-functions section (§7)
  * with epoch E806.
  *
  * @remarks
@@ -20,7 +20,8 @@ import type { TraditionConfig } from "./types.js";
 // after that changes nothing the engine sees; freezing is what protects this shared singleton, whose
 // mutation every later spread would pick up.
 /**
- * The standard Phugpa configuration, epoch E806.
+ * The Phugpa calendar, the most widely used Tibetan calendar and the one the Dalai Lama follows.
+ * Its starting point is Janson's epoch E806.
  *
  * @remarks
  * Janson gives constants for three interchangeable epochs — E806, E1927 and E1987 — which all
@@ -138,7 +139,8 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 });
 
 /**
- * Phugpa with Henning's value for `a₂`.
+ * Phugpa with Edward Henning's more precise value for one number of the moon's motion:
+ * how far it moves each day through its cycle of speeding up and slowing down (`a₂`).
  *
  * @remarks
  * Identical to {@link PHUGPA} except for the lunar anomaly's per-day increment, which uses the
