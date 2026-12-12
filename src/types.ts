@@ -217,10 +217,10 @@ export interface SamvatsaraNames {
  */
 export interface TibetanYearName {
 	/** One of the five elements. Computed as `⌈z / 2⌉` where `z = (Y − 3) amod 10`. */
-	element: TibetanElement;
+	readonly element: TibetanElement;
 
 	/** One of the twelve animals. Computed as `(Y − 3) amod 12`. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 
 	// Storing the gender, though the animal determines it: recomputing it at every call site is worse
 	// than one derived field.
@@ -233,16 +233,16 @@ export interface TibetanYearName {
 	 * female. It is stored anyway because almanacs print it as part of the name: this interface
 	 * models a name as printed, not a minimal encoding.
 	 */
-	gender: TibetanGender;
+	readonly gender: TibetanGender;
 
 	/** The element's Tibetan name — ཤིང *shing* for wood, མེ *me* for fire, and so on. */
-	elementName: TibetanName;
+	readonly elementName: TibetanName;
 
 	/** The gender's Tibetan name — ཕོ *pho* for male, མོ *mo* for female. */
-	genderName: TibetanName;
+	readonly genderName: TibetanName;
 
 	/** The animal's Tibetan name — རྟ *rta* for horse, སྟག *stag* for tiger, and so on. */
-	animalName: TibetanName;
+	readonly animalName: TibetanName;
 }
 
 // Why a brand rather than a runtime check alone: the deciding argument is **reversibility, not
@@ -332,7 +332,7 @@ export function assertTibetanWeekday(
  */
 export interface SanskritName {
 	/** IAST, with full diacritics. */
-	iast: string;
+	readonly iast: string;
 
 	/**
 	 * Devanāgarī.
@@ -344,7 +344,7 @@ export interface SanskritName {
 	 * orthography — *saṃpanna* संपन्न against his सम्पन्न — this follows the IAST, so a lookup
 	 * in his dictionary needs the other spelling.
 	 */
-	devanagari: string;
+	readonly devanagari: string;
 }
 
 // This package ships no translations into other languages because authoring them would mean
@@ -380,7 +380,7 @@ export interface SanskritName {
  */
 export interface TibetanName {
 	/** Tibetan script. First, because it is the name; the other two are ways of reaching it. */
-	tibetan: string;
+	readonly tibetan: string;
 
 	/**
 	 * Extended Wylie transliteration, and the **key** rather than a convenience.
@@ -389,7 +389,7 @@ export interface TibetanName {
 	 * ASCII, one spelling to one string, and the form Janson prints. Phonetics collide — མཆུ *mchu*
 	 * (a month name) and ཆུ *chu* (water) both render *chu* — so lookups, logs and tests key on this.
 	 */
-	wylie: string;
+	readonly wylie: string;
 
 	/**
 	 * THL Simplified Phonetic Transcription (Germano & Tournadre, 2003), from THL's own converter.
@@ -401,7 +401,7 @@ export interface TibetanName {
 	 * corrections of THL's output, and the sourcing records in `docs/names/` name them.
 	 * Not an identifier: see {@link TibetanName.wylie}.
 	 */
-	phonetic: string;
+	readonly phonetic: string;
 }
 
 /** One of the seven "planets" a weekday is named for. */
@@ -432,10 +432,10 @@ export type TibetanWeekdayElement = "earth" | "fire" | "water" | "wind";
  */
 export interface TibetanWeekdayName extends TibetanName {
 	/** The planet of the weekday, shifted with the name by `weekdayOffset`. */
-	planet: TibetanPlanet;
+	readonly planet: TibetanPlanet;
 
 	/** The day's astrological element. See {@link TibetanWeekdayElement} — `wind` is possible. */
-	element: TibetanWeekdayElement;
+	readonly element: TibetanWeekdayElement;
 }
 
 /**
@@ -1374,7 +1374,7 @@ export class SkippedDayError extends Error {
 	 * assigning to it throws in strict mode. An error a caller constructs with `new SkippedDayError`
 	 * holds whatever object it was given.
 	 */
-	readonly requested: TibetanDateFields;
+	readonly requested: Readonly<TibetanDateFields>;
 
 	/**
 	 * Always `"TCT_SKIPPED_DAY"`.

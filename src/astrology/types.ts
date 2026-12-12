@@ -46,9 +46,9 @@ export interface LunarMansion {
 	 * *Index*, from 0. Henning's Appendix I (pp. 356–357) has 28 entries, two of them at 21 — Śravaṇa
 	 * and Abhijit — and this numbering is the 27 without Abhijit.
 	 */
-	index: number;
+	readonly index: number;
 	/** The mansion's Tibetan name — *tha skar* at 0, *nam gru* at 26. */
-	tibetanName: TibetanName;
+	readonly tibetanName: TibetanName;
 	/**
 	 * The mansion's Sanskrit name, as the Mahāvyutpatti gives it reduced to its stem.
 	 *
@@ -56,17 +56,17 @@ export interface LunarMansion {
 	 * At 22 and 23 the pairing follows Das — Dhaniṣṭhā then Śatabhiṣā — where the Mahāvyutpatti lists
 	 * them the other way round.
 	 */
-	sanskritName: SanskritName;
+	readonly sanskritName: SanskritName;
 	/** The mansion's element, from Henning's table: one of the four Indian elements, as for a weekday. */
-	element: TibetanWeekdayElement;
+	readonly element: TibetanWeekdayElement;
 }
 
 /** Everything this subpath knows about one calendar day. */
 export interface DayAttributes {
 	/** The resolved Tibetan date these attributes belong to. */
-	date: TibetanDate;
+	readonly date: TibetanDate;
 	/** The year's five elements and three numbers. */
-	year: YearAttributes;
+	readonly year: YearAttributes;
 	/**
 	 * The month's animal, gender and element, or `null` where the tradition is unsourced.
 	 *
@@ -76,17 +76,17 @@ export interface DayAttributes {
 	 * because a specific question with no answer is an error while "what is known about this day" is
 	 * not.
 	 */
-	month: MonthAttributes | null;
+	readonly month: MonthAttributes | null;
 	/** The lunar day's four labels, or `null` where the tradition is unsourced. */
-	lunarDay: LunarDayAttributes | null;
+	readonly lunarDay: LunarDayAttributes | null;
 	/** The calendar day's own labels; Julian-day congruences, the same in every shipped tradition. */
-	calendarDay: CalendarDayAttributes;
+	readonly calendarDay: CalendarDayAttributes;
 	/** The lunar mansion at the start of the calendar day. */
-	lunarMansion: LunarMansion;
+	readonly lunarMansion: LunarMansion;
 	/**
 	 * The elemental yoga — the weekday's element paired with the lunar mansion's — or `null` where
 	 * the tradition shifts the weekday (`naming.weekdayOffset` nonzero, as both Bhutanese configs
 	 * do) and no source says what the yoga's weekday element is then.
 	 */
-	yoga: ElementalYoga | null;
+	readonly yoga: ElementalYoga | null;
 }

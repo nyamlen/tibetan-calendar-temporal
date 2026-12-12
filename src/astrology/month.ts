@@ -30,14 +30,14 @@ const TIGER = 3;
 /** What a calendar month carries in the Chinese system. */
 export interface MonthAttributes {
 	/** The month's animal. Phugpa's month 1 is Dragon; Tsurphu's is Tiger. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 	/**
 	 * The gender of the month's animal: male for odd-numbered months, female for even, in every
 	 * attested tradition.
 	 */
-	gender: TibetanGender;
+	readonly gender: TibetanGender;
 	/** The month's element, two months to each in Janson's standard order. */
-	element: TibetanElement;
+	readonly element: TibetanElement;
 	/**
 	 * One of the nine numbers, or `null` where the tradition does not number its months.
 	 *
@@ -49,12 +49,12 @@ export interface MonthAttributes {
 	 * Tsurphu calendars carry it. A tradition whose month attributes are unsourced altogether throws
 	 * instead of reporting nulls.
 	 */
-	number: number | null;
+	readonly number: number | null;
 	/** The Tibetan name of every labelled attribute above, keyed by the field it names. */
-	tibetanNames: {
-		animal: TibetanName;
-		gender: TibetanName;
-		element: TibetanName;
+	readonly tibetanNames: {
+		readonly animal: TibetanName;
+		readonly gender: TibetanName;
+		readonly element: TibetanName;
 	};
 }
 

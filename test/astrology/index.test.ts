@@ -432,3 +432,26 @@ describe("yearAttributesFor at the extreme safe integers", () => {
 		}
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a lunar mansion and the composed day", () => {
+		const day = attributesFor(iso("2026-09-01"));
+		const mansion = lunarMansionFor(iso("2026-09-01"));
+		expect(() => {
+			// @ts-expect-error -- readonly
+			mansion.index = 0;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			mansion.tibetanName.wylie = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.yoga = null;
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			day.lunarMansion.index = 0;
+		}).toThrow(TypeError);
+	});
+});

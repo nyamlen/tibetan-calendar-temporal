@@ -78,33 +78,33 @@ export const TRIGRAM_NAMES: Readonly<Record<TibetanTrigram, TibetanName>> = deep
 /** What a calendar day carries in the Chinese system. */
 export interface CalendarDayAttributes {
 	/** The day's power element, from the ten-day cycle. */
-	element: TibetanElement;
+	readonly element: TibetanElement;
 	/** Male when the Julian day number is odd. */
-	gender: TibetanGender;
+	readonly gender: TibetanGender;
 	/** The day's animal, on the twelve-day cycle. */
-	animal: TibetanAnimal;
+	readonly animal: TibetanAnimal;
 	/** The day's trigram, on the eight-day cycle. */
-	trigram: TibetanTrigram;
+	readonly trigram: TibetanTrigram;
 	/** The day's number, 1–9. */
-	number: number;
+	readonly number: number;
 	/**
 	 * The four further elements — life, body, fortune and spirit — which cycle every sixty days
 	 * against the very same table the years use.
 	 */
-	elements: Pick<YearAttributes, "life" | "body" | "fortune" | "spirit">;
+	readonly elements: Pick<YearAttributes, "life" | "body" | "fortune" | "spirit">;
 	/**
 	 * The Tibetan name of every labelled attribute above, keyed by the field it names — `life` and the
 	 * other three for the entries of `elements`.
 	 */
-	tibetanNames: {
-		element: TibetanName;
-		gender: TibetanName;
-		animal: TibetanName;
-		trigram: TibetanName;
-		life: TibetanName;
-		body: TibetanName;
-		fortune: TibetanName;
-		spirit: TibetanName;
+	readonly tibetanNames: {
+		readonly element: TibetanName;
+		readonly gender: TibetanName;
+		readonly animal: TibetanName;
+		readonly trigram: TibetanName;
+		readonly life: TibetanName;
+		readonly body: TibetanName;
+		readonly fortune: TibetanName;
+		readonly spirit: TibetanName;
 	};
 }
 

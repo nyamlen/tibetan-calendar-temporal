@@ -387,3 +387,26 @@ describe("Bhutan's weekday offset moves the whole weekday", () => {
 		expect(bad).toEqual([]);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a year name and a weekday name", () => {
+		const year = yearNameFor(2153);
+		const weekday = weekdayNameFor(asTibetanWeekday(1));
+		expect(() => {
+			// @ts-expect-error -- readonly
+			year.element = "fire";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			year.animalName.wylie = "x";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			weekday.planet = "sun";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			weekday.wylie = "x";
+		}).toThrow(TypeError);
+	});
+});

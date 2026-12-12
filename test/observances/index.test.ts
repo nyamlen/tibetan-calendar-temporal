@@ -2156,3 +2156,18 @@ describe("an unknown when.type", () => {
 		}
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on an occurrence", () => {
+		const [found] = getObservances(iso("2026-01-01"), iso("2026-12-31"), EXAMPLE_OBSERVANCES);
+		const occurrence = found as Observance;
+		expect(() => {
+			// @ts-expect-error -- readonly
+			occurrence.resolution = "exact";
+		}).toThrow(TypeError);
+		expect(() => {
+			// @ts-expect-error -- readonly
+			occurrence.age = 1;
+		}).toThrow(TypeError);
+	});
+});

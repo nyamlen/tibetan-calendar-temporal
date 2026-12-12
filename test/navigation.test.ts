@@ -1086,3 +1086,16 @@ describe("addMonthsToDate's options bag", () => {
 		expect(addMonthsToDate(date, 1, { overflow: "reject" }).month).toBe(2);
 	});
 });
+
+describe("a result refuses a write, at compile time and at run time", () => {
+	it("on a SkippedDayError's requested fields", () => {
+		const thrown = thrownBy(() =>
+			addMonthsToDate({ year: 2153, month: 2, day: 5 }, 1, { overflow: "reject" }),
+		);
+		const { requested } = thrown as SkippedDayError;
+		expect(() => {
+			// @ts-expect-error -- readonly
+			requested.day = 1;
+		}).toThrow(TypeError);
+	});
+});
