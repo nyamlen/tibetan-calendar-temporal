@@ -168,7 +168,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > [decisions/2026-08-12-lunar-anomaly-a2-default.md](../decisions/2026-08-12-lunar-anomaly-a2-default.md).
 >
 > Janson §7 records two values for the lunar anomaly's daily increment `a₂`: almanacs use
-> `1/28`, while Henning uses the exact `3781/105840`. They disagree on roughly one day in 4,100 days
+> `1/28`, while Henning uses the exact `3781/105840`. They differ on roughly one day in 4,100 days
 > — Janson counts 9 divergences in 1900–1999 CE (Tibetan 2027–2126) and 8 in 2000–2099 CE (Tibetan 2127–2226), but 16 in the single cycle
 > 1027–1091 CE (Tibetan 1154–1218), so the rate is not uniform and back-projection is worse.
 >
@@ -179,7 +179,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 >
 > Two things that carry **no** information about the fork, so do not reach for them: Janson's
 > Losar table, which both values reproduce in full, and any list of *practice days*. The 11
-> divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values disagree
+> divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values differ
 > about which number is doubled or skipped, never about where a month boundary falls. Only a
 > day-by-day grid printing the doubled number is evidence.
 
@@ -235,6 +235,7 @@ implementation at all — see below.
 
 #### What that does and does not cover
 
+Each check below compares this package with outside evidence over the years it names.
 Day-by-day external agreement spans **1 January 2022 to 25 February 2028 (Tibetan 2148–2154)**, just over six years —
 the union of the four sources' windows, each of which is narrower; the table above gives each.
 Add Janson's Losar table and the epoch-era worked values and the *externally checked* evidence
@@ -395,8 +396,9 @@ is 2000 to 2100 CE (Tibetan 2127–2227) only.
 
 **What that does and does not establish.**
 It establishes that the rule reproduces one source's schedule.
-The rule is **inferred, not sourced**: Rabten states no method, and its lineage is unknown, so agreement
-with it says nothing about whether the rule is the tradition's.
+Each part of the rule rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes,
+the yearly anchor and the Losar exclusion on Rabten's schedule.
+Rabten states no method, and its lineage is unknown, so agreement with it says nothing about whether the rule is the tradition's.
 FPMT's calendar departs from the rule for one run, 2022-04-30 to 2022-12-22 (17 of its 124 sojongs in
 2022–2026 CE, Tibetan 2148–2153), which the form does not express; see
 [validation-sources.md](../sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated).

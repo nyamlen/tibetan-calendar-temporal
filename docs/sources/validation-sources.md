@@ -178,8 +178,8 @@ practice.
 
 ### The Drukpa Kagyu app is a different calendar, not Bhutanese evidence
 
-Resolved 2026-08-17. **A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
-as Bhutanese evidence. The overlap test settles it, on a date the Royal Government also publishes:
+**A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
+as Bhutanese evidence (checked 2026-08-17). The overlap test settles it, on a date the Royal Government also publishes:
 
 | Date | Royal Government | `BHUTAN` and `BHUTAN_HENNING` | Drukpa app |
 |---|---|---|---|
@@ -333,7 +333,7 @@ requested.
 FPMT**, and it settled the counted schedule's missing piece as a candidate: every one of its 2,490
 sojongs follows from a count re-anchored each year on the month-1 full moon, with no sojong on
 Losar. The rule, and FPMT's 17-day departure from it in 2022, are in
-[almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule-once-falsified-by-a-misreading).
+[almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule).
 **Its lineage matters more here than for the day numbers.** For day numbers Rabten is Henning's
 arithmetic agreeing with itself; for sojong, nothing says where its schedule comes from, so its
 agreement with FPMT on 82 of 99 sojongs counts as independent only if the two do not copy one
