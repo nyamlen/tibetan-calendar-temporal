@@ -556,9 +556,9 @@ Neither takes a config, because naming a date needs no calendar.
 | Export | Signature | Notes |
 |---|---|---|
 | `formatTibetanDate` | `(date: TibetanDateFields) => string` | `"2153-M06-30"`, with `L` on a leap month and a trailing `(leap)` on a leap day. A `TibetanDate` is assignable, so pass one straight in |
-| `parseTibetanDate` | `(text: string) => TibetanDateFields` | Strict — the canonical form only. Returns the naming fields rather than a resolved date, so a **skipped** date parses rather than throwing; pass it to `tibetanToIso` or `tibetanDateExists` |
+| `parseTibetanDate` | `(text: string) => Readonly<TibetanDateFields>` | Strict — the canonical form only. Returns the naming fields rather than a resolved date, so a **skipped** date parses rather than throwing; pass it to `tibetanToIso` or `tibetanDateExists` |
 | `formatTibetanMonth` | `(month: TibetanMonthFields) => string` | `"2151-M06L"` for a leap month, `"2151-M06"` for its twin. A `TibetanDate` is accepted and its day dropped, as `daysInMonth` also does |
-| `parseTibetanMonth` | `(text: string) => TibetanMonthFields` | The inverse, and strict for the same reason. Compose with `resolveMonth` to resolve it |
+| `parseTibetanMonth` | `(text: string) => Readonly<TibetanMonthFields>` | The inverse, and strict for the same reason. Compose with `resolveMonth` to resolve it |
 
 #### Interoperability
 

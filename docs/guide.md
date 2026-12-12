@@ -203,9 +203,17 @@ Three further consequences follow, and each of them is load-bearing rather than 
 - **Immutability.** `Date` is mutable, so handing one out means handing out something a caller can
   alter under everybody else. `PlainDate` cannot be modified, which is what lets this library share
   frozen name objects across a whole year of dates rather than copying them.
-  Every `TibetanDate` the library returns is frozen too, so one result cannot be changed through
-  another: assigning to a field throws in strict mode. To change one, spread it, as in
-  `{ ...date, day: 9 }`.
+  Every object a function returns, and every object reachable from it, is frozen and typed `readonly`.
+  Only the array a function itself returns is fresh and yours to sort or splice.
+  A `Temporal` object is left as Temporal makes it.
+  The exported constants are deeply frozen.
+  The package never freezes an object you pass in: it copies or reads it.
+  `SkippedDayError.requested` is a frozen copy when the package throws the error,
+  and is your own object when you construct one.
+  On a type that is also your input (`TibetanName`, `SanskritName`, `Rational`, `MeanMotion`),
+  `readonly` means the package never writes to it.
+  So one result cannot be changed through another: assigning to a field throws in strict mode.
+  To change one, spread it, as in `{ ...date, day: 9 }`.
 - **Correct arithmetic.** `date.add({ days: 1 })` means the next calendar day. The `Date` idiom —
   adding 86,400,000 milliseconds — is wrong twice a year in any zone with daylight saving, and the
   failure is a one-day calendar error, which is the only kind that matters here.

@@ -493,6 +493,46 @@ describe("every object a function returns is frozen", () => {
 		expect([...bad]).toEqual([]);
 	});
 
+	it("never freezes an object the caller passes in", () => {
+		const date = () => ({ year: 2153, month: 1, day: 1, isLeapMonth: false, isLeapDay: false });
+		const month = () => ({ year: 2153, month: 1, isLeapMonth: false });
+		const tradition = () => structuredClone(PHUGPA) as typeof PHUGPA;
+		const config = () => structuredClone(CONFIG) as ObservanceConfig;
+		const layer = () => ({ id: "input", englishName: "Input", add: [] as never[] });
+		const passed: object[] = [];
+		const keep = <T extends object>(value: T): T => {
+			passed.push(value);
+			return value;
+		};
+
+		addDays(keep(date()), 3, keep(tradition()));
+		addMonths(keep(month()), 1, keep(tradition()));
+		addMonthsToDate(keep(date()), 1, keep({ tradition: keep(tradition()) }));
+		daysBetween(keep(date()), keep(date()));
+		daysInMonth(keep(month()));
+		formatTibetanDate(keep(date()));
+		formatTibetanMonth(keep(month()));
+		lunationFromMonth(keep(month()));
+		monthNamesFor(keep(month()), keep(tradition()));
+		monthsBetween(keep(month()), keep(month()));
+		resolveDate(keep(date()));
+		resolveMonth(keep(month()));
+		tibetanDateExists(keep(date()));
+		tibetanToIso(keep(date()), keep(tradition()));
+		monthAttributesFor(keep(month()));
+		lunarDayAttributesFor(keep(date()));
+		composeObservances(keep(config()), keep(layer()));
+		getObservances(FROM, TO, keep(config()), keep(tradition()));
+		observancesOn(firstDay, keep(config()));
+		nextObservance(FROM, "chotrul-duchen", keep(config()));
+
+		const frozen = (value: unknown): boolean =>
+			isObject(value) &&
+			temporalTypeNameOf(value) === null &&
+			(Object.isFrozen(value) || Object.values(value).some(frozen));
+		expect(passed.filter(frozen)).toEqual([]);
+	});
+
 	it("freezes the requested fields of a SkippedDayError the package throws", () => {
 		const thrown = thrownBy(() =>
 			addMonthsToDate({ year: 2153, month: 2, day: 5 }, 1, { overflow: "reject" }),

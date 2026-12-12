@@ -101,8 +101,8 @@ export { ELEMENTAL_YOGAS, elementalYoga } from "./yoga.js";
  */
 // Composed here, not in `mansion-names.ts` or `mansion-elements.ts`, because those two modules are
 // deliberately separate — the names are the Mahāvyutpatti's and its neighbours, the elements are
-// Henning's, different sources — and this table is the same merge `lunarMansionFor` does for a
-// single index, run over all 27.
+// Henning's, different sources. `lunarMansionFor` returns the entry of this table for its index,
+// so the merge is written here once.
 export const LUNAR_MANSIONS: readonly LunarMansion[] = deepFreeze(
 	Array.from({ length: MANSION_COUNT }, (_, index) => {
 		const { tibetanName, sanskritName } = mansionNames(index);

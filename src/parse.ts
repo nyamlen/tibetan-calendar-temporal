@@ -69,6 +69,8 @@ function parsedYear(digits: string | undefined, text: string, functionName: stri
  * Both optional flags are **always present** in the result, so the shape is predictable to inspect
  * and to compare.
  *
+ * The result is frozen.
+ *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `text` is not a string, or is a string
  * outside the canonical grammar; `TCT_FIELD_OUT_OF_RANGE` if it parses but names a year outside the
  * safe-integer range. Those two are the only codes it throws — a skipped date parses successfully,
@@ -156,6 +158,8 @@ const CANONICAL_MONTH = new RegExp(`^${YEAR}-${MONTH_CODE}$`);
  *
  * `isLeapMonth` is **always present** in the result, so the shape is predictable to inspect and to
  * compare.
+ *
+ * The result is frozen.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `text` is not a string, or is a string
  * outside the canonical grammar; `TCT_FIELD_OUT_OF_RANGE` if it parses but names a year outside the
