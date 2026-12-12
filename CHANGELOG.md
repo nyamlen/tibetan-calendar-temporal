@@ -3,6 +3,30 @@
 Every release states each change a consumer can see.
 A change in behaviour that raises no error is marked **Silent change**, because nothing in your code will tell you about it.
 
+## 1.2.0 — 2026-12-12
+
+### Changed
+
+- **Silent change:** every object a function returns, and every object reachable from it, is now frozen. Newly frozen are the results of `parseTibetanDate`, `parseTibetanMonth`, `yearNameFor`, `monthNamesFor`, `lunarMansionFor`, `yearAttributesFor`, `monthAttributesFor`, `lunarDayAttributesFor`, `calendarDayAttributesFor` and `attributesFor`, and every occurrence `getObservances`, `observancesOn` and `nextObservance` return, with its `period`. In 1.1.0 these could be written to. Now a write throws a `TypeError` in strict-mode code, which includes every ES module, and is silently ignored in sloppy-mode CommonJS. Only the array a function itself returns is fresh and yours to sort or splice; to change a result, spread it: `{ ...date, day: 9 }`.
+- **Silent change:** `lunarMansionFor`, and `attributesFor`'s `lunarMansion`, return the matching `LUNAR_MANSIONS` entry, so two results for one mansion are the same object.
+- The types of returned objects are `readonly`: `TibetanName`, `SanskritName`, `TibetanWeekdayName`, `TibetanYearName`, `Rational`, `MeanMotion`, `LunarMansion`, `YearAttributes`, `MonthAttributes`, `LunarDayAttributes`, `CalendarDayAttributes`, `DayAttributes`, and the fields of `SkippedDayError.requested`. A write to any of these now fails to compile. Some of these types also describe objects you build: the `tibetanName` of an `ObservanceLevel`, `ObservanceRule`, `ObservanceConfig` or `ObservanceLayer`, and the mean motions (`Rational`, `MeanMotion`) of your own `TraditionConfig`. Writing into those after building them stops compiling too.
+- `parseTibetanDate` and `parseTibetanMonth` return `Readonly<TibetanDateFields>` and `Readonly<TibetanMonthFields>`. A parsed result still passes to every function taking those fields; to change one, spread it: `{ ...parseTibetanDate(s), isLeapDay: true }`. Assigning it to a variable typed `TibetanDateFields` still compiles, and a write through that variable throws.
+
+### Documentation
+
+- The trust page and the README open with the almanac checks, and the trust page follows each figure below full agreement with what the evidence shows about it.
+- The shipped documents and doc comments are rewritten in plain language: each says first what a thing is.
+- The sojong rule, described before as inferred and not sourced, is now described by what each part rests on.
+- The fire puja rule names its source, Lama Zopa Rinpoche, and says that FPMT's calendar adjusts it around doubled and skipped days.
+- The `PHUGPA_HENNING` and `BHUTAN_HENNING` comments say to use them only to conform to Henning's calendars.
+- The guide's Immutability section states the rule for every returned object, and the doc comments of `yearNameFor`, `monthNamesFor`, `parseTibetanDate` and `parseTibetanMonth` say their results are frozen.
+- how-it-is-calculated.md explains that the rabjung and the element–animal names are two sixty-year cycles, three apart.
+- The README's Quick start also converts back to a Western date and finds Losar, and its comparison table names the traditions.
+
+### Package metadata
+
+- Two keywords added: `svante-janson` and `typescript`.
+
 ## 1.1.0 — 2026-12-06
 
 ### New
