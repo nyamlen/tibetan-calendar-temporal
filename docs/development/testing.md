@@ -468,18 +468,20 @@ cause were something other than a one-off difference in which number a date cons
 
 The same pages print a full- or new-moon icon in the day's cell. They are the first external check
 of the `isFullMoon` and `isNewMoon` fields, and through them of `nextFullMoon` and `nextNewMoon`.
-Where the icons come from is not known —
-[validation-sources.md](../sources/validation-sources.md#fpmts-moon-icons-lineage-unknown) — so this is
-agreement with FPMT's icons, not with the almanac.
+The pages do not say where the icons come from, so
+[`scripts/evidence/fpmt-moons/`](../../scripts/evidence/fpmt-moons/README.md) measured it: of the 124 astronomical new and full moons from 1 January 2022 to 31 December 2026, **114** fall on a day FPMT marks with a moon of the same kind by the moon's UTC date, and **84** by Indian Standard Time, against the engine's **123**.
+FPMT's moon dates follow the Tibetan calendar, not astronomy, so this is a check against the tradition ([validation-sources.md](../sources/validation-sources.md#fpmts-moon-dates-follow-the-tibetan-calendar)).
 
 **The unit is the moon, not the icon.** Over 1 January 2022 to 31 December 2026 (Tibetan 2148–2153) the engine computes
 **124** full and new moons and FPMT prints **126** icons, 63 full and 63 new. **123 of the 124 moons**
-fall on a day FPMT marks with an icon of the same kind. The other is the new moon of February 2025:
-day 30 is skipped that month, so the engine's new moon falls in the day numbered 29, 27 February,
-and FPMT marks 28 February, the first of the next month. It is the only skipped-30 new moon in
-January 2022 to December 2026, so one case cannot say whether it is a convention or a slip. The
-only other moon on a skipped day is the full moon of 23 December 2026, a skipped 15, which FPMT
-marks on the engine's own day, so it does not repeat February 2025.
+fall on a day FPMT marks with an icon of the same kind.
+
+The other is the date of the new moon of February 2025.
+Day 30 is skipped that month, so the engine's new moon falls in the day numbered 29, 27 February, the month's last day; FPMT marks 28 February, the first day of the next month.
+Every source here begins that month on 28 February: FPMT, the three independent implementations and Janson's Losar table.
+FPMT's own Sojong for that new moon is on 27 February, the engine's day, and so is Rabten Choeling's, while FPMT's mark sits on the UTC date of the astronomical new moon (00:45 UTC on 28 February).
+It is the only skipped-30 new moon in January 2022 to December 2026.
+The only other moon on a skipped day is the full moon of 23 December 2026, a skipped 15, which FPMT marks on the engine's own day, so it does not repeat February 2025.
 
 **The two extra icons are FPMT's practice on doubled dates, not disagreements.** Four doubled dates
 carry a moon in the window, and FPMT marks each on the engine's day, the second half. On two it
