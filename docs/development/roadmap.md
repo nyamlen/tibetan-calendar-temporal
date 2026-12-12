@@ -184,7 +184,9 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       - **Clean room:** the forms ask for computed dates and published sources, never another implementation's code; a date another library computes is a fact and welcome, its source is not.
       The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
 
-- [ ] **The next minor release: every object a function returns is frozen and `readonly`** (Andreas, 2026-12-06).
+- [x] **The next minor release: every object a function returns is frozen and `readonly`** (Andreas, 2026-12-06).
+      Done 2026-12-12, merged as `91cec21` (commits `e9f8dfd` to `3f6038d`); not yet released.
+      The rule as built is in [decisions/2026-12-06-results-are-frozen.md](../decisions/2026-12-06-results-are-frozen.md), and `test/frozen-results.test.ts` enforces it.
       **Results are values.** Every object the package returns is frozen and typed `readonly`.
       A returned array stays mutable, so a caller can sort or filter it, and a `Temporal` object is left as Temporal makes it.
       A caller's own inputs are never frozen: the option bags and the caller's `TibetanDateFields` stay mutable, and a consumer's config is copied, not frozen.
