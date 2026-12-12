@@ -5,16 +5,18 @@ Compute Tibetan calendar dates in JavaScript — leap months, doubled and skippe
 It computes two calendars: **Phugpa**, the Men-Tsee-Khang standard and the basis of the almanacs most Tibetans use, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
 The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
 
+Its dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities, which do not come from Svante Janson's *Tibetan Calendar Mathematics*, the paper its arithmetic is built from, and against independent implementations written by other people — see [why you can trust these dates](docs/why-trust-these-dates.md).
+
 An almanac built on this package is at [nyamlen.app](https://nyamlen.app).
 To see what it computes month by month — skipped and doubled days, leap months, both traditions — open that almanac.
 
 It has three entry points:
 
 - **`tibetan-calendar-temporal`** — convert dates both ways, lay out months, step through the calendar and name years.
-- **`tibetan-calendar-temporal/astrology`** — what kind of day it is: elements, animals, the lunar mansion and the elemental yoga.
+- **`tibetan-calendar-temporal/astrology`** — what kind of day it is, as an almanac prints it: its elements, animals, lunar mansion and elemental yoga.
 - **`tibetan-calendar-temporal/observances`** — holy days and practice days, as rules you configure; one example config ships.
 
-If a date, a name or a value disagrees with a published almanac, please [report it](https://github.com/nyamlen/tibetan-calendar-temporal/issues/new/choose): the form asks for the date, the tradition and the source.
+If a date, a name or a value differs from a published almanac, please [report it](https://github.com/nyamlen/tibetan-calendar-temporal/issues/new/choose): the form asks for the date, the tradition and the source.
 
 ## Quick start
 
@@ -70,7 +72,7 @@ Every claim of agreement with an almanac states the range of years it was checke
 | **Conversion, both ways** | Western ↔ Tibetan, total in both directions. Every calendar day has a Tibetan date; a Tibetan date that no day carries is reported rather than guessed |
 | **The hard cases, handled** | Leap months, doubled days and skipped days — the three things that make this calendar a calculation rather than a lookup. Roughly one of each every couple of months |
 | **Month grids** | A year's months in calendar order with their boundaries, and one entry per calendar day of a month, so a grid needs no arithmetic of its own |
-| **A full almanac row** | Fifteen fields per date: royal-era year, month code, day, true full and new moon, ISO and Tibetan weekday with its planet and element. The element–animal year name and the rabjung cycle position are properties of the *year*, so they are closed-form lookups rather than one value repeated on all 354 days |
+| **A full almanac row** | Fifteen fields per date: royal-era year, month code, day, true full and new moon, ISO and Tibetan weekday with its planet and element. The element–animal year name and the year's place in the rabjung, the sixty-year cycle, are properties of the *year*, so they are closed-form lookups rather than one value repeated on all 354 days |
 | **Names in three renderings** | Tibetan script, Wylie, and THL Simplified phonetics (with eleven recorded corrections) for every weekday, element, gender, animal and rabjung year — each checked by machine against independent sources before it shipped |
 | **Observances** | The great holy days and the monthly cycle, as configurable rules. Each result says *how* it landed on its day, so a display can show the almanac's footnote instead of presenting a moved date as an exact one |
 | **Astrological attributes** | What kind of day it is, not just which day: the year's five elements, the month's and lunar day's labels, the calendar day's own, and the elemental yoga — which needs the moon's real position, not a cycle. A separate subpath, sourced piece by piece |
@@ -87,15 +89,20 @@ Everything is a pure function over plain objects. No classes, no instances, no h
 
 ## Why you can trust the dates
 
-The engine is a clean-room implementation of Svante Janson's *Tibetan Calendar Mathematics*, and every claim it makes about agreement comes with the range of years over which that agreement was checked.
+The dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities: day by day against FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, and on chosen days against the Royal Government of Bhutan's own calendar.
+Those almanacs do not come from Janson's paper, the source of this package's arithmetic, so agreeing with them is independent evidence.
+The dates are also checked day by day against independent implementations written by other people.
+
+The engine itself is a clean-room implementation of Svante Janson's *Tibetan Calendar Mathematics*, written from that paper alone, and every claim it makes about agreement comes with the range of years over which that agreement was checked.
 Agreement quoted without its window is not evidence.
 
 The three entry points make different kinds of claim.
 The root's arithmetic comes from Janson alone, and its dates are checked against published calendars.
 `./astrology` computes its cycles and the lunar mansion from Janson, with the mansion's element table from Henning, whom Janson cites; the yoga's `favorable` flag is FPMT's convention, and its `auspiciousness` grading a Tibetan dictionary's.
-`./observances` makes no claim about which days should be kept: that is convention, and published sources disagree, so its rules are data you supply.
+`./observances` makes no claim about which days should be kept: that is convention, and published sources differ, so its rules are data you supply.
 
-It also states what is *not* established — which traditions are expressible but unshipped, where it differs from a published almanac and why, and which questions no available source can settle.
+Wherever a source differs from the package, the full account shows the difference with the evidence about it.
+It also states what is *not* established — which traditions are expressible but unshipped, and which questions no available source can settle.
 
 **[Read the full account →](docs/why-trust-these-dates.md)**
 
@@ -367,13 +374,13 @@ formatTibetanDate(isoToTibetan(day));                   // "2152-M09-30 (leap)"
 formatTibetanDate(isoToTibetan(day, PHUGPA_HENNING));   // "2152-M09-29"
 ```
 
-The two differ in exactly one constant, the lunar anomaly increment `a₂`, and are otherwise identical — a test asserts that.
-`PHUGPA` uses `a₂ = 1/28`, the value almanacs use, and is the right default for nearly everyone.
+The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
+`PHUGPA` uses `a₂ = 1/28`, the value almanacs use, and is the right default unless you need to match Henning's calendars.
 `PHUGPA_HENNING` uses Henning's exact `3781/105840`.
 `BHUTAN` and `BHUTAN_HENNING` split the same way.
 Bhutan also places its leap month *after* the regular month sharing its number, where every other version places it before, and names its weekdays one planet ahead of Tibet — both are configuration, not special cases in the arithmetic.
 
-They disagree on about **one day in 4,100 days** — nine days in the twentieth century and eight in the twenty-first, `2025-11-19` above being one of them.
+They differ on about **one day in 4,100 days** — nine days in the twentieth century and eight in the twenty-first, `2025-11-19` above being one of them.
 That is a long-run average rather than a schedule, and the divergences cluster: Janson counts sixteen in the 65 years from 1027, so back-projection is worse than the headline rate suggests.
 All three counts are reproduced by the engine and asserted in `test/computation/conversion.test.ts`.
 The evidence for the default is in [docs/decisions/2026-08-12-lunar-anomaly-a2-default.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/decisions/2026-08-12-lunar-anomaly-a2-default.md).
@@ -421,13 +428,16 @@ The `rule` is the engine's own deeply frozen copy, made when the config was firs
 
 **`EXAMPLE_OBSERVANCES` ships nineteen rules**, as an example of how to populate a config and not as any institution's calendar: the four great days (tagged `duchen`), seven persons' days (tagged `anniversary`), the whole of Saga Dawa, sojong, the fire puja, and the monthly Medicine Buddha, Tara, Heruka, Ḍākinī and Dharma Protector days.
 Each rule names a `level` the config declares, so a front end can group what is for everyone apart from what needs an empowerment, and fourteen carry a verified Tibetan name.
-Sojong is a **counted schedule** — each Tibetan year's count starts on the full moon of month 1, and a fortnight is 14 or 15 days — inferred from one published calendar that states no method; the fire puja is a formula over the day number and the weekday.
-Neither is the tradition's own statement of a rule, and [what each is checked against](docs/why-trust-these-dates.md) is stated there, with its window.
+Sojong is a **counted schedule** — each Tibetan year's count starts on the full moon of month 1, and a fortnight is 14 or 15 days.
+How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes; where each year's count starts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which the rule reproduces.
+The fire puja is Lama Zopa Rinpoche's published rule, a formula over the day number and the weekday, applied as he gives it.
+FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out.
+[What each is checked against](docs/why-trust-these-dates.md), and how often FPMT's calendar differs, is stated there, with its window.
 
 It is a separate import for a reason.
 Everything on the root export makes a **falsifiable** claim: a constant checks against Janson, a date against an almanac, and a disagreement is a bug.
 Nothing here does.
-Which half of a doubled day an observance falls on, and whether it is kept in a leap month at all, are **conventions**, and the published sources disagree — Janson, following Berzin, says the first of a doubled pair; FPMT says the second.
+Which half of a doubled day an observance falls on, and whether it is kept in a leap month at all, are **conventions**, and the published sources differ — Janson, following Berzin, says the first of a doubled pair; FPMT says the second.
 So the conventions are injected data, cited in its docblocks and docs, never logic, and a consumer who only wants date conversion never inherits anyone's.
 
 ### Astrological attributes
@@ -448,7 +458,7 @@ day.yoga?.englishName;   // "death" — the least auspicious of the ten
 day.yoga?.favorable;     // false
 ```
 
-**A day carries two sets of labels that disagree, and almanacs print both.**
+**A day carries two sets of labels that differ, and almanacs print both.**
 The lunar day is the thirtieth of a lunation; the calendar day runs sunrise to sunrise.
 On a doubled date the two halves share `year`, `month` and `lunarDay` and differ in `calendarDay`, and can differ in `yoga` and `lunarMansion` — that is the calendar, not a bug.
 
@@ -565,7 +575,7 @@ Neither takes a config, because naming a date needs no calendar.
 
 #### Interoperability
 
-The Julian day number is the interchange representation of calendrical computing — it is how you convert between any two calendars, and how Janson's paper is written.
+The Julian day number is a single running count of days, which calendar programs use to convert between any two calendars; Janson's paper writes its formulas with it.
 These are the extension point, not internals that leaked.
 
 **These are Julian day *numbers*, not Julian *dates*.**
@@ -633,7 +643,7 @@ A separate subpath, so a consumer who only converts dates never loads it.
 | `observancesOn` | `(date: Temporal.PlainDate, config: ObservanceConfig, tradition?: TraditionConfig) => Observance[]` | The single-day case; results in the order of the config's rules |
 | `nextObservance` | `(from: Temporal.PlainDate, ruleId: string, config: ObservanceConfig, tradition?: TraditionConfig) => Observance \| null` | The first occurrence of one rule strictly after `from`. `null` means none within 10 years, or before the end of the computable range, not never |
 | `composeObservances` | `(base: ObservanceConfig, layer: ObservanceLayer) => ObservanceConfig` | A base and a layer of differences give a new validated, frozen configuration; the inputs are never changed |
-| `EXAMPLE_OBSERVANCES` | | An example config. Its practice days follow FPMT's published calendars, which [what is validated](docs/why-trust-these-dates.md) says how far; its sojong is inferred from Rabten Choeling's schedule, and its Heruka, Ḍākinī and Dharma Protector day names are authored from Cornu's dedications. It claims no lineage |
+| `EXAMPLE_OBSERVANCES` | | An example config. Its practice days follow FPMT's published calendars, which [what is validated](docs/why-trust-these-dates.md) says how far; its sojong counts fortnights as Geshe Gyaltsen explains them in Ven. Thubten Chöying's notes, from a yearly start read from Rabten Choeling's schedule, and its Heruka, Ḍākinī and Dharma Protector day names are authored from Cornu's dedications. It claims no lineage |
 
 Type-only exports: `Observance`, `ObservanceConfig`, `ObservanceRule`, `ObservanceWhen`, `ObservanceLayer`, `ObservanceLevel`, `TibetanMonthDay`, `FormulaName`, `ObservanceResolution`, `DoubledDayChoice`, `SkippedDayChoice`, `LeapMonthChoice`.
 
