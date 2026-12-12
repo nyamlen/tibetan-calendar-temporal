@@ -143,7 +143,7 @@ export function yearAttributes(year: number): YearAttributes {
 	const difference = mod(ELEMENTS.indexOf(power) - ELEMENTS.indexOf(intermediate), 5);
 	const body = oneBasedAt(BODY_BY_DIFFERENCE, difference + 1, "body element");
 
-	return {
+	return Object.freeze({
 		cyclePosition,
 		animal,
 		power,
@@ -154,13 +154,13 @@ export function yearAttributes(year: number): YearAttributes {
 		central: amod(2 - year, 9),
 		lifeNumber: amod(8 - year, 9),
 		powerNumber: amod(5 - year, 9),
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			power: elementNameOf(power),
 			life: elementNameOf(life),
 			body: elementNameOf(body),
 			fortune: elementNameOf(fortune),
 			spirit: elementNameOf(spirit),
-		},
-	};
+		}),
+	});
 }

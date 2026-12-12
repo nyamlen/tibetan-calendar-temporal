@@ -55,7 +55,7 @@ import {
 } from "../computation/conversion.js";
 import { reducedYFromRoyalEra, yearFromRoyalEra } from "../computation/epoch.js";
 import { scalingFor } from "../computation/scaling.js";
-import { assertSafeYear, ROYAL_ERA_HINT, rangeError } from "../errors.js";
+import { assertInternal, assertSafeYear, ROYAL_ERA_HINT, rangeError } from "../errors.js";
 import { deepFreeze } from "../freeze.js";
 import { boundedMonth } from "../months.js";
 import { weekdayNameWithOffset, weekdayOffsetOf } from "../names.js";
@@ -392,7 +392,7 @@ export function attributesFor(
 	// yoga derived from another.
 	const lunarMansion = lunarMansionOf(resolved, tradition);
 
-	return {
+	return Object.freeze({
 		date: resolved,
 		year: yearAttributes(y),
 		month: sourced ? monthAttributes(tradition, y, resolved.month) : null,
@@ -402,7 +402,7 @@ export function attributesFor(
 		yoga: yogaIsSourced(tradition)
 			? elementalYoga(weekdayElementOf(resolved), lunarMansion.element)
 			: null,
-	};
+	});
 }
 
 /**
@@ -444,8 +444,7 @@ function lunarMansionOf(resolved: TibetanDate, tradition: TraditionConfig): Luna
 	// `test/astrology/index.test.ts` pins both halves' yogas by VALUE for this reason: asserting only
 	// that the two differ cannot fail here, since their weekday elements differ either way.
 	const index = mansionNumber(scaled, resolved.day, monthCount, resolved.isLeapDay);
-	const { tibetanName, sanskritName } = mansionNames(index);
-	return { index, tibetanName, sanskritName, element: mansionElement(index) };
+	return assertInternal(LUNAR_MANSIONS[index], "a mansion number lands in 0..26");
 }
 
 /** The weekday element the yoga pairs with the mansion's. */

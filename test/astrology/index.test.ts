@@ -5,6 +5,7 @@ import {
 	calendarDayAttributesFor,
 	elementalYoga,
 	elementalYogaFor,
+	LUNAR_MANSIONS,
 	lunarDayAttributesFor,
 	lunarMansionFor,
 	monthAttributesFor,
@@ -332,6 +333,13 @@ describe("the lunar mansion for a date", () => {
 			expect(attributes.lunarMansion, day).toEqual(lunarMansionFor(iso(day)));
 			expect(attributes.yoga, day).toBe(elementalYogaFor(iso(day)));
 		}
+	});
+
+	it("hands out the LUNAR_MANSIONS entry itself, from both accessors", () => {
+		const day = iso("2026-09-01");
+		const mansion = lunarMansionFor(day);
+		expect(mansion).toBe(LUNAR_MANSIONS[mansion.index]);
+		expect(attributesFor(day).lunarMansion).toBe(mansion);
 	});
 
 	it("refuses loose fields, which name neither calendar", () => {

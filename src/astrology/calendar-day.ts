@@ -139,14 +139,14 @@ export function calendarDayAttributes(julianDay: number): CalendarDayAttributes 
 	const { life, body, fortune, spirit, tibetanNames: cycle } = yearAttributes(julianDay - 7);
 	const gender: TibetanGender = amod(julianDay, 2) === 1 ? "male" : "female";
 
-	return {
+	return Object.freeze({
 		element,
 		gender,
 		animal,
 		trigram,
 		number: amod(-julianDay, 9),
-		elements: { life, body, fortune, spirit },
-		tibetanNames: {
+		elements: Object.freeze({ life, body, fortune, spirit }),
+		tibetanNames: Object.freeze({
 			element: elementNameOf(element),
 			gender: genderNameOf(gender),
 			animal: animalNameOf(animal),
@@ -155,6 +155,6 @@ export function calendarDayAttributes(julianDay: number): CalendarDayAttributes 
 			body: cycle.body,
 			fortune: cycle.fortune,
 			spirit: cycle.spirit,
-		},
-	};
+		}),
+	});
 }

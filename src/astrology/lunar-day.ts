@@ -104,15 +104,15 @@ export function lunarDayAttributes(
 		"lunar-day trigram",
 	);
 
-	return {
+	return Object.freeze({
 		animal,
 		element,
 		trigram,
 		number: amod(day + 3 * animalNumber, 9),
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			element: elementNameOf(element),
 			trigram: TRIGRAM_NAMES[trigram],
-		},
-	};
+		}),
+	});
 }

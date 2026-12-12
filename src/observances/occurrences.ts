@@ -218,29 +218,31 @@ export function occurrencesOfRule(
 			case "monthly":
 			case "formula":
 			case "counted":
-				results.push({ date, rule, resolution: hit.resolution });
+				results.push(Object.freeze({ date, rule, resolution: hit.resolution }));
 				break;
 			case "period":
 				/* c8 ignore next */
 				if (hit.span === undefined)
 					throw codedError("TCT_INTERNAL", "a period day carries no span");
-				results.push({
-					date,
-					rule,
-					resolution: hit.resolution,
-					period: {
-						first: tibetanDateOf(hit.span.first),
-						last: tibetanDateOf(hit.span.last),
-					},
-				});
+				results.push(
+					Object.freeze({
+						date,
+						rule,
+						resolution: hit.resolution,
+						period: Object.freeze({
+							first: tibetanDateOf(hit.span.first),
+							last: tibetanDateOf(hit.span.last),
+						}),
+					}),
+				);
 				break;
 			case "annual":
 			case "western": {
 				const age = when.ageFromYear === undefined ? -1 : windowYear(hit) - when.ageFromYear;
 				results.push(
 					age < 0
-						? { date, rule, resolution: hit.resolution }
-						: { date, rule, resolution: hit.resolution, age },
+						? Object.freeze({ date, rule, resolution: hit.resolution })
+						: Object.freeze({ date, rule, resolution: hit.resolution, age }),
 				);
 				break;
 			}

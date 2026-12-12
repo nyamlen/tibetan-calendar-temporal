@@ -207,7 +207,7 @@ export function monthAttributes(
 	const gender: TibetanGender = animalNumber % 2 === 1 ? "male" : "female";
 	const element = oneBasedAt(ELEMENTS, monthElementNumber(tradition, year, month), "month element");
 
-	return {
+	return Object.freeze({
 		animal,
 		gender,
 		element,
@@ -222,10 +222,10 @@ export function monthAttributes(
 		// but if a config ever pairs `"descending"` with a different Tiger month, find a source for the
 		// phase rather than trusting this literal.
 		number: numbered ? amod(3 - (12 * year + month), 9) : null,
-		tibetanNames: {
+		tibetanNames: Object.freeze({
 			animal: animalNameOf(animal),
 			gender: genderNameOf(gender),
 			element: elementNameOf(element),
-		},
-	};
+		}),
+	});
 }

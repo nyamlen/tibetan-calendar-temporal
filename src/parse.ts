@@ -89,7 +89,7 @@ function parsedYear(digits: string | undefined, text: string, functionName: stri
  * // Temporal.PlainDate 2027-01-15
  * ```
  */
-export function parseTibetanDate(text: string): TibetanDateFields {
+export function parseTibetanDate(text: string): Readonly<TibetanDateFields> {
 	// No `TraditionConfig`, and fields rather than a resolved date, for two reasons beside the
 	// skipped date: parsing is a string operation and resolving needs the calendar, so making the
 	// parser consult it would be the wrong dependency; and the formatter likewise takes no config,
@@ -121,13 +121,13 @@ export function parseTibetanDate(text: string): TibetanDateFields {
 	// the optional ones are read via the match's own truthiness rather than captured text.
 	const year = parsedYear(match[1], text, "parseTibetanDate");
 
-	return {
+	return Object.freeze({
 		year,
 		month: Number(match[2]),
 		day: Number(match[4]),
 		isLeapMonth: match[3] === "L",
 		isLeapDay: match[5] !== undefined,
-	};
+	});
 }
 
 /**
@@ -169,7 +169,7 @@ const CANONICAL_MONTH = new RegExp(`^${YEAR}-${MONTH_CODE}$`);
  * resolveMonth(parseTibetanMonth("2151-M06L")).days;   // 30
  * ```
  */
-export function parseTibetanMonth(text: string): TibetanMonthFields {
+export function parseTibetanMonth(text: string): Readonly<TibetanMonthFields> {
 	if (typeof text !== "string") {
 		throw rangeError(
 			"TCT_INVALID_ARGUMENT",
@@ -189,5 +189,5 @@ export function parseTibetanMonth(text: string): TibetanMonthFields {
 
 	const year = parsedYear(match[1], text, "parseTibetanMonth");
 
-	return { year, month: Number(match[2]), isLeapMonth: match[3] === "L" };
+	return Object.freeze({ year, month: Number(match[2]), isLeapMonth: match[3] === "L" });
 }

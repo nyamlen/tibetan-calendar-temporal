@@ -378,17 +378,17 @@ export function monthNamesFor(
 	const m = fields.month;
 	const tigerSteps = monthsAfterTigerMonth(scaled.tradition, m);
 
-	return {
+	return Object.freeze({
 		mansion: at(MANSIONS, m - 1, "mansion"),
 		indianMonth: at(INDIAN_MONTHS, m - 1, "indianMonth"),
-		fourSeasons: {
+		fourSeasons: Object.freeze({
 			month1LateWinter: at(FOUR_SEASONS, mod(m - 2, 12), "month1LateWinter"),
 			month1EarlySpring: at(FOUR_SEASONS, mod(m - 1, 12), "month1EarlySpring"),
 			tigerEarlySpring:
 				tigerSteps === null ? null : at(FOUR_SEASONS, tigerSteps, "tigerEarlySpring"),
-		},
-		sixSeasons: {
+		}),
+		sixSeasons: Object.freeze({
 			month3EarlySpring: at(SIX_SEASON_MONTHS, mod(m - 3, 12), "month3EarlySpring"),
-		},
-	};
+		}),
+	});
 }
