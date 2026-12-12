@@ -11,6 +11,7 @@ import { FPMT_OBSERVANCES } from "../fixtures/fpmt-observances.js";
 import { fpmtMoonComparison } from "../support/fpmt.js";
 import { FPMT_LABEL_GROUPS, fpmtLabelComparison } from "../support/fpmt-config.js";
 import {
+	favorabilityContradictions,
 	favorabilityDays,
 	favorabilityDisagreements,
 	mansionDays,
@@ -399,18 +400,14 @@ describe("the yoga's favorability against FPMT's published prefixes", () => {
 		// The argument that these are FPMT's typos and not our table's errors, made as a test. A wrong
 		// row would disagree on every day carrying its pair; each of these is outvoted by its own
 		// source, and by three orders of magnitude.
-		const thin: string[] = [];
-		for (const day of disagreements) {
-			const sameLetters = favorabilityDays.filter((other) =>
-				other.code.endsWith(day.code.slice(-2)),
+		const contradictions = favorabilityContradictions();
+		expect(contradictions.map((day) => day.iso)).toEqual(disagreements.map((day) => day.iso));
+		const thin = contradictions
+			.filter((day) => day.sameWay !== 0 || day.otherWay < 100)
+			.map(
+				(day) =>
+					`${day.iso} ${day.code}: ${day.otherWay} the other way, ${day.sameWay + day.otherWay + 1} in all`,
 			);
-			const otherWay = sameLetters.filter((other) => other.favorable !== day.favorable);
-			if (sameLetters.length - otherWay.length !== 1 || otherWay.length < 100) {
-				thin.push(
-					`${day.iso} ${day.code}: ${otherWay.length} the other way, ${sameLetters.length} in all`,
-				);
-			}
-		}
 		expect(thin).toEqual([]);
 	});
 

@@ -28,6 +28,7 @@ import { mismatchesIn } from "./support/crosscheck.js";
 import { fpmtMoonComparison, fpmtNumberingMismatches } from "./support/fpmt.js";
 import { fpmtLabelComparison } from "./support/fpmt-config.js";
 import {
+	favorabilityContradictions,
 	favorabilityDays,
 	favorabilityDisagreements,
 	mansionDays,
@@ -112,6 +113,7 @@ const NUMBER_WORDS: Record<number, string> = {
 	25: "twenty-five",
 	27: "twenty-seven",
 	30: "thirty",
+	100: "hundred",
 };
 const word = (n: number) => NUMBER_WORDS[n] ?? `<${n} has no number word>`;
 
@@ -523,6 +525,28 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
+		what: "Janson's day-naming rule, which christian-steinert departs from",
+		pattern:
+			/the engine follows the rule Janson states for naming a day when two lunar days end on it, in §6 of his paper, the section on days: "if two lunar days end the same calendar day, then the calendar day gets the name of the first of them"\./,
+		notAssertable: "a quotation of Janson's LaTeX source, §6, which is kept out of the repository",
+	},
+	{
+		what: "Lotsawa House on christian-steinert's differing days",
+		pattern: /Lotsawa House sides with the engine on all (\d+)\./,
+		expected: () => {
+			const steinert = sourceNamed("christian-steinert");
+			const lotsawa = sourceNamed("Lotsawa House");
+			const siding = steinert.differing.filter(
+				(iso) => lotsawa.rows.some((row) => row.iso === iso) && !lotsawa.differing.includes(iso),
+			);
+			return [
+				siding.length === steinert.differing.length
+					? siding.length
+					: `<${siding.length} of ${steinert.differing.length}>`,
+			];
+		},
+	},
+	{
 		what: "the sources agreeing on every day, and the leap months they span",
 		pattern:
 			/(\w+) of the (\w+), (.+?), agree on every single day in range, including every doubled date, (\w+) leap months and every skipped date\./,
@@ -628,7 +652,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the per-source row for the Royal Government",
 		pattern:
-			/\| Royal Government of Bhutan \| the government's own published calendar, read by hand \| (.+?) \| (.+?) \| (\d+), chosen rather than consecutive \| (\w+) \|/,
+			/\| Royal Government of Bhutan \| the government's own published calendar, read from a scan by a person \| (.+?) \| (.+?) \| (\d+), chosen rather than consecutive \| (\w+) \|/,
 		expected: () => {
 			const wrong = RGOB_DAYS.filter((row) => isoToTibetan(plain(row.iso), BHUTAN).day !== row.day);
 			return [
@@ -698,7 +722,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the sojong rule's Rabten window and FPMT's one run",
 		pattern:
-			/Rabten Choeling's published schedule from (.+?) to (.+?), ([\d,]+) days, in both directions, and Rabten states no method\. FPMT's own calendar departs from it for (\w+) run of (\w+) sojongs in (\d+)\./,
+			/Rabten Choeling's published schedule, which states no method\. The rule reproduces that schedule from (.+?) to (.+?), ([\d,]+) days, in both directions\. FPMT's own calendar departs from it for (\w+) run of (\w+) sojongs in (\d+), and that run breaks the notes' own fortnight rule where it begins and where it ends\./,
 		expected: () => [
 			long(RABTEN_WINDOW.first),
 			long(RABTEN_WINDOW.last),
@@ -716,6 +740,13 @@ const CLAIMS: readonly Claim[] = [
 			count(FPMT_OBSERVANCES.length),
 			pct(FPMT_OBSERVANCES.length - FIRE_PUJA_MISSES, FPMT_OBSERVANCES.length),
 		],
+	},
+	{
+		// The approved wording, with the window it may carry only on this page and in testing.md.
+		what: "the fire puja's differing days, in the approved wording",
+		pattern:
+			/This is Lama Zopa Rinpoche's published rule, applied as he gives it\. FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out, so on (\d+) days in (\w+) years the two differ\./,
+		expected: () => [FIRE_PUJA_MISSES, word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1)],
 	},
 
 	// What is not established
@@ -737,7 +768,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the three days FPMT differs on, and their size",
 		pattern:
-			/\*\*(\w+) days disagree with FPMT\*\*, and they are not smoothed over: (\S+), (\S+) and (\S+)\. Each is a (\w+)-number difference/,
+			/\*\*(\w+) days differ from FPMT's calendar\*\*, and they are not smoothed over: (\S+), (\S+) and (\S+)\. Each is a (\w+)-number difference/,
 		expected: () => {
 			const s = sourceNamed("FPMT monthly calendars");
 			return [
@@ -807,7 +838,7 @@ const CLAIMS: readonly Claim[] = [
 		// 2026-09-19), so "FPMT marks" is icons less those twins.
 		what: "the moon agreement, its window, and the one moon a day apart",
 		pattern:
-			/\*\*Full and new moons\*\* are checked against the moon icons FPMT prints on its monthly calendars, from (.+?) to (.+?)\. Over those (\w+) years FPMT marks (\d+) full and new moons, and the engine puts (\d+) of them on the same day\. The (\d+)th is the new moon of (\w+) (\d+): day (\d+) is skipped that month, so the engine places the new moon on the (\d+)th, and FPMT marks it (\w+) day later, on the (\d+)th\./,
+			/\*\*Full and new moons\*\* are checked against the moons FPMT marks on its monthly calendars, from (.+?) to (.+?)\. Over those (\w+) years FPMT marks (\d+) full and new moons, and the engine puts (\d+) of them on the same day\. The (\d+)th differs only in its date: the new moon of (\w+) (\d+)\. Day (\d+) is skipped that month, so the engine places the new moon on the (\d+)th, and FPMT marks it (\w+) day later, on the (\d+)th\./,
 		expected: () => {
 			const moons = fpmtMoonComparison();
 			const [engine] = moons.unmatchedEngineMoons;
@@ -839,6 +870,40 @@ const CLAIMS: readonly Claim[] = [
 				engineDate.day,
 				word(engineDate.until(iconDate).days),
 				iconDate.day,
+			];
+		},
+	},
+	{
+		// What every source does with the month around that new moon. The astronomical half of the last
+		// sentence is measured outside the suite, in scripts/evidence/fpmt-moons/compare.mjs; what is
+		// asserted here is that FPMT's mark is on the day after the engine's.
+		what: "the month after February 2025's new moon, its Sojong, and FPMT's mark",
+		pattern:
+			/Every source on this page begins the next month on (\d+) February: FPMT's calendar, the (\w+) implementations and Janson's table of Losar dates\. So the (\d+)th is the last day of the old month, the day of its new moon, and FPMT's own calendar puts that new moon's Sojong on the (\d+)th, as Rabten Choeling's schedule does\. FPMT's other moons follow the Tibetan calendar rather than astronomy, and its mark on the (\d+)th falls on the date of the astronomical new moon in Universal Time/,
+		expected: () => {
+			const moons = fpmtMoonComparison();
+			const [engine] = moons.unmatchedEngineMoons;
+			const [icon] = moons.unmatchedIcons;
+			if (moons.unmatchedEngineMoons.length !== 1 || !engine || !icon)
+				return ["<not exactly one moon a day apart>"];
+			const newMoon = plain(engine.iso);
+			const next = newMoon.add({ days: 1 });
+			const monthOne = (rows: readonly { iso: string; month: number; day: number }[]) =>
+				rows.some((row) => row.iso === next.toString() && row.month === 1 && row.day === 1);
+			const everySource =
+				[FPMT_OBSERVANCES, LOTSAWA_DATES, ESZTHOFF_DATES, STEINERT_DATES].every(monthOne) &&
+				LOSAR_DATES.some((row) => row.losar === next.toString());
+			const lastDay = isoToTibetan(next).month !== isoToTibetan(newMoon).month;
+			const fpmtSojong = FPMT_OBSERVANCES.some(
+				(row) => row.iso === engine.iso && (row.labels ?? []).includes("Sojong"),
+			);
+			const rabtenSojong = RABTEN_SOJONG.some((row) => row.iso === engine.iso);
+			return [
+				everySource ? next.day : "<not every source begins the month then>",
+				word(IMPLEMENTATIONS.length),
+				lastDay ? newMoon.day : "<not the month's last day>",
+				fpmtSojong && rabtenSojong ? newMoon.day : "<a Sojong elsewhere>",
+				icon.iso === next.toString() ? next.day : "<FPMT's mark is elsewhere>",
 			];
 		},
 	},
@@ -887,6 +952,20 @@ const CLAIMS: readonly Claim[] = [
 			pct(favorabilityDays.length - favorabilityDisagreements.length, favorabilityDays.length),
 			count(favorabilityDays.length),
 		],
+	},
+	{
+		what: "the yoga's other days, each outvoted by FPMT's own calendars",
+		pattern:
+			/On each of the other (\w+), FPMT's own calendars print the opposite verdict for the same pair of elements on more than a (\w+) other days, and the same verdict on none, so these (\w+) are almost certainly misprints\./,
+		expected: () => {
+			const days = favorabilityContradictions();
+			const outvoted = days.every((day) => day.sameWay === 0 && day.otherWay > 100);
+			return [
+				word(days.length),
+				outvoted ? word(100) : "<not every day outvoted by a hundred>",
+				word(days.length),
+			];
+		},
 	},
 	{
 		what: "the dictionary's yogas, groups, and FPMT's favorable ones",
