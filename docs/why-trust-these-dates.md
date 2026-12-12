@@ -1,7 +1,9 @@
 # Why you can trust these dates
 
-The dates this package computes are checked against almanacs published by the traditional calendar authorities, a separate line from Janson's paper, which the arithmetic comes from: day by day against FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, and on chosen days against the Royal Government of Bhutan's calendar.
-They are also checked day by day against independent implementations written by other people.
+The dates this package computes are checked against calendars drawn from the almanacs published by the traditional calendar authorities.
+Those almanacs do not come from Janson's paper, the source of this package's arithmetic, so agreeing with them is independent evidence.
+FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, are compared day by day, and the Royal Government of Bhutan's own calendar on chosen days.
+The dates are also checked day by day against independent implementations written by other people.
 Where a source differs from the package, this page says so, and says what the evidence shows about the difference.
 
 That checking matters because a Tibetan calendar is not a lookup table.
@@ -32,7 +34,7 @@ did not arrive at their answer the same way.
 Two programs descended from the same source agreeing tells you nothing at all — a point the project
 takes seriously enough to organise its sources around, in
 [validation sources](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md#lineage-is-the-thing-that-matters).
-The almanacs are the strongest check of all, because they come from the tradition itself rather than from Janson's paper.
+The checks against the almanac calendars are the strongest of all, because those calendars come from the tradition's own almanacs rather than from Janson's paper.
 
 ## What has been checked, and over what years
 
@@ -103,7 +105,7 @@ Each source covers its own window, and a claim resting on one of them should quo
 - **eszthoff** is `tibetan-date-calculator`, an openly published calendar library; only the dates it
   computes are used here.
 - **christian-steinert** is Christian Steinert's *Tibetan Buddhist Practice Dates* website.
-  It differs from the engine on 23 days, each by one number beside a skipped or doubled date.
+  It differs from the engine on 23 days, each by one number beside a skipped date.
   On each, the engine follows the rule Janson states for naming a day when two lunar days end on it, in §6 of his paper, the section on days: "if two lunar days end the same calendar day, then the calendar day gets the name of the first of them".
   Christian Steinert's site departs from that rule, and Lotsawa House sides with the engine on all 23.
 
@@ -127,11 +129,11 @@ The precise statement of what that does and does not establish is at
 1 January 2022 to 31 December 2026.
 Over those five years FPMT marks 124 full and new moons, and the engine puts 123 of them on the same
 day.
-The 124th differs only in its date: the new moon of February 2025.
+The 124th is the new moon of February 2025, where the two give different dates.
 Day 30 is skipped that month, so the engine places the new moon on the 27th, and FPMT marks it one day later, on the 28th.
-Every source on this page begins the next month on 28 February: FPMT's calendar, the three implementations and Janson's table of Losar dates.
+FPMT's calendar, the three implementations and Janson's table of Losar dates all begin the new year, month 1, on 28 February.
 So the 27th is the last day of the old month, the day of its new moon, and FPMT's own calendar puts that new moon's Sojong on the 27th, as Rabten Choeling's schedule does.
-FPMT's other moons follow the Tibetan calendar rather than astronomy, and its mark on the 28th falls on the date of the astronomical new moon in Universal Time; the measurement is in the
+FPMT's other moons follow the Tibetan calendar rather than astronomy, and its mark on the 28th falls on the date of the astronomical new moon in Universal Time, though why FPMT dates that new moon so is not known; the measurement is in the
 [testing strategy](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md#fpmts-moon-icons).
 
 ### The Bhutanese calendar
@@ -216,7 +218,7 @@ Stating this is the point of the page.
   is in the repository and can be rerun. Yoga
   **favorability** is FPMT's convention, and agrees with their printed prefixes on 99.8% of the 1,825
   days whose code can be read.
-  On each of the other four, FPMT's own calendars print the opposite verdict for the same pair of elements on more than a hundred other days, and the same verdict on none, so these four are almost certainly misprints.
+  On each of the four days where they differ, FPMT's own calendars print the opposite verdict for the same pair of elements on more than a hundred other days, and the same verdict on none, so these four are almost certainly misprints.
   A Tibetan dictionary, the *tshig mdzod chen mo*, states the same element pair for each of the ten
   yogas and grades them into four groups, shipped as `auspiciousness`; its grading agrees with
   FPMT's favorable six. That is a check on the ten rows of a table, not on any date, and which yoga
