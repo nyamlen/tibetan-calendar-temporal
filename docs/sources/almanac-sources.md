@@ -293,7 +293,8 @@ own validation burden, recorded under Beyond v1.
 
 Sojong (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is the fortnightly vow renewal, and `EXAMPLE_OBSERVANCES` carries it as a `counted` rule.
 Each part of that rule rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes,
-the yearly anchor and the Losar exclusion on Rabten Choeling's schedule, which states no method and which the rule reproduces in full.
+the yearly anchor, the Losar exclusion and how a leap month counts on Rabten Choeling's schedule,
+which states no method and which the rule reproduces in full.
 A fixed 15th-and-30th rule is not it: that misses 38 of FPMT's printed occurrences over 2022–2025 and invents 36.
 
 Rabten Choeling's calendar (see [validation-sources.md](validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated)) prints sojong on every day it falls from 2000 to 2100, and marks the ones after a 14-day fortnight "Sojong 14".
@@ -324,7 +325,9 @@ It is Geshe Gyaltsen's explanation (Andreas' attribution), in notes by Thubten C
 
 The counts are of days since the previous sojong, not of the Tibetan dates 29 and 30: the notes' last line says that
 "there is math that can be learned as to why there are 14 or 15 days between the Sojongs".
-Read as dates, the rule matches at best 4 of 7 rows of the divergence table in [roadmap.md](../development/roadmap.md) under any reading of "month", so do not retry it that way.
+Read as dates, the rule matches the divergence table in [roadmap.md](../development/roadmap.md) on 4 of 7 rows with "month" as the nominal number,
+and on 2 of 7 with it as the lunation or the position from Losar, so do not retry it that way.
+On 2026-06-14/15, for instance, it predicts sojong on the 30th and none on the 29th, and FPMT prints the reverse.
 Read as a count, it reproduces 95 of the 98 intervals between FPMT's 99 sojongs of 2022–2025
 (the other three are 2022-03-02 to 2022-03-18, 2022-04-16 to 2022-04-30 and 2022-12-22 to 2023-01-07),
 with a 2024 leap month 6 counting as even.

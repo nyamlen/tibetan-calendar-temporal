@@ -21,7 +21,7 @@ constant, both had been hardcoded to Phugpa's, and neither would have announced 
 
 ## The claim that was wrong
 
-Tsurphu does not differ from Phugpa in its starting values alone, and neither do the other versions.
+It is wrong that Tsurphu differs from Phugpa only in its constants, and the same goes for the other versions.
 Janson states a **different leap-month rule for each version**:
 
 | Tradition | Leap month when the intercalation index is | Janson's β\* at that version's epoch | `leapMonthPosition` |

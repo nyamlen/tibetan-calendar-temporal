@@ -459,17 +459,15 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
         sojong, it reproduces 95 of the 98 intervals between FPMT's 99 sojongs of 2022–2025; the three it
         does not are 2022-03-02 to 2022-03-18 (16 days), 2022-04-16 to 2022-04-30 (14, in an even
         month) and 2022-12-22 to 2023-01-07 (16).
-      - **Inferred, not sourced: the annual re-anchor on the month-1 full moon.** It is the fit that
-        reproduces all 2,490 of Rabten Choeling's sojongs for 2000–2100, with none missed and none
-        extra; Rabten states no method, so no source states the rule. Against FPMT's 99 sojongs of
-        2022–2025 it agrees on 82.
       - **Answered: the yearly anchor.** Rabten Choeling's schedule re-anchors the count on the month-1
-        full moon every year, and that keeps it with the moon. The question put to Ven. Thubten Chöying
-        on 2026-09-19 asked where the occasional extra day goes, and the anchor has superseded it. The
-        closer question was put to her on 2026-09-27: whether FPMT re-anchors on Chötrul Düchen at all,
-        whether it drops a sojong falling on Losar, and whether FPMT's run from 2022-04-30 to
-        2022-12-22 is a slip or a rule this package lacks. No document in this repository records an
-        answer to either of those; the reply of 2026-09-30 concerned gaye, below.
+        full moon every year, and that keeps it with the moon. It reproduces all 2,490 of Rabten's
+        sojongs for 2000–2100, with none missed and none extra; Rabten states no method. Against FPMT's
+        99 sojongs of 2022–2025 it agrees on 82. It superseded the question of where an extra day goes,
+        put to Ven. Thubten Chöying on 2026-09-19.
+      - **Unanswered: FPMT's run from 2022-04-30 to 2022-12-22.** Asked of Ven. Thubten Chöying on
+        2026-09-27: whether that run is a slip or a rule this package lacks, whether FPMT re-anchors on
+        Chötrul Düchen at all, and whether it drops a sojong falling on Losar. No document in this
+        repository records an answer; the reply of 2026-09-30 concerned gaye, below.
       - **Untested: FPMT's convention for a skipped or doubled day 15 in month 1**, because none
         occurs in its 2022–2025 window.
 

@@ -77,7 +77,7 @@ export const TRIGRAM_NAMES: Readonly<Record<TibetanTrigram, TibetanName>> = deep
 
 /** The labels a calendar day has in the Chinese system of elements, animals, trigrams and numbers. */
 export interface CalendarDayAttributes {
-	/** The day's element, one step on each day over ten days (the power element). */
+	/** The day's element, which changes every second day over a ten-day cycle (the power element). */
 	readonly element: TibetanElement;
 	/** The day's gender, male and female in turn: male when the Julian day number is odd. */
 	readonly gender: TibetanGender;

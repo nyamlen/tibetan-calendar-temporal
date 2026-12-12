@@ -140,7 +140,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 
 /**
  * Phugpa with Edward Henning's more precise value for one number of the moon's motion:
- * how far it moves each day through its cycle of speeding up and slowing down (`a₂`).
+ * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
  *
  * @remarks
  * Identical to {@link PHUGPA} except for the lunar anomaly's per-day increment, which uses the

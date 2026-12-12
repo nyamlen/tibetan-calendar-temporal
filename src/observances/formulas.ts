@@ -17,7 +17,7 @@
  *
  * This is Lama Zopa Rinpoche's published rule, applied as he gives it.
  * FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice
- * mentions but doesn't spell out, and nothing here guesses at it: each calendar day is tested on its own number,
+ * mentions but doesn't spell out, and nothing here models it: each calendar day is tested on its own number,
  * which treats a doubled date's two halves as two days.
  * How often the two differ, on FPMT's printed "Fire puja" labels and the engine's own Tibetan dates,
  * and the years measured, are reported in `docs/why-trust-these-dates.md`.

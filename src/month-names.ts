@@ -70,7 +70,7 @@ export interface SixSeasonMonthName {
 export interface MonthNames {
 	/**
 	 * The month's name from a lunar mansion, one of the 27 star groups along the moon's path:
-	 * the one near which its full moon used to fall. The name no longer follows the sky.
+	 * the one near which its full moon approximately falls. The name is a fixed label, not a position.
 	 *
 	 * @remarks
 	 * Bare, as Janson, Henning and the Mahāvyutpatti all print it — *mchu*, not *mchu zla ba* — which

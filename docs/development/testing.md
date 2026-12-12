@@ -397,7 +397,7 @@ is 2000 to 2100 CE (Tibetan 2127–2227) only.
 **What that does and does not establish.**
 It establishes that the rule reproduces one source's schedule.
 Each part of the rule rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes,
-the yearly anchor and the Losar exclusion on Rabten's schedule.
+the yearly anchor, the Losar exclusion and how a leap month counts on Rabten's schedule.
 Rabten states no method, and its lineage is unknown, so agreement with it says nothing about whether the rule is the tradition's.
 FPMT's calendar departs from the rule for one run, 2022-04-30 to 2022-12-22 (17 of its 124 sojongs in
 2022–2026 CE, Tibetan 2148–2153), which the form does not express; see

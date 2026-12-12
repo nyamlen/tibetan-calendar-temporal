@@ -19,7 +19,7 @@ Other contributor documents adopt it when next edited; there is no sweep.
 2. **The first sentence says what the thing is**, in plain words, before mechanism, symbol or source; the programmer's detail follows.
    This holds for doc comments, where a third-person verb phrase (the [docblocks record](2026-11-15-docblocks-are-for-callers.md)'s rule 2) satisfies it when its words are plain: "Returns the Tibetan date of a Western date", not a sentence about the inverse problem.
 3. **No Wylie, formula or bare Sanskrit as the explanation.**
-   A term the text cannot avoid is explained where it first appears, as `docs/how-it-is-calculated.md` gives `a₂` as how far the moon advances, in one day, through its cycle of speeding up and slowing down, before using the symbol.
+   A term the text cannot avoid is explained where it first appears, as `docs/how-it-is-calculated.md` gives `a₂` as how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down, before using the symbol.
    The names rules still govern how a term is written: IAST, Devanāgarī, Tibetan script and phonetics.
 4. **Lead with the strength.**
    The dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities, which do not come from Janson's paper, and against independent implementations; a trust account says so before it says anything else.

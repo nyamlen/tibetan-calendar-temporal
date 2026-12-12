@@ -158,7 +158,7 @@ The calculation of a date has two stages, and it is worth seeing the shape of it
 
 **Stage one: mean motion.** First the calculation pretends everything moves at its average speed.
 Three quantities then advance at perfectly steady rates, each described by three numbers: a value at the epoch,
-an increase per month, and an increase per day.
+an increase per month, and an increase per lunar day.
 
 | Quantity | What it tracks | Janson's constants |
 |---|---|---|
@@ -175,15 +175,13 @@ The corrected result is the **true date**: the exact moment a given lunar day en
 calendar day, the doubling and the skipping all follow.
 
 Everything is exact arithmetic on whole numbers (integers), with fixed denominators.
-Nothing is rounded, nothing uses
-floating point, and the answer is identical on every machine — which is the whole reason this package
-is built the way it is.
+Nothing is rounded, nothing uses floating point, and the answer is identical on every machine — which is the whole reason this package is built the way it is.
 
 ## What `a₂` is, and why there are two of them
 
 Two real Tibetan calendars can print a different day number for the same date, and the likeliest reason is one number in the calculation.
 
-That number is `a₂`, one of the nine constants above: **how far the moon moves, in one day, through its cycle of speeding up and slowing down**.
+That number is `a₂`, one of the nine constants above: **how far the moon moves, in one lunar day, through its cycle of speeding up and slowing down**.
 The moon's position in that cycle is called its anomaly.
 It decides the moon's correction, so `a₂` helps decide the exact moment a lunar day ends.
 
@@ -198,9 +196,7 @@ rounded:         1/28 = 3780/105840
 
 They differ by **one part in 105,840 of a circle per day**, a hair.
 `1/28` is a rounded figure, much easier to work with, and it is what Tibetan almanacs use.
-The exact value was proposed
-by **Minling Lochen Dharmashri** སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717), and Edward Henning uses it in his
-computed calendars.
+The exact value was proposed by **Minling Lochen Dharmashri** སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717), and Edward Henning uses it in his computed calendars.
 
 Why does a hair matter? Because of doubled and skipped days.
 Almost always it changes nothing: the lunar day still ends comfortably inside the same calendar day, and both values give the same answer.
@@ -240,7 +236,7 @@ why this package takes all of them as configuration rather than assuming any.
 
 Tibetan months are usually just numbered, but they have names too, and an almanac prints them.
 The oldest of those naming systems calls each month after a **lunar mansion**, one of the 27 star groups along the moon's path:
-the one near which that month's full moon used to fall.
+the one near which that month's full moon approximately falls.
 
 Start from the marker. A month is a cycle of phases, and its most visible moment is the **full moon**.
 At full moon the moon stands opposite the sun, and that position does two useful things at once. The
