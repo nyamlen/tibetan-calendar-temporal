@@ -1,12 +1,13 @@
 # How the calendar is calculated
 
-An introduction for readers who have not met the Kālacakra कालचक्र calendar before. No mathematics
-beyond arithmetic is assumed. It explains what the calendar has to solve, how it solves it, and where
-the genuine uncertainties are — including `a₂`, which is the one most likely to make two calendars
-disagree.
+This page explains how a date in the Tibetan calendar, also called the Kālacakra कालचक्र calendar, is worked out.
+It assumes no knowledge of the calendar and no mathematics beyond arithmetic.
+It covers what the calendar has to solve, how it solves it, and where two calendars can differ, most often over how fast one part of the moon's motion is taken to be.
 
-Everything here is from Svante Janson, *Tibetan Calendar Mathematics*. Section references are to the
-structure of that paper rather than to numbered equations, which are generated at render time.
+Everything here is from Svante Janson, *Tibetan Calendar Mathematics*.
+Section references are to the structure of that paper rather than to numbered equations, which are generated at render time.
+How the dates this package computes are checked against published calendars is in
+[why-trust-these-dates.md](why-trust-these-dates.md).
 
 ## The problem the calendar solves
 
@@ -24,7 +25,8 @@ Keeping both has a price, and the Tibetan calendar pays it in two unusual coins:
 
 ## The 67 : 65 relation
 
-The calendar's foundation is a single approximation, treated as exact:
+Every two or three years the calendar adds a thirteenth month, so that the months keep pace with the seasons.
+The rule behind it is a single approximation, treated as exact:
 
 > **67 lunar months = 65 solar months**
 
@@ -40,13 +42,12 @@ This is why the calendar is not "adjusted" or observed. It is computed, and it r
 
 ## Counting months, not dates
 
-The calculations do not work in years and months. They work in a single running count of lunar
-months since a fixed starting point — Janson calls it the **true month count**, Tibetan *zla dag*
-ཟླ་དག.
+The arithmetic numbers every lunar month in one running count from a fixed starting point, instead of working in years and months.
+Janson calls it the **true month count**, Tibetan *zla dag* ཟླ་དག.
 
-Month zero is the epoch. Month 1 is the next lunar month, and so on, without regard to where years
-begin or end. Leap months take their place in the count like any other month, so the count simply
-increases by one each month forever.
+The starting point is called the epoch, and it is month zero.
+Month 1 is the next lunar month, and so on, without regard to where years begin or end.
+Leap months take their place in the count like any other month, so the count simply increases by one each month forever.
 
 This is the single most useful idea in the whole system. Almost every question becomes easy once you
 are counting months rather than naming them:
@@ -56,18 +57,18 @@ are counting months rather than naming them:
 - *Where does this month begin?* A formula in the count.
 
 The awkward part is converting between a count and a name like "month 6 of 2151", because leap months
-make the naming ambiguous — two months in a year can share the number 6. This package exposes that
-conversion as `lunationFromMonth` and `monthFromLunation`. The first gives Janson's true month count
-itself, from a month named by its royal-era year (2153, not 2026). The second inverts it only over
-its own narrower range, because it also works out the month's first and last days, which the
-exact arithmetic bounds, while the count alone never needs them.
+make the naming ambiguous: two months in a year can share the number 6.
+This package does the conversion with `lunationFromMonth` and `monthFromLunation`.
+The first turns a month, named by its year in the Tibetan royal era (2153, not 2026), into Janson's true month count.
+The second goes the other way, over a narrower range of counts, because it also works out the month's first and last days,
+and the exact arithmetic for those has nearer limits than the count itself.
 
 ## Leap months, and which twin is the leap one
 
 When a leap month occurs, **two consecutive months carry the same number**. A year with a leap month
 6 has two months numbered 6, one after the other.
 
-Which of the two is *the leap one* is a convention, and traditions disagree:
+Which of the two is *the leap one* is a convention, and traditions differ:
 
 - **Phugpa, Tsurphu, Mongolian** — the leap month comes **first**.
 - **Bhutanese** — the leap month comes **second**.
@@ -114,12 +115,12 @@ it.
 
 ## Doubled and skipped days — the part that surprises everyone
 
-Here is the feature with no counterpart in Western calendars.
+Some day numbers in a Tibetan month occur twice and some never occur, which no Western calendar does.
 
-A **lunar day** (*tithi*, Tibetan *tshes* ཚེས) is not a day. It is one thirtieth of a lunar month —
-the time the moon takes to gain 12° on the sun. Because the moon's speed varies, a lunar day is
-sometimes a little longer than a civil day and sometimes a little shorter, ranging roughly from 22 to
-26 hours.
+A **lunar day** (*tithi* तिथि, Tibetan *tshes* ཚེས) is one thirtieth of a lunar month, the time the moon takes to gain 12° on the sun.
+It is not a day from one sunrise to the next.
+Because the moon's speed varies, a lunar day is sometimes a little longer than such a calendar day and sometimes a little shorter,
+ranging roughly from 22 to 26 hours.
 
 The rule for naming a calendar day is, in Janson's words:
 
@@ -155,8 +156,9 @@ pair an observance falls on.
 
 The calculation of a date has two stages, and it is worth seeing the shape of it.
 
-**Stage one: mean motion.** Three quantities advance at perfectly steady rates, each described by
-three numbers — a value at the epoch, an increment per month, and an increment per day:
+**Stage one: mean motion.** First the calculation pretends everything moves at its average speed.
+Three quantities then advance at perfectly steady rates, each described by three numbers: a value at the epoch,
+an increase per month, and an increase per day.
 
 | Quantity | What it tracks | Janson's constants |
 |---|---|---|
@@ -172,36 +174,39 @@ sun's 11/60.
 The corrected result is the **true date**: the exact moment a given lunar day ends, from which the
 calendar day, the doubling and the skipping all follow.
 
-Everything is exact integer arithmetic with fixed denominators. Nothing is rounded, nothing uses
+Everything is exact arithmetic on whole numbers (integers), with fixed denominators.
+Nothing is rounded, nothing uses
 floating point, and the answer is identical on every machine — which is the whole reason this package
 is built the way it is.
 
 ## What `a₂` is, and why there are two of them
 
-Now the thing that causes real disagreements between real calendars.
+Two real Tibetan calendars can print a different day number for the same date, and the likeliest reason is one number in the calculation.
 
-`a₂` is one of the nine constants above: **how far the moon's anomaly advances in one day**. The
-anomaly is the moon's position in its speeding-up-and-slowing-down cycle, and it is what feeds the
-moon correction — so `a₂` helps decide the exact moment a lunar day ends.
+That number is `a₂`, one of the nine constants above: **how far the moon moves, in one day, through its cycle of speeding up and slowing down**.
+The moon's position in that cycle is called its anomaly.
+It decides the moon's correction, so `a₂` helps decide the exact moment a lunar day ends.
 
-The moon's anomaly completes a full circle in slightly *less* than one lunar month. Divide that by
-the 30 lunar days in a month and you get the exact daily figure:
+The cycle takes slightly *less* than one lunar month.
+In one month the moon therefore goes once round it and a little further, `1 + a₁` circles, where `a₁` is that extra.
+Divide by the 30 lunar days in a month and you get the exact daily figure:
 
 ```text
 exact:    (1 + a₁)/30 = 3781/105840
 rounded:         1/28 = 3780/105840
 ```
 
-They differ by **one part in 105,840 of a circle per day** — a hair. `1/28` is a rounded convenience,
-much easier to work with by hand, and it is what Tibetan almanacs use. The exact value was proposed
+They differ by **one part in 105,840 of a circle per day**, a hair.
+`1/28` is a rounded figure, much easier to work with, and it is what Tibetan almanacs use.
+The exact value was proposed
 by **Minling Lochen Dharmashri** སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717), and Edward Henning uses it in his
 computed calendars.
 
-Why does a hair matter? Because of doubled and skipped days. Almost always, the hair changes nothing
-— the lunar day still ends comfortably inside the same calendar day, and both values give the same
-answer. But occasionally a lunar day ends within that hair's breadth of midnight, and then the two
-values fall on **opposite sides of the boundary**. The consequence is that *a different day number
-gets doubled or skipped*.
+Why does a hair matter? Because of doubled and skipped days.
+Almost always it changes nothing: the lunar day still ends comfortably inside the same calendar day, and both values give the same answer.
+But occasionally a lunar day ends within that hair of the boundary between two calendar days,
+and then the two values fall on **opposite sides of the boundary**.
+The consequence is that *a different day number gets doubled or skipped*.
 
 The effect is therefore:
 
@@ -210,9 +215,9 @@ The effect is therefore:
 - Self-correcting — the calendars are back in step within a day.
 
 But it is real, and if you compare two Tibetan calendars from different sources and find they
-disagree on one date in a decade, `a₂` is very likely why.
+differ on one date in a decade, `a₂` is very likely why.
 
-**Which value is right depends on whose calendar you want**, which is why this package ships both and
+**Which value to use depends on whose calendar you want**, which is why this package ships both and
 defaults to almanac practice. See [traditions.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md) for what is established about each,
 and [validation-sources.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md) for the evidence and its limits.
 
@@ -221,7 +226,7 @@ and [validation-sources.md](https://github.com/nyamlen/tibetan-calendar-temporal
 | | Differs by | Effect |
 |---|---|---|
 | Epoch constants | `m₀`, `s₀`, `a₀`, and the epoch date | Everything shifts |
-| Leap-month rule | which intercalation index triggers a leap month | Leap months fall in different years |
+| Leap-month rule | which point in the 65-month pattern triggers a leap month | Leap months fall in different years |
 | Leap-month position | whether the leap month precedes or follows its twin | A date can be a month out |
 | `a₂` | rounded or exact | About one day in 4,100 |
 | Weekday naming | Bhutan names the days one planet ahead | Names only; no date moves |
@@ -229,13 +234,13 @@ and [validation-sources.md](https://github.com/nyamlen/tibetan-calendar-temporal
 The mean motion rates `m₁`, `s₁`, `a₁` and the correction tables are **shared** by every version
 Janson documents. The traditions are closer than the list suggests — but each difference is enough to
 produce a calendar that looks entirely reasonable and is wrong for its intended community, which is
-why this package injects all of them as configuration rather than assuming any.
+why this package takes all of them as configuration rather than assuming any.
 
 ## Why the months are named after stars
 
-Tibetan months are usually just numbered, but they have names too, and an almanac prints them. The
-oldest of those systems names each month after a **lunar mansion**, which looks arbitrary until you
-see what it is for.
+Tibetan months are usually just numbered, but they have names too, and an almanac prints them.
+The oldest of those naming systems calls each month after a **lunar mansion**, one of the 27 star groups along the moon's path:
+the one near which that month's full moon used to fall.
 
 Start from the marker. A month is a cycle of phases, and its most visible moment is the **full moon**.
 At full moon the moon stands opposite the sun, and that position does two useful things at once. The
@@ -291,7 +296,7 @@ numbers.
 
 **So the engine looks them up rather than computing them.** `monthNamesFor` takes a month number and
 reads the table above; `lunarMansionFor` takes a date and computes where the moon actually is. One
-is a name, the other is a position, and they will often disagree — which is correct, not a bug.
+is a name, the other is a position, and they will often differ — which is correct, not a bug.
 
 It also explains why the mansion names and the seasonal month names line up at all. Both are
 ultimately keyed to where the sun is, one by way of the full moon opposite it and the other directly.
@@ -300,8 +305,8 @@ every system side by side.
 
 ## The sixty-year cycle: one cycle, two reckonings, two name lists
 
-The years also carry a name from a sixty-year cycle, and the vocabulary around it is genuinely
-confusing, because three different things are involved and one word gets used for all of them.
+Each Tibetan year also has a numbered place and a name in a cycle of sixty years that comes from India, and in Tibet is called the rabjung.
+The words around it are confusing, because one word often gets used for several different things.
 
 | Term | What it is |
 |---|---|
@@ -313,9 +318,9 @@ confusing, because three different things are involved and one word gets used fo
 
 ### The two reckonings, and why Tibet matches the southern one
 
-Because the names track Jupiter's computed position, a solar year occasionally gets no name at all
-and one is **expunged** from the sequence — every 85 or 86 years. That is the northern, or true,
-reckoning.
+India counts this cycle in two ways, and they differ in whether a name is ever left out.
+In the northern, or true, reckoning the names track Jupiter's computed position,
+so every 85 or 86 years a solar year gets no name at all and one is **expunged** from the sequence.
 
 Southern India stopped expunging. Sewell puts it precisely: expunction was "neglected from, and
 including, the cycle beginning in A.D. 900", after which the southern reckoning is a plain sixty-year
@@ -362,9 +367,9 @@ records how that was established.
 
 ### What kind of words the sixty names are
 
-They are not ordinary vocabulary. English has *horse* for talking and *steed* for verse; Tibetan
-draws the same distinction, and the sixty year names are all on the *steed* side — poetic synonyms
-(abhidhāna अभिधान; མངོན་བརྗོད *ngönjö*), the register of verse and of almanacs rather than of speech.
+The sixty year names are literary words, used in verse and almanacs rather than in speech.
+English has *horse* for talking and *steed* for verse; Tibetan draws the same distinction,
+and the sixty year names are all on the *steed* side: poetic synonyms (abhidhāna अभिधान; མངོན་བརྗོད *ngönjö*).
 
 That is counted, not assumed. The great Tibetan–Tibetan dictionary marks a sense with that register
 itself, and **54 of the sixty** carry the mark on the sense that states their year, checked against a
