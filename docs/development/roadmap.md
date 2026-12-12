@@ -129,7 +129,8 @@ question of a Tibetan calendar had no correct public answer.
 | 1.0.3 | **Published 2026-11-23**, documentation only: the README's provenance paragraph gains the author's background, the build period and the test-suite size. Tag `v1.0.3` on `818eeea`, same route and attestation |
 | 1.0.4 | **Published 2026-11-23**, metadata only: the description now matches the GitHub About, and the keywords `mongolian` and `tsurphu` are removed until those calendars ship. The registry cut the description at 255 characters (see "Package description shortened" under Outstanding). Tag `v1.0.4` on `5d72ef5`, same route and attestation |
 | 1.0.5 | **Published 2026-11-24**, documentation and metadata only: the description shortened to 251 characters, the README restructured (one-line summary of each entry point, a Quick start, a shorter body), and the guide gains "What each code covers" and a note on shipping a Tibetan font. Tag `v1.0.5` on `499a0b1`, same route and attestation |
-| 1.1.0 | **Published 2026-12-06**, the almanac site's findings: `exactRangeFor`, `skippedDays` and `doubledDays` on every month, declared observance tags, `Rabjung` frozen and `readonly` with `englishName` and both saṃvatsara lists, the epoch-month check on tradition configs, the shipped-document and doc-comment fixes, issue forms, and the homepage nyamlen.app. Tag `v1.1.0` on `018c4fc`, same route and attestation (`npm view` shows `gitHead` `018c4fc` and an SLSA v1 provenance). Holds `latest` |
+| 1.1.0 | **Published 2026-12-06**, the almanac site's findings: `exactRangeFor`, `skippedDays` and `doubledDays` on every month, declared observance tags, `Rabjung` frozen and `readonly` with `englishName` and both saṃvatsara lists, the epoch-month check on tradition configs, the shipped-document and doc-comment fixes, issue forms, and the homepage nyamlen.app. Tag `v1.1.0` on `018c4fc`, same route and attestation (`npm view` shows `gitHead` `018c4fc` and an SLSA v1 provenance) |
+| 1.2.0 | **Published 2026-12-12**: every object a function returns is frozen and `readonly`, and the shipped documents and doc comments are rewritten in plain language, each figure below full agreement followed by what the evidence shows ([decisions/2026-12-12-documentation-language.md](../decisions/2026-12-12-documentation-language.md)). Tag `v1.2.0` on `6025a16`, same route and attestation (`npm view` shows `gitHead` `6025a16` and an SLSA v1 provenance). Holds `latest` |
 
 The repository went public on 2026-11-22, before the 1.0.0 publish, because npm generates provenance only for a public repository.
 
@@ -185,7 +186,7 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       The almanac site at nyamlen.app takes visitors' feedback through its own contact form, not through these issues, because most of its visitors have no GitHub account; a date report arriving there is re-filed here by the maintainer.
 
 - [x] **The next minor release: every object a function returns is frozen and `readonly`** (Andreas, 2026-12-06).
-      Done 2026-12-12, merged as `91cec21` (commits `e9f8dfd` to `3f6038d`); not yet released.
+      Done 2026-12-12, merged as `91cec21` (commits `e9f8dfd` to `3f6038d`); released in 1.2.0 the same day.
       The rule as built is in [decisions/2026-12-06-results-are-frozen.md](../decisions/2026-12-06-results-are-frozen.md), and `test/frozen-results.test.ts` enforces it.
       **Results are values.** Every object the package returns is frozen and typed `readonly`.
       A returned array stays mutable, so a caller can sort or filter it, and a `Temporal` object is left as Temporal makes it.
