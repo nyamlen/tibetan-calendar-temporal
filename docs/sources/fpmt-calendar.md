@@ -115,7 +115,7 @@ When the fixture is extended to FPMT's 2027 calendars the suite fails on every n
 ## Sojong: one 17-day departure from the counted schedule
 
 FPMT prints 124 sojongs from 2022 to 2026, 99 of them in 2022-2025 and 25 in 2026 (counted over the days of its labels in the fixture).
-Rabten Choeling's calendar follows a counted schedule re-anchored every year on the month-1 full moon, the rule set out in [almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule-once-falsified-by-a-misreading); FPMT agrees with it on 107 of the 124, which is 82 of the 99 in 2022-2025 and all 25 in 2026.
+Rabten Choeling's calendar follows a counted schedule re-anchored every year on the month-1 full moon, the rule set out in [almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule); FPMT agrees with it on 107 of the 124, which is 82 of the 99 in 2022-2025 and all 25 in 2026.
 The other 17 are one run, 30 April 2022 to 22 December 2022, every one a day earlier than the rule.
 It opens with a 14-day waning fortnight in the 2nd month, which is even and gives 15 under the rule, and it closes on 7 January 2023 with a 16-day waxing fortnight in the 11th month.
 FPMT therefore came back into step two months before the 2023 anchor would have forced it to.

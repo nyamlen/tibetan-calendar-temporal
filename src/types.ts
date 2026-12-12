@@ -69,7 +69,7 @@ export type TibetanElement = "wood" | "fire" | "earth" | "iron" | "water";
  * The English renderings are Janson's, following Henning. Common variants are Mouse/Rat,
  * Bird/Rooster and Sheep/Goat.
  *
- * These are the *year* animals, which Phugpa and Tsurphu share. The traditions disagree about
+ * These are the *year* animals, which Phugpa and Tsurphu share. The traditions differ about
  * animal names for **months** — Phugpa sets month 11 = Tiger, Tsurphu month 1 = Tiger. The month's
  * animal is computed by `monthAttributesFor`, from the `./astrology` entry point, for a config
  * carrying `naming.monthAnimals` (`PHUGPA` and `PHUGPA_HENNING`); under a config without one, such
@@ -96,8 +96,8 @@ export type TibetanGender = "male" | "female";
 // because they are only meaningful together — unlike `year` and `yearStartsIn`, each of which
 // stands alone.
 /**
- * Position in the rabjung (*rab byung*), the Indian 60-year cycle — a **numbering** that also
- * carries the cycle's own name.
+ * A year's place in the rabjung (*rab byung*), the Indian cycle of sixty years that Tibet numbers,
+ * with the year's own name. It is a **numbering**, and it is not the Chinese element–animal cycle.
  *
  * @remarks
  * `cycle` and `year` are the numbering. Janson §4 is explicit: the Indian cycles are numbered, so
@@ -134,7 +134,7 @@ export interface Rabjung {
 	readonly cycle: number;
 
 	/**
-	 * Position within the cycle, 1–60, where 1 is *rab byung* (Prabhava) itself.
+	 * The year's place within its cycle, 1–60, where 1 is *rab byung* (Prabhava) itself.
 	 *
 	 * @remarks
 	 * Computed as `(Y − 1026) amod 60`. Do not assume this indexes the element–animal name — it
@@ -160,7 +160,8 @@ export interface Rabjung {
 }
 
 /**
- * The Sanskrit name of a rabjung position, as two receptions of the one sixty-year list carry it.
+ * The Sanskrit name of a rabjung position, as two copies of the one sixty-year list carry it:
+ * the one used in India and the one written in Tibet.
  *
  * @remarks
  * The Tibetan names translate a Sanskrit list, and two copies of that list survive: the Indic one,
@@ -196,7 +197,7 @@ export interface SamvatsaraNames {
 	readonly asWrittenInTibet: { readonly sanskritInTibetanScript: string };
 
 	/**
-	 * Whether the two receptions carry different names: `true` at positions 16, 17, 18, 20 and 34.
+	 * Whether the two copies of the list carry different names: `true` at positions 16, 17, 18, 20 and 34.
 	 *
 	 * @remarks
 	 * It compares names, not glosses. Where the names agree, the Tibetan can still translate a
@@ -331,7 +332,7 @@ export function assertTibetanWeekday(
  * one `name`. Instances are **shared and frozen**.
  */
 export interface SanskritName {
-	/** IAST, with full diacritics. */
+	/** The word in Latin letters with all its accents (IAST). */
 	readonly iast: string;
 
 	/**
@@ -383,7 +384,7 @@ export interface TibetanName {
 	readonly tibetan: string;
 
 	/**
-	 * Extended Wylie transliteration, and the **key** rather than a convenience.
+	 * The spelling in Latin letters (Extended Wylie transliteration), and the **key** rather than a convenience.
 	 *
 	 * @remarks
 	 * ASCII, one spelling to one string, and the form Janson prints. Phonetics collide — མཆུ *mchu*
@@ -482,7 +483,7 @@ export interface TibetanDate {
 	readonly year: number;
 
 	/**
-	 * Janson's *Y*: the Gregorian year in which this Tibetan year begins, in the present era.
+	 * The Gregorian year in which this Tibetan year begins, in the present era (Janson's *Y*).
 	 *
 	 * @remarks
 	 * Exposed for cross-referencing the paper and other implementations, which are uniformly
@@ -549,7 +550,7 @@ export interface TibetanDate {
 	 * rather than one because a consumer must be able to answer both "is this number shared" and
 	 * "which of the two is this", and no single flag says both.
 	 *
-	 * Which of the two an observance falls on is a **convention, and the sources disagree**. FPMT's
+	 * Which of the two an observance falls on is a **convention, and the sources differ**. FPMT's
 	 * dharma-dates guidance says such days are "usually celebrated on the second day, but may be
 	 * celebrated on the first day if it is more convenient". Janson §11, holidays, following Berzin,
 	 * gives the opposite rule — the first, this leap day — while noting he has not checked it
@@ -667,7 +668,8 @@ export interface TibetanDate {
 	readonly weekdayName: TibetanWeekdayName;
 
 	/**
-	 * The lunation this date falls in — the same integer {@link TibetanMonth.lunation} carries.
+	 * The number of this date's month in one running count of months, new moon to new moon:
+	 * the same integer {@link TibetanMonth.lunation} carries.
 	 *
 	 * @remarks
 	 * The date's route back to its own month: `monthFromLunation(date.lunation)`, with the tradition
@@ -730,8 +732,8 @@ export interface TibetanMonth {
 	// number *is* — but the summary line says what it is *for*, since that is the line an editor
 	// shows on hover.
 	/**
-	 * The month's identity as a single sortable integer — its **database key, cache key or array
-	 * index** — being its position in the unbroken count of lunations since the tradition's epoch.
+	 * The month's identity as a single sortable integer, its **database key, cache key or array index**:
+	 * its place in one running count of months, new moon to new moon, from the tradition's epoch.
 	 *
 	 * @remarks
 	 * A Tibetan month **is** a lunation, and every month counts once — leap months included — so

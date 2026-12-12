@@ -124,3 +124,23 @@ export const favorabilityDisagreements = favorabilityDays.filter((day) => {
 	if (first === undefined || second === undefined) return false;
 	return elementalYoga(first, second).favorable !== day.favorable;
 });
+
+/**
+ * For each favorability disagreement, how many **other** days of FPMT's calendars print its element
+ * pair with the same verdict, and how many with the opposite one. A wrong row of our table would
+ * disagree on every day carrying its pair; a misprint is outvoted by its own source.
+ */
+export function favorabilityContradictions(): readonly {
+	iso: string;
+	code: string;
+	sameWay: number;
+	otherWay: number;
+}[] {
+	return favorabilityDisagreements.map((day) => {
+		const others = favorabilityDays.filter(
+			(other) => other.iso !== day.iso && other.code.endsWith(day.code.slice(-2)),
+		);
+		const otherWay = others.filter((other) => other.favorable !== day.favorable).length;
+		return { iso: day.iso, code: day.code, sameWay: others.length - otherWay, otherWay };
+	});
+}

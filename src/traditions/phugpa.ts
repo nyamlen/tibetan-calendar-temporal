@@ -1,5 +1,5 @@
 /**
- * Defines the Phugpa (*phug-lugs*) constants, from Janson's astronomical-functions section (§7)
+ * Defines the numbers of the Phugpa (*phug-lugs*) calendar, from Janson's astronomical-functions section (§7)
  * with epoch E806.
  *
  * @remarks
@@ -20,7 +20,8 @@ import type { TraditionConfig } from "./types.js";
 // after that changes nothing the engine sees; freezing is what protects this shared singleton, whose
 // mutation every later spread would pick up.
 /**
- * The standard Phugpa configuration, epoch E806.
+ * The Phugpa calendar, the most widely used Tibetan calendar and the one the Dalai Lama follows.
+ * Its starting point is Janson's epoch E806.
  *
  * @remarks
  * Janson gives constants for three interchangeable epochs — E806, E1927 and E1987 — which all
@@ -105,7 +106,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 		 *
 		 * This is a **known fork in the tradition**. Henning instead uses the mathematically more
 		 * natural `(1 + a₁)/30 = 3781/105840`, proposed by Minling Lochen Dharmashri
-		 * (1654–1717 CE), and his computed calendars follow it. The two disagree on roughly one day
+		 * (1654–1717 CE), and his computed calendars follow it. The two differ on roughly one day
 		 * in 4,100 days — Janson counts 9 divergences in 1900–1999 CE and 8 in 2000–2099 CE, though
 		 * 16 in the single 65-year cycle 1027–1091 CE, so the rate is not uniform.
 		 *
@@ -138,10 +139,12 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 });
 
 /**
- * Phugpa with Henning's value for `a₂`.
+ * Phugpa with Edward Henning's more precise value for one number of the moon's motion:
+ * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
+ * The traditional Tibetan almanacs do not use it: use this configuration only to conform to Henning's calendars.
  *
  * @remarks
- * Identical to {@link PHUGPA} except for the lunar anomaly's per-day increment, which uses the
+ * Identical to {@link PHUGPA} except for the lunar anomaly's increment per lunar day, which uses the
  * exact `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The exact value was proposed by
  * Minling Lochen Dharmashri སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717 CE); Edward Henning uses it in his
  * computed calendars.
@@ -155,10 +158,10 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * - This claims *these are the dates Henning's line produces*, which is what most public Tibetan
  *   calendar data descends from.
  *
- * So reach for it when a source disagrees with {@link PHUGPA} on about one day in 4,100 — that is
+ * So reach for it when a source differs from {@link PHUGPA} on about one day in 4,100 — that is
  * the fork, and this identifies it. If you do not know which you want, you want {@link PHUGPA}.
  *
- * Janson's estimate of the disagreement is one day in 4,100. His computer search found 9
+ * Janson's estimate of the difference is one day in 4,100. His computer search found 9
  * divergences in 1900–1999 CE and 8 in 2000–2099 CE, though 16 in the single 65-year cycle
  * 1027–1091 CE, so the rate is not uniform. He gives 10 February 2001, 10 May 2006 and
  * 19 November 2025 as divergence dates.
@@ -172,7 +175,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  *   arithmetic does, so they are not external.
  * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar side with
  *   {@link PHUGPA} on the divergence dates they cover, and the suites assert that this config
- *   disagrees with them there.
+ *   differs from them there.
  *
  * @see `docs/how-it-is-calculated.md` for what `a₂` is and why a difference of one part in 105,840
  * moves a date at all.

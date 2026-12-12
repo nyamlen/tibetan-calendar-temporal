@@ -3,7 +3,7 @@
  *
  * @remarks
  * A year's name gives one element — Fire Horse — and that is only the **power** element. Four more
- * sit behind it, each on its own cycle, and they routinely disagree with the name and with each
+ * sit behind it, each on its own cycle, and they routinely differ from the name and from each
  * other. The appendix "Further astrological calculations" of Janson's paper gives all five.
  *
  * **Nothing here takes a `TraditionConfig`.** Every formula is a function of the Gregorian year
@@ -75,13 +75,13 @@ const BODY_BY_DIFFERENCE: readonly TibetanElement[] = ["iron", "water", "fire", 
  * life and power numbers are each read for.
  */
 export interface YearAttributes {
-	/** Position in the Chinese sixty-year cycle, 1–60. */
+	/** The year's place, 1–60, in the Chinese sixty-year cycle of element and animal names, not its rabjung place. */
 	readonly cyclePosition: number;
 	/** The year's animal. */
 	readonly animal: TibetanAnimal;
-	/** Power element *dbang thang* — the one that appears in the year's name. */
+	/** The element that appears in the year's name, the power element (*dbang thang*). */
 	readonly power: TibetanElement;
-	/** Life element *srog*, fixed by the animal. */
+	/** The life element (*srog*), fixed by the animal. */
 	readonly life: TibetanElement;
 	/** Body element *lus*, on a thirty-year cycle. */
 	readonly body: TibetanElement;

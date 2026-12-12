@@ -45,8 +45,8 @@
  * ```
  *
  * The split is not packaging tidiness. Everything on this entry point makes a **falsifiable** claim
- * — a constant checks against Janson, a date against an almanac, and a disagreement is a bug.
- * Nothing in the observance layer does: published sources legitimately disagree about which day an
+ * — a constant checks against Janson, a date against an almanac, and a disagreement is a bug in one of the two.
+ * Nothing in the observance layer does: published sources legitimately differ about which day an
  * institution keeps, so those conventions are injected config rather than engine logic.
  *
  * @packageDocumentation

@@ -83,7 +83,7 @@ const UNIX_EPOCH = Temporal.PlainDate.from("1970-01-01");
 const JULIAN_DAY_AT_UNIX_EPOCH = 2_440_588;
 
 /**
- * Converts a `Temporal.PlainDate` to a Julian day number.
+ * Converts a `Temporal.PlainDate` to a Julian day number, its place in one unbroken count of days.
  *
  * @remarks
  * Exact integer arithmetic via Temporal's own day arithmetic — no `Date`, no milliseconds, no
@@ -266,7 +266,7 @@ export function asWesternDay(
 }
 
 /**
- * Converts a Julian day number back to a `Temporal.PlainDate`.
+ * Converts a Julian day number, a place in one unbroken count of days, back to a `Temporal.PlainDate`.
  *
  * @remarks
  * A Julian day number counts whole days, so a fraction names nothing. The range bound is a property

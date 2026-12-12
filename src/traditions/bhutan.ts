@@ -1,5 +1,5 @@
 /**
- * Defines the Bhutanese constants, from Janson's Bhutan appendix with epoch JD 2361807.
+ * Defines the numbers of the Bhutanese calendar, from Janson's Bhutan appendix with epoch JD 2361807.
  *
  * @remarks
  * Bhutan uses a version of the Tibetan calendar as an official state calendar, in Dzongkha. It is
@@ -30,7 +30,8 @@ import { PHUGPA } from "./phugpa.js";
 import type { TraditionConfig } from "./types.js";
 
 /**
- * The Bhutanese configuration, epoch JD 2361807 — Monday, 22 April 1754 (Gregorian).
+ * The Bhutanese calendar, Bhutan's own version of the Tibetan calendar.
+ * Its starting point is JD 2361807, Monday, 22 April 1754 (Gregorian).
  *
  * @remarks
  * **Not swept day by day.** What is checked is 25 government-published days of the Royal
@@ -40,11 +41,11 @@ import type { TraditionConfig } from "./types.js";
  * `docs/why-trust-these-dates.md` states over which years and with what independence; the day counts
  * are in [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md).
  *
- * **A disagreement this does not resolve.** Janson records that Bhutan's *government calendar* gives
+ * **A difference this does not resolve.** Janson records that Bhutan's *government calendar* gives
  * New Year 2003 as 3 March, with day 1 of month 1 repeated, while his own calculations and Henning's
  * software give 3 March as a repeated day 30 of the leap month 12 and New Year on 4 March. He writes
  * "I have no explanation for this discrepancy." This config follows the computed line, so it
- * disagrees with the government calendar on that date. Neither side is ours to overrule.
+ * differs from the government calendar on that date. Neither side is ours to overrule.
  *
  * **Deeply frozen**, correction tables included — see the remarks on
  * {@link ../traditions/phugpa.PHUGPA}, which this is spread from.
@@ -129,10 +130,13 @@ export const BHUTAN: TraditionConfig = deepFreeze({
 });
 
 /**
- * Bhutan with Henning's value for `a₂`.
+ * The Bhutanese calendar with Edward Henning's more precise value for one number of the moon's motion:
+ * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
+ * The traditional Tibetan almanacs do not use it, and which value Bhutanese almanacs use is not established:
+ * use this configuration only to conform to Henning's calendars.
  *
  * @remarks
- * Identical to {@link BHUTAN} except for the lunar anomaly's per-day increment, which uses the exact
+ * Identical to {@link BHUTAN} except for the lunar anomaly's increment per lunar day, which uses the exact
  * `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The same fork
  * {@link ../traditions/phugpa.PHUGPA_HENNING} records for Tibet, and it is **one fork, not two**:
  * Janson states `a₂` is the same in every version, so the choice is between almanac practice and
@@ -140,7 +144,7 @@ export const BHUTAN: TraditionConfig = deepFreeze({
  *
  * **This is the variant the validation data supports, and that is worth stating plainly.** The only
  * day-by-day Bhutanese calendar available descends from Henning's own software, so it follows
- * Henning's `a₂` — with the rounded value, some days of the swept window disagree
+ * Henning's `a₂` — with the rounded value, some days of the swept window differ
  * ([`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md) has its extent). Concluding from that which value *Bhutanese almanacs* print
  * would be circular, and Janson gives no Bhutanese statement on the fork. {@link BHUTAN} therefore
  * keeps the rounded `1/28` the Tibetan almanacs use, exactly as {@link ../traditions/phugpa.PHUGPA}

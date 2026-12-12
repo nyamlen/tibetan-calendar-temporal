@@ -1,6 +1,12 @@
 # Why you can trust these dates
 
-A Tibetan calendar is not a lookup table.
+The dates this package computes are checked against calendars drawn from the almanacs published by the traditional calendar authorities.
+Those almanacs do not come from Janson's paper, the source of this package's arithmetic, so agreeing with them is independent evidence.
+FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, are compared day by day, and the Royal Government of Bhutan's own calendar on chosen days.
+The dates are also checked day by day against independent implementations written by other people.
+Where a source differs from the package, this page says so, and says what the evidence shows about the difference.
+
+That checking matters because a Tibetan calendar is not a lookup table.
 Every date this package returns is computed, and a computed calendar can be wrong in ways that look
 entirely plausible — a day number one higher than the almanac prints, a leap month in the wrong
 year, a festival on the wrong side of a doubled date.
@@ -28,6 +34,7 @@ did not arrive at their answer the same way.
 Two programs descended from the same source agreeing tells you nothing at all — a point the project
 takes seriously enough to organise its sources around, in
 [validation sources](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md#lineage-is-the-thing-that-matters).
+The checks against the almanac calendars are the strongest of all, because those calendars come from the tradition's own almanacs rather than from Janson's paper.
 
 ## What has been checked, and over what years
 
@@ -98,8 +105,9 @@ Each source covers its own window, and a claim resting on one of them should quo
 - **eszthoff** is `tibetan-date-calculator`, an openly published calendar library; only the dates it
   computes are used here.
 - **christian-steinert** is Christian Steinert's *Tibetan Buddhist Practice Dates* website.
-  It differs from the engine on 23 days, each by one number beside a skipped or doubled date,
-  because it follows a different rule for which number such a date consumes.
+  It differs from the engine on 23 days, each by one number beside a skipped date.
+  On each, the engine follows the rule Janson states for naming a day when two lunar days end on it, in §6 of his paper, the section on days: "if two lunar days end the same calendar day, then the calendar day gets the name of the first of them".
+  Christian Steinert's site departs from that rule, and Lotsawa House sides with the engine on all 23.
 
 Two of the four, Lotsawa House and eszthoff, agree on every single day in range, including every
 doubled date, both leap months and every skipped date.
@@ -117,14 +125,16 @@ Outside that window of just over six years the evidence is thinner and different
 The precise statement of what that does and does not establish is at
 [testing.md, what that does and does not cover](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md#what-that-does-and-does-not-cover).
 
-**Full and new moons** are checked against the moon icons FPMT prints on its monthly calendars, from
+**Full and new moons** are checked against the moons FPMT marks on its monthly calendars, from
 1 January 2022 to 31 December 2026.
 Over those five years FPMT marks 124 full and new moons, and the engine puts 123 of them on the same
 day.
-The 124th is the new moon of February 2025: day 30 is skipped that month, so the engine places the new
-moon on the 27th, and FPMT marks it one day later, on the 28th.
-Where FPMT's moon icons come from is not recorded, so this is agreement with FPMT's calendar rather
-than with the almanac behind it.
+The 124th is the new moon of February 2025, where the two give different dates.
+Day 30 is skipped that month, so the engine places the new moon on the 27th, and FPMT marks it one day later, on the 28th.
+FPMT's calendar, the three implementations and Janson's table of Losar dates all begin the new year, month 1, on 28 February.
+So the 27th is the last day of the old month, the day of its new moon, and FPMT's own calendar puts that new moon's Sojong on the 27th, as Rabten Choeling's schedule does.
+FPMT's other moons follow the Tibetan calendar rather than astronomy, and its mark on the 28th falls on the date of the astronomical new moon in Universal Time, though why FPMT dates that new moon so is not known; the measurement is in the
+[testing strategy](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md#fpmts-moon-icons).
 
 ### The Bhutanese calendar
 
@@ -136,7 +146,7 @@ doubled days and Losar.
 | Source | What it is | First day | Last day | Days | Agree |
 |---|---|---|---|---|---|
 | Henning's lineage | calendar data from Edward Henning's Bhutanese calendar software | 1 Jan 2000 | 2 Apr 2030 | 11,050 | all, under the Henning variant |
-| Royal Government of Bhutan | the government's own published calendar, read by hand | 2 Jan 2025 | 24 Jun 2026 | 25, chosen rather than consecutive | all |
+| Royal Government of Bhutan | the government's own published calendar, read from a scan by a person | 2 Jan 2025 | 24 Jun 2026 | 25, chosen rather than consecutive | all |
 
 Three qualifications, all of which matter:
 
@@ -157,11 +167,15 @@ The monthly rules — the Medicine Buddha, Tara, tsog and protector days — agr
 label on all but two days of that window, both of them days where FPMT's day number is not the
 engine's.
 
-Sojong's rule is inferred and not sourced: it reproduces Rabten Choeling's published schedule
-from 19 February 2000 to 31 December 2100, 2,490 days, in both directions, and Rabten states no method.
-FPMT's own calendar departs from it for one run of 17 sojongs in 2022.
+Sojong follows a counted fortnightly schedule, and each part of the rule rests on a source.
+How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes.
+Where each year's count starts, how a leap month counts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which states no method.
+The rule reproduces that schedule from 19 February 2000 to 31 December 2100, 2,490 days, in both directions.
+FPMT's own calendar departs from it for one run of 17 sojongs in 2022, and that run breaks the notes' own fortnight rule where it begins and where it ends.
 
-The fire puja is a formula, and it agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
+The fire-puja rule agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
+This is Lama Zopa Rinpoche's published rule, applied as he gives it.
+FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out; in five years, 39 of the 40 days where the two differ fall in a month holding a doubled or skipped day.
 
 ## What is not established
 
@@ -174,9 +188,11 @@ Stating this is the point of the page.
   offered. The rule the project holds itself to
   is that a calendar is published only once its dates have been tiled against an external calendar
   day by day.
-- **Three days disagree with FPMT**, and they are not smoothed over: 2022-12-03, 2023-11-09 and
+- **Three days differ from FPMT's calendar**, and they are not smoothed over: 2022-12-03, 2023-11-09 and
   2024-12-08. Each is a one-number difference about which day a skipped or doubled date consumes,
-  resolved by the following day. Four explanations were tested and every one ruled out — including
+  resolved by the following day.
+  No cause has been shown, and wherever the independent implementations have data, they side with the engine.
+  Four explanations were tested and every one ruled out — including
   our own arithmetic, as far as the three other implementations reach: none of them has data for
   2022-12-03, Lotsawa House and eszthoff side with the engine on 2023-11-09, and all three do on
   2024-12-08. The reasoning is set out in full at
@@ -194,7 +210,7 @@ Stating this is the point of the page.
   which catches a transcription or formula error and is **not** external corroboration. The **lunar
   mansion** needs real astronomy and agrees, for Phugpa, with FPMT's published codes on **98.0%** of the 1,821 days
   in 2022–2026 CE (Tibetan 2148–2153) whose code can name one. Henning's published daily calendars, compared outside the
-  test suite, give the same mansion as this engine on all 1,821 of those days and disagree with FPMT
+  test suite, give the same mansion as this engine on all 1,821 of those days and differ from FPMT
   on the same ones, so the difference is on FPMT's side: its moon runs slightly ahead, mostly on days
   late in a mansion, and far more often in 2025 than in any other year.
   No cause is established, and **eight days in five years fit no pattern at all**.
@@ -202,6 +218,7 @@ Stating this is the point of the page.
   is in the repository and can be rerun. Yoga
   **favorability** is FPMT's convention, and agrees with their printed prefixes on 99.8% of the 1,825
   days whose code can be read.
+  On each of the four days where they differ, FPMT's own calendars print the opposite verdict for the same pair of elements on more than a hundred other days, and the same verdict on none, so these four are almost certainly misprints.
   A Tibetan dictionary, the *tshig mdzod chen mo*, states the same element pair for each of the ten
   yogas and grades them into four groups, shipped as `auspiciousness`; its grading agrees with
   FPMT's favorable six. That is a check on the ten rows of a table, not on any date, and which yoga
@@ -242,7 +259,7 @@ which is what the rest of this page is for. The runs, versions and dates are in 
 ## How to cite this
 
 Any claim taken from this page should carry its window.
-"Agrees with an independent implementation" is true and nearly useless on its own; "agrees with
+"Agrees with an independent implementation" is true but tells a reader little on its own; "agrees with
 Lotsawa House's calculator on every day from 21 February 2023 to 25 February 2028" is the claim that
 can be checked.
 

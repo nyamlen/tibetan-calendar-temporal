@@ -88,7 +88,7 @@ new source, only a widened parser.
 | PF | Prayer Flags | — | Good for hanging prayer flags |
 | PP | Prayers and Practices | — | Good for spiritual practice |
 | — | Protector Puja | Day 29 of every month | — |
-| — | Sojong | "Usually falls at middle and end of every Tibetan month" | See [Sojong](#sojong-a-counted-schedule-once-falsified-by-a-misreading) — the site names no rule for *which* |
+| — | Sojong | "Usually falls at middle and end of every Tibetan month" | See [Sojong](#sojong-a-counted-schedule) — the site names no rule for *which* |
 | — | Tara Puja | Day 8 of every month | Recommended |
 | — | Tsog Offering | Days 10 and 25 of every month | A commitment for anyone with a Highest Yoga Tantra initiation |
 
@@ -289,50 +289,14 @@ This attribute system is the scope of the planned `./astrology` subpath; see
 continuous, iterative astronomy serving muhurta-style timing work, a different undertaking with its
 own validation burden, recorded under Beyond v1.
 
-## Sojong: a counted schedule, once falsified by a misreading
+## Sojong: a counted schedule
 
-Sojong (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is deliberately unshipped.
-A fixed 15th-and-30th rule misses 38 of FPMT's printed occurrences over 2022–2025 and invents 36.
+Sojong (*sojong* གསོ་སྦྱོང་; Sanskrit *poṣadha* पोषध) is the fortnightly vow renewal, and `EXAMPLE_OBSERVANCES` carries it as a `counted` rule.
+Each part of that rule rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes,
+the yearly anchor, the Losar exclusion and how a leap month counts on Rabten Choeling's schedule,
+which states no method and which the rule reproduces in full.
+A fixed 15th-and-30th rule is not it: that misses 38 of FPMT's printed occurrences over 2022–2025 and invents 36.
 
-An oral teaching supplied on 2026-08-28 gave, for the first time, a *rule* rather than a fixed day:
-
-- 24 Sojongs occur in a normal year; one is replaced by *gaye*, the end-of-rains-retreat observance,
-  leaving 23.
-- Every waxing (full-moon) Sojong is a **15th**.
-- Of the twelve waning (dark-moon) Sojongs, six are 15th and six are 14th.
-- The simple form: **Sojong at the end of an odd month falls on the 14th; at the end of an even
-  month, on the 15th.**
-- The reason given for 14 versus 15: a lunar day is not a solar day, which is the same difference
-  the doubled and skipped day mechanism already models.
-
-**Run against the seven-row divergence table in [roadmap.md](../development/roadmap.md) on 2026-09-04, it fails.**
-`isoToTibetan` was used to resolve each date, and the rule was tested under three readings of "which
-month":
-
-| Reading of "month" | Rows matched |
-|---|---|
-| Nominal month number | 4 of 7 |
-| True sequential lunation | 2 of 7 |
-| Position within the year, counted from Losar | 2 of 7 |
-
-The failures are not edge cases.
-The 2026-06-14/15 pair is an ordinary non-leap month where the rule predicts Sojong on the 30th and
-none on the 29th, and FPMT prints exactly the reverse.
-
-**Verdict: this candidate does not reproduce FPMT's calendar and must not ship.**
-The likeliest explanation is that the notes are incomplete — their transcriber
-(Thubten Chöying / Sarah Brooks) states plainly that any errors are hers, and the "simple form"
-above may not match the fuller rule stated earlier in the same document.
-Sojong remains wanted; it needs a different or corrected source.
-
-**Reversed 2026-09-19: the verdict above tested the wrong reading.**
-"The 14th" and "the 15th" count the days since the previous sojong, not the Tibetan dates 29 and 30.
-The notes' last line says so: "there is math that can be learned as to why there are 14 or 15 days between the Sojongs".
-Read that way, the rule reproduces 95 of the 98 intervals between FPMT's 99 sojongs of 2022–2025 (the other three are 2022-03-02 to 2022-03-18, 2022-04-16 to 2022-04-30 and 2022-12-22 to 2023-01-07): every waxing fortnight is 15 days, a waning one is 14 at the end of an odd month and 15 at the end of an even one, and the 2024 leap month 6 counts as even.
-The one unsourced piece is where the occasional extra day goes, which a 354-day scheme needs to stay with the moon; it was put to Ven. Thubten Chöying on 2026-09-19.
-The instruction this section used to end with — not to re-test without new material — was wrong: the material was already in hand.
-
-**Superseded 2026-09-27: there is no extra day, only an anchor.**
 Rabten Choeling's calendar (see [validation-sources.md](validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated)) prints sojong on every day it falls from 2000 to 2100, and marks the ones after a 14-day fortnight "Sojong 14".
 All 2,490 of its sojongs are reproduced, with none missed and none extra, by this rule:
 
@@ -345,15 +309,40 @@ All 2,490 of its sojongs are reproduced, with none missed and none extra, by thi
 4. **No sojong on Losar.** Where the count lands on it, in six years of the century, that sojong is dropped, leaving 29 or 30 days to the anchor.
    The data cannot say whether the exclusion is Losar alone or the first days of month 1, because the count only ever lands on day 1.
 
-It gives the same schedule under `PHUGPA` and `PHUGPA_HENNING`.
-Against FPMT's 99 sojongs of 2022–2025 it agrees on 82.
-The other 17 are one run, FPMT a day early throughout, opened by a 14-day waning fortnight in month 2 (2022-04-30, where an even month gives 15) and closed by a 16-day waxing fortnight in month 11 (2023-01-07).
-So what the 2026-09-19 reading took for a one-day excursion at 2022-03-18 is the anchor on Chötrul Düchen, and what it took for a permanent extra day at 2023-01-07 is FPMT returning to the schedule.
+### Where the fortnight lengths come from
 
-**This is an inferred rule, not a sourced one**, and so it does not yet meet the bar for shipping.
+An oral teaching, supplied on 2026-08-28, gives a rule rather than a fixed day.
+It is Geshe Gyaltsen's explanation, in notes by Thubten Chöying (Sarah Brooks), who states plainly that any errors are hers:
+
+- 24 Sojongs occur in a normal year; one is replaced by *gaye*, the end-of-rains-retreat observance,
+  leaving 23.
+- Every waxing (full-moon) Sojong is a **15th**.
+- Of the twelve waning (dark-moon) Sojongs, six are 15th and six are 14th.
+- The simple form: **Sojong at the end of an odd month falls on the 14th; at the end of an even
+  month, on the 15th.**
+- The reason given for 14 versus 15: a lunar day is not a solar day, which is the same difference
+  the doubled and skipped day mechanism already models.
+
+The counts are of days since the previous sojong, not of the Tibetan dates 29 and 30: the notes' last line says that
+"there is math that can be learned as to why there are 14 or 15 days between the Sojongs".
+Read as dates, the rule matched 4 of 7 rows of a divergence table roadmap.md held on 2026-09-04, with "month" as the nominal number,
+and on 2 of 7 with it as the lunation or the position from Losar, so do not retry it that way.
+On 2026-06-14/15, for instance, it predicts sojong on the 30th and none on the 29th, and FPMT prints the reverse.
+Read as a count, it reproduces 95 of the 98 intervals between FPMT's 99 sojongs of 2022–2025
+(the other three are 2022-03-02 to 2022-03-18, 2022-04-16 to 2022-04-30 and 2022-12-22 to 2023-01-07),
+with a 2024 leap month 6 counting as even.
+
+### FPMT's run, and what is not known
+
+The rule gives the same schedule under `PHUGPA` and `PHUGPA_HENNING`.
+Against FPMT's 99 sojongs of 2022–2025 it agrees on 82.
+The other 17 are one run, FPMT a day early throughout, opened by a 14-day waning fortnight in month 2 (2022-04-30, where an even month gives 15)
+and closed by a 16-day waxing fortnight in month 11 (2023-01-07), so the run breaks the notes' fortnight lengths at both ends.
+Whether it is a slip or a rule this package lacks was put to Ven. Thubten Chöying on 2026-09-27,
+with whether FPMT re-anchors on Chötrul Düchen at all and whether it drops a sojong falling on Losar; no answer is recorded.
+
 Rabten states no method, and its lineage is unknown: if it and FPMT copy one almanac, their agreement is one witness, not two.
-The question sent to Ven. Thubten Chöying on 2026-09-19 asked where the extra day goes; it is the sourcing question for this rule now, and it is unanswered.
-FPMT's convention for a skipped or doubled day 15 in month 1 is also untested: none occurs in its 2022–2025 window.
+FPMT's convention for a skipped or doubled day 15 in month 1 is untested: none occurs in its 2022–2025 window.
 
 ## No cutting hair: the day-by-day table
 
@@ -450,10 +439,9 @@ recorded in [other-implementations.md](../other-implementations.md).
   The fire puja is tracked under "Awaiting a Tibetan teacher" in [roadmap.md](../development/roadmap.md).
 - **What GCH means** — answered 2026-09-19: FPMT's key defines it as "Good for cutting hair".
 - **NCH and the hair-cutting table disagree in scope**, as above.
-- **What keeps sojong's count with the moon.** The 2026-08-28 candidate holds as a count of days.
-  Since 2026-09-27 the answer is a candidate rather than a gap: Rabten's calendar re-anchors the count
-  on the month-1 full moon every year, and that reproduces it for a century. It is inferred, not
-  sourced. See [Sojong](#sojong-a-counted-schedule-once-falsified-by-a-misreading).
+- **Why FPMT's 2022 sojongs run a day early.** The yearly anchor on the month-1 full moon, read from Rabten's calendar, keeps the count with the moon;
+  whether FPMT's one run is a slip or a rule is asked of Ven. Thubten Chöying (2026-09-27), unanswered.
+  See [Sojong](#sojong-a-counted-schedule).
 - **Zurkhai's lineage is unknown**, and that is what keeps it out of
   [validation-sources.md](validation-sources.md).
   It states "the Phugpa school" and cites no scholar, almanac edition or repository.

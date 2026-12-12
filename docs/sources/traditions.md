@@ -21,7 +21,7 @@ constant, both had been hardcoded to Phugpa's, and neither would have announced 
 
 ## The claim that was wrong
 
-`docs/development/roadmap.md` said for three phases that Tsurphu "differs solely in the constants". It does not.
+It is wrong that Tsurphu differs from Phugpa only in its constants, and the same goes for the other versions.
 Janson states a **different leap-month rule for each version**:
 
 | Tradition | Leap month when the intercalation index is | Janson's β\* at that version's epoch | `leapMonthPosition` |
@@ -31,9 +31,8 @@ Janson states a **different leap-month rule for each version**:
 | Mongolian (New Genden) | 46 or 47 | 10 at its epoch, 46 counting back to 806 | `"before"` |
 | Bhutanese | 57 or 58 *(simplified)*, 59 or 60 *(traditional)* | 2 (E1754) | `"after"` |
 
-That rule was hardcoded to Phugpa's until 2026-08-16. A Tsurphu config built from constants alone
-would have placed leap months in the wrong years — with no error and nothing about the output
-looking wrong. It is now `TraditionConfig.leapIndexThreshold`.
+A config built from constants alone would place leap months in the wrong years, with no error and nothing about the output looking wrong,
+so the rule is part of the configuration: `TraditionConfig.leapIndexThreshold`.
 
 Janson gives the Bhutanese rule twice because the traditional intercalation index runs two higher
 than the simplified one this package computes. **Use the simplified value**, 57.

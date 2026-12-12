@@ -1,5 +1,5 @@
 /**
- * The attributes a *calendar day* carries — the sunrise-to-sunrise day, not the lunar one.
+ * The labels an almanac prints for a *calendar day*, the day from sunrise to sunrise, not the lunar day.
  *
  * @remarks
  * These run straight off the **Julian day number**, which makes them independent of the Tibetan
@@ -11,7 +11,7 @@
  * astronomical winter solstice, counting up, and 4 after the summer solstice, counting down. That
  * rule is not modelled; the number here is the Julian-day congruence every shipped tradition uses.
  *
- * **A single day carries two sets of labels that disagree** — these, and the lunar day's. That is
+ * **A single day carries two sets of labels that differ** — these, and the lunar day's. That is
  * not a defect to reconcile; almanacs print both. See [`docs/astrology.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/astrology.md).
  *
  * @packageDocumentation
@@ -75,11 +75,11 @@ export const TRIGRAM_NAMES: Readonly<Record<TibetanTrigram, TibetanName>> = deep
 	wind: { tibetan: "ཟོན", wylie: "zon", phonetic: "zön" },
 });
 
-/** What a calendar day carries in the Chinese system. */
+/** The labels a calendar day has in the Chinese system of elements, animals, trigrams and numbers. */
 export interface CalendarDayAttributes {
-	/** The day's power element, from the ten-day cycle. */
+	/** The day's element, which changes every second day over a ten-day cycle (the power element). */
 	readonly element: TibetanElement;
-	/** Male when the Julian day number is odd. */
+	/** The day's gender, male and female in turn: male when the Julian day number is odd. */
 	readonly gender: TibetanGender;
 	/** The day's animal, on the twelve-day cycle. */
 	readonly animal: TibetanAnimal;

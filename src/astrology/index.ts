@@ -17,7 +17,7 @@
  * day.yoga?.englishName;     // "death" — the least auspicious of the ten
  * ```
  *
- * **A day carries two sets of labels that disagree**, and that is not a defect to reconcile:
+ * **A day carries two sets of labels that differ**, and that is not a defect to reconcile:
  * almanacs print both. The lunar day is the thirtieth of a lunation; the calendar day is
  * sunrise-to-sunrise. On a **doubled** date the two halves share one lunar day and so share
  * `lunarDay`, while `calendarDay` differs and `yoga` can — see {@link attributesFor}.
@@ -87,7 +87,8 @@ export type { ElementalYoga, YogaAuspiciousness } from "./yoga.js";
 export { ELEMENTAL_YOGAS, elementalYoga } from "./yoga.js";
 
 /**
- * Lists all 27 lunar mansions in index order, each with the fields `lunarMansionFor` returns.
+ * Lists all 27 lunar mansions, the star groups along the moon's path, in index order,
+ * each with the fields `lunarMansionFor` returns.
  *
  * @remarks
  * Mirrors {@link ELEMENTAL_YOGAS}: a consumer building a reference view (a legend, a translation
@@ -122,7 +123,7 @@ export const LUNAR_MANSIONS: readonly LunarMansion[] = deepFreeze(
  * century can call it a hundred times without touching the astronomy.
  *
  * The year's name gives one of the five elements. The other four sit on their own cycles and
- * routinely disagree with it: 2153 is a Fire Horse year whose life element is fire but whose body
+ * routinely differ from it: 2153 is a Fire Horse year whose life element is fire but whose body
  * element is water.
  *
  * @param year - Royal-era year, matching {@link TibetanDate.year}.
@@ -183,7 +184,7 @@ export function monthAttributesFor(
 }
 
 /**
- * Returns the animal, element, trigram and number of a lunar day.
+ * Returns the animal, element, trigram and number of a lunar day, one thirtieth of the moon's month.
  *
  * @remarks
  * `date.year` is the **royal era**, matching {@link TibetanDate.year} and {@link yearAttributesFor} —
@@ -259,7 +260,7 @@ export function calendarDayAttributesFor(
 }
 
 /**
- * Returns the elemental yoga of a calendar day: the weekday's element paired with the mansion's.
+ * Returns the elemental yoga of a calendar day: a pair of elements, the weekday's and the lunar mansion's.
  *
  * @remarks
  * **The one attribute here that needs astronomy.** The mansion is where the moon actually is at the
@@ -302,7 +303,8 @@ export function elementalYogaFor(
 }
 
 /**
- * Returns the lunar mansion the moon is in at the start of a calendar day: index, names, element.
+ * Returns the lunar mansion, the star group on the moon's path, that the moon is in at the start of
+ * a calendar day: index, names, element.
  *
  * @remarks
  * **Needs astronomy**, like the yoga it drives: the mansion comes from the same true longitudes the

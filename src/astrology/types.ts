@@ -23,7 +23,7 @@ import type { YearAttributes } from "./year.js";
 import type { ElementalYoga } from "./yoga.js";
 
 /**
- * The lunar mansion the moon is in at the start of a calendar day.
+ * The lunar mansion the moon is in at the start of a calendar day, one of the 27 star groups along its path.
  *
  * @remarks
  * Composed from three sources, which is why it is declared here rather than beside any one: Janson

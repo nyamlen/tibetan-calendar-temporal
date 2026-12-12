@@ -167,8 +167,8 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > **The `a₂` fork is settled — these sources do not straddle it.** Resolved 2026-08-12; see
 > [decisions/2026-08-12-lunar-anomaly-a2-default.md](../decisions/2026-08-12-lunar-anomaly-a2-default.md).
 >
-> Janson §7 records two values for the lunar anomaly's daily increment `a₂`: almanacs use
-> `1/28`, while Henning uses the exact `3781/105840`. They disagree on roughly one day in 4,100 days
+> Janson §7 records two values for the lunar anomaly's increment per lunar day, `a₂`: almanacs use
+> `1/28`, while Henning uses the exact `3781/105840`. They differ on roughly one day in 4,100 days
 > — Janson counts 9 divergences in 1900–1999 CE (Tibetan 2027–2126) and 8 in 2000–2099 CE (Tibetan 2127–2226), but 16 in the single cycle
 > 1027–1091 CE (Tibetan 1154–1218), so the rate is not uniform and back-projection is worse.
 >
@@ -179,7 +179,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 >
 > Two things that carry **no** information about the fork, so do not reach for them: Janson's
 > Losar table, which both values reproduce in full, and any list of *practice days*. The 11
-> divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values disagree
+> divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values differ
 > about which number is doubled or skipped, never about where a month boundary falls. Only a
 > day-by-day grid printing the doubled number is evidence.
 
@@ -235,6 +235,7 @@ implementation at all — see below.
 
 #### What that does and does not cover
 
+Each check below compares this package with outside evidence over the years it names.
 Day-by-day external agreement spans **1 January 2022 to 25 February 2028 (Tibetan 2148–2154)**, just over six years —
 the union of the four sources' windows, each of which is narrower; the table above gives each.
 Add Janson's Losar table and the epoch-era worked values and the *externally checked* evidence
@@ -395,8 +396,9 @@ is 2000 to 2100 CE (Tibetan 2127–2227) only.
 
 **What that does and does not establish.**
 It establishes that the rule reproduces one source's schedule.
-The rule is **inferred, not sourced**: Rabten states no method, and its lineage is unknown, so agreement
-with it says nothing about whether the rule is the tradition's.
+Each part of the rule rests on a source: the fortnight lengths on Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes,
+the yearly anchor, the Losar exclusion and how a leap month counts on Rabten's schedule.
+Rabten states no method, and its lineage is unknown, so agreement with it says nothing about whether the rule is the tradition's.
 FPMT's calendar departs from the rule for one run, 2022-04-30 to 2022-12-22 (17 of its 124 sojongs in
 2022–2026 CE, Tibetan 2148–2153), which the form does not express; see
 [validation-sources.md](../sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated).
@@ -468,18 +470,20 @@ cause were something other than a one-off difference in which number a date cons
 
 The same pages print a full- or new-moon icon in the day's cell. They are the first external check
 of the `isFullMoon` and `isNewMoon` fields, and through them of `nextFullMoon` and `nextNewMoon`.
-Where the icons come from is not known —
-[validation-sources.md](../sources/validation-sources.md#fpmts-moon-icons-lineage-unknown) — so this is
-agreement with FPMT's icons, not with the almanac.
+The pages do not say where the icons come from, so
+[`scripts/evidence/fpmt-moons/`](../../scripts/evidence/fpmt-moons/README.md) measured it: of the 124 astronomical new and full moons from 1 January 2022 to 31 December 2026, **114** fall on a day FPMT marks with a moon of the same kind by the moon's UTC date, and **84** by Indian Standard Time, against the engine's **123**.
+FPMT's moon dates follow the Tibetan calendar, not astronomy, so this is a check against the tradition ([validation-sources.md](../sources/validation-sources.md#fpmts-moon-dates-follow-the-tibetan-calendar)).
 
 **The unit is the moon, not the icon.** Over 1 January 2022 to 31 December 2026 (Tibetan 2148–2153) the engine computes
 **124** full and new moons and FPMT prints **126** icons, 63 full and 63 new. **123 of the 124 moons**
-fall on a day FPMT marks with an icon of the same kind. The other is the new moon of February 2025:
-day 30 is skipped that month, so the engine's new moon falls in the day numbered 29, 27 February,
-and FPMT marks 28 February, the first of the next month. It is the only skipped-30 new moon in
-January 2022 to December 2026, so one case cannot say whether it is a convention or a slip. The
-only other moon on a skipped day is the full moon of 23 December 2026, a skipped 15, which FPMT
-marks on the engine's own day, so it does not repeat February 2025.
+fall on a day FPMT marks with an icon of the same kind.
+
+The other is the date of the new moon of February 2025.
+Day 30 is skipped that month, so the engine's new moon falls in the day numbered 29, 27 February, the month's last day; FPMT marks 28 February, the first day of the next month.
+Every source here begins that month on 28 February: FPMT, the three independent implementations and Janson's Losar table.
+FPMT's own Sojong for that new moon is on 27 February, the engine's day, and so is Rabten Choeling's, while FPMT's mark sits on the UTC date of the astronomical new moon (00:45 UTC on 28 February).
+It is the only skipped-30 new moon in January 2022 to December 2026.
+The only other moon on a skipped day is the full moon of 23 December 2026, a skipped 15, which FPMT marks on the engine's own day, so it does not repeat February 2025.
 
 **The two extra icons are FPMT's practice on doubled dates, not disagreements.** Four doubled dates
 carry a moon in the window, and FPMT marks each on the engine's day, the second half. On two it

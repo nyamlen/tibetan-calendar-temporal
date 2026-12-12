@@ -1,5 +1,5 @@
 /**
- * The attributes a *month* carries: an animal, a gender, an element, and — in one tradition only —
+ * The labels an almanac prints for a *month*: an animal, a gender, an element, and — in one tradition only —
  * a number.
  *
  * @remarks
@@ -27,7 +27,7 @@ import type { TibetanAnimal, TibetanElement, TibetanGender, TibetanName } from "
 /** Tiger's position in the twelve-animal cycle, which anchors both month rules. */
 const TIGER = 3;
 
-/** What a calendar month carries in the Chinese system. */
+/** The labels a calendar month has in the Chinese system: animal, gender, element and number. */
 export interface MonthAttributes {
 	/** The month's animal. Phugpa's month 1 is Dragon; Tsurphu's is Tiger. */
 	readonly animal: TibetanAnimal;

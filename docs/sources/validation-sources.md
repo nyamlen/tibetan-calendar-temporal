@@ -88,7 +88,7 @@ replaced diacritics with their absence while appearing to strengthen the provena
 | `crosscheck-lotsawa.ts` | independent impl. | HTML grid | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers, doubled/skipped marks |
 | `crosscheck-steinert.ts` | independent impl. | JSON API | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers, doubled + leap-month flags |
 | `crosscheck-eszthoff.ts` | independent impl. | npm package, run not read | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers |
-| `fpmt-observances.ts` | **almanac** (Men-Tsee-Khang) | HTML tables | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers — the source that settled `a₂`; since 2026-09-12 also the **lunar mansion**, via the day-quality codes; since 2026-09-19 the **full and new moons**, via its moon icons, whose own lineage is unknown — see [below](#fpmts-moon-icons-lineage-unknown) |
+| `fpmt-observances.ts` | **almanac** (Men-Tsee-Khang) | HTML tables | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers — the source that settled `a₂`; since 2026-09-12 also the **lunar mansion**, via the day-quality codes; since 2026-09-19 the **full and new moons**, via its moon marks, which follow the Tibetan calendar — see [below](#fpmts-moon-dates-follow-the-tibetan-calendar) |
 | `fpmt-holy-days.ts` | almanac, via prose | hand-curated | selected days | observance placement only |
 | `losar.ts`, `janson-epoch.ts`, `sixty-year-cycle.ts` | Janson | LaTeX, generated | one Losar per year, and the epoch; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | month count, leap rule, year naming |
 
@@ -103,25 +103,21 @@ Janson's whole 1927–2046 table) and any list of *practice days* (the 11 diverg
 each self-correcting within a day). Only a **day-by-day grid printing the doubled or skipped number**
 is evidence.
 
-### FPMT's moon icons: lineage unknown
+### FPMT's moon dates follow the Tibetan calendar
 
-FPMT prints a full- or new-moon icon in the day's cell, and since 2026-09-19 the fixture records it.
-**Nothing on the pages says where the icons come from.** They may be copied from the Men-Tsee-Khang
-almanac with the day numbers, or added by FPMT from astronomical tables, and the two would be
-different evidence: the first checks the engine against the tradition, the second against astronomy.
+FPMT prints a full- or new-moon mark in the day's cell, and the fixture records it.
+The pages do not say where the marks come from.
+They could be copied from the Men-Tsee-Khang almanac with the day numbers, or placed from astronomical tables, and the two would be different evidence: the first checks the engine against the tradition, the second against astronomy.
 
-There is one piece of evidence, and it is an **inference, not a measurement**. `isFullMoon`'s docblock
-records, after Janson, that the Tibetan true phase differs from the astronomical one by about four
-hours. A four-hour shift moves a phase across a day boundary whenever it falls within four hours of
-one, so of the 99 moons in 2022–2025 something like a sixth — on the order of fifteen — would be
-expected to land on a different calendar day if the icons were placed astronomically. One does, the
-new moon of February 2025.
-That suggests the icons are computed the Tibetan way, and that February 2025 — the only skipped-30
-new moon in the window — may be the one place they are not. Nothing here has timed a moon
-astronomically, so treat this as a direction for the next check, not a finding.
+**A measurement settles it.**
+[`scripts/evidence/fpmt-moons/`](../../scripts/evidence/fpmt-moons/README.md) computes every astronomical new and full moon over FPMT's window and counts how many fall on a day FPMT marks with a moon of the same kind, by the moon's UTC date and by Indian time.
+Far fewer do than fall on the engine's Tibetan-calendar moons, by either clock, so FPMT's moon dates follow the Tibetan calendar, not astronomy; the counts are in [testing.md](../development/testing.md#fpmts-moon-icons).
+The agreement figures there are therefore a check against the tradition.
 
-Until it is settled, the agreement figures in [testing.md](../development/testing.md) are agreement **with FPMT's
-icons**, not with the almanac.
+The one moon on which FPMT and the engine differ is the new moon of February 2025.
+FPMT marks it on 28 February, the UTC date of the astronomical new moon.
+The engine puts it on 27 February, the last day of the month, because day 30 is skipped that month.
+FPMT's own Sojong for that new moon is on 27 February, as is Rabten Choeling's, and FPMT, the three independent implementations and Janson's Losar table all begin month 1 on 28 February.
 
 ## Bhutan
 
@@ -182,8 +178,8 @@ practice.
 
 ### The Drukpa Kagyu app is a different calendar, not Bhutanese evidence
 
-Resolved 2026-08-17. **A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
-as Bhutanese evidence. The overlap test settles it, on a date the Royal Government also publishes:
+**A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
+as Bhutanese evidence (checked 2026-08-17). The overlap test settles it, on a date the Royal Government also publishes:
 
 | Date | Royal Government | `BHUTAN` and `BHUTAN_HENNING` | Drukpa app |
 |---|---|---|---|
@@ -337,7 +333,7 @@ requested.
 FPMT**, and it settled the counted schedule's missing piece as a candidate: every one of its 2,490
 sojongs follows from a count re-anchored each year on the month-1 full moon, with no sojong on
 Losar. The rule, and FPMT's 17-day departure from it in 2022, are in
-[almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule-once-falsified-by-a-misreading).
+[almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule).
 **Its lineage matters more here than for the day numbers.** For day numbers Rabten is Henning's
 arithmetic agreeing with itself; for sojong, nothing says where its schedule comes from, so its
 agreement with FPMT on 82 of 99 sojongs counts as independent only if the two do not copy one
