@@ -885,6 +885,20 @@ nothing and reports success.
   (pp. 95–126), which reads prose reliably; the correction is confirmed by its own derivation,
   135 lunar days × 0;0,14,0,12.
 
+- **Three findings the nyamlen site is waiting for** (recorded 2026-12-12; 1.2.0 closes none of them).
+  Each is in the site repository's `docs/package-findings.md`, under the heading quoted here, with the site change that follows it.
+
+  - [ ] **"Nothing that ships says which attributes are Chinese and which Indian".**
+    Partly done: the month, lunar-day and calendar-day doc comments and `YearAttributes.cyclePosition` name the Chinese system.
+    Neither the `./astrology` module comment nor the `YearAttributes` doc comment says it of the year's elements, animal and numbers, or says which attributes are Indian.
+    Janson's Appendix E says which: it opens with "the Chinese or elemental astrological system" and goes on to "further attributes in the Indian system".
+  - [ ] **"The nine numbers' colours and directions are not in the output".**
+    The site asks for Janson's table "The 9 numbers and their attributes" (colour, element, direction) with each number.
+    This reopens "Appendix E's association tables" below, where the contested colours are the obstacle.
+  - [ ] **"No Tibetan-script form of the Indian month's Sanskrit name ships".**
+    `monthNamesFor().indianMonth.sanskritName` is IAST and Devanāgarī only, so the site's Tibetan page can show only the Devanāgarī.
+    Needs a source, as `samvatsaraNames.asWrittenInTibet` has, or a statement that none gives one; none has been searched for.
+
 - **Appendix E's association tables — not shipped, and recorded so the absence is a decision.**
   Janson prints three lookups beside the attribute calculations: element → colour, trigram → direction
   and associated element, and number → colour, element and direction. `./astrology` computes every
@@ -893,7 +907,9 @@ nothing and reports success.
   contested**: Janson's own LaTeX comment beside the colour table cites "Henning p. 167 and 177 for
   different colours", and under this project's rule a convention with two defensible answers belongs in
   injected config or nowhere, not in a fixed export. The directions look uncontested and could ship
-  alone; nobody has asked for them. [astrology.md](../astrology.md) says the colours and directions are not
+  alone.
+  The nyamlen site has asked for the number table since 2026-12-07 (the item above).
+  [astrology.md](../astrology.md) says the colours and directions are not
   in the output, so a reader of its cycle table does not go looking for them.
 
 - **The almanac's twenty-seven astronomical yogas and eleven karaṇas.** Janson's main text, "Further
