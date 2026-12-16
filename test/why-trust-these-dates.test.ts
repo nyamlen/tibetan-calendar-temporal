@@ -11,8 +11,13 @@ import { CROSS_VERSION_LEAP } from "./fixtures/cross-version-leap.js";
 import { ESZTHOFF_DATES } from "./fixtures/crosscheck-eszthoff.js";
 import { LOTSAWA_DATES } from "./fixtures/crosscheck-lotsawa.js";
 import { STEINERT_DATES } from "./fixtures/crosscheck-steinert.js";
+import { DRUKPA_APP_MONTHS, DRUKPA_APP_PLUS_MONTHS } from "./fixtures/drukpa-app.js";
 import { FPMT_OBSERVANCES } from "./fixtures/fpmt-observances.js";
-import { A2_DIVERGENCE_COUNTS, JANSON_EPOCH } from "./fixtures/janson-epoch.js";
+import {
+	A2_DIVERGENCE_COUNTS,
+	A2_DIVERGENCE_DATES,
+	JANSON_EPOCH,
+} from "./fixtures/janson-epoch.js";
 import { LOSAR_DATES } from "./fixtures/losar.js";
 import { RABTEN_SOJONG } from "./fixtures/rabten-sojong.js";
 import { RGOB_DAYS } from "./fixtures/rgob.js";
@@ -25,6 +30,7 @@ import {
 	trustedEnd,
 } from "./support/bhutan.js";
 import { mismatchesIn } from "./support/crosscheck.js";
+import { drukpaAppDays } from "./support/drukpa-app.js";
 import { fpmtMoonComparison, fpmtNumberingMismatches } from "./support/fpmt.js";
 import { fpmtLabelComparison } from "./support/fpmt-config.js";
 import {
@@ -182,16 +188,38 @@ const OVERLAP = {
 
 const LEAP_ROWS = CROSS_VERSION_LEAP.length * VERSIONS.length;
 const LEAP_COMMENTED = CROSS_VERSION_LEAP.filter((row) => row.commented).map((row) => row.year);
-const TOTAL_ROWS = PHUGPA_ROWS + TRUSTED_DAYS + RGOB_DAYS.length + LOSAR_DATES.length + LEAP_ROWS;
-/**
- * The total as the page rounds it: "Nearly 18,000" when it sits within five hundred below a round
- * thousand, "More than 18,000" otherwise. The wording and the figure are asserted together, so a
- * total that crosses the line cannot keep a "nearly" that has become false.
- */
-const ROUNDED_TOTAL =
-	Math.ceil(TOTAL_ROWS / 1000) * 1000 - TOTAL_ROWS <= 500
-		? { lead: "Nearly", figure: count(Math.ceil(TOTAL_ROWS / 1000) * 1000) }
-		: { lead: "More than", figure: count(Math.floor(TOTAL_ROWS / 1000) * 1000) };
+
+const APP_DAYS = drukpaAppDays();
+const APP_WINDOW = windowOf(APP_DAYS);
+const appDifferences = (tradition: typeof root.PHUGPA_A2_EXACT) =>
+	APP_DAYS.filter((row) => {
+		const date = isoToTibetan(plain(row.iso), tradition);
+		return date.month !== row.month || date.day !== row.day;
+	}).map((row) => row.iso);
+
+/** Both months of every doubled pair from 2000 to 2100 CE, the years Rabten Choeling's calendar shows. */
+const doubledPairsShownByRabten = () => {
+	const [first, last] = [plain("2000-01-01"), plain("2100-12-31")];
+	let pairs = 0;
+	for (let year = 2126; year <= 2227; year++) {
+		const months = root.monthsFor(year, root.PHUGPA_A2_EXACT);
+		for (const leap of months.filter((m) => m.isLeapMonth)) {
+			const regular = months.find((m) => m.month === leap.month && !m.isLeapMonth);
+			if (
+				regular !== undefined &&
+				Temporal.PlainDate.compare(leap.firstDay, first) >= 0 &&
+				Temporal.PlainDate.compare(regular.lastDay, last) <= 0
+			)
+				pairs += 1;
+		}
+	}
+	return pairs;
+};
+
+const TOTAL_ROWS =
+	PHUGPA_ROWS + TRUSTED_DAYS + RGOB_DAYS.length + APP_DAYS.length + LOSAR_DATES.length + LEAP_ROWS;
+/** The total as the page rounds it, always down: "More than" a round thousand never overstates it. */
+const ROUNDED_TOTAL = { lead: "More than", figure: count(Math.floor(TOTAL_ROWS / 1000) * 1000) };
 
 const LOSAR_WINDOW = windowOf(LOSAR_DATES.map((row) => ({ iso: row.losar })));
 
@@ -332,7 +360,7 @@ const CLAIMS: readonly Claim[] = [
 	// How much has actually been checked
 	{
 		what: "the total, rounded",
-		pattern: /(Nearly|More than) \*\*([\d,]+) rows\*\* of published calendar data/,
+		pattern: /(More than) \*\*([\d,]+) rows\*\* of published calendar data/,
 		expected: () => [ROUNDED_TOTAL.lead, ROUNDED_TOTAL.figure],
 	},
 	{
@@ -372,6 +400,18 @@ const CLAIMS: readonly Claim[] = [
 			RGOB_WINDOW.last.year,
 			...wholeYears(RGOB_WINDOW.first.year, RGOB_WINDOW.last.year, BHUTAN_A2_ROUNDED),
 			RGOB_DAYS.length,
+		],
+	},
+	{
+		what: "the summary table's Drukpa app row",
+		pattern:
+			/\| Phugpa days with the exact `a₂`, (\w+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) \| (\d+) \| the Drukpa Lunar Calendar app \|/,
+		expected: () => [
+			word(DRUKPA_APP_MONTHS.length),
+			APP_WINDOW.first.year,
+			APP_WINDOW.last.year,
+			...tibetanYears(APP_WINDOW.first, APP_WINDOW.last, root.PHUGPA_A2_EXACT),
+			APP_DAYS.length,
 		],
 	},
 	{
@@ -618,6 +658,94 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 
+	// Phugpa with the exact value
+	{
+		what: "which config each Phugpa section checks",
+		pattern:
+			/the rounded value; the exact one has \[its own section\]\(#phugpa-with-the-exact-value\)/,
+		notAssertable: "a pointer; `check:links` resolves its fragment",
+	},
+	{
+		what: "what the exact config is",
+		pattern:
+			/`PHUGPA_A2_EXACT` is Phugpa with a more precise value for one number of the moon's motion, `a₂`\./,
+		notAssertable: "a description; `test/public-api.test.ts` holds the two configs' constants",
+	},
+	{
+		what: "the exact config's agreement with the Drukpa app, and its window",
+		pattern:
+			/on (all) (\d+) days compared, which are (\w+) whole months between (\w+ \d+) and (\w+ \d+) \(Tibetan (\d+)–(\d+)\)\./,
+		expected: () => {
+			const { first, last } = APP_WINDOW;
+			return [
+				appDifferences(root.PHUGPA_A2_EXACT).length === 0 ? "all" : "<not all>",
+				APP_DAYS.length,
+				word(DRUKPA_APP_MONTHS.length),
+				`${monthName(first)} ${first.year}`,
+				`${monthName(last)} ${last.year}`,
+				...tibetanYears(first, last, root.PHUGPA_A2_EXACT),
+			];
+		},
+	},
+	{
+		what: "the rounded config's differences from the Drukpa app, which are Janson's dates",
+		pattern:
+			/`PHUGPA_A2_ROUNDED` differs from the app on (\w+) of those days, (.+?), (.+?) and (.+?): the (\w+) dates Janson gives as examples of the two values/,
+		expected: () => {
+			const differing = appDifferences(root.PHUGPA_A2_ROUNDED);
+			const janson = A2_DIVERGENCE_DATES.map((row) => row.iso).sort();
+			return [
+				word(differing.length),
+				...differing.map((iso) => long(plain(iso))),
+				differing.join() === janson.join() ? word(janson.length) : `<Janson: ${janson.join(", ")}>`,
+			];
+		},
+	},
+	{
+		what: "Rabten Choeling's day numbers",
+		pattern:
+			/`PHUGPA_A2_EXACT` gives its day number on \[every day compared\]\([^)]+\), 2000 to 2100 CE \(Tibetan \d+–\d+\), in a comparison made once, in December 2026\./,
+		notAssertable:
+			"compared once, on 2026-12-16; no fixture holds Rabten's day numbers, only its sojong days",
+	},
+	{
+		what: "the Tibetan years of the Rabten comparison",
+		pattern: /, (\d+) to (\d+) CE \(Tibetan (\d+)–(\d+)\), in a comparison made once/,
+		expected: () => [2000, 2100, ...wholeYears(2000, 2100, root.PHUGPA_A2_EXACT)],
+	},
+	{
+		what: "the two months the Drukpa app marks with a plus sign",
+		pattern:
+			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in (both) pairs checked, month (\d+) of (\d+) and month (\d+) of (\d+)\./,
+		expected: () => {
+			const marked = DRUKPA_APP_PLUS_MONTHS.map(({ iso }) => ({
+				date: isoToTibetan(plain(iso), root.PHUGPA_A2_EXACT),
+				eve: isoToTibetan(plain(iso).subtract({ days: 1 }), root.PHUGPA_A2_EXACT),
+			}));
+			const second = marked.every(
+				({ date, eve }) =>
+					date.day === 1 && !date.isLeapMonth && eve.isLeapMonth && eve.month === date.month,
+			);
+			return [
+				second ? "second" : "<not the second>",
+				marked.length === 2 ? "both" : `<${marked.length}>`,
+				...marked.flatMap(({ date }) => [date.month, date.year]),
+			];
+		},
+	},
+	{
+		what: "the number of doubled months Rabten Choeling's calendar shows",
+		pattern: /"leap" in all (\d+) pairs it shows\./,
+		expected: () => [doubledPairsShownByRabten()],
+	},
+	{
+		what: "which month Rabten Choeling's calendar labels leap, and which this package does",
+		pattern:
+			/Rabten Choeling's calendar labels the second one "leap" in all \d+ pairs it shows\. This package, following the Phugpa rule Janson states, calls the first one the leap month\./,
+		notAssertable:
+			"Rabten's label was read once, on 2026-12-16, and no fixture holds it; the package's half is asserted with the app's plus sign above",
+	},
+
 	// The Bhutanese calendar
 	{
 		what: "the Bhutanese window",
@@ -640,7 +768,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the per-source row for Henning's lineage",
 		pattern:
-			/\| Henning's lineage \| calendar data from Edward Henning's Bhutanese calendar software \| (.+?) \| (.+?) \| ([\d,]+) \| (\w+), under the Henning variant \|/,
+			/\| Henning's lineage \| calendar data from Edward Henning's Bhutanese calendar software \| (.+?) \| (.+?) \| ([\d,]+) \| (\w+), with `BHUTAN_A2_EXACT` \|/,
 		expected: () => [
 			short(bhutanStart),
 			short(trustedEnd),
@@ -682,9 +810,9 @@ const CLAIMS: readonly Claim[] = [
 		expected: () => [long(trustedEnd), word(BHUTAN_UNPAIRED_LEAPS_IN_JANSON_YEARS)],
 	},
 	{
-		what: "the default and Henning variants' differences inside the window",
+		what: "the rounded and exact Bhutanese configs' differences inside the window",
 		pattern:
-			/validates the \*Henning\* variant of the Bhutanese configuration, not the default one; the (\w+) differ on (\w+) days inside the window\./,
+			/validates `BHUTAN_A2_EXACT`, not `BHUTAN_A2_ROUNDED`; the (\w+) differ on (\w+) days inside the window\./,
 		expected: () => [
 			word([BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT].length),
 			word(a2ForkDivergences(bhutanStart, trustedEnd).length),
@@ -1178,7 +1306,11 @@ describe("why-trust-these-dates claims", () => {
 		const words = Object.values(NUMBER_WORDS)
 			.concat("both")
 			.sort((a, b) => b.length - a.length);
-		const token = new RegExp(`\\d+(?:[.,]\\d+)*|(?<![\\w-])(?:${words.join("|")})(?!\\w)`, "gi");
+		// `(?<!_A)`: the 2 of a config's name, as in `PHUGPA_A2_EXACT`, is not a figure.
+		const token = new RegExp(
+			`(?<!_A)\\d+(?:[.,]\\d+)*|(?<![\\w-])(?:${words.join("|")})(?!\\w)`,
+			"gi",
+		);
 		const unclaimed = [...text.matchAll(token)]
 			.filter((m) => !spans.some(([from, to]) => m.index >= from && m.index < to))
 			.map((m) => `"${m[0]}" in "…${text.slice(Math.max(0, m.index - 40), m.index + 40)}…"`);
@@ -1297,6 +1429,25 @@ describe("why-trust-these-dates claims", () => {
 				short(w.last),
 				...tibetanYears(w.first, w.last).map(String),
 				count(s.rows.length),
+			]);
+		});
+
+		it("the Drukpa app's months", () => {
+			const stated =
+				/holds (\w+) whole months of the app's month view, (\d+) days: (.+?) CE \(Tibetan (\d+)–(\d+)\)\./.exec(
+					testingDocument,
+				);
+			const { first, last } = APP_WINDOW;
+			// "July and October 2024" names the year once, so the months are read off the names alone.
+			const named = [...(stated?.[3] ?? "").matchAll(/[A-Z][a-z]+/g)].map((m) => m[0]);
+			const years = [...(stated?.[3] ?? "").matchAll(/\d{4}/g)].map((m) => Number(m[0]));
+			const months = DRUKPA_APP_MONTHS.map((row) => plain(`${row.yearMonth}-01`));
+			expect([stated?.[1], stated?.[2], named, years, stated?.[4], stated?.[5]]).toEqual([
+				word(DRUKPA_APP_MONTHS.length),
+				count(APP_DAYS.length),
+				months.map(monthName),
+				[...new Set(months.map((m) => m.year))],
+				...tibetanYears(first, last, root.PHUGPA_A2_EXACT).map(String),
 			]);
 		});
 

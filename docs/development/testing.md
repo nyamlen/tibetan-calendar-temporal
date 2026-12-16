@@ -419,6 +419,17 @@ choice that no real schedule tests.
 `test/observances/index.test.ts` exercises it with a **synthetic** rule, `evenMonth` 13 in place of Rabten's
 15, in Tibetan 2000 (1873 CE), whose first real day is 1873-02-28; the test says so in its name.
 
+### The Drukpa Lunar Calendar app
+
+`test/fixtures/drukpa-app.ts` holds eight whole months of the app's month view, 243 days: February 2001, May 2006, July and October 2024, November 2025, and January, March and November 2027 CE (Tibetan 2127–2154).
+`test/validation/drukpa-app.test.ts` holds `PHUGPA_A2_EXACT` to every month number and day number, and `PHUGPA_A2_ROUNDED` to differing on Janson's three divergence dates and nowhere else.
+
+The months were chosen because the versions differ in them, so the count is not a rate.
+The app marks the second of two months with one number with a plus sign in both pairs checked: month 6 from 5 August 2024 and month 2 from 7 April 2027.
+The engine calls the first of the two the leap month, so the suite compares month numbers, and holds those two days to be the first days of the engine's regular months.
+What the plus sign means to the app's makers is not known; Rabten Choeling's calendar labels the same two months "leap".
+What is not known about the app is in [validation-sources.md](../sources/validation-sources.md#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans).
+
 ### Where FPMT's calendars differ
 
 `test/fixtures/fpmt-observances.ts` is the only **day-by-day** almanac source here: FPMT's monthly

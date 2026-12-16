@@ -176,36 +176,24 @@ twenty-five days. The open question is a choice between two values that differ o
 one day in 4,100, and `BHUTAN_A2_ROUNDED` resolves it the same way Phugpa's evidence does — toward almanac
 practice.
 
-### The Drukpa Kagyu app is a different calendar, not Bhutanese evidence
+### The Drukpa Lunar Calendar app gives Phugpa's days, not Bhutan's
 
-**A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
-as Bhutanese evidence (checked 2026-08-17). The overlap test settles it, on a date the Royal Government also publishes:
+The app (App Store id 973390275, copyright Drukpa Publications) gives the month number and day number of `PHUGPA_A2_EXACT` on every day compared: eight whole months, read from its month view on 2026-12-16.
+`PHUGPA_A2_ROUNDED` differs from it on 2001-02-10, 2006-05-10 and 2025-11-19, the three dates Janson gives for the two values of `a₂`, and on no other day compared.
+`test/validation/drukpa-app.test.ts` holds both statements; the window is in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app).
 
-| Date | Royal Government | `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` | Drukpa app |
-|---|---|---|---|
-| 2026-02-18 | day 1 | 1/1 | 1/1 |
-| 2025-01-19 | day 21 | 11/21, doubled | day 21 |
-| **2025-01-20** | **day 21** | **11/21** | **day 22** |
-| 2025-01-21 | — | 11/22 | day 22, doubled |
+**It labels a doubled month differently.**
+It puts a plus sign on the second of two months with one number (month 6 of 2151, month 2 of 2154), where the Phugpa rule Janson states makes the first one the leap month.
+The days, the month numbers and, for month 2 of 2154, the month's attributes (female iron snake) are the engine's; what the plus sign means is not known.
 
-The app doubles day 22 across 20–21 January where the state calendar doubles day 21 across 19–20 —
-one number higher and one day later, the same offset it shows in 2001, 2004 and 2020. Both our configs
-agree with the government; the app agrees with neither.
+**It is not evidence for Bhutan.**
+On 2025-01-20 it gives day 22, where the Royal Government's calendar and both Bhutanese configs give day 21.
 
-The difference is **narrow and specific**: Losar and the month structure match, so the divergence is
-in the day-level corrections rather than the month arithmetic. That is consistent with Janson's note,
-citing Berzin in a passage present only as a LaTeX comment, that Drukpa Kagyu follows
-*Catuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun by Drugchen Pemakarpo in the late
-16th century. Modelling it is out of scope; recognising it is not.
-
-**Why this entry is the most useful one in the file.** Before the overlap test, the app matched
-`BHUTAN_A2_EXACT` on two of the three `a₂` divergence dates — 2001-12-10 as day 26 and 2004-04-10 as
-day 21, where `1/28` gives 25 and 20. Taken at face value that was evidence that Bhutan follows
-Dharmashri's exact value, and it would have justified changing a shipped default. It was
-**coincidence**: a systematic one-day offset landing on Henning's number twice.
-
-Two sources agreeing on a handful of dates is not evidence that they are the same calendar. Ask what
-system a source computes *before* asking what it says, and test it where a known authority overlaps.
+**Not known:** who calculates the app's calendar, what they call it, and whether it runs Henning's software, which would make it no independent witness for `a₂`.
+**Its copyright is Drukpa Publications', and its seller on the App Store is Lich Viet Development Joint Stock Company** (read 2026-12-16); what part each has in the calendar is not known.
+The App Store page gives drukpa.com as the app's website. Archived copies show that this was Drukpa Publications' own site, that it presented H.H. the Gyalwang Drukpa, who leads the northern branch of the Drukpa Kagyu, as ["the spiritual head of the Drukpa Lineage"](https://web.archive.org/web/20190121024514/http://www.drukpa.com/about-us/about-the-lineage/his-holiness-the-gyalwang-drukpa), and that it offered the app [beside its printed Lunar Calendar](https://web.archive.org/web/20181231101956/http://www.drukpa.com/shop/lunar-calendar).
+Whether every community of that branch uses it is not known; the branches, and what Berzin says, are in [traditions.md](traditions.md#who-uses-which).
+The App Store page calls the app "The same as Drukpa Lunar Calendar textbook edition and more"; no printed edition has been compared here.
 
 ## Tsurphu — nothing day-level
 

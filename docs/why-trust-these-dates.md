@@ -56,6 +56,7 @@ the shape of it matters more than the size:
 | Bhutanese days, 1 Jan 2000 – 2 Apr 2030 (Tibetan 2126–2157) | 11,050 | one lineage (Henning's software) |
 | Phugpa days, 1 Jan 2022 – 25 Feb 2028 (Tibetan 2148–2154) | 6,944 | **four independent sources** |
 | Royal Government of Bhutan days, 2025–2026 CE (Tibetan 2151–2153) | 25 | an independent almanac |
+| Phugpa days with the exact `a₂`, eight months of 2001–2027 CE (Tibetan 2127–2154) | 243 | the Drukpa Lunar Calendar app |
 | Losar, 1927–2046 CE (Tibetan 2054–2173) | 120 | Janson |
 | Leap months across four traditions, 2000–2030 CE (Tibetan 2127–2157) | 124 | Janson (for 2021–2030 CE, Tibetan 2148–2157, Janson's own values from his published source files, which he left out of the printed paper) |
 | Astrological attributes | see below | Janson's tables, and FPMT for the mansion and the yoga |
@@ -83,6 +84,8 @@ Bhutanese dates against one lineage plus twenty-five government-published days, 
 Losar against Janson.**
 
 ### The Tibetan (Phugpa) calendar
+
+This section checks `PHUGPA_A2_ROUNDED`, the rounded value; the exact one has [its own section](#phugpa-with-the-exact-value).
 
 Checked **day by day against four independent sources, which between them cover every day from
 1 January 2022 to 25 February 2028 (Tibetan 2148–2154)** — FPMT's own published monthly calendars and three independent
@@ -136,6 +139,22 @@ So the 27th is the last day of the old month, the day of its new moon, and FPMT'
 FPMT's other moons follow the Tibetan calendar rather than astronomy, and its mark on the 28th falls on the date of the astronomical new moon in Universal Time, though why FPMT dates that new moon so is not known; the measurement is in the
 [testing strategy](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md#fpmts-moon-icons).
 
+### Phugpa with the exact value
+
+`PHUGPA_A2_EXACT` is Phugpa with a more precise value for one number of the moon's motion, `a₂`.
+**It gives the month and day numbers of the Drukpa Lunar Calendar app** (copyright Drukpa Publications) on all 243 days compared, which are eight whole months between February 2001 and November 2027 (Tibetan 2127–2154).
+`PHUGPA_A2_ROUNDED` differs from the app on three of those days, 10 February 2001, 10 May 2006 and 19 November 2025: the three dates Janson gives as examples of the two values leading to different days.
+
+The months were chosen because versions of the Tibetan calendar differ in them.
+They show which value of `a₂` the app's day numbers match, and are not a sample to take a rate from.
+Rabten Choeling's calendar, published by a Buddhist centre in Switzerland, matches it too: `PHUGPA_A2_EXACT` gives its day number on [every day compared](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated), 2000 to 2100 CE (Tibetan 2126–2227), in a comparison made once, in December 2026.
+
+**Both calendars mark the other month of a doubled pair.** The app puts a plus sign on the second of the two months in both pairs checked, month 6 of 2151 and month 2 of 2154. Rabten Choeling's calendar labels the second one "leap" in all 38 pairs it shows. This package, following the Phugpa rule Janson states, calls the first one the leap month. The days and their numbers are the same.
+
+Only month and day numbers were compared, not holy days: those depend on the observance rules, not on the value of `a₂`.
+
+Who calculates either calendar is not known, so this shows that the dates are in use, and is not independent confirmation of the arithmetic.
+
 ### The Bhutanese calendar
 
 Checked **day by day from 1 January 2000 to 2 April 2030** against calendar data descending from
@@ -145,15 +164,14 @@ doubled days and Losar.
 
 | Source | What it is | First day | Last day | Days | Agree |
 |---|---|---|---|---|---|
-| Henning's lineage | calendar data from Edward Henning's Bhutanese calendar software | 1 Jan 2000 | 2 Apr 2030 | 11,050 | all, under the Henning variant |
+| Henning's lineage | calendar data from Edward Henning's Bhutanese calendar software | 1 Jan 2000 | 2 Apr 2030 | 11,050 | all, with `BHUTAN_A2_EXACT` |
 | Royal Government of Bhutan | the government's own published calendar, read from a scan by a person | 2 Jan 2025 | 24 Jun 2026 | 25, chosen rather than consecutive | all |
 
 Three qualifications, all of which matter:
 
 - The window ends on **2 April 2030**, not at the end of the year, because the upstream source
   carries one leap month Janson does not list.
-- The long day-by-day check validates the *Henning* variant of the Bhutanese configuration, not the
-  default one; the two differ on three days inside the window.
+- The long day-by-day check validates `BHUTAN_A2_EXACT`, not `BHUTAN_A2_ROUNDED`; the two differ on three days inside the window.
 - Everything checking Bhutanese **day numbers** except the Royal Government calendar traces back to
   a single lineage. That government calendar is the only genuinely independent check, and it is
   twenty-five days.
