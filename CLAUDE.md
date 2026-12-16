@@ -448,9 +448,18 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
   is noise to them; that history belongs in commit messages. For the same reason it states a
   condition ("exported once checked against an almanac"), not work in progress ("we are looking for
   a source").
-- **Where a sentence sets Tibet beside Bhutan, name the people — "most Tibetans use" — not
-  "practitioners"**, which reads as ranking one country's users against the other's; both are
-  attached to their own calendar (Andreas). "Practitioners" stays where no other country is in view.
+- **Never say what "most Tibetans use"**: no source counts it (Andreas). Phugpa is "the most widespread
+  version" (Janson). Where a sentence sets Tibet beside Bhutan, do not write "practitioners", which reads as
+  ranking one country's users against the other's; both are attached to their own calendar (Andreas).
+  "Practitioners" stays where no other country is in view.
+- **Say which branch of the Drukpa Kagyu is meant**, northern (H.H. the Gyalwang Drukpa) or southern
+  (Bhutan, H.H. the Je Khenpo), or name the app; never "the Drukpa calendar".
+- **Compare a new source with every exported config, under both values of `a₂`, before calling it a
+  separate system.** The Drukpa app was compared with Bhutan's alone and recorded as "a different calendar"
+  for four months, while it gave Phugpa's days. Say what its dates match, not how it computes them.
+- **Name a teacher with their title, always**, as a sign of respect (Andreas): H.H. the Dalai Lama, Je Tsongkhapa,
+  Drukchen Pema Karpo. A title needs a source like any other fact; where none is found the name stays bare
+  and the gap is recorded. Scholars cited as sources (Janson, Henning, Berzin) take none.
 
 ## Conventions
 

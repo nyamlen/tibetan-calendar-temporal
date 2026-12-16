@@ -90,9 +90,12 @@ replaced diacritics with their absence while appearing to strengthen the provena
 | `crosscheck-eszthoff.ts` | independent impl. | npm package, run not read | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers |
 | `fpmt-observances.ts` | **almanac** (Men-Tsee-Khang) | HTML tables | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers — the source that settled `a₂`; since 2026-09-12 also the **lunar mansion**, via the day-quality codes; since 2026-09-19 the **full and new moons**, via its moon marks, which follow the Tibetan calendar — see [below](#fpmts-moon-dates-follow-the-tibetan-calendar) |
 | `fpmt-holy-days.ts` | almanac, via prose | hand-curated | selected days | observance placement only |
+| `drukpa-app.ts` | not known — see [below](#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans) | a phone app's screen, hand-read | chosen months; window in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app) | which `a₂` the app's dates follow |
 | `losar.ts`, `janson-epoch.ts`, `sixty-year-cycle.ts` | Janson | LaTeX, generated | one Losar per year, and the epoch; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | month count, leap rule, year naming |
 
-**`a₂` is settled for Phugpa: `1/28`.** Three lines of evidence, in
+**The Men-Tsee-Khang almanac uses `a₂ = 1/28`, and `PHUGPA_A2_ROUNDED` follows it.**
+Rabten Choeling's calendar and the Drukpa Lunar Calendar app give the exact value's days instead, which is `PHUGPA_A2_EXACT`.
+For the almanac there are three lines of evidence, in
 [decisions/2026-08-12-lunar-anomaly-a2-default.md](../decisions/2026-08-12-lunar-anomaly-a2-default.md).
 Janson states the almanac uses it, citing the *Tibetan Annual Almanac 2013*; Lotsawa House and
 christian-steinert both follow it on all three divergence dates; and FPMT's monthly grids side with it
@@ -135,8 +138,8 @@ days, which is where Janson §8 warns published tables go wrong.
 `BHUTAN_A2_EXACT` agree on all 25 government-published days, and the fixture's trusted days validate
 `BHUTAN_A2_EXACT` only because it descends from Henning — which is circular. Settling it needs a
 **Bhutanese state** day-by-day grid covering a date where the two values disagree. The Ministry
-publishes 2025 and 2026 only, neither of which contains one, and the Drukpa calendar is a different
-system (below).
+publishes 2025 and 2026 only, neither of which contains one, and the Drukpa Lunar Calendar app is not
+Bhutanese evidence (below).
 
 ### The dates that would settle it
 
@@ -204,8 +207,8 @@ exile seat, and Tsurphu is the Karma Kagyu system. Note that kalacakra.org also 
 Tsurphu calendar software", so any online Tsurphu calendar must be checked for that lineage before
 being treated as independent.
 
-Do not use a Drukpa Kagyu source for Tsurphu. Drukpa follows the derivative described above; Drikung
-Kagyu follows a Tsurphu/Phugpa hybrid. Neither is Tsurphu.
+Do not use a Drukpa Kagyu source for Tsurphu: the Drukpa Lunar Calendar app gives Phugpa's days.
+Drikung Kagyu follows a Tsurphu/Phugpa hybrid, per Berzin, so it is not Tsurphu either.
 
 **A day-by-day Tsurphu source exists, and has not been obtained.** The Nitartha calendar from Nalandabodhi
 prints in every day's cell the Tsurluk (Tsurphu) month and lunar day, beside the Phugpa month and day.
@@ -296,15 +299,19 @@ Checked 2026-09-24, after Ven. Thubten Chöying pointed to it:
 centre in Switzerland. A day-by-day Phugpa grid printing each day's Tibetan number, month starts,
 moon phases, sojong and the weekday–mansion element pair, in cleanly parseable HTML.
 
-**It computes with Henning's value of `a₂`, not `1/28`.** Between 2000 and 2100, `PHUGPA_A2_ROUNDED` and
+**Its day numbers are those of the exact `a₂`, not of `1/28`.** Between 2000 and 2100, `PHUGPA_A2_ROUNDED` and
 `PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years, and a different
-doubled-day flag alone on four more. All seven years were compared in full, with six others, 4,748
-days in all: Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with `PHUGPA_A2_ROUNDED` on every day but
-those eight — so the eight are the whole century's disagreement, not a sample of it. Only day numbers
+doubled-day flag alone on four more. Every day of 2000 to 2100 was compared, 36,890
+in all (2026-12-16): Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with `PHUGPA_A2_ROUNDED` on every day but
+those eight, so the eight are the whole century's disagreement, not a sample of it. Only day numbers
 were compared, so the four flag-only days say nothing either way. One of the eight is
 **2025-11-19**, where FPMT's almanac grid, Lotsawa House, christian-steinert and eszthoff all print
-9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days, which is
+9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days, which may be
 Henning's computation agreeing with itself, as with his `pl_YYYY.txt` files above.
+
+**It labels the second of two months with one number "leap"**: in 2024 "month 6 previous" begins on 6 July and "month 6 later", tagged "leap" on every day, on 5 August; in 2027 "month 2 previous" begins on 9 March and "month 2 later", tagged "leap", on 7 April .
+So it is in all 38 doubled months from 2000 to 2100, and on no other day (read 2026-12-16).
+The Phugpa rule Janson states makes the first one the leap month; the days and their numbers are the same.
 
 Its editorial and app pages state no method, source or author for the calendar, so whether it
 descends from Henning's software or is an independent implementation that chose his `a₂` is unknown.
@@ -322,7 +329,7 @@ FPMT**, and it settled the counted schedule's missing piece as a candidate: ever
 sojongs follows from a count re-anchored each year on the month-1 full moon, with no sojong on
 Losar. The rule, and FPMT's 17-day departure from it in 2022, are in
 [almanac-sources.md](almanac-sources.md#sojong-a-counted-schedule).
-**Its lineage matters more here than for the day numbers.** For day numbers Rabten is Henning's
+**Its lineage matters more here than for the day numbers.** For day numbers Rabten may be Henning's
 arithmetic agreeing with itself; for sojong, nothing says where its schedule comes from, so its
 agreement with FPMT on 82 of 99 sojongs counts as independent only if the two do not copy one
 almanac — which is unknown. The rule is fitted to Rabten, not sourced from it.

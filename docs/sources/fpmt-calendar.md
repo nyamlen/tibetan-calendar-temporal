@@ -93,7 +93,7 @@ This list is the part that changes: in five years an anniversary began beside a 
 `test/support/fpmt-config.ts` is the example's rules under FPMT's labels, plus what FPMT prints that the neutral example does not ship: Lama Thubten Yeshe on the 1st day of the 1st month, and four dates on the Western calendar.
 Lama Zopa Rinpoche's birthday, 3 December, carries no window, because FPMT prints it in every year of the fixture, after his passing too.
 His passing, 13 April, carries `fromYear: 2024`, which is where FPMT begins to print it, so it is the external test of a window.
-The Dalai Lama's birthday, 6 July, and Sakya Trichen's, 7 September, carry `ageFromYear` 1935 and 1945, and FPMT prints the ordinal of each, 87th to 91st and 77th to 81st, so the suite matches the printed ordinal against the result's `age`: the external test of `age`.
+The birthdays of H.H. the Dalai Lama, 6 July, and H.H. Sakya Trichen, 7 September, carry `ageFromYear` 1935 and 1945, and FPMT prints the ordinal of each, 87th to 91st and 77th to 81st, so the suite matches the printed ordinal against the result's `age`: the external test of `age`.
 The `saga-dawa-month` rule has no FPMT label, so FPMT validates nothing about it.
 
 **The window** is the fixture's own: 1 January 2022 to 31 December 2026, 1,826 days.

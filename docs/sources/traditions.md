@@ -4,8 +4,8 @@
 
 **Exported means checked against an external calendar, and the docblock says how.** `PHUGPA_A2_ROUNDED`,
 `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` are exported because each is checked.
-`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` have been tiled day by day;
-`BHUTAN_A2_ROUNDED` has not, and rests on twenty-five days of the Royal Government's own calendar — see
+`PHUGPA_A2_ROUNDED` and `BHUTAN_A2_EXACT` have been tiled day by day;
+`PHUGPA_A2_EXACT` is checked on chosen whole months, and `BHUTAN_A2_ROUNDED` rests on twenty-five days of the Royal Government's own calendar — see
 [the decision record](../decisions/2026-08-16-exported-means-validated.md). Tsurphu and the
 Mongolian version are documented here and *not* exported, and the difference is evidence rather than
 effort: their leap months are validated against Janson, their dates against nothing. That is the
@@ -230,8 +230,9 @@ table years in the fixture itself, measured from the source on every run, and
 
 Janson states that `a₂` is the same in every version, and his Remark 30 explains the split: `1/28` is
 a rounded value used "for convenience", while Henning uses the exact `(1 + a₁)/30 = 3781/105840`,
-proposed by Minling Lochen Dharmashri (1654–1717). So the choice is between **almanac practice and
-Henning's computed calendars**, across all four versions at once — not between Tibet and Bhutan.
+proposed by Minling Lochen Dharmashri (1654–1717). So the choice is between **a rounded and an exact
+value**, across all four versions at once — not between Tibet and Bhutan. The Men-Tsee-Khang almanac uses
+the rounded one; Henning's calendars, Rabten Choeling's and the Drukpa Lunar Calendar app show the exact one's days.
 
 `BHUTAN_A2_ROUNDED` therefore keeps the rounded value, exactly as `PHUGPA_A2_ROUNDED` does, and `BHUTAN_A2_EXACT` carries
 the exact one. They differ on **three days of the swept window** — 2001-12-10, 2004-04-10 and 2020-04-23 —
@@ -241,8 +242,8 @@ against the nominal one in 4,100 Janson gives for Tibet; the window and its day 
 **Which side the validation data sits on, stated plainly.** The only day-by-day Bhutanese calendar
 available descends from Henning's own software, so it follows Henning's `a₂` and validates
 `BHUTAN_A2_EXACT`. Reading that as evidence about what *Bhutanese almanacs* print would be circular,
-and Janson gives no Bhutanese statement on the fork. The default follows almanac practice for
-consistency with Phugpa, and this is the open question a Bhutanese almanac would settle.
+and Janson gives no Bhutanese statement on the fork. `BHUTAN_A2_ROUNDED` keeps the
+rounded value, as `PHUGPA_A2_ROUNDED` does, and this is the open question a Bhutanese almanac would settle.
 
 ### Observances are not validated for Bhutan
 
@@ -276,7 +277,7 @@ in the Tsurphu section of [validation-sources.md](validation-sources.md).
 
 Janson, citing Berzin:
 
-- **Tibet** — Phugpa is the most widely used, and the one the Dalai Lama follows. Tsurphu is the
+- **Tibet** — Phugpa is the most widespread, and the one H.H. the Dalai Lama follows. Tsurphu is the
   Karma Kagyu system.
 - **Bhutan** — its own version, as an official state calendar, in Dzongkha. This is what `BHUTAN_A2_ROUNDED`
   models, validated against the Ministry of Home Affairs' published calendar.
@@ -285,14 +286,21 @@ Janson, citing Berzin:
 - **Inner Mongolia**, in China, uses the Chinese "yellow system" instead, which is not a version of
   the Tibetan calendar and is out of scope here.
 
-**Three traps in this list, all of them the same shape: a school's name is not a version's name.**
+**Two traps in this list, both the same shape: a school's name is not a version's name.**
 
-- **Drukpa Kagyu is not Tsurphu**, despite being a Kagyu school. Janson, citing Berzin in a LaTeX
-  comment, records that it follows *Catuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, a Tsurphu derivative begun
-  by Drugchen Pemakarpo in the late 16th century.
-- **Drukpa Kagyu is not Bhutan's state calendar either**, even though it is Bhutan's state school. A
-  Drukpa calendar checked in 2026-08 disagrees with the Royal Government's own publication about which
-  day is doubled — see [validation-sources.md](validation-sources.md). Neither is modelled here.
+- **Drukpa Kagyu** has two main branches today, so its name alone does not say which calendar is meant.
+  Being a Kagyu school does not make its calendar Tsurphu's either. The **southern** branch, in
+  Bhutan, is led by H.H. the Je Khenpo; the **northern** branch is led by H.H. the Gyalwang Drukpa (Wikipedia,
+  "Drukpa Kagyu", read 2026-12-16). Bhutan's state calendar is the Bhutanese version above.
+  The Drukpa Lunar Calendar app gives the days of `PHUGPA_A2_EXACT`, not Bhutan's — see
+  [validation-sources.md](validation-sources.md#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans).
+  The app's copyright is held by Drukpa Publications, whose website presented H.H. the Gyalwang Drukpa as head of the
+  lineage, as that section shows.
+  Berzin makes no distinction of branches: he says "the Drugpa Kagyu tradition and the Bhutanese" follow one
+  system, *Catuḥpīṭha-Kālacakra* चतुःपीठ-कालचक्र, derived from Tsurphu's and begun by Drukchen Pema Karpo in
+  the late 16th century. No source found explains how that fits the app. Janson cautions, of all the versions Berzin lists, that he
+  "discusses the calendar and astrology together", so that "it is possible that some of these versions
+  actually use the same calendar but differ in other, astrological, calculations or interpretations".
 - **Drikung Kagyu** follows a Tsurphu/Phugpa hybrid, per Berzin. Also not modelled.
 
 So a source is not evidence for a version because its community sounds related. Establish which

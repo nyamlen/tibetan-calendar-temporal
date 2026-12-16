@@ -167,7 +167,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > **The `a₂` fork is settled — these sources do not straddle it.** Resolved 2026-08-12; see
 > [decisions/2026-08-12-lunar-anomaly-a2-default.md](../decisions/2026-08-12-lunar-anomaly-a2-default.md).
 >
-> Janson §7 records two values for the lunar anomaly's increment per lunar day, `a₂`: almanacs use
+> Janson §7 records two values for the lunar anomaly's increment per lunar day, `a₂`: the Men-Tsee-Khang almanac uses
 > `1/28`, while Henning uses the exact `3781/105840`. They differ on roughly one day in 4,100 days
 > — Janson counts 9 divergences in 1900–1999 CE (Tibetan 2027–2126) and 8 in 2000–2099 CE (Tibetan 2127–2226), but 16 in the single cycle
 > 1027–1091 CE (Tibetan 1154–1218), so the rate is not uniform and back-projection is worse.
@@ -176,6 +176,8 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > Henning's line. **Both were checked against Janson's three divergence dates — 2001-02-10,
 > 2006-05-10, 2025-11-19 — and both follow `1/28`**, agreeing with the Men-Tsee-Khang almanac
 > and with each other. Fixtures may be curated from all these sources together.
+> Rabten Choeling's calendar and the Drukpa Lunar Calendar app are on the other side, and are compared with
+> `PHUGPA_A2_EXACT` instead.
 >
 > Two things that carry **no** information about the fork, so do not reach for them: Janson's
 > Losar table, which both values reproduce in full, and any list of *practice days*. The 11
@@ -464,7 +466,7 @@ Four explanations were tested and each is ruled out:
 - **Not the `a₂` fork.** No value in `[0.0345, 0.037]` reproduces FPMT exactly, and none beats
   `1/28`, which remains the best fit at three.
 - **Not a near-tie in the labelling rule.** The margin to a day boundary at these points runs
-  0.010–0.050 of a day, while 2025-11-19 — where every source agrees — sits 0.00026 away, forty
+  0.010–0.050 of a day, while 2025-11-19 — where all of those agree — sits 0.00026 away, forty
   times closer. Proximity to a boundary does not predict divergence.
 - **Not a choice of "more convenient" days.** FPMT's guidance does allow moving an *observance*
   between the halves of a doubled day, but that is a claim about where a label sits on a fixed

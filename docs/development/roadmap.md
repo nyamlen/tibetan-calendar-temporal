@@ -817,13 +817,11 @@ nothing and reports success.
 
 ## Beyond v1
 
-- **The Drukpa calendar — find a source for its rules, and for its Tibetan name, before modelling it.**
-  Recorded 2026-11-26 at Andreas's request, from the nyamlen almanac site, which lists Drukpa in its settings as "not modelled".
-  It is a separate system, not `BHUTAN_A2_ROUNDED` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar, not Bhutanese evidence", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
-  Janson mentions it only in a LaTeX comment citing Berzin (a Kālacakra derivative of Tsurphu begun by Drukchen Pema Karpo in the late 16th century), with no constants, epoch or correction rules.
-  **The app cannot define a model, only check one**: fitting constants to its dates and then validating against the same dates is a test that cannot fail, and the app is a single source of unknown method.
-  Modelling needs (1) a published description of the rules, such as Pema Karpo's own text or a modern study, from which a config is derived as the others were, and (2) an independent Drukpa almanac, so that the app becomes a third check rather than the only one.
-  The system's Tibetan name is also unsourced: Phugpa is ཕུག་ལུགས (*phukluk*) and Tsurphu མཚུར་ལུགས (*tsurluk*), but a name for the Drukpa system built by analogy would be an invented label; find one in use before printing any.
+- [ ] **Awaiting a reply from Drukpa Publications about the Drukpa Lunar Calendar app** (Andreas wrote on 2026-12-16).
+  `PHUGPA_A2_EXACT` gives the app's dates on every day compared, so nothing needs modelling: see [validation-sources.md](../sources/validation-sources.md#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans).
+  Asked: which Tibetan text the calendar follows, and whether that text gives the exact `a₂`.
+  Still to ask: who calculates it, what they call the system, whether it runs Henning's software, and how to buy the printed edition its App Store page names.
+  Also open: whether any almanac in use follows the system Berzin describes for the Drukpa Kagyu and Bhutan, in [traditions.md](../sources/traditions.md#who-uses-which).
 
 - **Planetary longitudes (Janson's Appendix D, "Planets") — deferred, and deliberately not part of
   `./astrology`.** Appendix D computes **geocentric longitudes for the five visible planets (Mars,

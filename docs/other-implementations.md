@@ -116,7 +116,7 @@ The `caltib` package page mentions no observance layer and no names in Tibetan s
 - C source plus a Win32 command-line program, at
   [kalacakra.org](http://www.kalacakra.org/calendar/os_cal.htm)
 - MIT, stated on the download page
-- Covers Phugpa, Tsurphu and the "Error Correction" system of Zhönnu Pal, plus a separate
+- Covers Phugpa, Tsurphu and the "Error Correction" system of Zhönnu Pel, plus a separate
   Kālacakra कालचक्र *karaṇa* calendar
 - Version 1.20. Edward Henning died in 2016; the software is unmaintained by necessity
 
@@ -201,7 +201,7 @@ its centres keep, beside the Western feasts. Anyone who wants that calendar shou
 
 **Where this package differs.** Rabten's conventions are fixed — which holidays appear, which `a₂`
 value is used — where this package takes a tradition and an observance convention as configuration.
-It computes with Henning's `a₂`, so on eight days between 2001 and 2099 its Tibetan date differs from
+Its day numbers are those of the exact `a₂`, so on eight days between 2001 and 2099 its Tibetan date differs from
 `PHUGPA_A2_ROUNDED`'s by one, including 19 November 2025, where FPMT's printed calendar agrees with `PHUGPA_A2_ROUNDED`. The
 measurement, and why it is not corroboration, is in
 [validation-sources.md](sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated).

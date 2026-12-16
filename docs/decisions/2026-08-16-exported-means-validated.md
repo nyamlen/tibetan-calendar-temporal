@@ -32,7 +32,7 @@ calendar that is quietly incorrect — the failure this package exists to preven
 | Tradition | Expressible | Leap months validated | Dates validated | Exported |
 |---|---|---|---|---|
 | Phugpa | yes | yes | yes — day by day, four sources; window in [testing.md](../development/testing.md) | **yes** |
-| Phugpa, `PHUGPA_A2_EXACT` | yes | yes, as Phugpa's | observance level only — Rabten's sojong days, the one external positive check; Janson's divergence dates are reproduced but not external; Lotsawa House and FPMT are negative controls; window in [testing.md](../development/testing.md) | **yes** |
+| Phugpa, `PHUGPA_A2_EXACT` | yes | yes, as Phugpa's | sample only — chosen months of the Drukpa Lunar Calendar app, and Rabten's sojong days; Janson's divergence dates are reproduced but not external; Lotsawa House and FPMT are negative controls; window in [testing.md](../development/testing.md) | **yes** |
 | Bhutanese, `BHUTAN_A2_EXACT` | yes | yes — Janson's table | yes — day by day over Henning's data; window in [testing.md](../development/testing.md) | **yes** |
 | Bhutanese, `BHUTAN_A2_ROUNDED` | yes | yes — Janson's table, tested on the export (`test/validation/cross-version-leap.test.ts`) | sample only — 25 days of the Royal Government's calendar, no sweep; window in [testing.md](../development/testing.md) | **yes** |
 | Tsurphu | yes | yes — Janson's table | **no** | no |

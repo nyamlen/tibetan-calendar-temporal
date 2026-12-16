@@ -236,8 +236,8 @@ interface MeanMotion {
 }
 
 interface TraditionConfig {
-  readonly id: string;                          // 'phugpa'
-  readonly name: string;                        // 'Phugpa' — a display label, not a name keyed by language
+  readonly id: string;                          // 'phugpa-a2-rounded'
+  readonly name: string;                        // 'Phugpa (rounded a₂)' — a display label, not a name keyed by language
   readonly epochYear: number;                   // Y0 — 806, in Janson's Y numbering
   readonly epochMonth: number;                  // M0 — 3 by tradition
   readonly intercalationIndexAtEpoch: number;   // beta* — 61; beta and gamma* derive from it
