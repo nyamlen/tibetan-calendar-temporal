@@ -150,7 +150,7 @@ Before explaining a residual by a formula, check whether the source uses the sam
 - **Zero runtime dependencies.** Temporal is a built-in; the engine depends on nothing.
 - **ESM only.** `"type": "module"`. No dual CJS build and no UMD: `require()` already loads the
   package on Node 26, and a second build is a second module instance, splitting the per-config
-  caches and making `=== PHUGPA` false. So **never add a top-level `await`** — it breaks every
+  caches and making `=== PHUGPA_A2_ROUNDED` false. So **never add a top-level `await`** — it breaks every
   CommonJS consumer, a major-version change; `test:pack` requires each subpath and catches it.
 - **Boundary and guard code has one named home; a new subsystem must not write its own.** Copies drift
   (shipping messages that misdescribe their own function) or are borrowed (an export reporting errors
@@ -183,8 +183,8 @@ Before explaining a residual by a formula, check whether the source uses the sam
   and a `Temporal` object is left as Temporal makes it (`test/frozen-results.test.ts`);
   and **be bounded** (`monthsFor` keeps 64 years per config, LRU, pinned by identity in
   `test/months.test.ts`).
-- **Tradition constants are injected** via `TraditionConfig`, never hardcoded. v1 ships `PHUGPA`,
-  `PHUGPA_HENNING`, `BHUTAN` and `BHUTAN_HENNING`; Tsurphu and Mongolian must stay addable without
+- **Tradition constants are injected** via `TraditionConfig`, never hardcoded. v1 ships `PHUGPA_A2_ROUNDED`,
+  `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`; Tsurphu and Mongolian must stay addable without
   touching the algorithm. **Inject the rules, not only the numbers** — the leap-month rule is
   `leapIndexThreshold`, and a hardcoded rule yields wrong leap months with no error. **Anything derived
   from the constants is derived per config** (`ScaledTradition.searchHalfWidth`, not a literal `3`);
@@ -197,13 +197,13 @@ Before explaining a residual by a formula, check whether the source uses the sam
   which.** Check structural claims against Bhutan, where versions diverge most (a Bhutanese leap month
   *follows* its regular month). Quote a varied figure with the constant it varies:
   `leapMonthNumberFor(2151)` is 6 for Phugpa, and varying `leapIndexThreshold` alone gives Bhutanese 10,
-  while the shipped `BHUTAN` gives 8.
+  while the shipped `BHUTAN_A2_ROUNDED` gives 8.
 - **A rule that walks outward from a date needs a stated bound under every convention value**, and a
   refusal is a legitimate bound. Pin it with a test naming the setting.
 - **A new layer reusing an existing accessor inherits its tradition-dependence.** Ask which comes with
   the call and whether a source establishes it; where none does, refuse — as the elemental yoga does
   under a nonzero `naming.weekdayOffset`.
-- **The shipped configs are deeply frozen** — `PHUGPA`, `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING`,
+- **The shipped configs are deeply frozen** — `PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT`,
   `EXAMPLE_OBSERVANCES` through `deepFreeze` in `src/freeze.ts` — because a spread a keystroke off
   mutates the singleton for everyone. Do not unfreeze one to ease a test.
 
@@ -456,7 +456,7 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
 **No exported identifier names an institution.** A name states what a thing *is*; provenance goes in
 the docblock and docs (the observance example was once exported as `GELUG`, though Kopan, also
 Gelug, prints the opposite `doubledDay`). `EXAMPLE_OBSERVANCES` has `id: "example"`, asserted by
-`test/public-api.test.ts`. This is distinct from `PHUGPA`/`BHUTAN`, which name a falsifiable
+`test/public-api.test.ts`. This is distinct from `PHUGPA_A2_ROUNDED`/`BHUTAN_A2_ROUNDED`, which name a falsifiable
 calendrical system Janson describes.
 [docs/decisions/2026-09-03-no-institution-names-in-exports.md](docs/decisions/2026-09-03-no-institution-names-in-exports.md).
 

@@ -17,10 +17,10 @@ import * as observances from "../src/observances/index.js";
  * to assert. `tsc` covers those.
  */
 const EXPECTED_EXPORTS = [
-	"BHUTAN",
-	"BHUTAN_HENNING",
-	"PHUGPA",
-	"PHUGPA_HENNING",
+	"BHUTAN_A2_EXACT",
+	"BHUTAN_A2_ROUNDED",
+	"PHUGPA_A2_EXACT",
+	"PHUGPA_A2_ROUNDED",
 	"SkippedDayError",
 	"addDays",
 	"addMonths",
@@ -67,10 +67,10 @@ describe("public API surface", () => {
 		const kinds = Object.fromEntries(Object.entries(api).map(([key, v]) => [key, typeof v]));
 		expect(kinds).toEqual({
 			// Tradition configs are plain data, so that a consumer can spread one to make a variant.
-			BHUTAN: "object",
-			BHUTAN_HENNING: "object",
-			PHUGPA: "object",
-			PHUGPA_HENNING: "object",
+			BHUTAN_A2_ROUNDED: "object",
+			BHUTAN_A2_EXACT: "object",
+			PHUGPA_A2_ROUNDED: "object",
+			PHUGPA_A2_EXACT: "object",
 			// A class, hence "function".
 			SkippedDayError: "function",
 			addDays: "function",
@@ -123,7 +123,7 @@ describe("public API surface", () => {
 		expect(api.hasLeapMonth.length).toBe(1);
 		expect(api.hasLeapMonth(2151)).toBe(true);
 		expect(api.hasLeapMonth(2153)).toBe(false);
-		expect(api.hasLeapMonth(2151, api.PHUGPA)).toBe(true);
+		expect(api.hasLeapMonth(2151, api.PHUGPA_A2_ROUNDED)).toBe(true);
 	});
 
 	/**
@@ -138,11 +138,11 @@ describe("public API surface", () => {
 	});
 
 	it.each([
-		["phugpa", () => api.PHUGPA, () => api.PHUGPA_HENNING],
-		["bhutan", () => api.BHUTAN, () => api.BHUTAN_HENNING],
+		["phugpa", () => api.PHUGPA_A2_ROUNDED, () => api.PHUGPA_A2_EXACT],
+		["bhutan", () => api.BHUTAN_A2_ROUNDED, () => api.BHUTAN_A2_EXACT],
 	])("ships %s as a pair differing only in the lunar anomaly", (id, base, variant) => {
-		expect(base().id).toBe(id);
-		expect(variant().id).toBe(`${id}-henning`);
+		expect(base().id).toBe(`${id}-a2-rounded`);
+		expect(variant().id).toBe(`${id}-a2-exact`);
 		// The default is almanac practice for every tradition, and the variant is Henning's exact
 		// value. One fork, not one per tradition: Janson states a₂ is the same in every version.
 		expect(base().lunarAnomaly.perDay).toEqual({ num: 1, den: 28 });
@@ -155,27 +155,29 @@ describe("public API surface", () => {
 	});
 
 	it("keeps the two traditions distinct where Janson says they differ", () => {
-		// Guards against BHUTAN being an accidental alias of PHUGPA, which a spread makes easy.
-		expect(api.BHUTAN.epochYear).toBe(1754);
-		expect(api.BHUTAN.leapIndexThreshold).toBe(57);
-		expect(api.BHUTAN.leapMonthPosition).toBe("after");
-		expect(api.PHUGPA.leapMonthPosition).toBe("before");
+		// Guards against BHUTAN_A2_ROUNDED being an accidental alias of PHUGPA_A2_ROUNDED, which a spread makes easy.
+		expect(api.BHUTAN_A2_ROUNDED.epochYear).toBe(1754);
+		expect(api.BHUTAN_A2_ROUNDED.leapIndexThreshold).toBe(57);
+		expect(api.BHUTAN_A2_ROUNDED.leapMonthPosition).toBe("after");
+		expect(api.PHUGPA_A2_ROUNDED.leapMonthPosition).toBe("before");
 		// And against them drifting apart where he says they agree.
-		expect(api.BHUTAN.moonTab).toEqual(api.PHUGPA.moonTab);
-		expect(api.BHUTAN.sunTab).toEqual(api.PHUGPA.sunTab);
-		expect(api.BHUTAN.meanDate.perMonth).toEqual(api.PHUGPA.meanDate.perMonth);
+		expect(api.BHUTAN_A2_ROUNDED.moonTab).toEqual(api.PHUGPA_A2_ROUNDED.moonTab);
+		expect(api.BHUTAN_A2_ROUNDED.sunTab).toEqual(api.PHUGPA_A2_ROUNDED.sunTab);
+		expect(api.BHUTAN_A2_ROUNDED.meanDate.perMonth).toEqual(
+			api.PHUGPA_A2_ROUNDED.meanDate.perMonth,
+		);
 	});
 
 	/**
 	 * The shipped configs are the objects the docs tell consumers to spread, so they are the ones a
-	 * keystroke off `{ ...PHUGPA, … }` mutates — for the whole process, and invisibly, because the
+	 * keystroke off `{ ...PHUGPA_A2_ROUNDED, … }` mutates — for the whole process, and invisibly, because the
 	 * derived scaling and the validation are both memoised on the object and would not rerun.
 	 *
-	 * Free to do now and breaking to do later: a consumer shipping `PHUGPA.moonTab.sort()` against
+	 * Free to do now and breaking to do later: a consumer shipping `PHUGPA_A2_ROUNDED.moonTab.sort()` against
 	 * v1.0.0 would break on the release that adds this.
 	 */
 	it("freezes the shipped configs, correction tables included", () => {
-		for (const config of [api.PHUGPA, api.PHUGPA_HENNING]) {
+		for (const config of [api.PHUGPA_A2_ROUNDED, api.PHUGPA_A2_EXACT]) {
 			expect(Object.isFrozen(config)).toBe(true);
 			expect(Object.isFrozen(config.moonTab)).toBe(true);
 			expect(Object.isFrozen(config.sunTab)).toBe(true);
@@ -185,10 +187,10 @@ describe("public API surface", () => {
 
 		// Strict mode -- which an ES module always is -- makes these throw rather than fail silently.
 		expect(() => {
-			(api.PHUGPA.moonTab as number[])[4] = 0;
+			(api.PHUGPA_A2_ROUNDED.moonTab as number[])[4] = 0;
 		}).toThrow(TypeError);
 		expect(() => {
-			(api.PHUGPA as { id: string }).id = "not-phugpa";
+			(api.PHUGPA_A2_ROUNDED as { id: string }).id = "not-phugpa";
 		}).toThrow(TypeError);
 	});
 
@@ -256,9 +258,9 @@ describe("error codes", () => {
 		TCT_NO_SUCH_LEAP_MONTH: () =>
 			api.tibetanToIso({ year: 2153, month: 5, day: 1, isLeapMonth: true }),
 		TCT_SKIPPED_DAY: () => api.tibetanToIso({ year: 2150, month: 12, day: 29 }),
-		TCT_OUTSIDE_EXACT_RANGE: () => api.isoToTibetan(iso("+012000-01-01"), api.PHUGPA_HENNING),
+		TCT_OUTSIDE_EXACT_RANGE: () => api.isoToTibetan(iso("+012000-01-01"), api.PHUGPA_A2_EXACT),
 		TCT_INVALID_TRADITION_CONFIG: () =>
-			api.isoToTibetan(iso("2026-08-12"), { ...api.PHUGPA, moonTab: [] }),
+			api.isoToTibetan(iso("2026-08-12"), { ...api.PHUGPA_A2_ROUNDED, moonTab: [] }),
 		// Cast because the value is deliberately invalid: the check exists for the JavaScript
 		// consumer, and for the TypeScript one whose config came from JSON.parse or a form field.
 		TCT_INVALID_OBSERVANCE_CONFIG: () =>
@@ -275,7 +277,7 @@ describe("error codes", () => {
 		// Reachable as of 2026-09-12, when ./astrology landed. Before that it sat in the unreachable
 		// list below: the code existed and the modules threw it, but nothing exported them.
 		TCT_ATTRIBUTE_NOT_SOURCED: () =>
-			astrology.monthAttributesFor({ year: 2153, month: 1 }, api.BHUTAN),
+			astrology.monthAttributesFor({ year: 2153, month: 1 }, api.BHUTAN_A2_ROUNDED),
 	};
 
 	it("throws each reachable code from the public API", () => {
@@ -800,7 +802,7 @@ describe("astrology API surface", () => {
 	});
 
 	it("reports the Bhutanese gap as null rather than refusing the whole day", () => {
-		const attributes = astrology.attributesFor(day, api.BHUTAN);
+		const attributes = astrology.attributesFor(day, api.BHUTAN_A2_ROUNDED);
 		expect(attributes.month).toBeNull();
 		expect(attributes.lunarDay).toBeNull();
 		// Everything tradition-free still answers, which is the point of reporting rather than throwing.
@@ -819,13 +821,15 @@ describe("astrology API surface", () => {
 				return (error as { code?: string }).code;
 			}
 		};
-		expect(codeOf(() => astrology.monthAttributesFor({ year: 2153, month: 1 }, api.BHUTAN))).toBe(
-			"TCT_ATTRIBUTE_NOT_SOURCED",
-		);
 		expect(
-			codeOf(() => astrology.lunarDayAttributesFor({ year: 2153, month: 1, day: 1 }, api.BHUTAN)),
+			codeOf(() => astrology.monthAttributesFor({ year: 2153, month: 1 }, api.BHUTAN_A2_ROUNDED)),
 		).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
-		expect(codeOf(() => astrology.elementalYogaFor(day, api.BHUTAN))).toBe(
+		expect(
+			codeOf(() =>
+				astrology.lunarDayAttributesFor({ year: 2153, month: 1, day: 1 }, api.BHUTAN_A2_ROUNDED),
+			),
+		).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
+		expect(codeOf(() => astrology.elementalYogaFor(day, api.BHUTAN_A2_ROUNDED))).toBe(
 			"TCT_ATTRIBUTE_NOT_SOURCED",
 		);
 	});
@@ -861,9 +865,9 @@ describe("astrology API surface", () => {
 			"TCT_INVALID_TRADITION_CONFIG",
 		);
 		// The pre-2026-09-24 bag shape is refused rather than read as a config or ignored.
-		expect(codeOf(() => astrology.attributesFor(day, { tradition: api.BHUTAN } as never))).toBe(
-			"TCT_INVALID_TRADITION_CONFIG",
-		);
+		expect(
+			codeOf(() => astrology.attributesFor(day, { tradition: api.BHUTAN_A2_ROUNDED } as never)),
+		).toBe("TCT_INVALID_TRADITION_CONFIG");
 	});
 
 	it("accepts a resolved TibetanDate as well as a PlainDate, and agrees with itself", () => {

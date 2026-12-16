@@ -10,8 +10,8 @@ import {
 } from "../../src/observances/index.js";
 import type { Observance, ObservanceConfig, ObservanceRule } from "../../src/observances/types.js";
 import { ensureValidated } from "../../src/observances/validate.js";
-import { BHUTAN } from "../../src/traditions/bhutan.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import {
 	getObservancesChunked,
 	OBSERVANCE_SPAN_CAP_YEARS,
@@ -640,23 +640,24 @@ describe("consumer config validation", () => {
 	});
 
 	it("refuses a TraditionConfig where the config belongs", () => {
-		for (const tradition of [PHUGPA, BHUTAN]) {
+		for (const tradition of [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED]) {
 			expect(thrownBy(() => run(tradition))?.code).toBe(CONFIG_CODE);
 		}
 	});
 
 	it("refuses the old { config } bag in the config position", () => {
 		expect(thrownBy(() => run({ config: EXAMPLE_OBSERVANCES }))?.code).toBe(CONFIG_CODE);
-		expect(codeOf({ tradition: PHUGPA })).toBe(CONFIG_CODE);
+		expect(codeOf({ tradition: PHUGPA_A2_ROUNDED })).toBe(CONFIG_CODE);
 		expect(codeOf({})).toBe(CONFIG_CODE);
 	});
 
 	it("takes the tradition as the fourth parameter, and refuses a { tradition } bag there", () => {
 		const day = iso("2026-02-18");
-		expect(() => getObservances(day, day, EXAMPLE_OBSERVANCES, BHUTAN)).not.toThrow();
+		expect(() => getObservances(day, day, EXAMPLE_OBSERVANCES, BHUTAN_A2_ROUNDED)).not.toThrow();
 		expect(
-			thrownBy(() => getObservances(day, day, EXAMPLE_OBSERVANCES, { tradition: BHUTAN } as never))
-				?.code,
+			thrownBy(() =>
+				getObservances(day, day, EXAMPLE_OBSERVANCES, { tradition: BHUTAN_A2_ROUNDED } as never),
+			)?.code,
 		).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(thrownBy(() => observancesOn(day, EXAMPLE_OBSERVANCES, null as never))?.code).toBe(
 			"TCT_INVALID_TRADITION_CONFIG",

@@ -17,7 +17,7 @@
  *
  * That is not a convention this package chose. A Tibetan month **is** a lunation, so "one month
  * later" means "the next new moon", and `monthsFor(2151)` prints `… M05 M06L M06 M07 …` under
- * `PHUGPA` because that is the order the moon goes in. `BHUTAN` places the leap month after its
+ * `PHUGPA_A2_ROUNDED` because that is the order the moon goes in. `BHUTAN_A2_ROUNDED` places the leap month after its
  * twin, so its months run `… M08 M08L M09 …`, and the lunation is still the next one.
  *
  * @packageDocumentation
@@ -49,7 +49,7 @@ import {
 } from "./errors.js";
 import { monthCodeOf } from "./format.js";
 import { boundedMonthDays, describeMonth } from "./months.js";
-import { PHUGPA } from "./traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "./traditions/phugpa.js";
 import type { TraditionConfig, TraditionOptions } from "./traditions/types.js";
 import { validatedTradition } from "./traditions/validate.js";
 import type {
@@ -92,7 +92,7 @@ function assertCount(subject: string, name: string, value: number): void {
  * two domains, not over this one.
  *
  * @param month - The month to locate. `isLeapMonth` distinguishes the twins of a leap pair.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `month` is not an object naming a Tibetan
  * month, or its `year` or `month` is absent or not a number, or `isLeapMonth` is present and not a
@@ -109,7 +109,7 @@ function assertCount(subject: string, name: string, value: number): void {
  */
 export function lunationFromMonth(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): number {
 	const fields = assertTibetanShape("lunationFromMonth", month, "month", "convert");
 	tradition = validatedTradition(tradition);
@@ -133,7 +133,7 @@ export function lunationFromMonth(
  * trips hold over the narrower domain.
  *
  * @param lunation - The count, zero at the epoch and negative before it.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` if `lunation` is not a safe integer;
  * `TCT_OUTSIDE_EXACT_RANGE` past where the arithmetic stays exact;
@@ -147,7 +147,7 @@ export function lunationFromMonth(
  */
 export function monthFromLunation(
 	lunation: number,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanMonth {
 	tradition = validatedTradition(tradition);
 	assertCount("monthFromLunation", "lunation", lunation);
@@ -228,7 +228,7 @@ function locateMonth(
  *
  * @param month - The month to step from. `isLeapMonth` distinguishes the twins of a leap pair.
  * @param months - How many lunations to move. May be negative or zero.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with the codes {@link lunationFromMonth} and {@link monthFromLunation} throw;
  * `TCT_FIELD_OUT_OF_RANGE` if `months` is not a safe integer, a value that is not a number included.
@@ -243,7 +243,7 @@ function locateMonth(
 export function addMonths(
 	month: TibetanMonthFields & { day?: never },
 	months: number,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanMonth {
 	// `day?: never` is the mechanism `TibetanMonthFields.calendarId` already uses to reject a
 	// `Temporal` instance. Without it two names one word apart, `addMonths` and `addMonthsToDate`,
@@ -280,7 +280,7 @@ export function addMonths(
 export function monthsBetween(
 	from: TibetanMonthFields,
 	to: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): number {
 	// Named per argument, because "monthsBetween: expected an object" would not say which of the two
 	// the caller got wrong — and these are the first two-month exports on this surface.
@@ -315,7 +315,7 @@ export function monthsBetween(
  *
  * @param date - The date to step from.
  * @param days - How many solar days to move. May be negative or zero.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws SkippedDayError if `date` itself names no calendar day.
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` for a wrong-kind argument, including a
@@ -334,7 +334,7 @@ export function monthsBetween(
 export function addDays(
 	date: TibetanDateFields,
 	days: number,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate {
 	const fields = assertTibetanShape("addDays", date, "date", "convert");
 	tradition = validatedTradition(tradition);
@@ -369,7 +369,7 @@ export function addDays(
  * a doubled pair is the calendar day in which its lunar day ends, and the leap half borrows the
  * number (Janson: "a lunar day gives its name (number and month) to the calendar day where the
  * lunar day ends").
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws {@link SkippedDayError} — code `TCT_SKIPPED_DAY` — if no calendar day carries `date`.
  * Use {@link tibetanDateExists} to test first.
@@ -388,7 +388,7 @@ export function addDays(
  */
 export function resolveDate(
 	date: TibetanDateFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate {
 	const fields = assertTibetanShape("resolveDate", date, "date", "swap");
 	tradition = validatedTradition(tradition);
@@ -515,7 +515,7 @@ export function addMonthsToDate(
 		["overflow", "tradition"],
 		options,
 	);
-	let tradition = bag.tradition === undefined ? PHUGPA : bag.tradition;
+	let tradition = bag.tradition === undefined ? PHUGPA_A2_ROUNDED : bag.tradition;
 	const overflow = bag.overflow === undefined ? "constrain" : bag.overflow;
 	if (overflow !== "constrain" && overflow !== "reject") {
 		throw rangeError(
@@ -561,7 +561,7 @@ export function addMonthsToDate(
 	// 2027-2227 (1900-2101 CE): every "+1 month, same number" step from an ordinary day elapses 29
 	// or 30 calendar days, never 28 or 31; of 67,321 such steps (an ordinary start, a target that
 	// carries the number) 1,631 hit a doubled target, and the regular half gives 30 for every one.
-	// test/navigation.test.ts re-measures this for PHUGPA and BHUTAN, whose doubled days also put
+	// test/navigation.test.ts re-measures this for PHUGPA_A2_ROUNDED and BHUTAN_A2_ROUNDED, whose doubled days also put
 	// the leap half first.
 	// Each candidate is resolved through the internal path rather than the public `resolveDate`, so
 	// a refusal names `addMonthsToDate` and the boundary guards do not re-run on a value built here.
@@ -638,7 +638,7 @@ export function addMonthsToDate(
 export function daysBetween(
 	from: TibetanDateFields,
 	to: TibetanDateFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): number {
 	const fromFields = assertTibetanShape("daysBetween(from)", from, "date", "convert");
 	const toFields = assertTibetanShape("daysBetween(to)", to, "date", "convert");
@@ -711,7 +711,7 @@ function nextPhase(
  * @remarks
  * **Do not test for this with `day === 15`.** The full moon is the *end* of the fifteenth lunar
  * day, and when the number 15 is skipped that instant falls on the day numbered 14 — so the naive
- * check misses the full moon entirely in those months, silently. Under `PHUGPA`, 57 of the 2,500
+ * check misses the full moon entirely in those months, silently. Under `PHUGPA_A2_ROUNDED`, 57 of the 2,500
  * lunations from month 1 of Tibetan 2000 (1873 CE) to month 2 of 2202 (2075 CE) do this: about one
  * month in forty-four.
  * `2026-12-23` is one, carrying the full moon of 2153 M11 on the day numbered 14.
@@ -741,7 +741,7 @@ function nextPhase(
  */
 export function nextFullMoon(
 	date: Temporal.PlainDate | TibetanDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate {
 	return nextPhase("nextFullMoon", FULL_MOON, date, tradition);
 }
@@ -752,7 +752,7 @@ export function nextFullMoon(
  * @remarks
  * The new moon ends lunar day 30 and so ends the month. Two reasons not to test the number: when 30
  * is **doubled** the instant falls on the *second* of the pair rather than on the leap day, and
- * when 30 is **skipped** it falls on the day numbered 29. Under `PHUGPA`, 58 of the 2,500 lunations
+ * when 30 is **skipped** it falls on the day numbered 29. Under `PHUGPA_A2_ROUNDED`, 58 of the 2,500 lunations
  * from month 1 of Tibetan 2000 (1873 CE) to month 2 of 2202 (2075 CE) do that, `2025-02-27` among
  * them.
  * {@link TibetanDate.isNewMoon} is the field form.
@@ -761,7 +761,7 @@ export function nextFullMoon(
  */
 export function nextNewMoon(
 	date: Temporal.PlainDate | TibetanDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate {
 	return nextPhase("nextNewMoon", NEW_MOON, date, tradition);
 }

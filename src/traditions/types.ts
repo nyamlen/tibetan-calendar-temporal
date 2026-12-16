@@ -5,8 +5,8 @@
  * Everything that varies by tradition lives here, so that a further tradition is a new
  * {@link TraditionConfig} rather than a change to any computation module.
  *
- * Shipped: {@link ../traditions/phugpa.PHUGPA}, `PHUGPA_HENNING`,
- * {@link ../traditions/bhutan.BHUTAN} and `BHUTAN_HENNING`. Tsurphu and the Mongolian version are
+ * Shipped: {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED}, `PHUGPA_A2_EXACT`,
+ * {@link ../traditions/bhutan.BHUTAN_A2_ROUNDED} and `BHUTAN_A2_EXACT`. Tsurphu and the Mongolian version are
  * expressible and documented in [`docs/sources/traditions.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md), and deliberately not exported — nothing
  * validates a date for either.
  *
@@ -23,13 +23,13 @@
  */
 
 // "A further tradition is a new config, not a change to a computation module" was tested when
-// `BHUTAN` was added: it needed two new fields on `TraditionConfig` and no change to any formula.
+// `BHUTAN_A2_ROUNDED` was added: it needed two new fields on `TraditionConfig` and no change to any formula.
 //
 // Constants are exact rationals rather than pre-scaled integers because the scaling denominator is
 // not the same for every tradition. Janson's Tsurphu epoch constants (E1732 and E1852, probed) give
-// a common denominator of 1,534,755,600 against `PHUGPA`'s 102,317,040: a second factor of 5 and a
-// fourth factor of 3, fifteen times as large. `PHUGPA_HENNING` and `BHUTAN_HENNING` are fifteen
-// times `PHUGPA`'s too, through `a₂`'s denominator, and `BHUTAN` has `PHUGPA`'s.
+// a common denominator of 1,534,755,600 against `PHUGPA_A2_ROUNDED`'s 102,317,040: a second factor of 5 and a
+// fourth factor of 3, fifteen times as large. `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` are fifteen
+// times `PHUGPA_A2_ROUNDED`'s too, through `a₂`'s denominator, and `BHUTAN_A2_ROUNDED` has `PHUGPA_A2_ROUNDED`'s.
 
 // The denominators come from Janson's mixed-radix constants and are already the ones the arithmetic
 // needs; `lowestTerms` in `computation/scaling.ts` reduces them when the scaling is derived.
@@ -67,7 +67,7 @@ export interface MeanMotion {
  * Everything that defines one version of the Tibetan calendar.
  */
 export interface TraditionConfig {
-	/** Stable machine identifier, e.g. `"phugpa"`. */
+	/** Stable machine identifier, e.g. `"phugpa-a2-rounded"`. */
 	readonly id: string;
 
 	/**
@@ -84,7 +84,7 @@ export interface TraditionConfig {
 	 * The epoch year — Janson's `Y₀`, in his *Y* numbering, not the royal era.
 	 *
 	 * @remarks
-	 * `PHUGPA` uses E806 and `BHUTAN` 1754. The true month count `n` is 0 for the month that begins
+	 * `PHUGPA_A2_ROUNDED` uses E806 and `BHUTAN_A2_ROUNDED` 1754. The true month count `n` is 0 for the month that begins
 	 * at the epoch, so `n ≥ 0` for every later date — for Phugpa, every date after 806 CE. A later
 	 * epoch such as E1987 makes `n` negative for earlier dates, and negative operands in `mod` and
 	 * `⌊⌋` are where Janson warns that implementations go wrong. Do not switch epochs to get
@@ -105,8 +105,8 @@ export interface TraditionConfig {
 	 * - `"after"`: month 3 for `β*` below the threshold plus 2, leap month 2 for `β*` equal to the
 	 *   threshold plus 2 or plus 3, and month 2 for `β*` four or more above the threshold.
 	 *
-	 * `PHUGPA` (`β*` 61, threshold 48) has count 0 on month 2 of the year beginning in 806 CE;
-	 * `BHUTAN` (`β*` 2, threshold 57) has it on month 3 of the year beginning in 1754 CE.
+	 * `PHUGPA_A2_ROUNDED` (`β*` 61, threshold 48) has count 0 on month 2 of the year beginning in 806 CE;
+	 * `BHUTAN_A2_ROUNDED` (`β*` 2, threshold 57) has it on month 3 of the year beginning in 1754 CE.
 	 */
 	readonly epochMonth: number;
 
@@ -118,7 +118,7 @@ export interface TraditionConfig {
 	 * the intercalation index at the epoch.
 	 *
 	 * @remarks
-	 * 61 for `PHUGPA` at E806 and 2 for `BHUTAN`. With `leapIndexThreshold` it positions the whole
+	 * 61 for `PHUGPA_A2_ROUNDED` at E806 and 2 for `BHUTAN_A2_ROUNDED`. With `leapIndexThreshold` it positions the whole
 	 * leap-month cycle, and `β` and `γ*` are derived from these and the epoch.
 	 *
 	 * An integer in 0…64, because it is an index taken mod 65; any other value is refused with
@@ -138,7 +138,7 @@ export interface TraditionConfig {
 	// Janson's traditional index is the simplified one increased by 2 from the leap month onward,
 	// until the index passes 65, so his 59-or-60 is not the simplified rule with the threshold moved
 	// by 2. Measured (probe):
-	// `{ ...BHUTAN, leapIndexThreshold: 59 }` differs from `BHUTAN` on 177 of the 3,650 days from
+	// `{ ...BHUTAN_A2_ROUNDED, leapIndexThreshold: 59 }` differs from `BHUTAN_A2_ROUNDED` on 177 of the 3,650 days from
 	// 2020-01-01 (CE), the first on 2022-02-02.
 	/**
 	 * The point in the leap-month pattern (the intercalation index) at which a leap month is inserted:
@@ -166,7 +166,7 @@ export interface TraditionConfig {
 	 * The Bhutanese value is the *simplified* index this package computes, not the traditional one an
 	 * almanac prints. Janson also gives the rule against the traditional index, as 59-or-60, but that
 	 * index is the simplified one raised by 2 for a leap month and the months after it, until the index
-	 * passes 65, not a uniform shift of this threshold: `{ ...BHUTAN, leapIndexThreshold: 59 }` is a
+	 * passes 65, not a uniform shift of this threshold: `{ ...BHUTAN_A2_ROUNDED, leapIndexThreshold: 59 }` is a
 	 * different calendar, not Bhutan under the traditional index. Bhutan additionally numbers a leap
 	 * month from the **preceding** month rather than the following one, which this field does
 	 * **not** express; see `leapMonthPosition` and [`docs/sources/traditions.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md).
@@ -182,8 +182,8 @@ export interface TraditionConfig {
 	// field is the likelier mistake than a wrong one (the `leapIndexThreshold` reasoning, one level out).
 	//
 	// Why it is not derived from the threshold: the two are independent fields, and any threshold is
-	// accepted with either position (`{ ...PHUGPA, leapIndexThreshold: 57 }` and
-	// `{ ...BHUTAN, leapMonthPosition: "before" }` both validate, probed). A rule such as
+	// accepted with either position (`{ ...PHUGPA_A2_ROUNDED, leapIndexThreshold: 57 }` and
+	// `{ ...BHUTAN_A2_ROUNDED, leapMonthPosition: "before" }` both validate, probed). A rule such as
 	// `57 ⇒ "after"` would fit the four shipped configs and say nothing about a config built from other
 	// numbers. Janson states Bhutan's rule against two different indices — 57-or-58 simplified, 59-or-60
 	// traditional — so the number does not even identify the version. Nor is `id` a basis:
@@ -298,7 +298,7 @@ export interface TraditionNaming {
 	 * How far this tradition's weekday is shifted from Tibet's, in whole days.
 	 *
 	 * @remarks
-	 * 0 for `PHUGPA` and for every version Janson gives but Bhutan's. **1 for Bhutan**, where day 0
+	 * 0 for `PHUGPA_A2_ROUNDED` and for every version Janson gives but Bhutan's. **1 for Bhutan**, where day 0
 	 * is *nyi ma* rather than *spen pa* — Janson calls it "a unique feature of the Bhutanese
 	 * calendar", and Unicode CLDR agrees: its `bo` and `dz` locales give names one planet apart for
 	 * the same date.
@@ -322,7 +322,7 @@ export interface TraditionNaming {
 	 * The **animal cycle** as this tradition applies it to months, or absent if nobody has sourced it.
 	 *
 	 * @remarks
-	 * Present for `PHUGPA` and `PHUGPA_HENNING`, and **absent for `BHUTAN` and `BHUTAN_HENNING`** —
+	 * Present for `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`, and **absent for `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`** —
 	 * Janson gives no month-animal list for the Bhutanese version, so there is nothing to put here
 	 * and the astrological layer refuses the month and lunar-day attributes instead.
 	 *
@@ -338,7 +338,7 @@ export interface TraditionNaming {
 	 * @remarks
 	 * Optional, and absence means **the dominant convention**, not "unsourced": Janson states that
 	 * "only Tsurphu calendars give one of the 9 numbers to each month", so every other version is
-	 * unnumbered by his own statement. `PHUGPA` therefore carries no `nineNumbers` block at all.
+	 * unnumbered by his own statement. `PHUGPA_A2_ROUNDED` therefore carries no `nineNumbers` block at all.
 	 *
 	 * Janson's month-number formula, `(3 − (12Y + M)) amod 9`, reads the year and month number and
 	 * never the Tiger month, so this is separate from {@link TraditionMonthAnimals}. Tsurphu's
@@ -429,6 +429,6 @@ export interface TraditionNineNumbers {
  * outside the barrels so that `check:conventions` rule 13 would see it if it ever were.
  */
 export interface TraditionOptions {
-	/** Astronomical constants and naming rules. Defaults to `PHUGPA`. */
+	/** Astronomical constants and naming rules. Defaults to `PHUGPA_A2_ROUNDED`. */
 	readonly tradition?: TraditionConfig;
 }

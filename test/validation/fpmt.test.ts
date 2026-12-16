@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isoToTibetan, tibetanToIso } from "../../src/computation/conversion.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { FPMT_HOLY_DAYS } from "../fixtures/fpmt-holy-days.js";
 import { FPMT_OBSERVANCES } from "../fixtures/fpmt-observances.js";
 import { fpmtNumberingMismatches } from "../support/fpmt.js";
@@ -91,15 +91,15 @@ describe("FPMT monthly calendars, 2022-2026", () => {
 	// from the Men-Tsee-Khang calendar, so this is the almanac line deciding between the two
 	// readings — and it decides for the default the engine already shipped.
 	it("matches a2 = 1/28 better than Henning's value", () => {
-		expect(numbering(PHUGPA).length).toBeLessThan(numbering(PHUGPA_HENNING).length);
+		expect(numbering(PHUGPA_A2_ROUNDED).length).toBeLessThan(numbering(PHUGPA_A2_EXACT).length);
 	});
 
 	// Henning's extra divergences are exactly the 2025 cluster Janson names, where FPMT sides with
 	// the engine. If this ever empties, the negative control has stopped controlling.
 	it("puts Henning's extra divergences at the 2025 doubled date", () => {
-		const extra = numbering(PHUGPA_HENNING)
+		const extra = numbering(PHUGPA_A2_EXACT)
 			.map((r) => r.iso)
-			.filter((iso) => !numbering(PHUGPA).some((r) => r.iso === iso));
+			.filter((iso) => !numbering(PHUGPA_A2_ROUNDED).some((r) => r.iso === iso));
 		expect(extra).toContain("2025-11-19");
 	});
 

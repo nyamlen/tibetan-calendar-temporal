@@ -131,9 +131,9 @@ FPMT's own Sojong for that new moon is on 27 February, as is Rabten Choeling's, 
 non-Henning check on Bhutanese day numbers here. Its rows were chosen for the doubled and skipped
 days, which is where Janson §8 warns published tables go wrong.
 
-**`a₂` is NOT settled for Bhutan, and no source available today can settle it.** `BHUTAN` and
-`BHUTAN_HENNING` agree on all 25 government-published days, and the fixture's trusted days validate
-`BHUTAN_HENNING` only because it descends from Henning — which is circular. Settling it needs a
+**`a₂` is NOT settled for Bhutan, and no source available today can settle it.** `BHUTAN_A2_ROUNDED` and
+`BHUTAN_A2_EXACT` agree on all 25 government-published days, and the fixture's trusted days validate
+`BHUTAN_A2_EXACT` only because it descends from Henning — which is circular. Settling it needs a
 **Bhutanese state** day-by-day grid covering a date where the two values disagree. The Ministry
 publishes 2025 and 2026 only, neither of which contains one, and the Drukpa calendar is a different
 system (below).
@@ -143,7 +143,7 @@ system (below).
 Computed from the two configs, so this list is exact rather than a search hint. Within the fixture
 window there are three, all now in the past:
 
-| Date | `BHUTAN` (`1/28`) | `BHUTAN_HENNING` |
+| Date | `BHUTAN_A2_ROUNDED` (`1/28`) | `BHUTAN_A2_EXACT` |
 |---|---|---|
 | 2001-12-10 | 10/25 | 10/26 |
 | 2004-04-10 | 2/20 | 2/21 |
@@ -162,7 +162,7 @@ skipped* rather than a bare number:
 2047-07-03    day 11    day 11
 ```
 
-So `BHUTAN` skips day 10 that month and Henning's value skips day 9. Either the printed calendar has
+So `BHUTAN_A2_ROUNDED` skips day 10 that month and Henning's value skips day 9. Either the printed calendar has
 no day 10 or it has no day 9, and that settles it outright.
 
 **Twenty-one years is a long wait, which makes the historic dates the better target.** A printed
@@ -171,9 +171,9 @@ kept one — resolves the question now. The Ministry's website does not go back 
 Machine has nothing, so this is a paper-archive question rather than a web one.
 
 Note what this does *not* undermine: everything except `a₂` is validated for Bhutan, over Henning's
-lineage by `BHUTAN_HENNING`'s day-by-day sweep and over the government's own calendar by `BHUTAN`'s
+lineage by `BHUTAN_A2_EXACT`'s day-by-day sweep and over the government's own calendar by `BHUTAN_A2_ROUNDED`'s
 twenty-five days. The open question is a choice between two values that differ on about
-one day in 4,100, and `BHUTAN` resolves it the same way Phugpa's evidence does — toward almanac
+one day in 4,100, and `BHUTAN_A2_ROUNDED` resolves it the same way Phugpa's evidence does — toward almanac
 practice.
 
 ### The Drukpa Kagyu app is a different calendar, not Bhutanese evidence
@@ -181,7 +181,7 @@ practice.
 **A Drukpa Calendar App is not Bhutan's state calendar**, and must not be used
 as Bhutanese evidence (checked 2026-08-17). The overlap test settles it, on a date the Royal Government also publishes:
 
-| Date | Royal Government | `BHUTAN` and `BHUTAN_HENNING` | Drukpa app |
+| Date | Royal Government | `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` | Drukpa app |
 |---|---|---|---|
 | 2026-02-18 | day 1 | 1/1 | 1/1 |
 | 2025-01-19 | day 21 | 11/21, doubled | day 21 |
@@ -199,7 +199,7 @@ citing Berzin in a passage present only as a LaTeX comment, that Drukpa Kagyu fo
 16th century. Modelling it is out of scope; recognising it is not.
 
 **Why this entry is the most useful one in the file.** Before the overlap test, the app matched
-`BHUTAN_HENNING` on two of the three `a₂` divergence dates — 2001-12-10 as day 26 and 2004-04-10 as
+`BHUTAN_A2_EXACT` on two of the three `a₂` divergence dates — 2001-12-10 as day 26 and 2004-04-10 as
 day 21, where `1/28` gives 25 and 20. Taken at face value that was evidence that Bhutan follows
 Dharmashri's exact value, and it would have justified changing a shipped default. It was
 **coincidence**: a systematic one-day offset landing on Henning's number twice.
@@ -265,8 +265,8 @@ reproduces Janson's Mongolian leap months for **all 12** of the years in
 faithful implementation and a fixture could be generated from it exactly as
 `crosscheck-eszthoff.ts` is. But it is **the same lineage as this engine** — both derive from
 Janson — so agreement would establish that the arithmetic is implemented correctly, not that the
-dates match the calendar Mongolians use. Compare Bhutan, whose `BHUTAN_HENNING` was exported on one
-implementation lineage and whose `BHUTAN` rests on twenty-five days of a government-published almanac.
+dates match the calendar Mongolians use. Compare Bhutan, whose `BHUTAN_A2_EXACT` was exported on one
+implementation lineage and whose `BHUTAN_A2_ROUNDED` rests on twenty-five days of a government-published almanac.
 
 So the realistic route to exporting a Mongolian config is: tile against `@hnw/date-tibetan` day by
 day for the arithmetic, **and** find a Mongolian equivalent of `rgob.ts` — a run of officially
@@ -308,10 +308,10 @@ Checked 2026-09-24, after Ven. Thubten Chöying pointed to it:
 centre in Switzerland. A day-by-day Phugpa grid printing each day's Tibetan number, month starts,
 moon phases, sojong and the weekday–mansion element pair, in cleanly parseable HTML.
 
-**It computes with Henning's value of `a₂`, not `1/28`.** Between 2000 and 2100, `PHUGPA` and
-`PHUGPA_HENNING` give a different day number on **eight days**, in seven years, and a different
+**It computes with Henning's value of `a₂`, not `1/28`.** Between 2000 and 2100, `PHUGPA_A2_ROUNDED` and
+`PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years, and a different
 doubled-day flag alone on four more. All seven years were compared in full, with six others, 4,748
-days in all: Rabten agrees with `PHUGPA_HENNING` on every day, and with `PHUGPA` on every day but
+days in all: Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with `PHUGPA_A2_ROUNDED` on every day but
 those eight — so the eight are the whole century's disagreement, not a sample of it. Only day numbers
 were compared, so the four flag-only days say nothing either way. One of the eight is
 **2025-11-19**, where FPMT's almanac grid, Lotsawa House, christian-steinert and eszthoff all print
@@ -320,7 +320,7 @@ Henning's computation agreeing with itself, as with his `pl_YYYY.txt` files abov
 
 Its editorial and app pages state no method, source or author for the calendar, so whether it
 descends from Henning's software or is an independent implementation that chose his `a₂` is unknown.
-Either way it adds nothing to the `PHUGPA` window, and on the only fork date the almanac covers, it
+Either way it adds nothing to the `PHUGPA_A2_ROUNDED` window, and on the only fork date the almanac covers, it
 takes the side the almanac does not.
 
 **Its day-level range is 2000–2100, not the 1900–2100 its year list suggests**, and it does not say
@@ -348,8 +348,8 @@ pattern ending at the label's closing quote silently skips.
 ### Bhutan's month attributes — a negative result, recorded so it is not re-walked
 
 Searched 2026-09-10, for the animal and element each **month** of the Bhutanese year carries.
-Janson gives month-animal lists for Phugpa and Tsurphu and none for Bhutan, even though `BHUTAN` and
-`BHUTAN_HENNING` are both exported and day-validated, so the gap is real rather than an artefact of
+Janson gives month-animal lists for Phugpa and Tsurphu and none for Bhutan, even though `BHUTAN_A2_ROUNDED` and
+`BHUTAN_A2_EXACT` are both exported and day-validated, so the gap is real rather than an artefact of
 not looking.
 
 | Source | Outcome |
@@ -357,7 +357,7 @@ not looking.
 | BhutanWiki, *Bhutanese Astrology* and *Bhutanese Astrology and Divination* | Cover the 12-animal/5-element **year** cycle and the *kartsi*/*nagtsi* split. Say nothing about month attribution, and cite nothing that does. |
 | General Bhutan calendar and tourism pages | The same year-cycle material, less carefully. No month attribution anywhere. |
 | The Royal Government's calendars, 2025 and 2026 (the PDFs [rgob.ts](../../test/fixtures/rgob.ts) cites) | **No month animal printed.** Checked 2026-09-13. Every month header read — two pages of 2025 by eye, one page of 2026 from the extracted page image — follows one template: the year's name and the span of Tibetan dates the Gregorian month covers. |
-| Henning's Bhutanese calendar files (`kalacakra.org/calendar/tdata/bh_YYYY.txt`) | **Agree with Phugpa's month rules, and are not Bhutanese evidence.** Checked 2026-09-13: 332 month headers across 27 years, 12 of them leap months, all match Janson's Phugpa animal, gender and element rules, and two negative controls (the Tsurphu animal, a shifted element) each fail as they should. But the program that writes them applies those rules with no Bhutan-specific branch, beside a comment reading `HAVE NOT CHECKED THAT THIS WORKS FOR TSHUR LUGS` — which only makes sense in code written for the Tibetan versions — while code that *is* Bhutan-specific elsewhere in the same file is marked `FOR BHUTAN ONLY`. So the files show Henning's default carried over, not what a Bhutanese almanac prints. His C source (`calendar/tcb1111.zip`) was read for that provenance question only. |
+| Henning's Bhutanese calendar files (`kalacakra.org/calendar/tdata/bh_YYYY.txt`) | **Agree with Phugpa's month rules, and are not Bhutanese evidence.** Checked 2026-09-13: 332 month headers across 27 years, 12 of them leap months, all match Janson's Phugpa animal, gender and element rules, and two negative controls (the Tsurphu animal, a shifted element) each fail as they should. But the program that writes them applies those rules with no Bhutan-specific branch, beside a comment reading `HAVE NOT CHECKED THAT THIS WORKS FOR TSHUR LUGS` — which only makes sense in code written for the Tibetan versions — while code that *is* Bhutan-specific elsewhere in the same file is marked `FOR BHUTAN_A2_ROUNDED ONLY`. So the files show Henning's default carried over, not what a Bhutanese almanac prints. His C source (`calendar/tcb1111.zip`) was read for that provenance question only. |
 
 **An earlier version of this section said the answer "probably exists in a document we hold"**, behind
 the Royal Government PDF's missing text layer. It does not: the pages carry no month animal to read.
@@ -405,7 +405,7 @@ the 2025 cluster is not a trend. Henning's file spells one mansion *gro zhin*, w
 | The karaṇa (*byed rtsis*) moon longitude, which almanacs also print | Janson's appendix on the Kālacakra Tantra version: `m₁ = 10631/360`, `s₁ = 1277/15795`, `a₁` unchanged, `m₂ = m₁/30`, `s₂ = s₁/30`, `a₂ = 1/28`, epoch values `m₀ = 2015531 + 1/2`, `s₀ = 809/810`, `a₀ = 53/252`, computed for the correct calendar day | **Fails: 29.6%**, about chance. It runs 1.13–1.32 mansions ahead of the siddhānta value. On the 35 it matches FPMT on 9. The implementation reproduces one of Janson's two commented 2013 almanac values exactly (`11 37 36`) and the other to 10 units in the third place (`21 24 52` against `21 24 42`), so the result is not an implementation slip. |
 | A constant forward offset | Best offset per year, in steps of 0.005 mansion | **Fails.** 2022–2024: best offset is zero. 2025: +0.05 gives 350/365, still 15 disagreements. |
 | The moon taken later in the calendar day | `moon_lunar_day − k · FRAC(true_date)/27` for `k` from 1 (start of day) down to 0 (end of lunar day) | **Fails.** `k = 1` is best for 2022–2024 and every smaller `k` is worse. 2025 peaks near `k = 0.8` at 96.2%, below the other years at `k = 1`. |
-| The other value of `a₂` | `PHUGPA_HENNING` | **No change** on any year. |
+| The other value of `a₂` | `PHUGPA_A2_EXACT` | **No change** on any year. |
 | Codes copied from a neighbouring row | Code equal to the previous or next day's | **Weak.** 7 of 35 equal the previous day's and 7 the next day's, against a 9.3% base rate. Suggestive of some transcription, too few to explain the pattern. |
 
 **Sources that could settle it, and why they did not.** FPMT's monthly pages state no source or

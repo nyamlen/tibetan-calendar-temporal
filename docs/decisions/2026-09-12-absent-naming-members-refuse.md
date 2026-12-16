@@ -67,7 +67,7 @@ inject where the sources legitimately disagree, default where they do not.
 
 ## What this costs, and what it buys back
 
-It costs a `naming` block on `PHUGPA` and `PHUGPA_HENNING`, which carry none today, and a hand-built
+It costs a `naming` block on `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`, which carry none today, and a hand-built
 custom config now refuses month attributes until it opts in.
 A config spread from a shipped one is unaffected, because a spread copies `naming`.
 
@@ -109,8 +109,8 @@ numbers a system of their own rather than a field of the animal block.
 
 What a contributor would otherwise do is make `nineNumbers` required-when-present beside
 `monthAnimals`, for symmetry.
-That would make `PHUGPA` restate a default and would make "unnumbered" look like a claim someone
+That would make `PHUGPA_A2_ROUNDED` restate a default and would make "unnumbered" look like a claim someone
 had to source per tradition, when Janson has already made it for all of them.
 A present `naming.months` is rejected by the validator with a message of its own, rather than as one
-more unknown key, because a spread of `PHUGPA.naming` carrying Tsurphu's rules under the old name
+more unknown key, because a spread of `PHUGPA_A2_ROUNDED.naming` carrying Tsurphu's rules under the old name
 would otherwise keep Phugpa's animals, and the message says where the rules went.

@@ -8,9 +8,9 @@ import {
 	solarAnomaly,
 } from "../../src/computation/mean-astronomy.js";
 import { deriveScaling } from "../../src/computation/scaling.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 
-const scaled = deriveScaling(PHUGPA);
+const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 const days = fc.integer({ min: 0, max: 30 });
 const months = fc.integer({ min: 0, max: 30_000 });
 

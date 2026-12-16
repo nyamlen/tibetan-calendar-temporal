@@ -321,7 +321,7 @@ tradition shifts its weekday.
 
 **Bhutan is an open gap.**
 Janson gives month-animal lists for Phugpa and Tsurphu and **none for Bhutan**, even though
-`BHUTAN` and `BHUTAN_HENNING` are both exported configs.
+`BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` are both exported configs.
 A search for a published Bhutanese month attribution found nothing usable.
 The Royal Government's calendars, read page by page, print no month animal, and Henning's Bhutanese
 calendar files apply Phugpa's rules through code shared with his Tibetan program, so they are his

@@ -52,7 +52,7 @@ Check the bound **before** `classifyDay`, not after: by then the precision is al
 check uses the mean date, which is within 0.6 days of the true date and whose denominator divides
 `commonDenominator`, so it stays exact over a wider range than the quantity it guards.
 
-This is not theoretical. `PHUGPA_HENNING`'s common denominator is 15× Phugpa's, putting its exact
+This is not theoretical. `PHUGPA_A2_EXACT`'s common denominator is 15× Phugpa's, putting its exact
 limit near year 11,356 — reachable inside `Temporal.PlainDate`'s own range, which reaches +275760.
 
 ## Predicates catch by allowlist, never by denylist
@@ -130,13 +130,13 @@ arithmetic reads can no longer disagree.
 The copy is made by `structuredClone` after the check and checked again as a new object, because a
 getter, an inherited field or a non-enumerable one answers differently once cloned. A value
 `structuredClone` cannot copy is refused with the config's own code, not a `DOMException`. A new
-object — a fresh `{ ...PHUGPA, … }` — is validated and copied again, which is what makes it the
+object — a fresh `{ ...PHUGPA_A2_ROUNDED, … }` — is validated and copied again, which is what makes it the
 way to change a config. Two consequences follow. `Observance.rule` is the copy's rule object, not
 the caller's, and it is frozen. And a config's identity is not preserved: the engine's copy is never
 `===` the object a consumer passed, shipped configs included.
 
-`PHUGPA`, `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING` and `EXAMPLE_OBSERVANCES` are still deeply
-frozen, because they are the objects the docs point a reader at for `{ ...PHUGPA, … }` and so the
+`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT` and `EXAMPLE_OBSERVANCES` are still deeply
+frozen, because they are the objects the docs point a reader at for `{ ...PHUGPA_A2_ROUNDED, … }` and so the
 ones a keystroke off a spread mutates: freezing stops the mutation reaching the shared singleton
 itself, where the copy only protects the engine. Keep them frozen.
 
@@ -182,7 +182,7 @@ config whose window or common denominator cannot be derived is refused by every 
 call, never by only the exports that reach the scaling. Bounding the tables instead would mean
 writing `|moonTab| ≤ 25` — hardcoding Phugpa's numbers into the injectable field all over again —
 and deciding "is this Phugpa" from a consumer-settable `id`. Phugpa-specific assertions belong in
-the test suite, where `deriveScaling(PHUGPA).searchHalfWidth === 3` also guards the tables against a
+the test suite, where `deriveScaling(PHUGPA_A2_ROUNDED).searchHalfWidth === 3` also guards the tables against a
 mistyped transcription. Apply the same split to any other constant proved from a tradition's own
 numbers.
 

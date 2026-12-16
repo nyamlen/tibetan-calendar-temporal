@@ -22,7 +22,7 @@ import {
 	NAME_TABLES,
 	weekdayNameWithOffset,
 } from "../src/names.js";
-import { PHUGPA } from "../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import type { TibetanAnimal, TibetanElement, TibetanGender } from "../src/types.js";
 import {
 	ANIMAL_NAMES,
@@ -158,7 +158,7 @@ describe("the shipped config", () => {
 		// `naming` itself is no longer absent — it carries the month-attribute rules as of 2026-09-12 —
 		// and the assertion is on the offset, which is the field this suite is about. An absent offset
 		// and an absent block both mean 0, and `weekdayNameFor` reads `naming?.weekdayOffset ?? 0`.
-		expect(PHUGPA.naming?.weekdayOffset).toBeUndefined();
+		expect(PHUGPA_A2_ROUNDED.naming?.weekdayOffset).toBeUndefined();
 	});
 });
 

@@ -28,7 +28,7 @@
  * neither source** and is FPMT's; the *tshig mdzod chen mo* states the same ten yoga pairs and grades
  * the ten, which is `auspiciousness`. [`docs/astrology.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/astrology.md) is the reader-facing account.
  *
- * **`PHUGPA` and `PHUGPA_HENNING` answer everything; `BHUTAN` and `BHUTAN_HENNING` refuse the
+ * **`PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` answer everything; `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` refuse the
  * month-dependent attributes and the elemental yoga.**
  * Janson tabulates no month-animal list for the Bhutanese version, so
  * {@link monthAttributesFor} and {@link lunarDayAttributesFor} throw `TCT_ATTRIBUTE_NOT_SOURCED`
@@ -59,7 +59,7 @@ import { assertInternal, assertSafeYear, ROYAL_ERA_HINT, rangeError } from "../e
 import { deepFreeze } from "../freeze.js";
 import { boundedMonth } from "../months.js";
 import { weekdayNameWithOffset, weekdayOffsetOf } from "../names.js";
-import { PHUGPA } from "../traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../traditions/phugpa.js";
 import type { TraditionConfig } from "../traditions/types.js";
 import type {
 	TibetanDate,
@@ -153,7 +153,7 @@ export function yearAttributesFor(year: number): YearAttributes {
  * package, and makes no difference to the answer; it is not ignored silently, because a leap flag on
  * a year with no such leap month is still a caller error.
  *
- * `number` is `null` for `PHUGPA` and `PHUGPA_HENNING`: Janson states that only Tsurphu calendars
+ * `number` is `null` for `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`: Janson states that only Tsurphu calendars
  * number their months.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` for a `year` or `month` that is a number but
@@ -163,7 +163,7 @@ export function yearAttributesFor(year: number): YearAttributes {
  * `TCT_INVALID_TRADITION_CONFIG` if `tradition` is not a valid config; `TCT_NO_SUCH_LEAP_MONTH`
  * if `isLeapMonth` is set for a month with no leap twin that year; `TCT_OUTSIDE_EXACT_RANGE` past the
  * tradition's exact range; or **`TCT_ATTRIBUTE_NOT_SOURCED`** for a tradition whose month attributes
- * no source gives — `BHUTAN` and `BHUTAN_HENNING`, today.
+ * no source gives — `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`, today.
  *
  * @example
  * ```ts
@@ -174,7 +174,7 @@ export function yearAttributesFor(year: number): YearAttributes {
  */
 export function monthAttributesFor(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): MonthAttributes {
 	// The month tier's own guard: the shape, the year, the month number, the leap flag against the
 	// year's actual leap month, and the exact range at both ends of the month.
@@ -195,7 +195,7 @@ export function monthAttributesFor(
  * say everything — and it is what lets a **skipped** lunar day be asked about at all: the day no
  * calendar day carries still has an animal and an element, but `TibetanDate` cannot represent one.
  *
- * **Under a tradition with no sourced month attributes, such as `BHUTAN` and `BHUTAN_HENNING`, all
+ * **Under a tradition with no sourced month attributes, such as `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`, all
  * four refuse**, for two reasons. Three of the four reach back through the month: the element counts
  * on from the one after the month's own element, and the trigram and the number from the month's
  * animal, and no source gives those for such a tradition. And the formulas give a leap month the
@@ -221,7 +221,7 @@ export function monthAttributesFor(
  */
 export function lunarDayAttributesFor(
 	date: TibetanDateFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): LunarDayAttributes {
 	// The month tier's guard with the day range-checked alongside the other fields, and never a
 	// conversion: a skipped day is a legitimate argument here, and `tibetanToIso` would refuse it.
@@ -279,8 +279,8 @@ export function calendarDayAttributesFor(
  * the lunar day, less 1/27 of a circle — that has one source, Men-Tsee-Khang's 2013 almanac, as
  * Janson reports it. Under another tradition, applying it is an inference.
  *
- * **Refused under a shifted weekday.** A tradition whose `naming.weekdayOffset` is nonzero — `BHUTAN`
- * and `BHUTAN_HENNING` — moves the weekday, and no source says what the yoga pairs with then, so the
+ * **Refused under a shifted weekday.** A tradition whose `naming.weekdayOffset` is nonzero — `BHUTAN_A2_ROUNDED`
+ * and `BHUTAN_A2_EXACT` — moves the weekday, and no source says what the yoga pairs with then, so the
  * yoga throws rather than answering from either table. The mansion is unaffected.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` for an argument that names no calendar day;
@@ -296,7 +296,7 @@ export function calendarDayAttributesFor(
  */
 export function elementalYogaFor(
 	date: Temporal.PlainDate | TibetanDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): ElementalYoga {
 	const resolved = isoToTibetan(isoOf("elementalYogaFor", date), tradition);
 	return yogaOf(resolved, scalingFor(tradition).tradition);
@@ -339,7 +339,7 @@ export function elementalYogaFor(
  */
 export function lunarMansionFor(
 	date: Temporal.PlainDate | TibetanDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): LunarMansion {
 	return lunarMansionOf(isoToTibetan(isoOf("lunarMansionFor", date), tradition), tradition);
 }
@@ -372,14 +372,14 @@ export function lunarMansionFor(
  * day.year.power;        // "fire"
  * day.yoga?.englishName; // "death"
  *
- * const bhutanese = attributesFor(Temporal.PlainDate.from("2026-09-01"), BHUTAN);
+ * const bhutanese = attributesFor(Temporal.PlainDate.from("2026-09-01"), BHUTAN_A2_ROUNDED);
  * bhutanese.month;       // null: Janson gives no Bhutanese month-animal list
  * bhutanese.yoga;        // null: no source for the weekday element
  * ```
  */
 export function attributesFor(
 	date: Temporal.PlainDate | TibetanDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): DayAttributes {
 	const resolved = isoToTibetan(isoOf("attributesFor", date), tradition);
 	tradition = scalingFor(tradition).tradition;

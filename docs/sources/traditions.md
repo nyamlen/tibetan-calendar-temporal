@@ -2,10 +2,10 @@
 
 **Status: reference, not shipped data.** Nothing in `src/` or `test/` reads this file.
 
-**Exported means checked against an external calendar, and the docblock says how.** `PHUGPA`,
-`PHUGPA_HENNING`, `BHUTAN` and `BHUTAN_HENNING` are exported because each is checked.
-`PHUGPA`, `PHUGPA_HENNING` and `BHUTAN_HENNING` have been tiled day by day;
-`BHUTAN` has not, and rests on twenty-five days of the Royal Government's own calendar — see
+**Exported means checked against an external calendar, and the docblock says how.** `PHUGPA_A2_ROUNDED`,
+`PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` are exported because each is checked.
+`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` have been tiled day by day;
+`BHUTAN_A2_ROUNDED` has not, and rests on twenty-five days of the Royal Government's own calendar — see
 [the decision record](../decisions/2026-08-16-exported-means-validated.md). Tsurphu and the
 Mongolian version are documented here and *not* exported, and the difference is evidence rather than
 effort: their leap months are validated against Janson, their dates against nothing. That is the
@@ -91,7 +91,7 @@ immediately. Do not transcribe these without checking against it.
 is *not* interchangeable with a `TraditionConfig`'s epoch, even for Phugpa:
 
 ```text
-shipped PHUGPA m₀ as JD : 2015501.845651
+shipped PHUGPA_A2_ROUNDED m₀ as JD : 2015501.845651
 comparison-table m₀ as JD : 2015531.376238
 difference                : 29.530587  = exactly m₁, one mean lunar month
 ```
@@ -115,7 +115,7 @@ validation data would only move the guess. **Three claims must be kept apart:**
 the work.** The offset above is a property of the *comparison table*, not of Janson's paper. His
 Bhutan appendix gives the epoch data directly — JD 2361807, Monday 22 April 1754 — and states that
 `m₀` there is already "modified to yield the JD", which is the form a `TraditionConfig` wants. So
-`BHUTAN` is built from the appendix and the table is not involved. Check the appendices before
+`BHUTAN_A2_ROUNDED` is built from the appendix and the table is not involved. Check the appendices before
 reaching for the comparison table: his Tsurphu appendix gives two epochs, E1732 (JD 2353745) and E1852
 (JD 2397598), each with its `m₀`, and his Mongolia appendix gives E1747 (JD 2359237) with its `m₀`.
 So the table is not what stands between either version and a config; what is missing is a date
@@ -233,21 +233,21 @@ a rounded value used "for convenience", while Henning uses the exact `(1 + a₁)
 proposed by Minling Lochen Dharmashri (1654–1717). So the choice is between **almanac practice and
 Henning's computed calendars**, across all four versions at once — not between Tibet and Bhutan.
 
-`BHUTAN` therefore keeps the rounded value, exactly as `PHUGPA` does, and `BHUTAN_HENNING` carries
+`BHUTAN_A2_ROUNDED` therefore keeps the rounded value, exactly as `PHUGPA_A2_ROUNDED` does, and `BHUTAN_A2_EXACT` carries
 the exact one. They differ on **three days of the swept window** — 2001-12-10, 2004-04-10 and 2020-04-23 —
 against the nominal one in 4,100 Janson gives for Tibet; the window and its day count are in
 [testing.md](../development/testing.md).
 
 **Which side the validation data sits on, stated plainly.** The only day-by-day Bhutanese calendar
 available descends from Henning's own software, so it follows Henning's `a₂` and validates
-`BHUTAN_HENNING`. Reading that as evidence about what *Bhutanese almanacs* print would be circular,
+`BHUTAN_A2_EXACT`. Reading that as evidence about what *Bhutanese almanacs* print would be circular,
 and Janson gives no Bhutanese statement on the fork. The default follows almanac practice for
 consistency with Phugpa, and this is the open question a Bhutanese almanac would settle.
 
 ### Observances are not validated for Bhutan
 
-`getObservances(from, to, EXAMPLE_OBSERVANCES, BHUTAN)` type-checks the
-moment `BHUTAN` is exported, and nothing establishes it. `EXAMPLE_OBSERVANCES` is FPMT's
+`getObservances(from, to, EXAMPLE_OBSERVANCES, BHUTAN_A2_ROUNDED)` type-checks the
+moment `BHUTAN_A2_ROUNDED` is exported, and nothing establishes it. `EXAMPLE_OBSERVANCES` is FPMT's
 Tibetan-practice observance calendar; Bhutan's state calendar has its own holidays, including a
 winter solstice computed at mean solar longitude 250° that has no counterpart in
 `EXAMPLE_OBSERVANCES` at all. Treat that pairing as out of scope.
@@ -278,7 +278,7 @@ Janson, citing Berzin:
 
 - **Tibet** — Phugpa is the most widely used, and the one the Dalai Lama follows. Tsurphu is the
   Karma Kagyu system.
-- **Bhutan** — its own version, as an official state calendar, in Dzongkha. This is what `BHUTAN`
+- **Bhutan** — its own version, as an official state calendar, in Dzongkha. This is what `BHUTAN_A2_ROUNDED`
   models, validated against the Ministry of Home Affairs' published calendar.
 - **Mongolia** — the New Genden version. Also followed by the **Buryats and Tuvinians** of Siberia.
 - **Russia** — the **Kalmyks** follow **Phugpa**, so they are served by what ships today.

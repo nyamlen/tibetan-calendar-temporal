@@ -1,5 +1,8 @@
 # Benchmark results
 
+**Config names, 2026-12-16:** 2.0.0 renames the four configs, and this record keeps the names it was written with.
+`PHUGPA` is now `PHUGPA_A2_ROUNDED`, `PHUGPA_HENNING` is `PHUGPA_A2_EXACT`, `BHUTAN` is `BHUTAN_A2_ROUNDED` and `BHUTAN_HENNING` is `BHUTAN_A2_EXACT`.
+
 Status: recorded by hand from `npm run bench`. Re-run it and update this file before a release.
 
 **A number without its harness is unusable**, which is the rule this project applies to every other

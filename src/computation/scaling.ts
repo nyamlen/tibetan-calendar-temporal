@@ -9,7 +9,7 @@
  *
  * The common denominator `D` is **not** a universal constant. It is the least common multiple of
  * the denominators this particular tradition's constants produce, and it differs between
- * configs: `PHUGPA` and `BHUTAN` give 102,317,040, while `PHUGPA_HENNING` and `BHUTAN_HENNING`
+ * configs: `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` give 102,317,040, while `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT`
  * give 1,534,755,600, which Janson's Tsurphu constants give too. Deriving it is what lets a
  * further tradition be added as data rather than as a code change.
  *
@@ -67,7 +67,7 @@ export interface ScaledTradition {
 	 * Denominator of the `moon_tab` argument, `28 · anomaly_moon`.
 	 *
 	 * @remarks
-	 * 126 for `PHUGPA` and `BHUTAN`, 3,780 for the Henning pair. The argument numerator over this
+	 * 126 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, 3,780 for the Henning pair. The argument numerator over this
 	 * denominator is the anomaly numerator times {@link ScaledTradition.moonTabArgFactor}, which is
 	 * 1 when 28 divides the anomaly denominator.
 	 */
@@ -128,7 +128,7 @@ export interface ScaledTradition {
 	 * The largest Julian day number for which `JD · D` stays a safe integer.
 	 *
 	 * @remarks
-	 * 88,032,250 for `PHUGPA` and `BHUTAN` (about 8.8 × 10⁷) and 5,868,816 for the Henning pair
+	 * 88,032,250 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` (about 8.8 × 10⁷) and 5,868,816 for the Henning pair
 	 * (about 5.9 × 10⁶). Both are far beyond any date the calendar is meaningfully applied to —
 	 * today's JD is about 2.46 × 10⁶ — but the smaller is thin enough to be worth asserting rather
 	 * than assuming.
@@ -213,7 +213,7 @@ const TEMPORAL_JULIAN_DAY_BOUND = 97_559_412;
  *
  * @example
  * ```ts
- * const scaled = deriveScaling(PHUGPA);
+ * const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
  * scaled.commonDenominator; // 102_317_040
  * ```
  */

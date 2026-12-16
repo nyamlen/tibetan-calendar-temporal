@@ -30,8 +30,8 @@ import {
 	monthsInYear,
 	nextFullMoon,
 	nextNewMoon,
-	PHUGPA,
-	PHUGPA_HENNING,
+	PHUGPA_A2_EXACT,
+	PHUGPA_A2_ROUNDED,
 	resolveDate,
 	resolveMonth,
 	type TibetanDateFields,
@@ -214,7 +214,9 @@ describe("an error names the function the caller called", () => {
 				"formatTibetanDate({ year: 2153, month: 13, day: 1 }): ",
 			],
 		];
-		it.each(rows)("%s", (_label, call, code, prefix) => expectRow(call, PHUGPA, code, prefix));
+		it.each(rows)("%s", (_label, call, code, prefix) =>
+			expectRow(call, PHUGPA_A2_ROUNDED, code, prefix),
+		);
 	});
 
 	describe("day 31", () => {
@@ -263,13 +265,15 @@ describe("an error names the function the caller called", () => {
 				"formatTibetanDate({ year: 2153, month: 1, day: 31 }): ",
 			],
 		];
-		it.each(rows)("%s", (_label, call, code, prefix) => expectRow(call, PHUGPA, code, prefix));
+		it.each(rows)("%s", (_label, call, code, prefix) =>
+			expectRow(call, PHUGPA_A2_ROUNDED, code, prefix),
+		);
 	});
 
 	describe("a leap month with no twin", () => {
 		// Self-invalidating: if 2153 ever gains a leap month 1, every row below stops testing anything.
-		it("2153 has no leap month under PHUGPA", () => {
-			expect(leapMonthNumberFor(2153, PHUGPA)).toBeUndefined();
+		it("2153 has no leap month under PHUGPA_A2_ROUNDED", () => {
+			expect(leapMonthNumberFor(2153, PHUGPA_A2_ROUNDED)).toBeUndefined();
 		});
 
 		const m = monthExports(month({ isLeapMonth: true }));
@@ -360,10 +364,12 @@ describe("an error names the function the caller called", () => {
 				"lunarDayAttributesFor({ year: 2153, month: 1, day: 1, isLeapMonth: true }): ",
 			],
 		];
-		it.each(rows)("%s", (_label, call, code, prefix) => expectRow(call, PHUGPA, code, prefix));
+		it.each(rows)("%s", (_label, call, code, prefix) =>
+			expectRow(call, PHUGPA_A2_ROUNDED, code, prefix),
+		);
 	});
 
-	describe("outside the exact range: PHUGPA_HENNING, royal year 11500", () => {
+	describe("outside the exact range: PHUGPA_A2_EXACT, royal year 11500", () => {
 		// Only the exports that evaluate `true_date`. `lunationFromMonth` and `monthsBetween` are closed
 		// forms and answer here, deliberately.
 		const m = monthExports(month({ year: 11500 }));
@@ -444,11 +450,11 @@ describe("an error names the function the caller called", () => {
 			],
 		];
 		it.each(rows)("%s", (_label, call, code, prefix) =>
-			expectRow(call, PHUGPA_HENNING, code, prefix),
+			expectRow(call, PHUGPA_A2_EXACT, code, prefix),
 		);
 	});
 
-	describe("the lower bound of the exact range: PHUGPA_HENNING, royal year -20652, month 3", () => {
+	describe("the lower bound of the exact range: PHUGPA_A2_EXACT, royal year -20652, month 3", () => {
 		// The month's last day is inside the range and its first day is not. Bounding only the last day
 		// let four exports answer for a month `resolveMonth` refuses.
 		const m = monthExports({ year: -20652, month: 3 });
@@ -457,7 +463,7 @@ describe("an error names the function the caller called", () => {
 		it("resolveMonth refuses the month — the control", () => {
 			expectRow(
 				m.resolveMonth,
-				PHUGPA_HENNING,
+				PHUGPA_A2_EXACT,
 				"TCT_OUTSIDE_EXACT_RANGE",
 				"resolveMonth({ year: -20652, month: 3 }) is outside",
 			);
@@ -465,7 +471,7 @@ describe("an error names the function the caller called", () => {
 		it("datesFor refuses the month", () => {
 			expectRow(
 				m.datesFor,
-				PHUGPA_HENNING,
+				PHUGPA_A2_EXACT,
 				"TCT_OUTSIDE_EXACT_RANGE",
 				"datesFor({ year: -20652, month: 3 }) is outside",
 			);
@@ -485,15 +491,15 @@ describe("an error names the function the caller called", () => {
 				"lunarDayAttributesFor({ year: -20652, month: 3, day: 30 }) is outside",
 			],
 		] as const)("%s refuses the month", (_label, call, prefix) => {
-			expectRow(call, PHUGPA_HENNING, "TCT_OUTSIDE_EXACT_RANGE", prefix);
+			expectRow(call, PHUGPA_A2_EXACT, "TCT_OUTSIDE_EXACT_RANGE", prefix);
 		});
 
 		// Deliberate, and unchanged: `tibetanToIso` bounds the day it converts, by its mean date, so it
 		// answers for day 30 of this month and refuses day 1.
 		it("tibetanToIso answers for day 30 and refuses day 1", () => {
-			expect(thrownBy(() => d.tibetanToIso(PHUGPA_HENNING))).toBeUndefined();
+			expect(thrownBy(() => d.tibetanToIso(PHUGPA_A2_EXACT))).toBeUndefined();
 			expect(
-				thrownBy(() => tibetanToIso({ year: -20652, month: 3, day: 1 }, PHUGPA_HENNING))?.code,
+				thrownBy(() => tibetanToIso({ year: -20652, month: 3, day: 1 }, PHUGPA_A2_EXACT))?.code,
 			).toBe("TCT_OUTSIDE_EXACT_RANGE");
 		});
 	});
@@ -503,7 +509,7 @@ describe("the subject renders the fields the shape reads", () => {
 	it("a date shows both leap flags when set", () => {
 		expectRow(
 			() => tibetanToIso(date({ day: 31, isLeapMonth: true, isLeapDay: true })),
-			PHUGPA,
+			PHUGPA_A2_ROUNDED,
 			"TCT_FIELD_OUT_OF_RANGE",
 			"tibetanToIso({ year: 2153, month: 1, day: 31, isLeapMonth: true, isLeapDay: true }): ",
 		);
@@ -513,7 +519,7 @@ describe("the subject renders the fields the shape reads", () => {
 	it("a date passed as a month shows neither its day nor its isLeapDay", () => {
 		expectRow(
 			() => daysInMonth(date({ month: 13, isLeapDay: true })),
-			PHUGPA,
+			PHUGPA_A2_ROUNDED,
 			"TCT_FIELD_OUT_OF_RANGE",
 			"daysInMonth({ year: 2153, month: 13 }): ",
 		);
@@ -645,7 +651,7 @@ describe("tibetanDateExists still answers false", () => {
 		expect(tibetanDateExists(date({ month: 13 }))).toBe(false);
 	});
 	it("for a leap month with no twin", () => {
-		expect(leapMonthNumberFor(2153, PHUGPA)).toBeUndefined();
+		expect(leapMonthNumberFor(2153, PHUGPA_A2_ROUNDED)).toBeUndefined();
 		expect(tibetanDateExists(date({ isLeapMonth: true }))).toBe(false);
 	});
 });
@@ -656,12 +662,13 @@ describe("lunarDayAttributesFor, where the month and the day are both wrong", ()
 	// TCT_OUTSIDE_EXACT_RANGE respectively.
 	it("a leap month with no twin, day 31", () => {
 		expect(
-			thrownBy(() => lunarDayAttributesFor(date({ isLeapMonth: true, day: 31 }), PHUGPA))?.code,
+			thrownBy(() => lunarDayAttributesFor(date({ isLeapMonth: true, day: 31 }), PHUGPA_A2_ROUNDED))
+				?.code,
 		).toBe("TCT_FIELD_OUT_OF_RANGE");
 	});
 	it("outside the exact range, day 31", () => {
 		expect(
-			thrownBy(() => lunarDayAttributesFor(date({ year: 11500, day: 31 }), PHUGPA_HENNING))?.code,
+			thrownBy(() => lunarDayAttributesFor(date({ year: 11500, day: 31 }), PHUGPA_A2_EXACT))?.code,
 		).toBe("TCT_FIELD_OUT_OF_RANGE");
 	});
 });
@@ -926,13 +933,13 @@ describe("the observance guards name the function that was called", () => {
 		],
 		[
 			"nextObservance, a TraditionConfig",
-			() => nextObservance(from, "tara", PHUGPA as never),
+			() => nextObservance(from, "tara", PHUGPA_A2_ROUNDED as never),
 			CONFIG,
 			"nextObservance(config): ",
 		],
 		[
 			"nextObservance, a { tradition } bag",
-			() => nextObservance(from, "tara", { tradition: PHUGPA } as never),
+			() => nextObservance(from, "tara", { tradition: PHUGPA_A2_ROUNDED } as never),
 			CONFIG,
 			"nextObservance(config): ",
 		],
@@ -944,13 +951,13 @@ describe("the observance guards name the function that was called", () => {
 		],
 		[
 			"composeObservances, a TraditionConfig",
-			() => composeObservances(PHUGPA as never, layer),
+			() => composeObservances(PHUGPA_A2_ROUNDED as never, layer),
 			CONFIG,
 			"composeObservances(base): ",
 		],
 		[
 			"composeObservances, a { tradition } bag",
-			() => composeObservances({ tradition: PHUGPA } as never, layer),
+			() => composeObservances({ tradition: PHUGPA_A2_ROUNDED } as never, layer),
 			CONFIG,
 			"composeObservances(base): ",
 		],
@@ -962,7 +969,7 @@ describe("the observance guards name the function that was called", () => {
 		],
 		[
 			"getObservances, a TraditionConfig",
-			() => getObservances(from, from, PHUGPA as never),
+			() => getObservances(from, from, PHUGPA_A2_ROUNDED as never),
 			CONFIG,
 			"getObservances(config): ",
 		],
@@ -974,7 +981,11 @@ describe("the observance guards name the function that was called", () => {
 	});
 
 	it("tells nobody to pass a tradition to composeObservances, which takes none", () => {
-		for (const wrong of [PHUGPA, { tradition: PHUGPA }, { config: EXAMPLE_OBSERVANCES }]) {
+		for (const wrong of [
+			PHUGPA_A2_ROUNDED,
+			{ tradition: PHUGPA_A2_ROUNDED },
+			{ config: EXAMPLE_OBSERVANCES },
+		]) {
 			const error = thrownBy(() => composeObservances(wrong as never, layer));
 			expect(error?.message).not.toMatch(/getObservances/);
 			expect(error?.message).toMatch(/composeObservances\(base, layer\)/);
@@ -982,7 +993,11 @@ describe("the observance guards name the function that was called", () => {
 	});
 
 	it("names the function's own signature, not another's, for nextObservance", () => {
-		for (const wrong of [PHUGPA, { tradition: PHUGPA }, { config: EXAMPLE_OBSERVANCES }]) {
+		for (const wrong of [
+			PHUGPA_A2_ROUNDED,
+			{ tradition: PHUGPA_A2_ROUNDED },
+			{ config: EXAMPLE_OBSERVANCES },
+		]) {
 			const error = thrownBy(() => nextObservance(from, "tara", wrong as never));
 			expect(error?.message).not.toMatch(/getObservances/);
 			expect(error?.message).toMatch(/nextObservance\(from, ruleId, config, tradition\)/);
@@ -990,7 +1005,9 @@ describe("the observance guards name the function that was called", () => {
 	});
 
 	it("says what a tradition given as the layer is, and what a layer is", () => {
-		const error = thrownBy(() => composeObservances(EXAMPLE_OBSERVANCES, PHUGPA as never));
+		const error = thrownBy(() =>
+			composeObservances(EXAMPLE_OBSERVANCES, PHUGPA_A2_ROUNDED as never),
+		);
 		expect(error?.code).toBe(CONFIG);
 		expect(error?.message).toMatch(opening("composeObservances(layer): "));
 		expect(error?.message).toMatch(/TraditionConfig/);

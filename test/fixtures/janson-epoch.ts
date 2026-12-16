@@ -53,7 +53,7 @@ export const JANSON_EPOCH: JansonEpoch = {
  *
  * @remarks
  * Janson lists these as the recent instances of a divergence he expects about once in 4,100 days.
- * The package ships both values as `PHUGPA` and `PHUGPA_HENNING`, so each is a falsifiable claim
+ * The package ships both values as `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`, so each is a falsifiable claim
  * about the pair rather than about either one alone.
  */
 export const A2_DIVERGENCE_DATES: readonly { iso: string; julianDay: number }[] = [

@@ -12,7 +12,7 @@ For the testing approach, see [testing.md](testing.md). For build sequencing, se
 - **Temporal-native** — use `Temporal.PlainDate` for date representation. No legacy `Date` objects anywhere. Temporal is a **finished (stage 4) TC39 proposal**, expected in ES2027 — [tc39/proposals lists it under finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md), with 2027 in the expected-publication column. It was described here as "ES2026 standard" until 2026-08-23, which was wrong. Why Temporal rather than `Date` is argued in [guide.md](../guide.md#why-temporalplaindate-and-never-date).
 - **Zero runtime dependencies** — Temporal is a language built-in. The engine depends on nothing.
 - **Integer arithmetic only** — all Phugpa calendar math uses integer division with fixed denominators. No floating point. This ensures deterministic, cross-platform-identical results.
-- **Tradition-agnostic architecture** — astronomical constants are injected via a `TraditionConfig` type, not hardcoded. v1 ships four configs — `PHUGPA`, `PHUGPA_HENNING`, `BHUTAN` and `BHUTAN_HENNING` — and the algorithm supports adding Tsurphu (Karma Kagyu) and the Mongolian version as further configs.
+- **Tradition-agnostic architecture** — astronomical constants are injected via a `TraditionConfig` type, not hardcoded. v1 ships four configs — `PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` — and the algorithm supports adding Tsurphu (Karma Kagyu) and the Mongolian version as further configs.
 - **ESM-only** — `"type": "module"` in package.json. No dual CJS/ESM builds needed (Node.js 26+ can `require()` ESM).
 - **Stateless pure functions** — same input always gives same output, no side effects. Enables memoization and web worker offloading by consumers.
 
@@ -117,8 +117,8 @@ tibetan-calendar-temporal/
 │   ├── traditions/
 │   │   ├── types.ts                # TraditionConfig type
 │   │   ├── validate.ts             # validatedTradition — shape check and frozen copy at the boundary
-│   │   ├── phugpa.ts               # PHUGPA and PHUGPA_HENNING (epoch, tables)
-│   │   └── bhutan.ts               # BHUTAN and BHUTAN_HENNING
+│   │   ├── phugpa.ts               # PHUGPA_A2_ROUNDED and PHUGPA_A2_EXACT (epoch, tables)
+│   │   └── bhutan.ts               # BHUTAN_A2_ROUNDED and BHUTAN_A2_EXACT
 │   ├── computation/
 │   │   ├── arithmetic.ts           # floorDiv, ceilDiv, mod, amod, gcd, lcm, scaleTo (§2)
 │   │   ├── scaling.ts              # derives each tradition's exact-integer denominators
@@ -411,7 +411,7 @@ interface TibetanWeekdayName extends TibetanName {
 }
 
 interface TraditionOptions {
-  readonly tradition?: TraditionConfig;   // defaults to PHUGPA
+  readonly tradition?: TraditionConfig;   // defaults to PHUGPA_A2_ROUNDED
 }
 
 type MonthOverflow = 'constrain' | 'reject';   // Temporal's own option name and values

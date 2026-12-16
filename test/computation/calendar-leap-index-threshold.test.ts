@@ -19,7 +19,7 @@ import {
 	intercalationIndex,
 	sharesNumberWithLeapMonth,
 } from "../../src/computation/calendar.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import { validatedTradition } from "../../src/traditions/validate.js";
 
@@ -41,7 +41,7 @@ const JANSON_BETA = [
 
 function configWith(epochMonth: number, betaStar: number, threshold: number): TraditionConfig {
 	return {
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		epochMonth,
 		intercalationIndexAtEpoch: betaStar,
 		leapIndexThreshold: threshold,
@@ -64,7 +64,7 @@ describe("beta, against Janson's published values", () => {
 	});
 
 	it("still gives Phugpa 123 from the shipped config", () => {
-		expect(beta(PHUGPA)).toBe(123);
+		expect(beta(PHUGPA_A2_ROUNDED)).toBe(123);
 	});
 });
 
@@ -74,7 +74,7 @@ describe("the leap rule follows the threshold", () => {
 		// hand-computed list — the point is that the *rule* tracks the config, not that any
 		// particular month is leap.
 		for (const threshold of [0, 46, 48, 57]) {
-			const config = { ...PHUGPA, leapIndexThreshold: threshold };
+			const config = { ...PHUGPA_A2_ROUNDED, leapIndexThreshold: threshold };
 			for (let month = 1; month <= 12; month += 1) {
 				for (let year = 2000; year < 2010; year += 1) {
 					const index = intercalationIndex(config, year, month);
@@ -92,7 +92,7 @@ describe("the leap rule follows the threshold", () => {
 		let leapMonths = 0;
 		for (let year = 2000; year < 2065; year += 1) {
 			for (let month = 1; month <= 12; month += 1) {
-				if (sharesNumberWithLeapMonth(PHUGPA, year, month)) leapMonths += 1;
+				if (sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, year, month)) leapMonths += 1;
 			}
 		}
 		expect(leapMonths).toBe(24);
@@ -102,7 +102,7 @@ describe("the leap rule follows the threshold", () => {
 		// The count is a property of the 67:65 relation, not of Phugpa — so a threshold that broke
 		// it would be producing a differently-shaped calendar, not merely a differently-placed one.
 		for (const threshold of [0, 46, 48, 57]) {
-			const config = { ...PHUGPA, leapIndexThreshold: threshold };
+			const config = { ...PHUGPA_A2_ROUNDED, leapIndexThreshold: threshold };
 			let leapMonths = 0;
 			for (let year = 2000; year < 2065; year += 1) {
 				for (let month = 1; month <= 12; month += 1) {
@@ -116,7 +116,7 @@ describe("the leap rule follows the threshold", () => {
 
 describe("validation", () => {
 	it("rejects a missing threshold rather than defaulting it", () => {
-		const { leapIndexThreshold: _omitted, ...withoutIt } = PHUGPA;
+		const { leapIndexThreshold: _omitted, ...withoutIt } = PHUGPA_A2_ROUNDED;
 		expect(() => validatedTradition(withoutIt as TraditionConfig)).toThrow(
 			expect.objectContaining({ code: "TCT_INVALID_TRADITION_CONFIG" }),
 		);
@@ -125,20 +125,22 @@ describe("validation", () => {
 	it("rejects 64, where the rule's second index would be unreachable", () => {
 		// ix is mod 65, so a threshold of 64 matches only one index and halves the leap months —
 		// a calendar that runs and is wrong, which is the failure mode this package exists to avoid.
-		expect(() => validatedTradition({ ...PHUGPA, leapIndexThreshold: 64 })).toThrow(
+		expect(() => validatedTradition({ ...PHUGPA_A2_ROUNDED, leapIndexThreshold: 64 })).toThrow(
 			expect.objectContaining({ code: "TCT_INVALID_TRADITION_CONFIG" }),
 		);
 	});
 
 	it.each([-1, 1.5, Number.NaN, "48"])("rejects %p", (value) => {
 		expect(() =>
-			validatedTradition({ ...PHUGPA, leapIndexThreshold: value } as TraditionConfig),
+			validatedTradition({ ...PHUGPA_A2_ROUNDED, leapIndexThreshold: value } as TraditionConfig),
 		).toThrow(expect.objectContaining({ code: "TCT_INVALID_TRADITION_CONFIG" }));
 	});
 
 	it("accepts every value Janson publishes", () => {
 		for (const threshold of [0, 46, 48, 57]) {
-			expect(() => validatedTradition({ ...PHUGPA, leapIndexThreshold: threshold })).not.toThrow();
+			expect(() =>
+				validatedTradition({ ...PHUGPA_A2_ROUNDED, leapIndexThreshold: threshold }),
+			).not.toThrow();
 		}
 	});
 });

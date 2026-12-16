@@ -6,7 +6,7 @@ import {
 	nextObservance,
 } from "../../src/observances/index.js";
 import type { Observance, ObservanceConfig } from "../../src/observances/types.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { thrownBy } from "../support/thrown.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
@@ -233,13 +233,13 @@ describe("nextObservance, null", () => {
 });
 
 describe("nextObservance, the end of the computable range", () => {
-	/** The last ISO day PHUGPA converts, found by the conversion's own refusal. */
+	/** The last ISO day PHUGPA_A2_ROUNDED converts, found by the conversion's own refusal. */
 	const lastConvertible = (() => {
 		let ok = iso("2026-01-01");
 		let bad = iso("+275760-01-01");
 		while (ok.until(bad, { largestUnit: "days" }).days > 1) {
 			const middle = ok.add({ days: Math.floor(ok.until(bad, { largestUnit: "days" }).days / 2) });
-			if (thrownBy(() => isoToTibetan(middle, PHUGPA)) === undefined) ok = middle;
+			if (thrownBy(() => isoToTibetan(middle, PHUGPA_A2_ROUNDED)) === undefined) ok = middle;
 			else bad = middle;
 		}
 		return ok;
@@ -247,10 +247,10 @@ describe("nextObservance, the end of the computable range", () => {
 	const march = withRules([{ id: "w", when: { type: "western", month: 3, day: 1 } }]);
 
 	it("finds the end through the refusal", () => {
-		expect(thrownBy(() => isoToTibetan(lastConvertible, PHUGPA))).toBeUndefined();
-		expect(thrownBy(() => isoToTibetan(lastConvertible.add({ days: 1 }), PHUGPA))?.code).toBe(
-			"TCT_OUTSIDE_EXACT_RANGE",
-		);
+		expect(thrownBy(() => isoToTibetan(lastConvertible, PHUGPA_A2_ROUNDED))).toBeUndefined();
+		expect(
+			thrownBy(() => isoToTibetan(lastConvertible.add({ days: 1 }), PHUGPA_A2_ROUNDED))?.code,
+		).toBe("TCT_OUTSIDE_EXACT_RANGE");
 	});
 
 	it("is null when the next occurrence would fall beyond the end", () => {
@@ -275,9 +275,10 @@ describe("nextObservance, the end of the computable range", () => {
 	});
 });
 
-/** The first and last ISO days PHUGPA converts, each found by the conversion's own refusal. */
+/** The first and last ISO days PHUGPA_A2_ROUNDED converts, each found by the conversion's own refusal. */
 const convertibleEnds = (() => {
-	const converts = (d: Temporal.PlainDate) => thrownBy(() => isoToTibetan(d, PHUGPA)) === undefined;
+	const converts = (d: Temporal.PlainDate) =>
+		thrownBy(() => isoToTibetan(d, PHUGPA_A2_ROUNDED)) === undefined;
 	const days = (a: Temporal.PlainDate, b: Temporal.PlainDate) =>
 		Math.abs(a.until(b, { largestUnit: "days" }).days);
 	const bisect = (ok0: Temporal.PlainDate, bad0: Temporal.PlainDate) => {
@@ -321,9 +322,13 @@ describe("a range end refused whatever the config holds", () => {
 	const OUTSIDE = "TCT_OUTSIDE_EXACT_RANGE";
 
 	it("finds both ends through the conversion's refusal", () => {
-		expect(thrownBy(() => isoToTibetan(first, PHUGPA))).toBeUndefined();
-		expect(thrownBy(() => isoToTibetan(first.subtract({ days: 1 }), PHUGPA))?.code).toBe(OUTSIDE);
-		expect(thrownBy(() => isoToTibetan(last.add({ days: 1 }), PHUGPA))?.code).toBe(OUTSIDE);
+		expect(thrownBy(() => isoToTibetan(first, PHUGPA_A2_ROUNDED))).toBeUndefined();
+		expect(thrownBy(() => isoToTibetan(first.subtract({ days: 1 }), PHUGPA_A2_ROUNDED))?.code).toBe(
+			OUTSIDE,
+		);
+		expect(thrownBy(() => isoToTibetan(last.add({ days: 1 }), PHUGPA_A2_ROUNDED))?.code).toBe(
+			OUTSIDE,
+		);
 	});
 
 	describe.each(FORM_CONFIGS)("getObservances with %s", (_label, config) => {
@@ -427,7 +432,7 @@ describe("nextObservance, a period whose span runs past the end of the range", (
 	const { last } = convertibleEnds;
 	const OUTSIDE = "TCT_OUTSIDE_EXACT_RANGE";
 	// The whole of the Tibetan month the last convertible day falls in, which is never over by then.
-	const month = isoToTibetan(last, PHUGPA).month;
+	const month = isoToTibetan(last, PHUGPA_A2_ROUNDED).month;
 	const wholeMonth = withRules([
 		{
 			id: "p",
@@ -436,7 +441,10 @@ describe("nextObservance, a period whose span runs past the end of the range", (
 	]);
 
 	it("starts from a last day whose month is not yet over", () => {
-		expect([isoToTibetan(last, PHUGPA).month, isoToTibetan(last, PHUGPA).day]).toEqual([10, 26]);
+		expect([
+			isoToTibetan(last, PHUGPA_A2_ROUNDED).month,
+			isoToTibetan(last, PHUGPA_A2_ROUNDED).day,
+		]).toEqual([10, 26]);
 	});
 
 	it.each([60, 20, 0])(
@@ -636,7 +644,10 @@ describe("nextObservance, a long period span with a later span past the end of t
 			leapMonth: "regular",
 		},
 	]);
-	const losar = losarFor(isoToTibetan(convertibleEnds.last, PHUGPA).year, PHUGPA).isoDate;
+	const losar = losarFor(
+		isoToTibetan(convertibleEnds.last, PHUGPA_A2_ROUNDED).year,
+		PHUGPA_A2_ROUNDED,
+	).isoDate;
 
 	it.each([2, 20, 40, 100])("answers the next day from %i days before the last Losar", (back) => {
 		const from = losar.subtract({ days: back });
@@ -649,7 +660,7 @@ describe("nextObservance, a long period span with a later span past the end of t
 // span begins out of range has no occurrence, and the next span is in range.
 describe("nextObservance, a period whose span straddles the lower end of the range", () => {
 	const converts = (d: Temporal.PlainDate) =>
-		thrownBy(() => isoToTibetan(d, PHUGPA_HENNING)) === undefined;
+		thrownBy(() => isoToTibetan(d, PHUGPA_A2_EXACT)) === undefined;
 	const firstConvertible = (() => {
 		let bad = iso("-020800-01-01");
 		let ok = iso("2026-01-01");
@@ -661,7 +672,7 @@ describe("nextObservance, a period whose span straddles the lower end of the ran
 		}
 		return ok;
 	})();
-	const month = isoToTibetan(firstConvertible, PHUGPA_HENNING).month;
+	const month = isoToTibetan(firstConvertible, PHUGPA_A2_EXACT).month;
 	const wholeMonth = withRules([
 		{
 			id: "p",
@@ -673,7 +684,7 @@ describe("nextObservance, a period whose span straddles the lower end of the ran
 	it("starts at a first convertible day whose month's span cannot be built", () => {
 		expect(converts(firstConvertible.subtract({ days: 1 }))).toBe(false);
 		const error = thrownBy(() =>
-			getObservances(firstConvertible, firstConvertible, wholeMonth, PHUGPA_HENNING),
+			getObservances(firstConvertible, firstConvertible, wholeMonth, PHUGPA_A2_EXACT),
 		);
 		expect(error?.code).toBe("TCT_OUTSIDE_EXACT_RANGE");
 	});
@@ -686,10 +697,10 @@ describe("nextObservance, a period whose span straddles the lower end of the ran
 				from.add({ days: 40 }),
 				from.add({ days: 440 }),
 				wholeMonth,
-				PHUGPA_HENNING,
+				PHUGPA_A2_EXACT,
 			)[0];
 			expect(expected).toBeDefined();
-			const found = nextObservance(from, "p", wholeMonth, PHUGPA_HENNING);
+			const found = nextObservance(from, "p", wholeMonth, PHUGPA_A2_EXACT);
 			expect(found?.date.isoDate.toString()).toBe(expected?.date.isoDate.toString());
 		},
 	);

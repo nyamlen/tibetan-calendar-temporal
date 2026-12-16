@@ -6,8 +6,8 @@ import {
 	tibetanWeekday,
 } from "../src/computation/conversion.js";
 import { rabjungFor, weekdayNameFor, yearNameFor } from "../src/cycles.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import { asTibetanWeekday, type TibetanWeekday } from "../src/types.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
@@ -157,7 +157,7 @@ describe("yearNameFor and rabjungFor", () => {
 	 * arithmetic they need no calendar, so they answer for years where evaluating one must refuse.
 	 */
 	it("answers for years where losarFor refuses", () => {
-		expect(codeOf(() => losarFor(20_000, PHUGPA_HENNING))).toBe("TCT_OUTSIDE_EXACT_RANGE");
+		expect(codeOf(() => losarFor(20_000, PHUGPA_A2_EXACT))).toBe("TCT_OUTSIDE_EXACT_RANGE");
 		expect(() => yearNameFor(20_000)).not.toThrow();
 		expect(() => rabjungFor(20_000)).not.toThrow();
 		expect(yearNameFor(20_000)).toEqual(yearNameFor(20_000 - 60));
@@ -354,7 +354,7 @@ describe("Bhutan's weekday offset moves the whole weekday", () => {
 	});
 
 	it("gives a Bhutanese Saturday nyi ma, the sun and fire, under both Bhutanese configs", () => {
-		for (const tradition of [BHUTAN, BHUTAN_HENNING]) {
+		for (const tradition of [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			const date = isoToTibetan(iso(SATURDAY), tradition);
 			expect(brief(date.weekdayName), tradition.name).toEqual(SUN_ROW);
 			expect(brief(weekdayNameFor(date.tibetanWeekday, tradition)), tradition.name).toEqual(
@@ -364,18 +364,21 @@ describe("Bhutan's weekday offset moves the whole weekday", () => {
 	});
 
 	it("leaves Saturday spen pa, Saturn and earth under Phugpa", () => {
-		expect(brief(isoToTibetan(iso(SATURDAY), PHUGPA).weekdayName)).toEqual(SATURN_ROW);
-		expect(brief(weekdayNameFor(asTibetanWeekday(0), PHUGPA))).toEqual(SATURN_ROW);
+		expect(brief(isoToTibetan(iso(SATURDAY), PHUGPA_A2_ROUNDED).weekdayName)).toEqual(SATURN_ROW);
+		expect(brief(weekdayNameFor(asTibetanWeekday(0), PHUGPA_A2_ROUNDED))).toEqual(SATURN_ROW);
 	});
 
 	it("shifts name, planet and element together on 14 consecutive days, as the next row of the table", () => {
 		const bad: string[] = [];
 		let day = iso("2026-02-09");
 		for (let i = 0; i < 14; i++) {
-			const date = isoToTibetan(day, BHUTAN);
-			const next = weekdayNameFor(asTibetanWeekday((date.tibetanWeekday + 1) % 7), PHUGPA);
+			const date = isoToTibetan(day, BHUTAN_A2_ROUNDED);
+			const next = weekdayNameFor(
+				asTibetanWeekday((date.tibetanWeekday + 1) % 7),
+				PHUGPA_A2_ROUNDED,
+			);
 			for (const [source, name] of [
-				["weekdayNameFor", weekdayNameFor(date.tibetanWeekday, BHUTAN)],
+				["weekdayNameFor", weekdayNameFor(date.tibetanWeekday, BHUTAN_A2_ROUNDED)],
 				["TibetanDate", date.weekdayName],
 			] as const) {
 				if (JSON.stringify(name) !== JSON.stringify(next)) {

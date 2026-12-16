@@ -334,7 +334,7 @@ with a 2024 leap month 6 counting as even.
 
 ### FPMT's run, and what is not known
 
-The rule gives the same schedule under `PHUGPA` and `PHUGPA_HENNING`.
+The rule gives the same schedule under `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`.
 Against FPMT's 99 sojongs of 2022–2025 it agrees on 82.
 The other 17 are one run, FPMT a day early throughout, opened by a 14-day waning fortnight in month 2 (2022-04-30, where an even month gives 15)
 and closed by a 16-day waxing fortnight in month 11 (2023-01-07), so the run breaks the notes' fortnight lengths at both ends.
@@ -467,7 +467,7 @@ recorded in [other-implementations.md](../other-implementations.md).
   It is not conclusive: three Hurals fit neither version — the first turning of the wheel on 26 July
   2027, Lhabab Düchen on 3 November 2027, and the two Zula Hurals, 22 December 2026 and 12 December
   2027, which are twelve lunar months apart where both versions put a leap month between them.
-  Measured by comparing month labels under `PHUGPA` and the Mongolian config in
+  Measured by comparing month labels under `PHUGPA_A2_ROUNDED` and the Mongolian config in
   `test/support/versions.ts`, which carries Phugpa's astronomy — so the month is the evidence and a
   day number here can be off by one or two.
 - **Tibetan-script sourcing here is deliberately thin.**

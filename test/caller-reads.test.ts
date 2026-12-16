@@ -26,7 +26,7 @@ import {
 	monthsBetween,
 	nextFullMoon,
 	nextNewMoon,
-	PHUGPA,
+	PHUGPA_A2_ROUNDED,
 	resolveDate,
 	resolveMonth,
 	SkippedDayError,
@@ -305,18 +305,25 @@ describe("a config whose own code throws while the validator reads it", () => {
 	const useObservances = (config: unknown) => observancesOn(ISO, v(config));
 
 	it.each([
-		["a getter on a top-level field", () => withGetter(PHUGPA, ["epochYear"])],
-		["a getter on a nested field", () => withGetter(PHUGPA, ["meanSun", "perDay", "num"])],
-		["a getter inside a table", () => withGetter(PHUGPA, ["moonTab", "3"])],
-		["a Proxy throwing from get", () => new Proxy(structuredClone(PHUGPA), { get: throwingTrap })],
+		["a getter on a top-level field", () => withGetter(PHUGPA_A2_ROUNDED, ["epochYear"])],
+		[
+			"a getter on a nested field",
+			() => withGetter(PHUGPA_A2_ROUNDED, ["meanSun", "perDay", "num"]),
+		],
+		["a getter inside a table", () => withGetter(PHUGPA_A2_ROUNDED, ["moonTab", "3"])],
+		[
+			"a Proxy throwing from get",
+			() => new Proxy(structuredClone(PHUGPA_A2_ROUNDED), { get: throwingTrap }),
+		],
 		["a Proxy throwing from has", () => new Proxy({}, { has: throwingTrap })],
 		[
 			"a Proxy throwing from ownKeys",
-			() => new Proxy(structuredClone(PHUGPA), { ownKeys: throwingTrap }),
+			() => new Proxy(structuredClone(PHUGPA_A2_ROUNDED), { ownKeys: throwingTrap }),
 		],
 		[
 			"a Proxy throwing from getOwnPropertyDescriptor",
-			() => new Proxy(structuredClone(PHUGPA), { getOwnPropertyDescriptor: throwingTrap }),
+			() =>
+				new Proxy(structuredClone(PHUGPA_A2_ROUNDED), { getOwnPropertyDescriptor: throwingTrap }),
 		],
 		["a revoked Proxy", () => revoked],
 	])("TraditionConfig: %s is refused with its config code", (_, make) => {
@@ -326,7 +333,7 @@ describe("a config whose own code throws while the validator reads it", () => {
 	});
 
 	it("TraditionConfig: the caller's own error is the cause of a getter's refusal", () => {
-		const error = thrownBy(() => useTradition(withGetter(PHUGPA, ["epochYear"])));
+		const error = thrownBy(() => useTradition(withGetter(PHUGPA_A2_ROUNDED, ["epochYear"])));
 		expect(error?.cause).toBe(callerError);
 	});
 
@@ -618,7 +625,7 @@ describe("the caller's error is the cause of every refusal of a throw", () => {
 
 	it("a thrown object forging a config code is still wrapped, not passed through", () => {
 		const forged = Object.assign(new TypeError("forged"), { code: "TCT_INVALID_TRADITION_CONFIG" });
-		const config = structuredClone(PHUGPA);
+		const config = structuredClone(PHUGPA_A2_ROUNDED);
 		Object.defineProperty(config, "epochYear", {
 			enumerable: true,
 			get() {

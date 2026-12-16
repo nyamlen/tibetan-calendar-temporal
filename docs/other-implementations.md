@@ -202,7 +202,7 @@ its centres keep, beside the Western feasts. Anyone who wants that calendar shou
 **Where this package differs.** Rabten's conventions are fixed — which holidays appear, which `a₂`
 value is used — where this package takes a tradition and an observance convention as configuration.
 It computes with Henning's `a₂`, so on eight days between 2001 and 2099 its Tibetan date differs from
-`PHUGPA`'s by one, including 19 November 2025, where FPMT's printed calendar agrees with `PHUGPA`. The
+`PHUGPA_A2_ROUNDED`'s by one, including 19 November 2025, where FPMT's printed calendar agrees with `PHUGPA_A2_ROUNDED`. The
 measurement, and why it is not corroboration, is in
 [validation-sources.md](sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated).
 

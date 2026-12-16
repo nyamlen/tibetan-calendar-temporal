@@ -8,11 +8,11 @@
  * review's finding X1.1.
  */
 
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 
 export const COARSE: TraditionConfig = {
-	...PHUGPA,
+	...PHUGPA_A2_ROUNDED,
 	id: "coarse",
 	name: "Coarse",
 	meanDate: {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { lunarDayAttributes } from "../../src/astrology/lunar-day.js";
 import { monthAttributes } from "../../src/astrology/month.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { thrownBy } from "../support/thrown.js";
 import { VERSION_CONFIGS } from "../support/versions.js";
 
@@ -37,7 +37,7 @@ const ANIMALS = [
 const animalIndex = (animal: string) => ANIMALS.indexOf(animal as (typeof ANIMALS)[number]);
 
 const monthOf = (month: number, year = 2026) =>
-	Array.from({ length: 30 }, (_, i) => lunarDayAttributes(PHUGPA, year, month, i + 1));
+	Array.from({ length: 30 }, (_, i) => lunarDayAttributes(PHUGPA_A2_ROUNDED, year, month, i + 1));
 
 describe("the lunar-day animal", () => {
 	it("opens every odd month on Tiger and every even month on Monkey", () => {
@@ -45,7 +45,7 @@ describe("the lunar-day animal", () => {
 		// twelve-cycle lands six animals on from one month's start to the next.
 		const bad: string[] = [];
 		for (let month = 1; month <= 12; month++) {
-			const first = lunarDayAttributes(PHUGPA, 2026, month, 1).animal;
+			const first = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, month, 1).animal;
 			const expected = month % 2 === 1 ? "tiger" : "monkey";
 			if (first !== expected) bad.push(`month ${month} opens on ${first}, not ${expected}`);
 		}
@@ -58,7 +58,7 @@ describe("the lunar-day animal", () => {
 		const bad: string[] = [];
 		for (let month = 1; month <= 12; month++) {
 			for (let day = 1; day <= 30; day++) {
-				const phugpa = lunarDayAttributes(PHUGPA, 2026, month, day).animal;
+				const phugpa = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, month, day).animal;
 				const tsurphu = lunarDayAttributes(TSURPHU, 2026, month, day).animal;
 				if (phugpa !== tsurphu) bad.push(`${month}-${day}: ${phugpa} vs ${tsurphu}`);
 			}
@@ -70,7 +70,7 @@ describe("the lunar-day animal", () => {
 		const bad: string[] = [];
 		for (let month = 1; month <= 11; month++) {
 			const last = monthOf(month)[29]?.animal ?? "";
-			const next = lunarDayAttributes(PHUGPA, 2026, month + 1, 1).animal;
+			const next = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, month + 1, 1).animal;
 			if ((animalIndex(next) - animalIndex(last) + 12) % 12 !== 1) {
 				bad.push(`${month}→${month + 1}: ${last}→${next}`);
 			}
@@ -86,9 +86,9 @@ describe("the lunar-day element", () => {
 		const bad: string[] = [];
 		for (let year = 2020; year <= 2030; year++) {
 			for (let month = 1; month <= 12; month++) {
-				const monthElement = monthAttributes(PHUGPA, year, month).element;
+				const monthElement = monthAttributes(PHUGPA_A2_ROUNDED, year, month).element;
 				const son = ELEMENTS[(ELEMENTS.indexOf(monthElement) + 1) % 5];
-				const got = lunarDayAttributes(PHUGPA, year, month, 1).element;
+				const got = lunarDayAttributes(PHUGPA_A2_ROUNDED, year, month, 1).element;
 				if (got !== son) bad.push(`${year}-${month}: day 1 is ${got}, month is ${monthElement}`);
 			}
 		}
@@ -130,7 +130,7 @@ describe("the lunar-day trigram and number, against the lists Janson spells out"
 			bird: ["iron", "dwa"],
 		};
 		const bad: string[] = [];
-		for (const config of [PHUGPA, TSURPHU]) {
+		for (const config of [PHUGPA_A2_ROUNDED, TSURPHU]) {
 			for (let month = 1; month <= 12; month++) {
 				const animal = monthAttributes(config, 2026, month).animal;
 				const day = lunarDayAttributes(config, 2026, month, 1);
@@ -163,7 +163,7 @@ describe("the lunar-day trigram and number, against the lists Janson spells out"
 			dog: 7,
 		};
 		const bad: string[] = [];
-		for (const config of [PHUGPA, TSURPHU]) {
+		for (const config of [PHUGPA_A2_ROUNDED, TSURPHU]) {
 			for (let month = 1; month <= 12; month++) {
 				const animal = monthAttributes(config, 2026, month).animal;
 				const got = lunarDayAttributes(config, 2026, month, 1).number;
@@ -181,7 +181,7 @@ describe("the lunar-day trigram and number, against the lists Janson spells out"
 		const bad: string[] = [];
 		for (let month = 1; month <= 11; month++) {
 			const last = monthOf(month)[29];
-			const next = lunarDayAttributes(PHUGPA, 2026, month + 1, 1);
+			const next = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, month + 1, 1);
 			if (last === undefined) continue;
 			if (((next.number - last.number + 9) % 9 || 9) !== 1) {
 				bad.push(`${month}→${month + 1}: number ${last.number}→${next.number}`);
@@ -210,7 +210,7 @@ describe("a leap month and the regular month sharing its number", () => {
 
 describe("a tradition whose month attributes are unsourced refuses", () => {
 	it("throws TCT_ATTRIBUTE_NOT_SOURCED for both Bhutanese configs", () => {
-		for (const config of [BHUTAN, BHUTAN_HENNING]) {
+		for (const config of [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			const error = thrownBy(() => lunarDayAttributes(config, 2026, 1, 1));
 			expect(error?.code).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
 		}
@@ -220,7 +220,7 @@ describe("a tradition whose month attributes are unsourced refuses", () => {
 		// The refusal is coarse on purpose: relaxing a throw into a return later is a widening, while
 		// per-field nulls would tax every Phugpa consumer for ever with a gap that may close. So there
 		// is no partial answer to test — the call itself throws.
-		expect(thrownBy(() => lunarDayAttributes(BHUTAN, 2026, 7, 15))?.code).toBe(
+		expect(thrownBy(() => lunarDayAttributes(BHUTAN_A2_ROUNDED, 2026, 7, 15))?.code).toBe(
 			"TCT_ATTRIBUTE_NOT_SOURCED",
 		);
 	});
@@ -234,7 +234,7 @@ describe("every lunar day number answers, skipped ones included", () => {
 		const bad: string[] = [];
 		for (let month = 1; month <= 12; month++) {
 			for (let day = 1; day <= 30; day++) {
-				const attributes = lunarDayAttributes(PHUGPA, 2026, month, day);
+				const attributes = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, month, day);
 				if (attributes.number < 1 || attributes.number > 9) {
 					bad.push(`${month}-${day}: number ${attributes.number}`);
 				}
@@ -247,7 +247,7 @@ describe("every lunar day number answers, skipped ones included", () => {
 
 describe("a result refuses a write, at compile time and at run time", () => {
 	it("on lunar-day attributes", () => {
-		const day = lunarDayAttributes(PHUGPA, 2026, 1, 1);
+		const day = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, 1, 1);
 		expect(() => {
 			// @ts-expect-error -- readonly
 			day.number = 1;

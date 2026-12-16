@@ -12,11 +12,11 @@ import {
 } from "../../src/computation/calendar.js";
 import { monthsInYear } from "../../src/months.js";
 import { lunationFromMonth } from "../../src/navigation.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 
-const P = PHUGPA;
+const P = PHUGPA_A2_ROUNDED;
 const years = fc.integer({ min: 806, max: 4000 });
 const monthNumbers = fc.integer({ min: 1, max: 12 });
 const counts = fc.integer({ min: 0, max: 40_000 });
@@ -230,10 +230,10 @@ describe("known leap months", () => {
 
 describe("assertMonthCountYear covers trueMonthCount's 67·M*", () => {
 	const configs = [
-		["PHUGPA", PHUGPA],
-		["PHUGPA_HENNING", PHUGPA_HENNING],
-		["BHUTAN", BHUTAN],
-		["BHUTAN_HENNING", BHUTAN_HENNING],
+		["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED],
+		["PHUGPA_A2_EXACT", PHUGPA_A2_EXACT],
+		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED],
+		["BHUTAN_A2_EXACT", BHUTAN_A2_EXACT],
 	] as const;
 
 	const accepts = (tradition: TraditionConfig, year: number): boolean => {

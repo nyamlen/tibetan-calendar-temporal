@@ -76,7 +76,7 @@ export type SkippedDayChoice = "preceding" | "following" | "omit";
  * **For a `period` the setting chooses which twin each endpoint's month means, and the span runs
  * between them.** It is not "in each twin" as it is for an `annual` date: under `"both"` the span
  * starts on the earlier twin and ends on the later, so it covers every day between, and under
- * `"leap"` or `"regular"` the two endpoints can name different months. Measured for `PHUGPA` in
+ * `"leap"` or `"regular"` the two endpoints can name different months. Measured for `PHUGPA_A2_ROUNDED` in
  * Tibetan 2143 (2016 CE), which has leap month 4: a period from 4/1 to 4/30 covers 29 days under
  * `"regular"` (the regular month 4 only), 30 under `"leap"` (the leap month 4 only) and 59 under
  * `"both"`; a period from 4/28 to 5/5 covers 8 days under `"regular"` and 37 under both `"leap"`
@@ -128,7 +128,7 @@ export type TibetanMonthDay = { readonly month: number; readonly day: number };
  *   per-rule setting is `leapMonth`, which chooses which twin each endpoint's month means in a year
  *   with two months of that number; under `"both"` `first` takes the earlier twin and `last` the
  *   later, so the span covers both. **The span runs between its endpoints**, so with a twin it can
- *   cover days whose numbers lie outside `first` to `last`: under `PHUGPA` in Tibetan 2143 (2016 CE,
+ *   cover days whose numbers lie outside `first` to `last`: under `PHUGPA_A2_ROUNDED` in Tibetan 2143 (2016 CE,
  *   leap month 4) a period from 4/1 to 4/30 is 29 days under `"regular"`, 30 under `"leap"` and 59
  *   under `"both"`, and one from 4/28 to 5/5 is 8, 37 and 37 days. See {@link LeapMonthChoice}. A
  *   span may not cross the new year. Its results are `"inPeriod"`, one per calendar day, each
@@ -298,7 +298,7 @@ export interface ObservanceRule {
  * skipped or in a leap month.
  *
  * @remarks
- * Plain data, like `PHUGPA`, so an institution that differs spreads one rather than subclassing:
+ * Plain data, like `PHUGPA_A2_ROUNDED`, so an institution that differs spreads one rather than subclassing:
  *
  * ```ts
  * const kopan = { ...EXAMPLE_OBSERVANCES, id: "kopan", doubledDay: "first" as const };

@@ -155,7 +155,7 @@ export function lcm(a: number, b: number): number {
  * once, after which addition and subtraction are plain integer operations.
  *
  * The common denominator is **derived from the tradition's own constants** via {@link lcm}, never
- * hardcoded: `PHUGPA`'s and `BHUTAN`'s is 102,317,040 and the Henning pair's is 1,534,755,600.
+ * hardcoded: `PHUGPA_A2_ROUNDED`'s and `BHUTAN_A2_ROUNDED`'s is 102,317,040 and the Henning pair's is 1,534,755,600.
  * The result is not checked to be a safe integer.
  *
  * @param num - Numerator of the source rational; may be negative.

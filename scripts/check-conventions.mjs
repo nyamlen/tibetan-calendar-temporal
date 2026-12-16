@@ -317,7 +317,7 @@ const importedNames = (source) => {
 	const names = new Set();
 	for (const [, list] of codeOf(source).matchAll(IMPORT_LIST)) {
 		for (const part of list.split(",")) {
-			// `{ type CrosscheckRow, STEINERT_DATES }` and `{ PHUGPA as P }` both reduce to the
+			// `{ type CrosscheckRow, STEINERT_DATES }` and `{ PHUGPA_A2_ROUNDED as P }` both reduce to the
 			// name as the exporting module spells it, which is what Rule 10 asks about.
 			const name = part
 				.trim()
@@ -857,17 +857,17 @@ function selfTest() {
 	// --- Rule 10. ---
 	check(
 		"importedNames",
-		importedNames('import {\n\tPHUGPA,\n\tPHUGPA_HENNING,\n} from "../../src/x.js";').has(
-			"PHUGPA_HENNING",
-		),
+		importedNames(
+			'import {\n\tPHUGPA_A2_ROUNDED,\n\tPHUGPA_A2_EXACT,\n} from "../../src/x.js";',
+		).has("PHUGPA_A2_EXACT"),
 		true,
 		"REQUIRED, not incidental: test/validation/ already holds multi-line import blocks. A line-oriented pattern under-matches and fails a suite that is perfectly correct — and it would fire on someone's reformatting, not on the change that introduced it.",
 	);
 	check(
 		"importedNames",
-		importedNames('describe("PHUGPA dates", () => {});\n// PHUGPA is checked in fpmt.test.ts').has(
-			"PHUGPA",
-		),
+		importedNames(
+			'describe("PHUGPA_A2_ROUNDED dates", () => {});\n// PHUGPA_A2_ROUNDED is checked in fpmt.test.ts',
+		).has("PHUGPA_A2_ROUNDED"),
 		false,
 		"a comment and a describe title are exactly what satisfied the old grep. Closing that is the point of the rule change.",
 	);
@@ -879,7 +879,9 @@ function selfTest() {
 	);
 	check(
 		"importedNames",
-		importedNames('import { PHUGPA as PHUGPA_DEFAULT } from "../../src/x.js";').has("PHUGPA"),
+		importedNames('import { PHUGPA_A2_ROUNDED as PHUGPA_DEFAULT } from "../../src/x.js";').has(
+			"PHUGPA_A2_ROUNDED",
+		),
 		true,
 		"an alias still imports the name the exporting module spells, which is what Rule 10 asks about.",
 	);
@@ -1843,9 +1845,9 @@ function rule9() {
 // both must stay unexported until something checks a date.
 //
 // Imported, not merely mentioned. Until 2026-08-17 this concatenated every suite and grepped for
-// `\bPHUGPA\b`, which a **comment** satisfied as readily as an assertion — so deleting a suite's
+// `\bPHUGPA_A2_ROUNDED\b`, which a **comment** satisfied as readily as an assertion — so deleting a suite's
 // assertions while leaving the prose behind kept the rule green. Stripping comments would not have
-// been enough either: `describe("BHUTAN dates", …)` is a string literal, and `codeLines` does not
+// been enough either: `describe("BHUTAN_A2_ROUNDED dates", …)` is a string literal, and `codeLines` does not
 // track those. An import is the smallest thing that cannot be faked by writing about it.
 //
 // Two deliberate blind spots, so the next person to hit one does not read it as a bug in their own

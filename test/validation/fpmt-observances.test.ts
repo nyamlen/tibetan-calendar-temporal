@@ -6,7 +6,7 @@ import { isoToTibetan } from "../../src/computation/conversion.js";
 import { datesFor } from "../../src/months.js";
 import { formulaHolds } from "../../src/observances/formulas.js";
 import { EXAMPLE_OBSERVANCES, getObservances } from "../../src/observances/index.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { FPMT_OBSERVANCES } from "../fixtures/fpmt-observances.js";
 import { fpmtMoonComparison } from "../support/fpmt.js";
 import { FPMT_LABEL_GROUPS, fpmtLabelComparison } from "../support/fpmt-config.js";
@@ -171,7 +171,7 @@ describe("the example's rules against FPMT's published calendars, under FPMT's l
 
 	it("puts the day-number residuals on days where FPMT's day number is not the engine's", () => {
 		const differing = FPMT_OBSERVANCES.filter(
-			(row) => isoToTibetan(iso(row.iso), PHUGPA).day !== row.day,
+			(row) => isoToTibetan(iso(row.iso), PHUGPA_A2_ROUNDED).day !== row.day,
 		).map((row) => row.iso);
 		expect(differing).toEqual(["2022-12-03", "2023-11-09", "2024-12-08"]);
 		const numbering = [
@@ -344,7 +344,7 @@ describe("the elemental yoga against FPMT's day-quality codes", () => {
 		const bad = yogaDays
 			.filter((day) => {
 				const index = mansionNumber(scaled, day.date.day, day.monthCount, day.date.isLeapDay);
-				const exported = lunarMansionFor(iso(day.iso), PHUGPA);
+				const exported = lunarMansionFor(iso(day.iso), PHUGPA_A2_ROUNDED);
 				return exported.index !== index || exported.element !== mansionElement(index);
 			})
 			.map((day) => day.iso);
@@ -505,7 +505,7 @@ describe("the full and new moons against FPMT's moon icons, 2022-2026", () => {
 			return withoutIcon;
 		});
 		expect(FPMT_OBSERVANCES.find((row) => row.iso === "2023-04-06")?.moon).toBe("full");
-		const result = fpmtMoonComparison(PHUGPA, moved);
+		const result = fpmtMoonComparison(PHUGPA_A2_ROUNDED, moved);
 		expect(result.matchedEngineMoons).toHaveLength(123);
 		expect(result.sameDayEngineMoons).toHaveLength(122);
 		expect(result.unmatchedEngineMoons).toEqual(moons.unmatchedEngineMoons);
@@ -518,7 +518,7 @@ describe("the full and new moons against FPMT's moon icons, 2022-2026", () => {
 			row.iso === "2022-01-17" ? { ...row, moon: "new" as const } : row,
 		);
 		expect(FPMT_OBSERVANCES.find((row) => row.iso === "2022-01-17")?.moon).toBe("full");
-		const result = fpmtMoonComparison(PHUGPA, swapped);
+		const result = fpmtMoonComparison(PHUGPA_A2_ROUNDED, swapped);
 		expect(result.unmatchedIcons).toContainEqual({ iso: "2022-01-17", kind: "new" });
 		expect(result.unmatchedEngineMoons).toContainEqual({ iso: "2022-01-17", kind: "full" });
 	});
@@ -543,7 +543,7 @@ describe('the fire puja formula against FPMT\'s "Fire puja" labels, 2022-2026', 
 	const MISSES = FIRE_PUJA_MISSES;
 
 	const measured = FPMT_OBSERVANCES.map((row) => {
-		const date = isoToTibetan(iso(row.iso), PHUGPA);
+		const date = isoToTibetan(iso(row.iso), PHUGPA_A2_ROUNDED);
 		const labelled = (row.labels ?? []).includes("Fire puja");
 		return {
 			iso: row.iso,
@@ -599,7 +599,7 @@ describe('the fire puja formula against FPMT\'s "Fire puja" labels, 2022-2026', 
 		const irregular = (m: (typeof measured)[number]) => {
 			const days = datesFor(
 				{ year: m.date.year, month: m.date.month, isLeapMonth: m.date.isLeapMonth },
-				PHUGPA,
+				PHUGPA_A2_ROUNDED,
 			);
 			return days.some((d) => d.isDoubledDay) || new Set(days.map((d) => d.day)).size < 30;
 		};

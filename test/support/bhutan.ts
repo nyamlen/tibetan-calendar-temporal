@@ -9,7 +9,7 @@
  */
 
 import { isoToTibetan } from "../../src/computation/conversion.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import { BHUTAN_DAYS, BHUTAN_START } from "../fixtures/bhutan.js";
 
@@ -77,7 +77,7 @@ export function unpairedLeapBlocks() {
  * Every day of the trusted window whose day, month or leap-month flag the engine computes
  * differently from the fixture, as a readable line.
  */
-export function bhutanDayMismatches(config: TraditionConfig = BHUTAN_HENNING): string[] {
+export function bhutanDayMismatches(config: TraditionConfig = BHUTAN_A2_EXACT): string[] {
 	const bad: string[] = [];
 	for (const [index, [day, month, leapNumber]] of BHUTAN_DAYS.entries()) {
 		const iso = bhutanStart.add({ days: index });
@@ -94,13 +94,13 @@ export function bhutanDayMismatches(config: TraditionConfig = BHUTAN_HENNING): s
 }
 
 /**
- * Whether `BHUTAN` and `BHUTAN_HENNING` give a different day or month on this date — the `a₂` fork.
+ * Whether `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` give a different day or month on this date — the `a₂` fork.
  *
- * BHUTAN carries the almanac's rounded a₂ = 1/28; the variant carries Henning's exact (1+a₁)/30.
+ * BHUTAN_A2_ROUNDED carries the almanac's rounded a₂ = 1/28; the variant carries Henning's exact (1+a₁)/30.
  */
 export function a2ForkDiffers(date: Temporal.PlainDate): boolean {
-	const rounded = isoToTibetan(date, BHUTAN);
-	const exact = isoToTibetan(date, BHUTAN_HENNING);
+	const rounded = isoToTibetan(date, BHUTAN_A2_ROUNDED);
+	const exact = isoToTibetan(date, BHUTAN_A2_EXACT);
 	return rounded.day !== exact.day || rounded.month !== exact.month;
 }
 

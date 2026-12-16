@@ -35,12 +35,12 @@ import {
 	nextObservance,
 	observancesOn,
 } from "../../src/observances/index.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { SkippedDayError, type TibetanDate } from "../../src/types.js";
 import { LOSAR_DATES } from "../fixtures/losar.js";
 
-const scaled = deriveScaling(PHUGPA);
+const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
 describe("Julian day numbers", () => {
@@ -120,7 +120,9 @@ describe("Janson's Losar table, 1927-2046", () => {
 	it("reproduces all 120 dates", () => {
 		const mismatches: string[] = [];
 		for (const row of LOSAR_DATES) {
-			const computed = isoFromJulianDay(losarJulianDay(scaled, PHUGPA, row.year)).toString();
+			const computed = isoFromJulianDay(
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, row.year),
+			).toString();
 			if (computed !== row.losar)
 				mismatches.push(`${row.year}: expected ${row.losar}, got ${computed}`);
 		}
@@ -221,11 +223,11 @@ describe("full moon and new moon", () => {
 	// 5s default while `npm test` passed. CI runs test and not coverage, which is why it went
 	// unnoticed.
 	it("puts exactly one of each in every month over 200 years", () => {
-		const first = trueMonthCount(PHUGPA, 1900, 1, false);
-		const last = trueMonthCount(PHUGPA, 2100, 1, false);
+		const first = trueMonthCount(PHUGPA_A2_ROUNDED, 1900, 1, false);
+		const last = trueMonthCount(PHUGPA_A2_ROUNDED, 2100, 1, false);
 		const wrong: string[] = [];
 		for (let n = first; n < last; n++) {
-			const month = monthFromCount(PHUGPA, n);
+			const month = monthFromCount(PHUGPA_A2_ROUNDED, n);
 			let full = 0;
 			let dark = 0;
 			// Walk the calendar days of the month directly, which needs no date-existence
@@ -426,7 +428,7 @@ describe("tibetanToIso", () => {
 		expect(codeOf(() => tibetanToIso({ year: 1e15, month: 3, day: 15 }))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
-		expect(codeOf(() => isoToTibetan(iso("+012000-01-01"), PHUGPA_HENNING))).toBe(
+		expect(codeOf(() => isoToTibetan(iso("+012000-01-01"), PHUGPA_A2_EXACT))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 		expect(codeOf(() => losarFor(2153.7))).toBe("TCT_FIELD_OUT_OF_RANGE");
@@ -450,12 +452,12 @@ describe("tibetanToIso", () => {
 	it("names the tradition and an ISO year in the exact-range message", () => {
 		let thrown: unknown;
 		try {
-			isoToTibetan(iso("+012000-01-01"), PHUGPA_HENNING);
+			isoToTibetan(iso("+012000-01-01"), PHUGPA_A2_EXACT);
 		} catch (error) {
 			thrown = error;
 		}
 		const message = (thrown as Error).message;
-		expect(message).toContain(PHUGPA_HENNING.name);
+		expect(message).toContain(PHUGPA_A2_EXACT.name);
 		expect(message).toMatch(/about ISO year \d+/);
 	});
 
@@ -501,18 +503,18 @@ describe("tibetanToIso", () => {
 		expect(() => losarFor(1e15)).toThrow(/exact/);
 	});
 
-	// PHUGPA_HENNING's common denominator is 15x Phugpa's, so its exact range is 15x tighter.
+	// PHUGPA_A2_EXACT's common denominator is 15x Phugpa's, so its exact range is 15x tighter.
 	// Both are reachable inside Temporal.PlainDate's own range; Henning's is merely nearer.
 	it("enforces the exact range per tradition, not globally", () => {
-		const henning = deriveScaling(PHUGPA_HENNING);
+		const henning = deriveScaling(PHUGPA_A2_EXACT);
 		expect(henning.exactToJulianDay).toBeLessThan(scaled.exactToJulianDay);
 
 		const beyondHenning = iso("+012000-01-01");
-		expect(() => isoToTibetan(beyondHenning, PHUGPA_HENNING)).toThrow(/exact/);
-		expect(() => isoToTibetan(beyondHenning, PHUGPA)).not.toThrow();
+		expect(() => isoToTibetan(beyondHenning, PHUGPA_A2_EXACT)).toThrow(/exact/);
+		expect(() => isoToTibetan(beyondHenning, PHUGPA_A2_ROUNDED)).not.toThrow();
 
 		// Past Phugpa's own bound, both refuse.
-		expect(() => isoToTibetan(iso("+275760-09-13"), PHUGPA)).toThrow(/exact/);
+		expect(() => isoToTibetan(iso("+275760-09-13"), PHUGPA_A2_ROUNDED)).toThrow(/exact/);
 	});
 
 	// The bound is symmetric in the Julian day, and until 2026-09-23 the refusal named only the
@@ -521,7 +523,7 @@ describe("tibetanToIso", () => {
 	it("names the end of the range on the side the refused date lies on", () => {
 		const messageFor = (date: string) => {
 			try {
-				isoToTibetan(iso(date), PHUGPA);
+				isoToTibetan(iso(date), PHUGPA_A2_ROUNDED);
 			} catch (error) {
 				return (error as Error).message;
 			}
@@ -567,7 +569,7 @@ describe("skipped and doubled days", () => {
 		// A malformed tradition config is a caller bug, not a statement about the date, so it must
 		// come back as a throw. It reaches here as a RangeError like every other input problem, which
 		// the branch above would swallow -- the code is what keeps it out, and this pins that.
-		const broken = { ...PHUGPA, moonTab: null as unknown as readonly number[] };
+		const broken = { ...PHUGPA_A2_ROUNDED, moonTab: null as unknown as readonly number[] };
 		let thrown: unknown;
 		try {
 			tibetanDateExists({ year: 2153, month: 3, day: 15 }, broken);
@@ -632,7 +634,7 @@ describe("skipped and doubled days", () => {
 			tibetanDateExists(
 				{ year: 2153, month: 3, day: 15 },
 				{
-					...PHUGPA,
+					...PHUGPA_A2_ROUNDED,
 					moonTab: null as unknown as readonly number[],
 				},
 			),
@@ -741,8 +743,8 @@ describe("the a2 fork", () => {
 
 	it("differs on Janson's three named dates", () => {
 		for (const day of forkDates) {
-			const almanac = isoToTibetan(iso(day), PHUGPA);
-			const henning = isoToTibetan(iso(day), PHUGPA_HENNING);
+			const almanac = isoToTibetan(iso(day), PHUGPA_A2_ROUNDED);
+			const henning = isoToTibetan(iso(day), PHUGPA_A2_EXACT);
 			expect({ day, differs: almanac.day !== henning.day }).toEqual({ day, differs: true });
 		}
 	});
@@ -769,7 +771,7 @@ describe("the a2 fork", () => {
 
 	it("skips 18/12 in the 2001 case, which is how that divergence shows up", () => {
 		expect(tibetanDateExists({ year: 2000 + 127, month: 12, day: 18 })).toBe(false);
-		expect(tibetanDateExists({ year: 2000 + 127, month: 12, day: 18 }, PHUGPA_HENNING)).toBe(true);
+		expect(tibetanDateExists({ year: 2000 + 127, month: 12, day: 18 }, PHUGPA_A2_EXACT)).toBe(true);
 	});
 
 	// Both values reproduce Janson's Losar table in full. That is a useful negative result:
@@ -781,15 +783,15 @@ describe("the a2 fork", () => {
 	// what makes it a good gate — it tests the month count, leap rule and labelling rule
 	// without being confounded by the tradition split.
 	it("shows Losar cannot distinguish the two a2 values", () => {
-		const misses = (config: typeof PHUGPA) => {
+		const misses = (config: typeof PHUGPA_A2_ROUNDED) => {
 			const derived = deriveScaling(config);
 			return LOSAR_DATES.filter(
 				(row) =>
 					isoFromJulianDay(losarJulianDay(derived, config, row.year)).toString() !== row.losar,
 			).map((row) => row.year);
 		};
-		expect(misses(PHUGPA)).toEqual([]);
-		expect(misses(PHUGPA_HENNING)).toEqual([]);
+		expect(misses(PHUGPA_A2_ROUNDED)).toEqual([]);
+		expect(misses(PHUGPA_A2_EXACT)).toEqual([]);
 	});
 
 	// Janson publishes exact divergence counts for three windows, derived from his own computer
@@ -806,8 +808,8 @@ describe("the a2 fork", () => {
 			const end = iso(toIso);
 			let found = 0;
 			while (Temporal.PlainDate.compare(date, end) <= 0) {
-				const almanac = isoToTibetan(date, PHUGPA);
-				const henning = isoToTibetan(date, PHUGPA_HENNING);
+				const almanac = isoToTibetan(date, PHUGPA_A2_ROUNDED);
+				const henning = isoToTibetan(date, PHUGPA_A2_EXACT);
 				if (almanac.day !== henning.day || almanac.monthCode !== henning.monthCode) found++;
 				date = date.add({ days: 1 });
 			}
@@ -829,7 +831,7 @@ describe("the a2 fork", () => {
 		let differences = 0;
 		let date = iso("2000-01-01");
 		for (let i = 0; i < 3653; i++) {
-			if (isoToTibetan(date, PHUGPA).day !== isoToTibetan(date, PHUGPA_HENNING).day) {
+			if (isoToTibetan(date, PHUGPA_A2_ROUNDED).day !== isoToTibetan(date, PHUGPA_A2_EXACT).day) {
 				differences++;
 			}
 			date = date.add({ days: 1 });
@@ -849,14 +851,14 @@ describe("tibetanToIso bounds the day it returns, not only the mean date", () =>
 		}
 	};
 
-	it("refuses the PHUGPA date whose true date lies past the negative bound", () => {
+	it("refuses the PHUGPA_A2_ROUNDED date whose true date lies past the negative bound", () => {
 		const fields = { year: -245591, month: 9, day: 15 };
 		expect(codeOfCall(() => tibetanToIso(fields))).toBe("TCT_OUTSIDE_EXACT_RANGE");
 		expect(codeOfCall(() => tibetanDateExists(fields))).toBe("TCT_OUTSIDE_EXACT_RANGE");
 	});
 
 	it("never returns a day isoToTibetan then refuses, at both ends of every shipped config", () => {
-		const configs = [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING];
+		const configs = [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT];
 		const bad: string[] = [];
 		let returned = 0;
 		for (const config of configs) {

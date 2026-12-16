@@ -20,7 +20,7 @@
 
 import { describe, expect, it } from "vitest";
 import { isoToTibetan } from "../../src/computation/conversion.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
 import { RGOB_DAYS } from "../fixtures/rgob.js";
 import { a2ForkDiffers } from "../support/bhutan.js";
 
@@ -54,11 +54,11 @@ describe("the fixture is worth checking against", () => {
 	});
 });
 
-describe("BHUTAN reproduces it", () => {
+describe("BHUTAN_A2_ROUNDED reproduces it", () => {
 	it("agrees on the day number of every row", () => {
 		const bad: string[] = [];
 		for (const row of RGOB_DAYS) {
-			const date = isoToTibetan(Temporal.PlainDate.from(row.iso), BHUTAN);
+			const date = isoToTibetan(Temporal.PlainDate.from(row.iso), BHUTAN_A2_ROUNDED);
 			if (date.day !== row.day) {
 				bad.push(
 					`${row.iso} (p${row.page}): RGoB day ${row.day}, engine ${date.month}/${date.day}`,
@@ -77,8 +77,8 @@ describe("BHUTAN reproduces it", () => {
 			["2025-02-21", "2025-02-22"],
 		];
 		for (const [first, second] of pairs) {
-			const a = isoToTibetan(Temporal.PlainDate.from(first), BHUTAN);
-			const b = isoToTibetan(Temporal.PlainDate.from(second), BHUTAN);
+			const a = isoToTibetan(Temporal.PlainDate.from(first), BHUTAN_A2_ROUNDED);
+			const b = isoToTibetan(Temporal.PlainDate.from(second), BHUTAN_A2_ROUNDED);
 			expect(a.day).toBe(b.day);
 			expect(a.isLeapDay).toBe(true);
 			expect(b.isLeapDay).toBe(false);
@@ -93,15 +93,15 @@ describe("BHUTAN reproduces it", () => {
 			["2026-05-15", "2026-05-16", 29],
 		];
 		for (const [before, after, missing] of jumps) {
-			const a = isoToTibetan(Temporal.PlainDate.from(before), BHUTAN);
-			const b = isoToTibetan(Temporal.PlainDate.from(after), BHUTAN);
+			const a = isoToTibetan(Temporal.PlainDate.from(before), BHUTAN_A2_ROUNDED);
+			const b = isoToTibetan(Temporal.PlainDate.from(after), BHUTAN_A2_ROUNDED);
 			expect(b.day - a.day).toBe(2);
 			expect([a.day, b.day]).not.toContain(missing);
 		}
 	});
 
 	it("puts Losar 2026 where the Royal Government does", () => {
-		const losar = isoToTibetan(Temporal.PlainDate.from("2026-02-18"), BHUTAN);
+		const losar = isoToTibetan(Temporal.PlainDate.from("2026-02-18"), BHUTAN_A2_ROUNDED);
 		expect(losar.month).toBe(1);
 		expect(losar.day).toBe(1);
 		expect(losar.isLeapMonth).toBe(false);
@@ -120,21 +120,24 @@ describe("the dates that would settle the a₂ fork", () => {
 		["2020-04-23", 3, 1, 30],
 		// The first future one, and the only other before 2075 is 2049-03-27.
 		["2047-07-02", 5, 9, 10],
-	])("%s: BHUTAN gives day %i/%i where Henning gives %i", (iso, month, almanacDay, henningDay) => {
-		const date = Temporal.PlainDate.from(iso as string);
-		const a = isoToTibetan(date, BHUTAN);
-		const h = isoToTibetan(date, BHUTAN_HENNING);
-		expect(a.month).toBe(month);
-		expect(a.day).toBe(almanacDay);
-		expect(h.day).toBe(henningDay);
-	});
+	])(
+		"%s: BHUTAN_A2_ROUNDED gives day %i/%i where Henning gives %i",
+		(iso, month, almanacDay, henningDay) => {
+			const date = Temporal.PlainDate.from(iso as string);
+			const a = isoToTibetan(date, BHUTAN_A2_ROUNDED);
+			const h = isoToTibetan(date, BHUTAN_A2_EXACT);
+			expect(a.month).toBe(month);
+			expect(a.day).toBe(almanacDay);
+			expect(h.day).toBe(henningDay);
+		},
+	);
 
 	it("skips a different day either side of 2047-07-02, which is what makes it readable in print", () => {
 		// The disagreement is about which number is missing from the month, not about a bare day
 		// number — so a printed grid settles it outright: either day 10 is absent or day 9 is.
 		const day = (n: number) => Temporal.PlainDate.from({ year: 2047, month: 7, day: n });
-		const almanac = [1, 2, 3].map((n) => isoToTibetan(day(n), BHUTAN).day);
-		const henning = [1, 2, 3].map((n) => isoToTibetan(day(n), BHUTAN_HENNING).day);
+		const almanac = [1, 2, 3].map((n) => isoToTibetan(day(n), BHUTAN_A2_ROUNDED).day);
+		const henning = [1, 2, 3].map((n) => isoToTibetan(day(n), BHUTAN_A2_EXACT).day);
 		expect(almanac).toEqual([8, 9, 11]);
 		expect(henning).toEqual([8, 10, 11]);
 	});

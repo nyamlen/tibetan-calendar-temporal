@@ -30,7 +30,7 @@ import {
 	temporalTypeNameOf,
 	toNativePlainDate,
 } from "../temporal-kind.js";
-import { PHUGPA } from "../traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../traditions/phugpa.js";
 import type { TraditionConfig } from "../traditions/types.js";
 import type {
 	TibetanDate,
@@ -272,8 +272,8 @@ export function asWesternDay(
  * A Julian day number counts whole days, so a fraction names nothing. The range bound is a property
  * of the tradition rather than of the package, so this takes a config and defaults it like every
  * other entry point: the arithmetic stays exact from about ISO year −245,737 to 236,312 under
- * `PHUGPA` and `BHUTAN`, and only from about −20,781 to 11,356 under `PHUGPA_HENNING` and
- * `BHUTAN_HENNING`, whose common denominator is fifteen times larger. For any tradition the range
+ * `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, and only from about −20,781 to 11,356 under `PHUGPA_A2_EXACT` and
+ * `BHUTAN_A2_EXACT`, whose common denominator is fifteen times larger. For any tradition the range
  * ends inside Temporal's own, so a day this accepts always converts.
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` if `julianDay` is not a safe integer,
@@ -282,7 +282,7 @@ export function asWesternDay(
  */
 export function isoFromJulianDay(
 	julianDay: number,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): Temporal.PlainDate {
 	// Before the number: a bare number has no shape, so the tradition comes first.
 	const scaled = scalingFor(tradition);
@@ -367,7 +367,7 @@ export function assertExactJulianDay(
  *
  * @remarks
  * A raw Julian day in the tens of millions is not a number anyone can act on. The ISO year is, and
- * it is what makes the `PHUGPA_HENNING` limit legible as "about year 11,356" rather than as
+ * it is what makes the `PHUGPA_A2_EXACT` limit legible as "about year 11,356" rather than as
  * `5868816`. The bound never passes `Temporal.PlainDate`'s own range — `deriveScaling` clamps it —
  * so the conversion cannot throw.
  */
@@ -511,7 +511,7 @@ function buildDate(
  */
 export function tibetanToIso(
 	input: TibetanDateFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): Temporal.PlainDate {
 	const fields = assertTibetanShape("tibetanToIso", input, "date", "swap");
 	// The tradition between the shape and the range, the order tibetanDateExists depends on.
@@ -661,7 +661,7 @@ export function julianDayOfFields(
  */
 export function tibetanDateExists(
 	input: TibetanDateFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): boolean {
 	// The same order as tibetanToIso, under this function's own name. The shape and the tradition
 	// are checked outside the `try`, so a Temporal instance or a broken config throws rather than
@@ -698,8 +698,8 @@ export function tibetanDateExists(
  *
  * @throws RangeError with code `TCT_OUTSIDE_EXACT_RANGE` if the date falls outside the range where
  * the arithmetic stays exact. This is reachable inside `Temporal.PlainDate`'s own range: the range
- * is about ISO years −245,737 to 236,312 under `PHUGPA` and `BHUTAN`, and only about −20,781 to
- * 11,356 under `PHUGPA_HENNING` and `BHUTAN_HENNING`. `TCT_INVALID_ARGUMENT` if `date` is not a
+ * is about ISO years −245,737 to 236,312 under `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, and only about −20,781 to
+ * 11,356 under `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT`. `TCT_INVALID_ARGUMENT` if `date` is not a
  * `Temporal.PlainDate`, ISO string, `PlainDateTime` or `ZonedDateTime` — notably a bare
  * `{ year, month, day }` object, which is ambiguous with this package's own Tibetan-date shape.
  * `TCT_INVALID_TRADITION_CONFIG` if `tradition` is malformed.
@@ -715,7 +715,7 @@ export function tibetanDateExists(
  */
 export function isoToTibetan(
 	date: Temporal.PlainDate,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate {
 	// The shape, then the tradition, then the range: the one order every other Western-date export
 	// reports a doubly-bad call in.
@@ -823,11 +823,11 @@ function tibetanAtJulianDay(scaled: ScaledTradition, target: number): TibetanDat
  * Losar cannot be obtained as `tibetanToIso({ month: 1, day: 1 })`. Where day 1 is skipped the
  * year begins on the day numbered **2** — the year beginning in 1977 is one — and that call throws
  * {@link SkippedDayError} instead of returning the new year. Where the year opens with a leap
- * month 1, which happens twice per 65-year cycle under `PHUGPA` and `PHUGPA_HENNING` — the years
+ * month 1, which happens twice per 65-year cycle under `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` — the years
  * beginning in 2000 and 2019 CE are two — the year begins in the leap month rather than the
  * regular one.
- * Under `BHUTAN` and
- * `BHUTAN_HENNING`, whose leap months follow their twins, a year never opens with one.
+ * Under `BHUTAN_A2_ROUNDED` and
+ * `BHUTAN_A2_EXACT`, whose leap months follow their twins, a year never opens with one.
  *
  * Janson computes it as one day after the last day of the preceding year, which sidesteps both
  * cases rather than special-casing them, and confirms in the Losar remark that the new year is the
@@ -852,7 +852,10 @@ function tibetanAtJulianDay(scaled: ScaledTradition, target: number): TibetanDat
  * `TCT_OUTSIDE_EXACT_RANGE` if it falls outside the range where the arithmetic stays exact, or
  * `TCT_INVALID_TRADITION_CONFIG` if `tradition` is malformed.
  */
-export function losarFor(year: number, tradition: TraditionConfig = PHUGPA): TibetanDate {
+export function losarFor(
+	year: number,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
+): TibetanDate {
 	const scaled = scalingFor(tradition);
 	tradition = scaled.tradition;
 	assertSafeYear(`losarFor(${describe(year)})`, year);

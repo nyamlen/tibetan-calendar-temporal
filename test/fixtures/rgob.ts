@@ -25,7 +25,7 @@
  * disagreement is isolated rather than systematic — which is a narrower claim than "explained", and
  * is all that should be drawn from twenty-five rows across two years.
  *
- * **What it does not establish.** `BHUTAN` and `BHUTAN_HENNING` agree on every date below, so this
+ * **What it does not establish.** `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` agree on every date below, so this
  * says nothing about the `a₂` fork. Settling that needs a year containing one of its divergence
  * dates — 2001-12-10, 2004-04-10 or 2020-04-23. The Ministry publishes only 2025 and 2026, the
  * Wayback Machine holds only 2026, and 2001 and 2004 predate the site, so the fork stays open.

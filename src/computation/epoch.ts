@@ -17,7 +17,7 @@
  * identically, so nothing here takes a `TraditionConfig`.
  *
  * That is a claim about years specifically, and it does not extend to naming in general. **Weekday
- * naming is tradition-dependent** — `BHUTAN` and `BHUTAN_HENNING` name each day one planet ahead,
+ * naming is tradition-dependent** — `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` name each day one planet ahead,
  * through `naming.weekdayOffset` — which is why `weekdayName` is built in `conversion.ts`, where
  * the config is in hand, rather than here. So is the month animal, which a config carries in
  * `naming.monthAnimals`, and which the Bhutanese configs lack.

@@ -16,7 +16,7 @@
  * - **Not validated:** any day-level date for anything but Phugpa. That needs `m₀`, `s₀`, `a₀`, and
  *   `docs/sources/traditions.md` records why those are not yet safe to transcribe.
  *
- * The configs come from `test/support/versions.ts` — `PHUGPA` with three fields replaced, which is
+ * The configs come from `test/support/versions.ts` — `PHUGPA_A2_ROUNDED` with three fields replaced, which is
  * legitimate precisely because nothing else participates. `leapMonthPosition` is the third and does
  * not affect anything this file asserts — a leap month's *number* is the same whichever side of its
  * twin it falls — but `test/validation/bhutan.test.ts` turns on it, which is why the
@@ -25,8 +25,8 @@
 
 import { describe, expect, it } from "vitest";
 import { sharesNumberWithLeapMonth } from "../../src/computation/calendar.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import { CROSS_VERSION_LEAP } from "../fixtures/cross-version-leap.js";
 import { VERSION_CONFIGS as CONFIGS, VERSIONS } from "../support/versions.js";
@@ -81,25 +81,28 @@ describe("against the years Janson leaves commented in the source (2021-2030)", 
 	}
 });
 
-describe("the exported BHUTAN, not only the hand-built Bhutanese row", () => {
-	// VERSION_CONFIGS.bhutanese is PHUGPA with three fields replaced; the shipped BHUTAN is its own
+describe("the exported BHUTAN_A2_ROUNDED, not only the hand-built Bhutanese row", () => {
+	// VERSION_CONFIGS.bhutanese is PHUGPA_A2_ROUNDED with three fields replaced; the shipped BHUTAN_A2_ROUNDED is its own
 	// config. The leap-month claim made for the export has to be tested on the export.
-	it("the exported BHUTAN's leap months match Janson's Bhutanese column", () => {
+	it("the exported BHUTAN_A2_ROUNDED's leap months match Janson's Bhutanese column", () => {
 		const wrong = CROSS_VERSION_LEAP.filter(
-			(row) => leapMonthOf(BHUTAN, row.year) !== row.bhutanese,
-		).map((row) => `${row.year}: Janson ${row.bhutanese}, BHUTAN ${leapMonthOf(BHUTAN, row.year)}`);
+			(row) => leapMonthOf(BHUTAN_A2_ROUNDED, row.year) !== row.bhutanese,
+		).map(
+			(row) =>
+				`${row.year}: Janson ${row.bhutanese}, BHUTAN_A2_ROUNDED ${leapMonthOf(BHUTAN_A2_ROUNDED, row.year)}`,
+		);
 		expect(CROSS_VERSION_LEAP).toHaveLength(31);
 		expect(wrong).toEqual([]);
 	});
 
 	// The exported-means-validated record says the two Henning variants' leap months are validated,
-	// PHUGPA_HENNING's "as Phugpa's". True by construction, since only the lunar anomaly differs and
+	// PHUGPA_A2_EXACT's "as Phugpa's". True by construction, since only the lunar anomaly differs and
 	// leap months depend on nothing astronomical; held here on the exports so a change to either
 	// config's leap fields is caught.
 	it("the exported Henning variants' leap months match Janson's columns", () => {
 		const cases: readonly (readonly [TraditionConfig, "phugpa" | "bhutanese"])[] = [
-			[PHUGPA_HENNING, "phugpa"],
-			[BHUTAN_HENNING, "bhutanese"],
+			[PHUGPA_A2_EXACT, "phugpa"],
+			[BHUTAN_A2_EXACT, "bhutanese"],
 		];
 		const wrong = cases.flatMap(([config, column]) =>
 			CROSS_VERSION_LEAP.filter((row) => leapMonthOf(config, row.year) !== row[column]).map(
@@ -142,9 +145,9 @@ describe("what the agreement does and does not establish", () => {
 		// carry Phugpa's astronomical constants, so any date they produce is Phugpa's, not theirs.
 		for (const version of ["tsurphu", "mongolian", "bhutanese"] as const) {
 			const config = CONFIGS[version] as TraditionConfig;
-			expect(config.meanDate).toBe(PHUGPA.meanDate);
-			expect(config.meanSun).toBe(PHUGPA.meanSun);
-			expect(config.lunarAnomaly).toBe(PHUGPA.lunarAnomaly);
+			expect(config.meanDate).toBe(PHUGPA_A2_ROUNDED.meanDate);
+			expect(config.meanSun).toBe(PHUGPA_A2_ROUNDED.meanSun);
+			expect(config.lunarAnomaly).toBe(PHUGPA_A2_ROUNDED.lunarAnomaly);
 		}
 	});
 });

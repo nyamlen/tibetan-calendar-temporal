@@ -6,14 +6,14 @@ import {
 } from "../../src/computation/conversion.js";
 import { lunarAnomaly, meanDate, meanSun } from "../../src/computation/mean-astronomy.js";
 import { deriveScaling } from "../../src/computation/scaling.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import {
 	A2_DIVERGENCE_COUNTS,
 	A2_DIVERGENCE_DATES,
 	JANSON_EPOCH,
 } from "../fixtures/janson-epoch.js";
 
-const scaled = deriveScaling(PHUGPA);
+const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 
 /**
  * Janson states these at the **nominal** epoch, the beginning of month 3 of 806.
@@ -57,12 +57,12 @@ describe("Janson's epoch values, 806 CE", () => {
 });
 
 /** The Tibetan date under a tradition, including which of a doubled pair this is. */
-const key = (jd: number, config: typeof PHUGPA) => {
+const key = (jd: number, config: typeof PHUGPA_A2_ROUNDED) => {
 	const d = isoToTibetan(isoFromJulianDay(jd), config);
 	return `${d.month}${d.isLeapMonth ? "L" : ""}-${d.day}${d.isLeapDay ? "b" : ""}`;
 };
 
-const differs = (jd: number) => key(jd, PHUGPA) !== key(jd, PHUGPA_HENNING);
+const differs = (jd: number) => key(jd, PHUGPA_A2_ROUNDED) !== key(jd, PHUGPA_A2_EXACT);
 
 /**
  * Divergence **events** in a window of Gregorian years, not differing days.

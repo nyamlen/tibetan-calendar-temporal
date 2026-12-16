@@ -82,8 +82,9 @@ check(
 	"astrology subpath reported Phugpa's month or lunar-day attributes as unsourced",
 );
 check(
-	astrology.attributesFor(Temporal.PlainDate.from("2026-09-01"), api.BHUTAN).month === null,
-	"astrology subpath did not report BHUTAN's month attributes as unsourced",
+	astrology.attributesFor(Temporal.PlainDate.from("2026-09-01"), api.BHUTAN_A2_ROUNDED).month ===
+		null,
+	"astrology subpath did not report BHUTAN_A2_ROUNDED's month attributes as unsourced",
 );
 check(astrology.ELEMENTAL_YOGAS.length === 10, "the yoga table did not survive packing");
 const mansion = astrology.lunarMansionFor(Temporal.PlainDate.from("2026-09-01"));
@@ -180,7 +181,7 @@ for (const subpath of declared) {
 		check(false, `${specifier} throws on import: ${error.message}`);
 	}
 	// The guide's "From CommonJS" promises `require()` works and returns the same module as `import`,
-	// not a second copy: a second copy would split the per-config caches and make `=== PHUGPA` false.
+	// not a second copy: a second copy would split the per-config caches and make `=== PHUGPA_A2_ROUNDED` false.
 	// A top-level `await` anywhere in `dist/` would break it, as would an `exports` condition that
 	// `require` does not match.
 	try {

@@ -23,7 +23,7 @@
 import { rabjungFromRoyalEra, yearNameFromRoyalEra } from "./computation/epoch.js";
 import { assertSafeYear, ROYAL_ERA_HINT } from "./errors.js";
 import { weekdayNameWithOffset, weekdayOffsetOf } from "./names.js";
-import { PHUGPA } from "./traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "./traditions/phugpa.js";
 import type { TraditionConfig } from "./traditions/types.js";
 import { validatedTradition } from "./traditions/validate.js";
 import type { Rabjung, TibetanWeekday, TibetanWeekdayName, TibetanYearName } from "./types.js";
@@ -114,8 +114,8 @@ export function rabjungFor(year: number): Rabjung {
  *
  * @remarks
  * Takes the config because **Bhutan names its weekdays one planet ahead of Tibet**: day 0 is
- * *spen pa* in Tibet and *nyi ma* in Bhutan, under `BHUTAN` and `BHUTAN_HENNING`, and *spen pa*
- * under `PHUGPA` and `PHUGPA_HENNING`. The whole weekday moves, so the result's `planet` and
+ * *spen pa* in Tibet and *nyi ma* in Bhutan, under `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`, and *spen pa*
+ * under `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`. The whole weekday moves, so the result's `planet` and
  * `element` are the shifted weekday's too. The vocabulary of elements, genders and animals is shared
  * by every version.
  *
@@ -153,7 +153,7 @@ export function rabjungFor(year: number): Rabjung {
  */
 export function weekdayNameFor(
 	weekday: TibetanWeekday,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanWeekdayName {
 	// Before the weekday: a bare number has no shape, so the tradition comes first.
 	tradition = validatedTradition(tradition);

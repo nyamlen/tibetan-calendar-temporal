@@ -58,7 +58,7 @@ import { deepFreeze } from "./freeze.js";
  * - `TCT_SPAN_TOO_WIDE` — `getObservances` was asked for a range whose end year is more than 10 years
  *   after its start year.
  * - `TCT_ATTRIBUTE_NOT_SOURCED` — an astrological attribute was asked for in a tradition no source
- *   gives it for. Thrown by the month and lunar-day attributes for `BHUTAN` and `BHUTAN_HENNING`,
+ *   gives it for. Thrown by the month and lunar-day attributes for `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`,
  *   because Janson tabulates no month-animal list for that version, and by the elemental yoga under
  *   any config with a nonzero `naming.weekdayOffset`, which both Bhutanese configs have.
  *   **Nothing about the caller's input is wrong** — it is `TCT_INVALID_ARGUMENT`'s neighbour rather
@@ -415,10 +415,10 @@ export function assertKnownKeys(
 // A bag is a new argument boundary and needs its own guard: without one `addMonthsToDate(f, 0, null)`
 // reads a property off `null` and throws a raw uncoded `TypeError`, which is the failure the config
 // validators exist to end: a consumer's `catch (e) { if (e.code === …) }` falls through it. Unknown
-// keys are refused because every bag ignored them, so `addMonthsToDate(f, 0, { config: BHUTAN })`
+// keys are refused because every bag ignored them, so `addMonthsToDate(f, 0, { config: BHUTAN_A2_ROUNDED })`
 // answered Phugpa's date without a word; the fifth point of the tradition-parameter pattern,
 // `docs/decisions/2026-09-24-how-a-tradition-is-passed.md`. An
-// own-keys check would let `Object.create({ config: BHUTAN })` through, which is why inherited keys
+// own-keys check would let `Object.create({ config: BHUTAN_A2_ROUNDED })` through, which is why inherited keys
 // are walked. Symbol keys are ignored because nobody writes one by mistake and `Object.keys` does not
 // list them.
 export function assertQueryOptions<O extends object>(

@@ -230,7 +230,7 @@ The two differ by 127.
 
 ### Building a month grid
 
-`monthsFor` gives a year's months in calendar order, and where a leap month sits depends on the tradition: under `PHUGPA` — the default, and the example below — it sits immediately **before** the regular month it shares a number with, while `BHUTAN` numbers from the preceding month, so its leap month **follows** its twin.
+`monthsFor` gives a year's months in calendar order, and where a leap month sits depends on the tradition: under `PHUGPA_A2_ROUNDED` — the default, and the example below — it sits immediately **before** the regular month it shares a number with, while `BHUTAN_A2_ROUNDED` numbers from the preceding month, so its leap month **follows** its twin.
 Reconstructing that ordering yourself is the part most easily got wrong, which is why `monthsFor` and `datesFor` exist; prefer them to a hand-rolled walk.
 
 **A tradition's months are not the other's renumbered, and the leap pair is not even in the same place.**
@@ -238,11 +238,11 @@ Switching config does not just flip the pair around; it changes which lunation i
 For 2151 the thirteen lunations are the same thirteen, but:
 
 ```text
-PHUGPA  M01 M02 M03 M04 M05 M06L M06 M07 M08  M09  M10 M11 M12
-BHUTAN  M01 M02 M03 M04 M05 M06  M07 M08 M08L M09  M10 M11 M12
+PHUGPA_A2_ROUNDED  M01 M02 M03 M04 M05 M06L M06 M07 M08  M09  M10 M11 M12
+BHUTAN_A2_ROUNDED  M01 M02 M03 M04 M05 M06  M07 M08 M08L M09  M10 M11 M12
 ```
 
-`leapMonthNumberFor(2151)` is **6** under `PHUGPA` and **8** under `BHUTAN`, and Phugpa's `M06L` is Bhutan's `M06`.
+`leapMonthNumberFor(2151)` is **6** under `PHUGPA_A2_ROUNDED` and **8** under `BHUTAN_A2_ROUNDED`, and Phugpa's `M06L` is Bhutan's `M06`.
 So a month identified as `(year, month, isLeapMonth)` under one tradition names a different month under the other — always pair a stored month with the config it came from.
 
 ```js
@@ -366,18 +366,18 @@ Phugpa (*phug pa*) is the Men-Tsee-Khang standard and the basis of the almanacs 
 Each ships twice, because each has two defensible parameterisations:
 
 ```js
-import { PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING } from 'tibetan-calendar-temporal';
+import { PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT } from 'tibetan-calendar-temporal';
 
 const day = Temporal.PlainDate.from('2025-11-19');
 
 formatTibetanDate(isoToTibetan(day));                   // "2152-M09-30 (leap)"
-formatTibetanDate(isoToTibetan(day, PHUGPA_HENNING));   // "2152-M09-29"
+formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 ```
 
 The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
-`PHUGPA` uses `a₂ = 1/28`, the value almanacs use, and is the right default unless you need to match Henning's calendars.
-`PHUGPA_HENNING` uses Henning's exact `3781/105840`.
-`BHUTAN` and `BHUTAN_HENNING` split the same way.
+`PHUGPA_A2_ROUNDED` uses `a₂ = 1/28`, the value almanacs use, and is the right default unless you need to match Henning's calendars.
+`PHUGPA_A2_EXACT` uses Henning's exact `3781/105840`.
+`BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` split the same way.
 Bhutan also places its leap month *after* the regular month sharing its number, where every other version places it before, and names its weekdays one planet ahead of Tibet — both are configuration, not special cases in the arithmetic.
 
 They differ on about **one day in 4,100 days** — nine days in the twentieth century and eight in the twenty-first, `2025-11-19` above being one of them.
@@ -394,7 +394,7 @@ Every astronomical constant is injected through a `TraditionConfig` rather than 
 So adding Tsurphu is a new config object, from Janson's Appendix A.2, and no change to any computation module:
 
 ```js
-const TSURPHU = { ...PHUGPA, id: 'tsurphu', name: 'Tsurphu', /* …Janson App. A.2 constants… */ };
+const TSURPHU = { ...PHUGPA_A2_ROUNDED, id: 'tsurphu', name: 'Tsurphu', /* …Janson App. A.2 constants… */ };
 
 isoToTibetan(Temporal.PlainDate.from('2026-08-12'), TSURPHU);
 ```
@@ -472,7 +472,7 @@ What is validated, over which years, and against what, is in [docs/why-trust-the
 
 The complete surface, across all three entry points.
 Everything is a pure function over plain objects — same input, same output, no side effects.
-Wherever a `tradition?` parameter appears below it is a `TraditionConfig` defaulting to `PHUGPA`, passed last and positionally; a function with a second choice takes both in an `options?` bag instead, whose tradition key is also `tradition`.
+Wherever a `tradition?` parameter appears below it is a `TraditionConfig` defaulting to `PHUGPA_A2_ROUNDED`, passed last and positionally; a function with a second choice takes both in an `options?` bag instead, whose tradition key is also `tradition`.
 A signature below with neither `tradition?` nor `options?` takes no tradition at all: what it computes is the same in every shipped tradition.
 
 The type declarations under `dist/` also describe internal modules; the `exports` map refuses a deep import of them, so what is listed here is the whole of what can be imported.
@@ -598,10 +598,10 @@ See [Traditions](#traditions) above.
 
 | Export | Notes |
 |---|---|
-| `PHUGPA` | The default. Lunar anomaly increment `a₂ = 1/28`, as almanacs use |
-| `PHUGPA_HENNING` | Identical but for `a₂`, Henning's exact `3781/105840`. Differs on ~1 day in 4,100 days |
-| `BHUTAN` | The Bhutanese calendar, with `a₂ = 1/28` as `PHUGPA` has. Its own epoch and constants, so its leap month is usually a different month of the same year, and now and then falls a year apart; it places a leap month after the regular month sharing its number, and names weekdays one planet ahead |
-| `BHUTAN_HENNING` | Identical to `BHUTAN` but for `a₂`, as `PHUGPA_HENNING` is to `PHUGPA` |
+| `PHUGPA_A2_ROUNDED` | The default. Lunar anomaly increment `a₂ = 1/28`, as almanacs use |
+| `PHUGPA_A2_EXACT` | Identical but for `a₂`, Henning's exact `3781/105840`. Differs on ~1 day in 4,100 days |
+| `BHUTAN_A2_ROUNDED` | The Bhutanese calendar, with `a₂ = 1/28` as `PHUGPA_A2_ROUNDED` has. Its own epoch and constants, so its leap month is usually a different month of the same year, and now and then falls a year apart; it places a leap month after the regular month sharing its number, and names weekdays one planet ahead |
+| `BHUTAN_A2_EXACT` | Identical to `BHUTAN_A2_ROUNDED` but for `a₂`, as `PHUGPA_A2_EXACT` is to `PHUGPA_A2_ROUNDED` |
 
 #### Errors
 
@@ -617,7 +617,7 @@ Every one carries a `code`, which is what to branch on rather than the type.
 | `TCT_FIELD_OUT_OF_RANGE` | every function taking a date, a year or a Julian day | A number is wrong: not an integer, or outside 1–12 / 1–30 — or a bare-number argument is not a number at all. The one to surface to a user |
 | `TCT_INVALID_ARGUMENT` | the same functions, plus `parseTibetanDate`, and `nextObservance` for a `ruleId` that is not a string or names no rule | The argument is the wrong *kind* of thing — a `Temporal.PlainDate` where a Tibetan date belongs, `null`, an unknown options key. A bug in the calling code rather than bad data |
 | `TCT_NO_SUCH_LEAP_MONTH` | every function taking a Tibetan month's or date's **fields**, except `tibetanDateExists`, which answers `false`, and the two formatters | `isLeapMonth: true` for a month with no leap twin that year |
-| `TCT_OUTSIDE_EXACT_RANGE` | any conversion, `getObservances` and `observancesOn` for a range reaching past the end, `nextObservance` for a `from` past it, and the closed-form year functions `hasLeapMonth`, `leapMonthNumberFor`, `monthsInYear` | Beyond where this tradition's integer arithmetic stays exact. For a conversion, `PHUGPA` and `BHUTAN` are exact from about ISO year −245,737 to 236,312; `PHUGPA_HENNING` and `BHUTAN_HENNING` from about −20,781 to 11,356. Both ranges end inside Temporal's own. The three year functions have a bound of their own, far wider: `hasLeapMonth(300000)` answers |
+| `TCT_OUTSIDE_EXACT_RANGE` | any conversion, `getObservances` and `observancesOn` for a range reaching past the end, `nextObservance` for a `from` past it, and the closed-form year functions `hasLeapMonth`, `leapMonthNumberFor`, `monthsInYear` | Beyond where this tradition's integer arithmetic stays exact. For a conversion, `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` are exact from about ISO year −245,737 to 236,312; `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` from about −20,781 to 11,356. Both ranges end inside Temporal's own. The three year functions have a bound of their own, far wider: `hasLeapMonth(300000)` answers |
 | `TCT_INVALID_TRADITION_CONFIG` | any function taking a tradition | The `TraditionConfig` is malformed or is not one at all. The message names the field or the key |
 | `TCT_INVALID_OBSERVANCE_CONFIG` | `getObservances`, `observancesOn`, `nextObservance`, `composeObservances` | The `ObservanceConfig`, one of its rules, or a `composeObservances` layer is malformed. The message names the field or id |
 | `TCT_SPAN_TOO_WIDE` | `getObservances` | `to.year - from.year` is more than 10. Chunk it; the function is pure, so concatenating is correct |
@@ -635,7 +635,7 @@ Type-only exports, erased at runtime: `TibetanDate`, `TibetanDateFields`, `Tibet
 ### `tibetan-calendar-temporal/observances`
 
 A separate subpath, so a consumer who only converts dates never loads it.
-`config` here is a required `ObservanceConfig`, and `tradition` is the `TraditionConfig`, defaulting to `PHUGPA`; both are positional, config first — see [Two kinds of config](docs/guide.md#two-kinds-of-config).
+`config` here is a required `ObservanceConfig`, and `tradition` is the `TraditionConfig`, defaulting to `PHUGPA_A2_ROUNDED`; both are positional, config first — see [Two kinds of config](docs/guide.md#two-kinds-of-config).
 
 | Export | Signature | Notes |
 |---|---|---|
@@ -655,7 +655,7 @@ Full detail: [docs/development/architecture.md](https://github.com/nyamlen/tibet
 ### `tibetan-calendar-temporal/astrology`
 
 A separate subpath, like `./observances`.
-`tradition?` is a `TraditionConfig`, defaulting to `PHUGPA`, passed last and positionally as on the root: `attributesFor(date, BHUTAN)`.
+`tradition?` is a `TraditionConfig`, defaulting to `PHUGPA_A2_ROUNDED`, passed last and positionally as on the root: `attributesFor(date, BHUTAN_A2_ROUNDED)`.
 
 | Export | Signature | Notes |
 |---|---|---|

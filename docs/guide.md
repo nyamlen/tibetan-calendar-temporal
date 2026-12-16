@@ -21,7 +21,7 @@ If a fourth section ever seems necessary, this guide is turning into a second RE
 
 A Tibetan month does not map cleanly onto calendar days, and any code consuming this library has
 to handle all three cases. They are common, not exotic: expect roughly one of each every couple
-of months. The examples below use `PHUGPA`, the default; the `BHUTAN` counterparts follow them.
+of months. The examples below use `PHUGPA_A2_ROUNDED`, the default; the `BHUTAN_A2_ROUNDED` counterparts follow them.
 
 **Skipped dates** name no calendar day at all, so there is nothing for a conversion to return.
 `tibetanToIso` throws; test first if the input is untrusted.
@@ -65,8 +65,8 @@ against published calendars.
 FPMT published the 2024 Chokhor Duchen as "July 9 or July 10", which is one doubled day, not a
 disagreement about the calendar — and its own hedge is why.
 
-**Leap months** repeat a month number. Under `PHUGPA` the leap month is the **first** of the two,
-and under `BHUTAN` the **second**: `TraditionConfig.leapMonthPosition` says which. `month` alone is
+**Leap months** repeat a month number. Under `PHUGPA_A2_ROUNDED` the leap month is the **first** of the two,
+and under `BHUTAN_A2_ROUNDED` the **second**: `TraditionConfig.leapMonthPosition` says which. `month` alone is
 therefore not a unique key within a year; use `monthCode`, which is.
 
 ```js
@@ -86,18 +86,18 @@ day, so it needs both flags — `{ month: 6, day: 4, isLeapMonth: true, isLeapDa
 over from the previous result does no harm: `{ month: 6, day: 5, isLeapMonth: true, isLeapDay: true }`
 is 11 July 2024, exactly as it is without the flag.
 
-Under `BHUTAN` the same kinds of day fall elsewhere. Its leap month 8 of 2151 follows the regular
+Under `BHUTAN_A2_ROUNDED` the same kinds of day fall elsewhere. Its leap month 8 of 2151 follows the regular
 month and begins on 3 October 2024; its day 6 is doubled, and so is day 28 of month 9 of 2152:
 
 ```js
-tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN);                    // 2024-10-03
-tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true, isLeapDay: true }, BHUTAN);   // 2024-10-08
-tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true }, BHUTAN);                    // 2024-10-09
-tibetanToIso({ year: 2152, month: 9, day: 28, isLeapDay: true }, BHUTAN);                     // 2025-11-17
-tibetanToIso({ year: 2152, month: 9, day: 28 }, BHUTAN);                                      // 2025-11-18
+tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN_A2_ROUNDED);                    // 2024-10-03
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true, isLeapDay: true }, BHUTAN_A2_ROUNDED);   // 2024-10-08
+tibetanToIso({ year: 2151, month: 8, day: 6, isLeapMonth: true }, BHUTAN_A2_ROUNDED);                    // 2024-10-09
+tibetanToIso({ year: 2152, month: 9, day: 28, isLeapDay: true }, BHUTAN_A2_ROUNDED);                     // 2025-11-17
+tibetanToIso({ year: 2152, month: 9, day: 28 }, BHUTAN_A2_ROUNDED);                                      // 2025-11-18
 ```
 
-The constants matter too: under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days
+The constants matter too: under `PHUGPA_A2_EXACT`, 19 November 2025 is the second of the two days
 carrying day 29, not the first of those carrying day 30.
 The two Phugpa configs differ on about one day in 4,100, and comparing their conversions over a span lists those days.
 A difference moves a skipped or doubled day, so it usually renames two neighbours:
@@ -106,7 +106,7 @@ A difference moves a skipped or doubled day, so it usually renames two neighbour
 const key = (date) => [date.year, date.monthCode, date.day, date.isLeapDay].join(' ');
 const differ = [];
 for (let day = Temporal.PlainDate.from('2001-01-01'); day.year <= 2025; day = day.add({ days: 1 })) {
-  if (key(isoToTibetan(day)) !== key(isoToTibetan(day, PHUGPA_HENNING))) differ.push(day.toString());
+  if (key(isoToTibetan(day)) !== key(isoToTibetan(day, PHUGPA_A2_EXACT))) differ.push(day.toString());
 }
 differ;   // ["2001-02-10", "2006-05-09", "2006-05-10", "2025-11-18", "2025-11-19"]
 ```
@@ -114,13 +114,13 @@ differ;   // ["2001-02-10", "2006-05-09", "2006-05-10", "2025-11-18", "2025-11-1
 ### Two more cases: the year's first day, and the range's edges
 
 **A year can open on day 2.**
-Day 1 of the first month is skipped in some years, 1928 among them under `PHUGPA`, so Losar, the Tibetan New Year, is not `{ month: 1, day: 1 }`, which throws there; ask `losarFor`.
+Day 1 of the first month is skipped in some years, 1928 among them under `PHUGPA_A2_ROUNDED`, so Losar, the Tibetan New Year, is not `{ month: 1, day: 1 }`, which throws there; ask `losarFor`.
 Where the first month is doubled, the traditions differ.
-Under `PHUGPA` the leap month comes first of its pair, so Losar falls in it; under `BHUTAN` the leap month follows, and Losar stays in the regular month:
+Under `PHUGPA_A2_ROUNDED` the leap month comes first of its pair, so Losar falls in it; under `BHUTAN_A2_ROUNDED` the leap month follows, and Losar stays in the regular month:
 
 ```js
 formatTibetanDate(losarFor(2211));           // "2211-M01L-02"
-formatTibetanDate(losarFor(2027, BHUTAN));   // "2027-M01-01", with M01L after it
+formatTibetanDate(losarFor(2027, BHUTAN_A2_ROUNDED));   // "2027-M01-01", with M01L after it
 ```
 
 **The calculation has edges.**
@@ -128,10 +128,10 @@ Each tradition's arithmetic is exact over a long but finite range, and these are
 
 | Tradition | First whole month | From | Last whole month | To |
 |---|---|---|---|---|
-| `PHUGPA` | `-245591-M10` | -245737-10-29 | `236420-M09` | +236311-12-11 |
-| `PHUGPA_HENNING` | `-20652-M04` | -020781-08-23 | `11482-M03` | +011356-02-16 |
-| `BHUTAN` | `-245591-M10` | -245737-10-29 | `236420-M09` | +236311-12-11 |
-| `BHUTAN_HENNING` | `-20652-M04` | -020781-08-23 | `11482-M03` | +011356-02-16 |
+| `PHUGPA_A2_ROUNDED` | `-245591-M10` | -245737-10-29 | `236420-M09` | +236311-12-11 |
+| `PHUGPA_A2_EXACT` | `-20652-M04` | -020781-08-23 | `11482-M03` | +011356-02-16 |
+| `BHUTAN_A2_ROUNDED` | `-245591-M10` | -245737-10-29 | `236420-M09` | +236311-12-11 |
+| `BHUTAN_A2_EXACT` | `-20652-M04` | -020781-08-23 | `11482-M03` | +011356-02-16 |
 
 The years at the edges are only partly computable: `monthsFor` refuses an edge year as a whole, while `resolveMonth` answers each of its months that lies inside the range.
 The exact range itself ends inside a partial month, up to 26 days beyond the table depending on the tradition and the direction.
@@ -140,7 +140,7 @@ So a front end that lets a visitor go that far clamps its span to the table, whi
 `exactRangeFor(tradition)` returns a row of the table: `firstMonth` and `lastMonth`, with `firstYearMonths` and `lastYearMonths`, the months of each edge year that `resolveMonth` answers, in calendar order.
 
 ```js
-const range = exactRangeFor(BHUTAN);
+const range = exactRangeFor(BHUTAN_A2_ROUNDED);
 formatTibetanMonth(range.firstMonth);   // "-245591-M10"
 range.lastMonth.lastDay.toString();     // "+236311-12-11"
 range.lastYearMonths.length;            // 9
@@ -149,17 +149,17 @@ range.lastYearMonths.length;            // 9
 **Why the range ends where it does.**
 The package gives only exact answers, and its exact arithmetic has ends.
 Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
-For `PHUGPA` and `BHUTAN` that is 88,032,250 days either side; the `_HENNING` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
+For `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` that is 88,032,250 days either side; the `_A2_EXACT` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
 
 `hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers. The code bounds a year's distance from the tradition's `epochYear`, so in Western years each lower end lies nearer to year 0 than the upper end, by twice the `epochYear`.
 The years are royal era, with the Western year in brackets:
 
 | Tradition | Closed forms from | To |
 |---|---|---|
-| `PHUGPA` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
-| `PHUGPA_HENNING` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
-| `BHUTAN` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
-| `BHUTAN_HENNING` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `PHUGPA_A2_ROUNDED` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `PHUGPA_A2_EXACT` | -375,299,968,945,799 (-375,299,968,945,926 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN_A2_ROUNDED` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
+| `BHUTAN_A2_EXACT` | -375,299,968,943,903 (-375,299,968,944,030 CE) | 375,299,968,947,665 (375,299,968,947,538 CE) |
 
 `yearNameFor` and `yearAttributesFor` read only the year's place in the Chinese sixty-year cycle, and `rabjungFor` only its place in the rabjung, so they answer for every safe integer year.
 Every other function taking a year or a date answers only inside the whole-month table above, or, for a single day, up to the end of the exact range.
@@ -304,7 +304,7 @@ nextObservance(from, ruleId, observanceConfig, traditionConfig);
 Both are positional. The observance config is **required**: no config is the default, because which
 days a practice keeps is a convention and the package does not choose one for you, so a call
 without one throws `TCT_INVALID_OBSERVANCE_CONFIG`. The tradition is last and optional, defaulting
-to `PHUGPA`. Passing an options bag, or a `TraditionConfig`, where the config belongs throws the
+to `PHUGPA_A2_ROUNDED`. Passing an options bag, or a `TraditionConfig`, where the config belongs throws the
 same code, and the message names the function you called and its own signature.
 
 | | `TraditionConfig` | `ObservanceConfig` |
@@ -312,7 +312,7 @@ same code, and the message names the function you called and its own signature.
 | **Answers** | When is Tibetan day *n*? | Which days does an institution mark? |
 | **Contains** | Astronomical constants — mean motions, correction tables, epoch | Rules, the levels that group them, and three convention defaults |
 | **Import from** | `tibetan-calendar-temporal` | `tibetan-calendar-temporal/observances` |
-| **Shipped** | `PHUGPA` (default), `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING` | `EXAMPLE_OBSERVANCES` (an example, never a default) |
+| **Shipped** | `PHUGPA_A2_ROUNDED` (default), `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT` | `EXAMPLE_OBSERVANCES` (an example, never a default) |
 | **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug in one of the two | **Convention** — published sources legitimately differ. A difference is a difference, not a bug |
 | **Wrong value gives** | A wrong calendar | A different institution's calendar |
 | **Named** | `tradition` — the parameter's name everywhere, and the key in every bag | `config` — the second positional parameter of `observancesOn`, the third of `getObservances` and `nextObservance` |
@@ -413,7 +413,7 @@ them; the four-way `auspiciousness` grading is a Tibetan dictionary's, read by l
 [why-trust-these-dates.md](why-trust-these-dates.md).
 
 *Two traditions answer and two refuse.* Janson tabulates no month-animal list for the Bhutanese
-version, so `month` and `lunarDay` are `null` under `BHUTAN` and `BHUTAN_HENNING` rather than quietly
+version, so `month` and `lunarDay` are `null` under `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` rather than quietly
 carrying Phugpa's answers. So is `yoga`: Bhutan shifts the weekday by one day, and no source says what
 the yoga's weekday element is then. The mansion, the year and the calendar day still answer.
 The primitives throw `TCT_ATTRIBUTE_NOT_SOURCED` where the composition
@@ -421,8 +421,8 @@ reports `null`: a specific question with no answer is an error, while "what is k
 is not.
 
 ```js
-attributesFor(date, BHUTAN).month;  // null
-monthAttributesFor({ year: 2153, month: 1 }, BHUTAN);  // throws
+attributesFor(date, BHUTAN_A2_ROUNDED).month;  // null
+monthAttributesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED);  // throws
 ```
 
 The tradition is the last argument, passed positionally, exactly as on the root — the tradition is
@@ -867,7 +867,7 @@ monthsFor(2151).map((m) => m.lunation);
 
 **A `lunation` is only meaningful beside the config that produced it.** The count runs from *that
 tradition's* epoch, and the four shipped configs do not share one: month 1 of 2151 is lunation
-`15064` under `PHUGPA` and `3337` under `BHUTAN`. So if you store the integer as a key — which is
+`15064` under `PHUGPA_A2_ROUNDED` and `3337` under `BHUTAN_A2_ROUNDED`. So if you store the integer as a key — which is
 what it is for — store the tradition with it, exactly as you would store a currency beside an
 amount. A column holding the bare integer is ambiguous in any application that offers more than
 one tradition, and this package ships four.
@@ -910,7 +910,7 @@ Each system is named for the rule that defines it:
 Three things that table makes easy to get wrong:
 
 - **The same key names different months in different systems.** `spring` is months 2–4 under `month1LateWinter`, 1–3 under `month1EarlySpring`, and 3–4 under `sixSeasons`. A `season` is only meaningful together with the system it came from.
-- **`tigerEarlySpring` depends on the tradition**, because it counts from the Tiger month: Phugpa's is month 11, Tsurphu's month 1. It is `null` under `BHUTAN`, whose Tiger month no independent source gives. The column above is Phugpa's.
+- **`tigerEarlySpring` depends on the tradition**, because it counts from the Tiger month: Phugpa's is month 11, Tsurphu's month 1. It is `null` under `BHUTAN_A2_ROUNDED`, whose Tiger month no independent source gives. The column above is Phugpa's.
 - **The six-season Tibetan is the season's name, not the month's**, and can read against the key: month 1 is `{ season: "dewy", part: "early" }`, and its Tibetan *dgun smad* means "late winter", because *dewy* (śiśira) is the later half of the Tibetan winter.
 
 A leap month takes the names of the regular month sharing its number, in every system.
@@ -1152,7 +1152,7 @@ const { isoToTibetan } = require('tibetan-calendar-temporal');
 ```
 
 Node loads an ES module synchronously through `require()` when the module has no top-level `await`, and this package has none.
-`require()` and `import` hand back the same module rather than two copies, so `PHUGPA` from one is the same object as `PHUGPA` from the other.
+`require()` and `import` hand back the same module rather than two copies, so `PHUGPA_A2_ROUNDED` from one is the same object as `PHUGPA_A2_ROUNDED` from the other.
 
 ### Using a polyfill
 

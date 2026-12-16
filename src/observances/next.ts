@@ -7,7 +7,7 @@ import {
 import type { ScaledTradition } from "../computation/scaling.js";
 import { scalingFor } from "../computation/scaling.js";
 import { describe, hasCode, rangeError } from "../errors.js";
-import { PHUGPA } from "../traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../traditions/phugpa.js";
 import type { TraditionConfig } from "../traditions/types.js";
 import { validatedTradition } from "../traditions/validate.js";
 import {
@@ -125,7 +125,7 @@ function firstWithin(
  * @param from - The day to search after. Accepts the same shapes as `getObservances`' dates.
  * @param ruleId - The `id` of a rule in `config`.
  * @param config - Which observances, and the conventions for resolving them. Required.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `from` is not one of those shapes, or
  * `ruleId` is not a string or names no rule of `config`; `TCT_INVALID_OBSERVANCE_CONFIG`
@@ -141,8 +141,8 @@ export function nextObservance(
 	from = asPlainDate(from, "nextObservance(from)");
 
 	config = ensureValidated(config, "nextObservance");
-	// Not `?? PHUGPA`: an explicit `null` is a rejection, and only `undefined` means omitted.
-	let resolvedTradition = tradition === undefined ? PHUGPA : tradition;
+	// Not `?? PHUGPA_A2_ROUNDED`: an explicit `null` is a rejection, and only `undefined` means omitted.
+	let resolvedTradition = tradition === undefined ? PHUGPA_A2_ROUNDED : tradition;
 	resolvedTradition = validatedTradition(resolvedTradition);
 
 	if (typeof ruleId !== "string") {

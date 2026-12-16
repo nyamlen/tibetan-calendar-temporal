@@ -12,7 +12,7 @@
  */
 
 // `TraditionConfig` is the documented extension point — the README, `docs/development/architecture.md` and the
-// type comments all push a reader toward `{ ...PHUGPA, lunarAnomaly: … }` for Tsurphu — so the config
+// type comments all push a reader toward `{ ...PHUGPA_A2_ROUNDED, lunarAnomaly: … }` for Tsurphu — so the config
 // is checked like every other boundary: `docs/decisions/2026-08-12-input-validation-boundary.md`
 // requires every exported function to validate "integrality, range, **and config shape**".
 //
@@ -88,7 +88,7 @@ const malformed = (tradition: TraditionConfig): string =>
 // must be followed here (message strings are invisible to check:links).
 const HOW_TO_BUILD =
 	". A tradition is built by spreading a shipped config and replacing whole fields — " +
-	"`{ ...PHUGPA, lunarAnomaly: { ... } }` — never by supplying a partial one; see " +
+	"`{ ...PHUGPA_A2_ROUNDED, lunarAnomaly: { ... } }` — never by supplying a partial one; see " +
 	'"Two kinds of config" in docs/guide.md';
 
 function invalid(tradition: TraditionConfig, detail: string): Error {
@@ -246,8 +246,8 @@ function assertInteger(tradition: TraditionConfig, path: string, value: number |
  */
 // `β*` is an intercalation index, so it is taken mod 65. A value 65 off is the same leap cycle with
 // every true month count shifted by one while `m₀` stays, so every date moves a month and no leap
-// month does (probed). The values Janson gives, in the epochs the configs use — 61 for `PHUGPA`, 2 for
-// `BHUTAN`, and 0 and 46 for Tsurphu and the Mongolian version counted back to E806 — are all
+// month does (probed). The values Janson gives, in the epochs the configs use — 61 for `PHUGPA_A2_ROUNDED`, 2 for
+// `BHUTAN_A2_ROUNDED`, and 0 and 46 for Tsurphu and the Mongolian version counted back to E806 — are all
 // inside 0…64.
 function assertIntercalationIndexAtEpoch(tradition: TraditionConfig): void {
 	const value = tradition.intercalationIndexAtEpoch;
@@ -350,7 +350,7 @@ function assertLeapIndexThreshold(tradition: TraditionConfig): void {
 // built from other numbers. Janson states Bhutan's rule against two different intercalation
 // indices — 57-or-58 simplified, 59-or-60 traditional — and the traditional one is the simplified
 // index raised by 2 from the leap month onward, until the index passes 65, so
-// `{ ...BHUTAN, leapIndexThreshold: 59 }` is a different calendar from `BHUTAN`, not Bhutan stated
+// `{ ...BHUTAN_A2_ROUNDED, leapIndexThreshold: 59 }` is a different calendar from `BHUTAN_A2_ROUNDED`, not Bhutan stated
 // the traditional way (177 of 3,650 days from 2020-01-01 differ, probed).
 function assertLeapMonthPosition(tradition: TraditionConfig): void {
 	const value = tradition.leapMonthPosition;
@@ -554,8 +554,8 @@ function assertShape(tradition: TraditionConfig): void {
 	if (!isRecord(tradition)) {
 		throw rangeError(
 			"TCT_INVALID_TRADITION_CONFIG",
-			`TraditionConfig must be an object, received ${describe(tradition)}. Pass PHUGPA, ` +
-				"PHUGPA_HENNING, or a config spread from one of them",
+			`TraditionConfig must be an object, received ${describe(tradition)}. Pass PHUGPA_A2_ROUNDED, ` +
+				"PHUGPA_A2_EXACT, or a config spread from one of them",
 		);
 	}
 
@@ -567,7 +567,7 @@ function assertShape(tradition: TraditionConfig): void {
 			"TCT_INVALID_TRADITION_CONFIG",
 			"TraditionConfig expected, received an object like { tradition }. Where the tradition is " +
 				"a function's only choice it is passed positionally: pass the TraditionConfig itself, " +
-				"as in attributesFor(date, BHUTAN)",
+				"as in attributesFor(date, BHUTAN_A2_ROUNDED)",
 		);
 	}
 
@@ -762,7 +762,7 @@ export function assertArgumentsFit(
 	// `l/30 + 2`. The mean motion's numerator `n · perMonth + d · perDay + atEpoch`, with `d ≤ 30`,
 	// is then at most `|atEpoch| + (l/30 + 2) · |perMonth| + 30 · |perDay|`, and the argument's is
 	// that times the factor. Against 9 · 10¹⁵ the larger of the two bounds is about 1.2 · 10⁹ for
-	// `PHUGPA` and `BHUTAN` and about 2.0 · 10⁹ and 2.1 · 10⁹ for the Henning pair.
+	// `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` and about 2.0 · 10⁹ and 2.1 · 10⁹ for the Henning pair.
 	const abs = (n: bigint) => (n < 0n ? -n : n);
 	const reach = BigInt(exactToJulianDay) * BigInt(meanDate.den) + abs(BigInt(meanDate.atEpoch));
 	// exact: BigInt division truncates, which under-counts by less than one day; the `+ 31` absorbs it.

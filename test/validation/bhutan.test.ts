@@ -23,7 +23,7 @@
 import { describe, expect, it } from "vitest";
 import { monthFromCount, trueMonthCount } from "../../src/computation/calendar.js";
 import { losarFor } from "../../src/computation/conversion.js";
-import { BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
+import { BHUTAN_A2_EXACT } from "../../src/traditions/bhutan.js";
 import {
 	BHUTAN_DAYS,
 	BHUTAN_END,
@@ -279,7 +279,7 @@ describe("the runnable Bhutanese config, day by day", () => {
 	// so says nothing about m₀, s₀ or a₀; this one is about nothing else. A failure here is the
 	// epoch data, because the convention is already settled.
 	it("reproduces every day of the fixture", () => {
-		const bad = bhutanDayMismatches(BHUTAN_HENNING);
+		const bad = bhutanDayMismatches(BHUTAN_A2_EXACT);
 		// Collected, not asserted per row: eleven thousand rows times three assertions each, with a
 		// message built from a Temporal date, is enough to kill a vitest worker.
 		expect(bad.slice(0, 20)).toEqual([]);
@@ -287,13 +287,13 @@ describe("the runnable Bhutanese config, day by day", () => {
 	}, 30_000);
 
 	it("differs from the shipped default on exactly three days, which is the a₂ fork", () => {
-		// The reason BHUTAN and BHUTAN_HENNING both exist, stated as data rather than as prose.
+		// The reason BHUTAN_A2_ROUNDED and BHUTAN_A2_EXACT both exist, stated as data rather than as prose.
 		//
-		// BHUTAN carries the almanac's rounded a₂ = 1/28, matching what PHUGPA defaults to; the
+		// BHUTAN_A2_ROUNDED carries the almanac's rounded a₂ = 1/28, matching what PHUGPA_A2_ROUNDED defaults to; the
 		// variant carries Henning's exact (1+a₁)/30. The fixture descends from Henning's own software
 		// and so follows his value — which is why it validates the variant and not the default. Three
 		// misses in 11,050 days is about one in 3,700 in this window, against the nominal one in
-		// 4,100 PHUGPA's docblock records for this fork.
+		// 4,100 PHUGPA_A2_ROUNDED's docblock records for this fork.
 		// Concluding from this which value Bhutanese *almanacs* print would be circular.
 		const differing = a2ForkDivergences(start, trustedEnd);
 		expect(differing).toEqual(["2001-12-10", "2004-04-10", "2020-04-23"]);
@@ -303,7 +303,7 @@ describe("the runnable Bhutanese config, day by day", () => {
 		// Janson's own Bhutanese anchor, and the case that breaks a year-end computed as
 		// (12, isLeap: false). His government-calendar disagreement is recorded above and not ours to
 		// resolve; this follows the computed line, as the fixture does.
-		const losar = losarFor(2003 - 1096 + 1223, BHUTAN_HENNING);
+		const losar = losarFor(2003 - 1096 + 1223, BHUTAN_A2_EXACT);
 		expect(losar.isoDate.toString()).toBe("2003-03-04");
 	});
 });

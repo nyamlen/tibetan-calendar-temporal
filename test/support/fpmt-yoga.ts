@@ -20,7 +20,7 @@ import { isoToTibetan } from "../../src/computation/conversion.js";
 import { yearFromRoyalEra } from "../../src/computation/epoch.js";
 import { scalingFor } from "../../src/computation/scaling.js";
 import { weekdayNameFor } from "../../src/cycles.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TibetanWeekdayElement } from "../../src/types.js";
 import { FPMT_OBSERVANCES } from "../fixtures/fpmt-observances.js";
 
@@ -32,13 +32,13 @@ const ELEMENT_LETTERS: Record<string, TibetanWeekdayElement> = {
 	A: "wind",
 };
 
-export const scaled = scalingFor(PHUGPA);
+export const scaled = scalingFor(PHUGPA_A2_ROUNDED);
 
 /** Every day carrying a code, with the element the code forces on the mansion. */
 export const yogaDays = FPMT_OBSERVANCES.flatMap((row) => {
 	if (!row.dayQuality) return [];
-	const date = isoToTibetan(Temporal.PlainDate.from(row.iso), PHUGPA);
-	const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA).element;
+	const date = isoToTibetan(Temporal.PlainDate.from(row.iso), PHUGPA_A2_ROUNDED);
+	const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA_A2_ROUNDED).element;
 	const pair = row.dayQuality
 		.slice(-2)
 		.split("")
@@ -49,7 +49,7 @@ export const yogaDays = FPMT_OBSERVANCES.flatMap((row) => {
 	// `false` for a resolved date silently reads the twin's month, which was worth 22 spurious
 	// failures, all in leap month 6 of 2024, when `trueMonthCount` still defaulted the flag.
 	const monthCount = trueMonthCount(
-		PHUGPA,
+		PHUGPA_A2_ROUNDED,
 		yearFromRoyalEra(date.year),
 		date.month,
 		date.isLeapMonth,

@@ -44,8 +44,8 @@ export { MANSION_COUNT };
  * @remarks
  * Three quantities have to meet: `true_sun` over {@link trueSunDenominator}, `d/30`, and
  * `FRAC(true_date)/27` over `commonDenominator · 27`. The result is 27 times `commonDenominator`:
- * 2,762,560,080 for `PHUGPA` and `BHUTAN`, and 41,438,401,200 for `PHUGPA_HENNING` and
- * `BHUTAN_HENNING`.
+ * 2,762,560,080 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, and 41,438,401,200 for `PHUGPA_A2_EXACT` and
+ * `BHUTAN_A2_EXACT`.
  */
 export function mansionDenominator(scaled: ScaledTradition): number {
 	return mansionDenominatorParts(scaled).reduce(lcm);
@@ -69,7 +69,7 @@ export function mansionDenominator(scaled: ScaledTradition): number {
 // **Reduction happens before scaling, and that ordering is the whole design.** `true_sun` grows
 // without bound with the month count, and this denominator is 27 times the one `true_date` uses.
 // Scaling an unreduced longitude onto it would multiply a large number by 27 and cut the
-// safe-integer date bound, for `PHUGPA`'s denominators, from about 8.8 × 10⁷ to 3.3 × 10⁶ — against
+// safe-integer date bound, for `PHUGPA_A2_ROUNDED`'s denominators, from about 8.8 × 10⁷ to 3.3 × 10⁶ — against
 // a present-day Julian day of 2.46 × 10⁶, which is about three quarters of the way to losing
 // exactness inside the calendar's own useful range. Reducing first makes the bound independent of
 // the year, because every term is then below the denominator before anything is multiplied.
@@ -137,7 +137,7 @@ export function moonCalendarDay(
  * // Phugpa. 1 September 2026 is Tibetan 2153 month 7, day 19 (day 20 is skipped), and its true
  * // month count is 15095. The mansion is 26, Revatī, which carries water; with that Tuesday's
  * // fire, the yoga is "death", and FPMT prints UD-FW for the day.
- * const scaled = scalingFor(PHUGPA);
+ * const scaled = scalingFor(PHUGPA_A2_ROUNDED);
  * mansionNumber(scaled, 19, 15095); // 26
  * ```
  */

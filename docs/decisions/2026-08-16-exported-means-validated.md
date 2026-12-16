@@ -11,8 +11,8 @@ tradition, validating its leap months, and validating its dates are three separa
 the third earns an export. A day-by-day tiling is the strongest form of the third claim, and a
 config that has it may say "validated day by day". A config that has only a sample of externally
 published days is still exported, but its docblock says it is a sample, names the days, and names the
-config that holds the sweep. `BHUTAN_HENNING` has the sweep, day by day against Henning's lineage in
-`test/validation/bhutan.test.ts`. `BHUTAN` has 25 government-published days in
+config that holds the sweep. `BHUTAN_A2_EXACT` has the sweep, day by day against Henning's lineage in
+`test/validation/bhutan.test.ts`. `BHUTAN_A2_ROUNDED` has 25 government-published days in
 `test/validation/rgob.test.ts` and no sweep, and is exported on that. Windows live in
 `docs/development/testing.md`.
 
@@ -32,9 +32,9 @@ calendar that is quietly incorrect — the failure this package exists to preven
 | Tradition | Expressible | Leap months validated | Dates validated | Exported |
 |---|---|---|---|---|
 | Phugpa | yes | yes | yes — day by day, four sources; window in [testing.md](../development/testing.md) | **yes** |
-| Phugpa, `PHUGPA_HENNING` | yes | yes, as Phugpa's | observance level only — Rabten's sojong days, the one external positive check; Janson's divergence dates are reproduced but not external; Lotsawa House and FPMT are negative controls; window in [testing.md](../development/testing.md) | **yes** |
-| Bhutanese, `BHUTAN_HENNING` | yes | yes — Janson's table | yes — day by day over Henning's data; window in [testing.md](../development/testing.md) | **yes** |
-| Bhutanese, `BHUTAN` | yes | yes — Janson's table, tested on the export (`test/validation/cross-version-leap.test.ts`) | sample only — 25 days of the Royal Government's calendar, no sweep; window in [testing.md](../development/testing.md) | **yes** |
+| Phugpa, `PHUGPA_A2_EXACT` | yes | yes, as Phugpa's | observance level only — Rabten's sojong days, the one external positive check; Janson's divergence dates are reproduced but not external; Lotsawa House and FPMT are negative controls; window in [testing.md](../development/testing.md) | **yes** |
+| Bhutanese, `BHUTAN_A2_EXACT` | yes | yes — Janson's table | yes — day by day over Henning's data; window in [testing.md](../development/testing.md) | **yes** |
+| Bhutanese, `BHUTAN_A2_ROUNDED` | yes | yes — Janson's table, tested on the export (`test/validation/cross-version-leap.test.ts`) | sample only — 25 days of the Royal Government's calendar, no sweep; window in [testing.md](../development/testing.md) | **yes** |
 | Tsurphu | yes | yes — Janson's table | **no** | no |
 | Mongolian | yes | yes — Janson's table | **no** | no |
 

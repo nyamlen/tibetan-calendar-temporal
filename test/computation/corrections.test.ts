@@ -10,10 +10,10 @@ import {
 } from "../../src/computation/corrections.js";
 import { meanDate } from "../../src/computation/mean-astronomy.js";
 import { deriveScaling } from "../../src/computation/scaling.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 
-const scaled = deriveScaling(PHUGPA);
-const { moonTab, sunTab } = PHUGPA;
+const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
+const { moonTab, sunTab } = PHUGPA_A2_ROUNDED;
 const anyIndex = fc.integer({ min: -200, max: 200 });
 const days = fc.integer({ min: 1, max: 30 });
 const months = fc.integer({ min: 0, max: 20_000 });

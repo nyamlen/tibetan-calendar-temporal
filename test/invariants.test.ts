@@ -14,21 +14,23 @@ import {
 	formatTibetanDate,
 	isoToTibetan,
 	losarFor,
-	PHUGPA,
+	PHUGPA_A2_ROUNDED,
 	tibetanDateExists,
 } from "../src/index.js";
 import type { Observance } from "../src/observances/index.js";
 import { EXAMPLE_OBSERVANCES, getObservances, observancesOn } from "../src/observances/index.js";
 import { getObservancesChunked } from "./support/observances-chunked.js";
 
-const scaled = deriveScaling(PHUGPA);
+const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 
 describe("year lengths", () => {
 	// Janson Remark 16 gives the possible calendar year lengths and, from a 10,000-year
 	// computation, their frequencies: 354 42%, 355 21%, 383 3%, 384 33%, 385 1%.
 	it("are always one of 354, 355, 383, 384, 385", () => {
 		for (let y = 1500; y < 2500; y++) {
-			const length = losarJulianDay(scaled, PHUGPA, y + 1) - losarJulianDay(scaled, PHUGPA, y);
+			const length =
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y + 1) -
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y);
 			expect([354, 355, 383, 384, 385]).toContain(length);
 		}
 	});
@@ -36,8 +38,8 @@ describe("year lengths", () => {
 	// Janson §6: a Tibetan month is one lunation, so it runs 29 or 30 calendar days and nothing
 	// else. Counted from the month's first and last calendar days.
 	it("give every month either 29 or 30 days, over 1970-2070", () => {
-		const first = trueMonthCount(PHUGPA, 1970, 1, false);
-		const last = trueMonthCount(PHUGPA, 2070, 1, false);
+		const first = trueMonthCount(PHUGPA_A2_ROUNDED, 1970, 1, false);
+		const last = trueMonthCount(PHUGPA_A2_ROUNDED, 2070, 1, false);
 		const lengths = new Set<number>();
 		for (let n = first; n < last; n++) {
 			lengths.add(lastDayOfMonth(scaled, n) - firstDayOfMonth(scaled, n) + 1);
@@ -50,7 +52,9 @@ describe("year lengths", () => {
 	it("occur at roughly Janson's frequencies over 10,000 years", () => {
 		const tally = new Map<number, number>();
 		for (let y = 1000; y < 11_000; y++) {
-			const length = losarJulianDay(scaled, PHUGPA, y + 1) - losarJulianDay(scaled, PHUGPA, y);
+			const length =
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y + 1) -
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y);
 			tally.set(length, (tally.get(length) ?? 0) + 1);
 		}
 		const percent = (n: number) => (tally.get(n) ?? 0) / 100;
@@ -69,10 +73,12 @@ describe("year lengths", () => {
 
 	it("makes long years exactly the leap years", () => {
 		for (let y = 1900; y < 2100; y++) {
-			const length = losarJulianDay(scaled, PHUGPA, y + 1) - losarJulianDay(scaled, PHUGPA, y);
+			const length =
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y + 1) -
+				losarJulianDay(scaled, PHUGPA_A2_ROUNDED, y);
 			const isLong = length > 360;
 			const hasLeap = [...Array(12).keys()].some((i) =>
-				sharesNumberWithLeapMonth(PHUGPA, y, i + 1),
+				sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, y, i + 1),
 			);
 			expect(isLong).toBe(hasLeap);
 		}
@@ -114,7 +120,7 @@ describe("epoch sign guard", () => {
 				fc.integer({ min: 807, max: 5000 }),
 				fc.integer({ min: 1, max: 12 }),
 				(year, month) => {
-					expect(trueMonthCount(PHUGPA, year, month, false)).toBeGreaterThanOrEqual(0);
+					expect(trueMonthCount(PHUGPA_A2_ROUNDED, year, month, false)).toBeGreaterThanOrEqual(0);
 				},
 			),
 		);
@@ -123,7 +129,7 @@ describe("epoch sign guard", () => {
 	it("still computes correctly where the count does go negative", () => {
 		// Before the epoch the arithmetic must not break — this is what floorDiv and mod are
 		// for. The result is meaningless historically but must be internally consistent.
-		expect(trueMonthCount(PHUGPA, 700, 1, false)).toBeLessThan(0);
+		expect(trueMonthCount(PHUGPA_A2_ROUNDED, 700, 1, false)).toBeLessThan(0);
 		const date = isoToTibetan(Temporal.PlainDate.from("0700-06-15"));
 		expect(date.month).toBeGreaterThanOrEqual(1);
 		expect(date.month).toBeLessThanOrEqual(12);
@@ -147,11 +153,11 @@ describe("the calendar's period", () => {
 	it("repeats the leap-month pattern after the period, and after 65 years", () => {
 		fc.assert(
 			fc.property(fc.integer({ min: 1000, max: 4000 }), fc.integer({ min: 1, max: 12 }), (y, m) => {
-				expect(sharesNumberWithLeapMonth(PHUGPA, y + 65, m)).toBe(
-					sharesNumberWithLeapMonth(PHUGPA, y, m),
+				expect(sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, y + 65, m)).toBe(
+					sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, y, m),
 				);
-				expect(sharesNumberWithLeapMonth(PHUGPA, y + PERIOD_YEARS, m)).toBe(
-					sharesNumberWithLeapMonth(PHUGPA, y, m),
+				expect(sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, y + PERIOD_YEARS, m)).toBe(
+					sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, y, m),
 				);
 			}),
 		);
@@ -198,8 +204,8 @@ describe("formatTibetanDate", () => {
 // this property is what proves the guard does not drop a case.
 describe("moon phases", () => {
 	it("puts exactly one full moon and one new moon in every month over 1970-2070", () => {
-		const first = trueMonthCount(PHUGPA, 1970, 1, false);
-		const last = trueMonthCount(PHUGPA, 2070, 1, false);
+		const first = trueMonthCount(PHUGPA_A2_ROUNDED, 1970, 1, false);
+		const last = trueMonthCount(PHUGPA_A2_ROUNDED, 2070, 1, false);
 		const wrong: string[] = [];
 
 		for (let n = first; n < last; n++) {

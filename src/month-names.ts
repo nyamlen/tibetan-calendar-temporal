@@ -25,7 +25,7 @@ import { mod } from "./computation/arithmetic.js";
 import { assertInternal } from "./errors.js";
 import { deepFreeze } from "./freeze.js";
 import { boundedMonth } from "./months.js";
-import { PHUGPA } from "./traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "./traditions/phugpa.js";
 import type { TraditionConfig } from "./traditions/types.js";
 import type { SanskritName, TibetanMonthFields, TibetanName } from "./types.js";
 
@@ -114,8 +114,8 @@ export interface MonthNames {
 		 * Janson's "seasonal II" under Phugpa.
 		 *
 		 * @remarks
-		 * `null` where the tradition's month animals are unsourced, which is `BHUTAN` and
-		 * `BHUTAN_HENNING`: without a Tiger month there is nothing to anchor this system on. The other
+		 * `null` where the tradition's month animals are unsourced, which is `BHUTAN_A2_ROUNDED` and
+		 * `BHUTAN_A2_EXACT`: without a Tiger month there is nothing to anchor this system on. The other
 		 * members still answer, since none of them depends on the animals.
 		 */
 		readonly tigerEarlySpring: FourSeasonMonthName | null;
@@ -337,7 +337,7 @@ export function monthsAfterTigerMonth(tradition: TraditionConfig, month: number)
  * against that year's actual leap month, and the tradition's exact range are all checked, although no
  * name depends on the year.
  *
- * **`tradition` defaults to `PHUGPA`**, as everywhere in this package, and a `TibetanMonthFields`
+ * **`tradition` defaults to `PHUGPA_A2_ROUNDED`**, as everywhere in this package, and a `TibetanMonthFields`
  * carries no tradition of its own. So a Bhutanese caller who omits it gets Phugpa's
  * `tigerEarlySpring` rather than `null`, and a Bhutanese leap month can fail Phugpa's leap check. Pass
  * the tradition. Janson's Bhutan appendix says only that month names "exist as in Tibet, … but are
@@ -367,13 +367,13 @@ export function monthsAfterTigerMonth(tradition: TraditionConfig, month: number)
  * names.fourSeasons.tigerEarlySpring?.part;          // "late" — Phugpa's Tiger month is month 11
  * names.sixSeasons.month3EarlySpring.season;         // "dewy"
  *
- * monthNamesFor({ year: 2153, month: 1 }, BHUTAN).fourSeasons.tigerEarlySpring;
+ * monthNamesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED).fourSeasons.tigerEarlySpring;
  * // null
  * ```
  */
 export function monthNamesFor(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): MonthNames {
 	// Validates the tradition too, so it runs before the Tiger month is read off it.
 	const { fields, scaled } = boundedMonth("monthNamesFor", month, "month", tradition);

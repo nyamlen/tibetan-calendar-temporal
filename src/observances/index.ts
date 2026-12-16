@@ -24,7 +24,7 @@
 import { asPlainDate, julianDayFromIsoUnchecked } from "../computation/conversion.js";
 import { scalingFor } from "../computation/scaling.js";
 import { rangeError } from "../errors.js";
-import { PHUGPA } from "../traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../traditions/phugpa.js";
 import type { TraditionConfig } from "../traditions/types.js";
 import { validatedTradition } from "../traditions/validate.js";
 import { MAX_SPAN_YEARS, occurrencesOfRule, tibetanDateMemo } from "./occurrences.js";
@@ -98,7 +98,7 @@ export type {
  * @param to - Last calendar day to include, accepting the same shapes as `from`. Returns `[]` if
  * before `from`.
  * @param config - Which observances, and the conventions for resolving them. Required.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `from` or `to` is not one of the shapes
  * above; `TCT_INVALID_OBSERVANCE_CONFIG` if `config` is missing or invalid;
@@ -120,10 +120,10 @@ export function getObservances(
 	to = asPlainDate(to, "getObservances(to)");
 
 	config = ensureValidated(config, "getObservances");
-	// Not `?? PHUGPA`: nullish-coalescing treats an explicit `null` as absent, so a caller passing
+	// Not `?? PHUGPA_A2_ROUNDED`: nullish-coalescing treats an explicit `null` as absent, so a caller passing
 	// `null` would silently get the default instead of the coded rejection. Only `undefined` means
 	// "omitted".
-	let resolvedTradition = tradition === undefined ? PHUGPA : tradition;
+	let resolvedTradition = tradition === undefined ? PHUGPA_A2_ROUNDED : tradition;
 	resolvedTradition = validatedTradition(resolvedTradition);
 	return observancesBetween(from, to, config, resolvedTradition);
 }
@@ -205,7 +205,7 @@ function observancesBetween(
  *
  * @param date - The calendar day.
  * @param config - Which observances, and the conventions for resolving them. Required.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws The same codes as {@link getObservances} except `TCT_SPAN_TOO_WIDE`, which a single day
  * cannot reach; `TCT_OUTSIDE_EXACT_RANGE` includes a day in a `period` whose span ends past the end
@@ -220,6 +220,8 @@ export function observancesOn(
 	// shared query, so the day is copied once rather than again as both ends of a range.
 	const day = asPlainDate(date, "observancesOn(date)");
 	config = ensureValidated(config, "observancesOn");
-	const resolvedTradition = validatedTradition(tradition === undefined ? PHUGPA : tradition);
+	const resolvedTradition = validatedTradition(
+		tradition === undefined ? PHUGPA_A2_ROUNDED : tradition,
+	);
 	return observancesBetween(day, day, config, resolvedTradition);
 }

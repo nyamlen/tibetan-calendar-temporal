@@ -221,18 +221,18 @@ const R: Record<number, Row> = {
 				const file = `test/validation/${name}`;
 				const source = tree.read(file);
 				const next = source.replace(/import\s+(?:type\s+)?\{[^}]*\}\s+from/g, (clause) =>
-					clause.replace(/\s*\bBHUTAN_HENNING\b\s*,?/g, ""),
+					clause.replace(/\s*\bBHUTAN_A2_EXACT\b\s*,?/g, ""),
 				);
 				if (next !== source) {
-					tree.edit(file, () => next, "BHUTAN_HENNING import");
+					tree.edit(file, () => next, "BHUTAN_A2_EXACT import");
 					touched++;
 				}
 			}
 			if (touched === 0) {
-				throw new Error("mutation target not found: no validation suite imports BHUTAN_HENNING");
+				throw new Error("mutation target not found: no validation suite imports BHUTAN_A2_EXACT");
 			}
 		},
-		must: ["exported configs are validated", "`BHUTAN_HENNING`, which no suite"],
+		must: ["exported configs are validated", "`BHUTAN_A2_EXACT`, which no suite"],
 	},
 	11: {
 		id: "R11",
@@ -315,10 +315,10 @@ const R: Record<number, Row> = {
 		apply: (tree) =>
 			tree.edit(
 				"README.md",
-				(source) => source.replace(/^\| `BHUTAN_HENNING` \|.*\n/m, ""),
-				"the `BHUTAN_HENNING` row of the Tradition configs table",
+				(source) => source.replace(/^\| `BHUTAN_A2_EXACT` \|.*\n/m, ""),
+				"the `BHUTAN_A2_EXACT` row of the Tradition configs table",
 			),
-		must: ["README API tables match the barrels", "`BHUTAN_HENNING`"],
+		must: ["README API tables match the barrels", "`BHUTAN_A2_EXACT`"],
 	},
 	17: {
 		id: "R17",
@@ -421,7 +421,7 @@ const X: readonly Row[] = [
 				[
 					"",
 					'export { type TraditionConfig as ZZ_TYPE_X16 } from "./traditions/types.js";',
-					'export { PHUGPA as ZZ_VALUE_X16 } from "./traditions/phugpa.js";',
+					'export { PHUGPA_A2_ROUNDED as ZZ_VALUE_X16 } from "./traditions/phugpa.js";',
 					"",
 				].join("\n"),
 			),
@@ -712,7 +712,7 @@ const X: readonly Row[] = [
 		apply: (tree) =>
 			tree.append(
 				"src/index.ts",
-				'export { PHUGPA as PHUGPA_ALIAS } from "./traditions/phugpa.js";\n',
+				'export { PHUGPA_A2_ROUNDED as PHUGPA_ALIAS } from "./traditions/phugpa.js";\n',
 			),
 		must: ["exported configs are validated", "`PHUGPA_ALIAS`, which no suite"],
 	},

@@ -8,7 +8,7 @@ import {
 	nextObservance,
 	observancesOn,
 } from "../src/observances/index.js";
-import { PHUGPA } from "../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 
 /**
  * Release-time benchmarks. Not in CI, and deliberately not a regression gate — shared runners are
@@ -94,11 +94,11 @@ describe("monthsFor cache", () => {
 	let cold = 3000;
 
 	bench("cold — a year not seen before", () => {
-		monthsFor(cold++, PHUGPA);
+		monthsFor(cold++, PHUGPA_A2_ROUNDED);
 	});
 
 	bench("warm — a year already computed", () => {
-		monthsFor(2153, PHUGPA);
+		monthsFor(2153, PHUGPA_A2_ROUNDED);
 	});
 });
 

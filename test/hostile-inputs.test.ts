@@ -34,7 +34,7 @@ import {
 	monthsInYear,
 	nextFullMoon,
 	nextNewMoon,
-	PHUGPA,
+	PHUGPA_A2_ROUNDED,
 	parseTibetanDate,
 	parseTibetanMonth,
 	rabjungFor,
@@ -801,16 +801,26 @@ describe("a typed array where a config holds a plain object", () => {
 
 	it("is refused with the config code in every rational and mean motion", () => {
 		const calls: [string, () => unknown][] = MOTIONS.flatMap((motion) => [
-			[motion, () => isoToTibetan(ISO, v({ ...PHUGPA, id: "t", [motion]: typed(PHUGPA[motion]) }))],
+			[
+				motion,
+				() =>
+					isoToTibetan(
+						ISO,
+						v({ ...PHUGPA_A2_ROUNDED, id: "t", [motion]: typed(PHUGPA_A2_ROUNDED[motion]) }),
+					),
+			],
 			...PARTS.map((part): [string, () => unknown] => [
 				`${motion}.${part}`,
 				() =>
 					isoToTibetan(
 						ISO,
 						v({
-							...PHUGPA,
+							...PHUGPA_A2_ROUNDED,
 							id: "t",
-							[motion]: { ...PHUGPA[motion], [part]: typed(PHUGPA[motion][part]) },
+							[motion]: {
+								...PHUGPA_A2_ROUNDED[motion],
+								[part]: typed(PHUGPA_A2_ROUNDED[motion][part]),
+							},
 						}),
 					),
 			]),

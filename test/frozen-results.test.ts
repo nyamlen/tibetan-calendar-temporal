@@ -18,8 +18,8 @@ import {
 	addMonths,
 	addMonthsToDate,
 	asTibetanWeekday,
-	BHUTAN,
-	BHUTAN_HENNING,
+	BHUTAN_A2_EXACT,
+	BHUTAN_A2_ROUNDED,
 	datesFor,
 	daysBetween,
 	daysInMonth,
@@ -40,8 +40,8 @@ import {
 	monthsInYear,
 	nextFullMoon,
 	nextNewMoon,
-	PHUGPA,
-	PHUGPA_HENNING,
+	PHUGPA_A2_EXACT,
+	PHUGPA_A2_ROUNDED,
 	parseTibetanDate,
 	parseTibetanMonth,
 	rabjungFor,
@@ -155,17 +155,20 @@ const ROWS: Record<string, Row> = {
 	addDays: {
 		kind: "object",
 		typed: readonlyReturn(addDays),
-		calls: () => [addDays(DATE, 3), addDays(LOSAR, -40, BHUTAN)],
+		calls: () => [addDays(DATE, 3), addDays(LOSAR, -40, BHUTAN_A2_ROUNDED)],
 	},
 	addMonths: {
 		kind: "object",
 		typed: readonlyReturn(addMonths),
-		calls: () => [addMonths(MONTH, 1), addMonths(MONTH, 13, BHUTAN)],
+		calls: () => [addMonths(MONTH, 1), addMonths(MONTH, 13, BHUTAN_A2_ROUNDED)],
 	},
 	addMonthsToDate: {
 		kind: "object",
 		typed: readonlyReturn(addMonthsToDate),
-		calls: () => [addMonthsToDate(DATE, 1), addMonthsToDate(LOSAR, 2, { tradition: BHUTAN })],
+		calls: () => [
+			addMonthsToDate(DATE, 1),
+			addMonthsToDate(LOSAR, 2, { tradition: BHUTAN_A2_ROUNDED }),
+		],
 	},
 	asTibetanWeekday: {
 		kind: "primitive",
@@ -175,7 +178,7 @@ const ROWS: Record<string, Row> = {
 	datesFor: {
 		kind: "object",
 		typed: readonlyReturn(datesFor),
-		calls: () => [datesFor(MONTH), datesFor(MONTH, BHUTAN)],
+		calls: () => [datesFor(MONTH), datesFor(MONTH, BHUTAN_A2_ROUNDED)],
 	},
 	daysBetween: {
 		kind: "primitive",
@@ -190,7 +193,7 @@ const ROWS: Record<string, Row> = {
 	exactRangeFor: {
 		kind: "object",
 		typed: readonlyReturn(exactRangeFor),
-		calls: () => [exactRangeFor(), exactRangeFor(BHUTAN)],
+		calls: () => [exactRangeFor(), exactRangeFor(BHUTAN_A2_ROUNDED)],
 	},
 	formatTibetanDate: {
 		kind: "primitive",
@@ -215,7 +218,7 @@ const ROWS: Record<string, Row> = {
 	isoToTibetan: {
 		kind: "object",
 		typed: readonlyReturn(isoToTibetan),
-		calls: () => [isoToTibetan(ISO), isoToTibetan(ISO, BHUTAN)],
+		calls: () => [isoToTibetan(ISO), isoToTibetan(ISO, BHUTAN_A2_ROUNDED)],
 	},
 	julianDayFromIso: {
 		kind: "primitive",
@@ -230,7 +233,7 @@ const ROWS: Record<string, Row> = {
 	losarFor: {
 		kind: "object",
 		typed: readonlyReturn(losarFor),
-		calls: () => [losarFor(2153), losarFor(2153, BHUTAN)],
+		calls: () => [losarFor(2153), losarFor(2153, BHUTAN_A2_ROUNDED)],
 	},
 	lunationFromMonth: {
 		kind: "primitive",
@@ -245,7 +248,7 @@ const ROWS: Record<string, Row> = {
 	monthNamesFor: {
 		kind: "object",
 		typed: readonlyReturn(monthNamesFor),
-		calls: () => [monthNamesFor(MONTH), monthNamesFor(MONTH, BHUTAN)],
+		calls: () => [monthNamesFor(MONTH), monthNamesFor(MONTH, BHUTAN_A2_ROUNDED)],
 	},
 	monthsBetween: {
 		kind: "primitive",
@@ -255,7 +258,7 @@ const ROWS: Record<string, Row> = {
 	monthsFor: {
 		kind: "object",
 		typed: readonlyReturn(monthsFor),
-		calls: () => [monthsFor(2153), monthsFor(2153, BHUTAN)],
+		calls: () => [monthsFor(2153), monthsFor(2153, BHUTAN_A2_ROUNDED)],
 	},
 	monthsInYear: {
 		kind: "primitive",
@@ -265,12 +268,12 @@ const ROWS: Record<string, Row> = {
 	nextFullMoon: {
 		kind: "object",
 		typed: readonlyReturn(nextFullMoon),
-		calls: () => [nextFullMoon(ISO), nextFullMoon(DATE, BHUTAN)],
+		calls: () => [nextFullMoon(ISO), nextFullMoon(DATE, BHUTAN_A2_ROUNDED)],
 	},
 	nextNewMoon: {
 		kind: "object",
 		typed: readonlyReturn(nextNewMoon),
-		calls: () => [nextNewMoon(ISO), nextNewMoon(DATE, BHUTAN)],
+		calls: () => [nextNewMoon(ISO), nextNewMoon(DATE, BHUTAN_A2_ROUNDED)],
 	},
 	parseTibetanDate: {
 		kind: "object",
@@ -290,12 +293,12 @@ const ROWS: Record<string, Row> = {
 	resolveDate: {
 		kind: "object",
 		typed: readonlyReturn(resolveDate),
-		calls: () => [resolveDate(LOSAR), resolveDate(LOSAR, BHUTAN)],
+		calls: () => [resolveDate(LOSAR), resolveDate(LOSAR, BHUTAN_A2_ROUNDED)],
 	},
 	resolveMonth: {
 		kind: "object",
 		typed: readonlyReturn(resolveMonth),
-		calls: () => [resolveMonth(MONTH), resolveMonth(MONTH, BHUTAN)],
+		calls: () => [resolveMonth(MONTH), resolveMonth(MONTH, BHUTAN_A2_ROUNDED)],
 	},
 	tibetanDateExists: {
 		kind: "primitive",
@@ -315,7 +318,10 @@ const ROWS: Record<string, Row> = {
 	weekdayNameFor: {
 		kind: "object",
 		typed: readonlyReturn(weekdayNameFor),
-		calls: () => [weekdayNameFor(asTibetanWeekday(1)), weekdayNameFor(asTibetanWeekday(1), BHUTAN)],
+		calls: () => [
+			weekdayNameFor(asTibetanWeekday(1)),
+			weekdayNameFor(asTibetanWeekday(1), BHUTAN_A2_ROUNDED),
+		],
 	},
 	yearNameFor: {
 		kind: "object",
@@ -327,7 +333,7 @@ const ROWS: Record<string, Row> = {
 	attributesFor: {
 		kind: "object",
 		typed: readonlyReturn(attributesFor),
-		calls: () => [attributesFor(ISO), attributesFor(ISO, BHUTAN)],
+		calls: () => [attributesFor(ISO), attributesFor(ISO, BHUTAN_A2_ROUNDED)],
 	},
 	calendarDayAttributesFor: {
 		kind: "object",
@@ -352,7 +358,7 @@ const ROWS: Record<string, Row> = {
 	lunarMansionFor: {
 		kind: "object",
 		typed: readonlyReturn(lunarMansionFor),
-		calls: () => [lunarMansionFor(ISO), lunarMansionFor(DATE, BHUTAN)],
+		calls: () => [lunarMansionFor(ISO), lunarMansionFor(DATE, BHUTAN_A2_ROUNDED)],
 	},
 	monthAttributesFor: {
 		kind: "object",
@@ -376,7 +382,7 @@ const ROWS: Record<string, Row> = {
 		typed: readonlyReturn(getObservances),
 		calls: () => [
 			OCCURRENCES,
-			getObservances(FROM, TO, CONFIG, BHUTAN),
+			getObservances(FROM, TO, CONFIG, BHUTAN_A2_ROUNDED),
 			getObservances(FROM, TO, structuredClone(CONFIG)),
 		],
 	},
@@ -394,13 +400,13 @@ const ROWS: Record<string, Row> = {
 
 // Every exported constant, walked whole: a shipped config is deeply frozen, top level included.
 const CONSTANTS: Record<string, { readonly typed: true; readonly value: unknown }> = {
-	BHUTAN: { typed: readonlyType(BHUTAN), value: BHUTAN },
-	BHUTAN_HENNING: { typed: readonlyType(BHUTAN_HENNING), value: BHUTAN_HENNING },
+	BHUTAN_A2_ROUNDED: { typed: readonlyType(BHUTAN_A2_ROUNDED), value: BHUTAN_A2_ROUNDED },
+	BHUTAN_A2_EXACT: { typed: readonlyType(BHUTAN_A2_EXACT), value: BHUTAN_A2_EXACT },
 	ELEMENTAL_YOGAS: { typed: readonlyType(ELEMENTAL_YOGAS), value: ELEMENTAL_YOGAS },
 	EXAMPLE_OBSERVANCES: { typed: readonlyType(EXAMPLE_OBSERVANCES), value: EXAMPLE_OBSERVANCES },
 	LUNAR_MANSIONS: { typed: readonlyType(LUNAR_MANSIONS), value: LUNAR_MANSIONS },
-	PHUGPA: { typed: readonlyType(PHUGPA), value: PHUGPA },
-	PHUGPA_HENNING: { typed: readonlyType(PHUGPA_HENNING), value: PHUGPA_HENNING },
+	PHUGPA_A2_ROUNDED: { typed: readonlyType(PHUGPA_A2_ROUNDED), value: PHUGPA_A2_ROUNDED },
+	PHUGPA_A2_EXACT: { typed: readonlyType(PHUGPA_A2_EXACT), value: PHUGPA_A2_EXACT },
 };
 
 const requestedIsReadonly: true = readonlyType<SkippedDayError["requested"]>();
@@ -468,13 +474,13 @@ describe("the calls reach every shape that builds an object", () => {
 	it("reaches every attribute under Phugpa, and the unsourced ones as null under Bhutan", () => {
 		const phugpa = attributesFor(ISO);
 		expect([phugpa.month, phugpa.lunarDay, phugpa.yoga].every(isObject)).toBe(true);
-		const bhutan = attributesFor(ISO, BHUTAN);
+		const bhutan = attributesFor(ISO, BHUTAN_A2_ROUNDED);
 		expect([bhutan.month, bhutan.lunarDay, bhutan.yoga]).toEqual([null, null, null]);
 	});
 
 	it("reaches a tiger month name under Phugpa, and none under Bhutan", () => {
 		expect(isObject(monthNamesFor(MONTH).fourSeasons.tigerEarlySpring)).toBe(true);
-		expect(monthNamesFor(MONTH, BHUTAN).fourSeasons.tigerEarlySpring).toBeNull();
+		expect(monthNamesFor(MONTH, BHUTAN_A2_ROUNDED).fourSeasons.tigerEarlySpring).toBeNull();
 	});
 
 	it("reaches an occurrence from nextObservance", () => {
@@ -509,7 +515,7 @@ describe("every object a function returns is frozen", () => {
 	it("never freezes an object the caller passes in", () => {
 		const date = () => ({ year: 2153, month: 1, day: 1, isLeapMonth: false, isLeapDay: false });
 		const month = () => ({ year: 2153, month: 1, isLeapMonth: false });
-		const tradition = () => structuredClone(PHUGPA) as typeof PHUGPA;
+		const tradition = () => structuredClone(PHUGPA_A2_ROUNDED) as typeof PHUGPA_A2_ROUNDED;
 		const config = () => structuredClone(CONFIG) as ObservanceConfig;
 		const layer = () => ({ id: "input", englishName: "Input", add: [] as never[] });
 		const passed: object[] = [];

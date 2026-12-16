@@ -36,7 +36,7 @@ true.
 
 An `ObservanceConfig` is a **convention**, where published sources legitimately disagree.
 A `TraditionConfig` is a **falsifiable claim** about a calendrical system Janson describes.
-That is why `PHUGPA`, `BHUTAN` and the unexported Tsurphu and Mongolian configs keep their names:
+That is why `PHUGPA_A2_ROUNDED`, `BHUTAN_A2_ROUNDED` and the unexported Tsurphu and Mongolian configs keep their names:
 they identify an objective system, not one institution's choice among several defensible ones.
 Do not "consistency-fix" those to match this rule.
 

@@ -156,7 +156,7 @@ export function sunEquation(scaled: ScaledTradition, day: number, monthCount: nu
  *
  * @example
  * ```ts
- * const scaled = deriveScaling(PHUGPA);
+ * const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
  * const jd = Math.floor(trueDate(scaled, 30, 0) / scaled.commonDenominator); // 2015531
  * ```
  */

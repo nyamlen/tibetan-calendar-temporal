@@ -31,7 +31,7 @@ import { scalingFor } from "../src/computation/scaling.js";
 import { monthsFor } from "../src/months.js";
 import { getObservances } from "../src/observances/index.js";
 import type { ObservanceConfig } from "../src/observances/types.js";
-import { PHUGPA } from "../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../src/traditions/types.js";
 import { validatedTradition } from "../src/traditions/validate.js";
 
@@ -43,7 +43,7 @@ import { validatedTradition } from "../src/traditions/validate.js";
  * field fixed isolates what the position alone does, so a difference between these two configs is
  * attributable to one field rather than to two.
  */
-const MIRRORED: TraditionConfig = { ...PHUGPA, leapMonthPosition: "after" };
+const MIRRORED: TraditionConfig = { ...PHUGPA_A2_ROUNDED, leapMonthPosition: "after" };
 
 const YEARS = { from: 1900, to: 2100 };
 
@@ -79,7 +79,7 @@ function messageFrom(config: unknown): string {
 
 describe("validation", () => {
 	it("rejects a missing position rather than defaulting it", () => {
-		const { leapMonthPosition: _omitted, ...withoutIt } = PHUGPA;
+		const { leapMonthPosition: _omitted, ...withoutIt } = PHUGPA_A2_ROUNDED;
 		expect(() => validatedTradition(withoutIt as TraditionConfig)).toThrow(
 			expect.objectContaining({ code: "TCT_INVALID_TRADITION_CONFIG" }),
 		);
@@ -89,7 +89,7 @@ describe("validation", () => {
 		"rejects %p",
 		(value) => {
 			expect(() =>
-				validatedTradition({ ...PHUGPA, leapMonthPosition: value } as TraditionConfig),
+				validatedTradition({ ...PHUGPA_A2_ROUNDED, leapMonthPosition: value } as TraditionConfig),
 			).toThrow(expect.objectContaining({ code: "TCT_INVALID_TRADITION_CONFIG" }));
 		},
 	);
@@ -99,15 +99,15 @@ describe("validation", () => {
 		// fixes, and folding them into one message is what made `leapIndexThreshold`'s absence read as
 		// an out-of-range number. Asserting the two differ pins the distinction without pinning
 		// wording, which is not contract — the code is.
-		const { leapMonthPosition: _omitted, ...withoutIt } = PHUGPA;
+		const { leapMonthPosition: _omitted, ...withoutIt } = PHUGPA_A2_ROUNDED;
 		expect(messageFrom(withoutIt)).not.toBe(
-			messageFrom({ ...PHUGPA, leapMonthPosition: "sideways" }),
+			messageFrom({ ...PHUGPA_A2_ROUNDED, leapMonthPosition: "sideways" }),
 		);
 	});
 
 	it("accepts both positions", () => {
 		for (const leapMonthPosition of ["before", "after"] as const) {
-			expect(() => validatedTradition({ ...PHUGPA, leapMonthPosition })).not.toThrow();
+			expect(() => validatedTradition({ ...PHUGPA_A2_ROUNDED, leapMonthPosition })).not.toThrow();
 		}
 	});
 });
@@ -119,7 +119,7 @@ describe("the true month count stays a gapless bijection", () => {
 	// work started from — leap = rounded + 1 — is not: it leaves a gap of 2 before the pair and a
 	// collision of 0 after it, at every leap month.
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("advances by exactly one per month under %s", (_position, config) => {
 		const months = sweep(config);
@@ -144,9 +144,10 @@ describe("which side of its twin a leap month falls on", () => {
 		const bad: string[] = [];
 		for (let year = YEARS.from; year <= YEARS.to; year++) {
 			for (let month = 1; month <= 12; month++) {
-				if (!sharesNumberWithLeapMonth(PHUGPA, year, month)) continue;
+				if (!sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, year, month)) continue;
 				const before =
-					trueMonthCount(PHUGPA, year, month, true) - trueMonthCount(PHUGPA, year, month, false);
+					trueMonthCount(PHUGPA_A2_ROUNDED, year, month, true) -
+					trueMonthCount(PHUGPA_A2_ROUNDED, year, month, false);
 				const after =
 					trueMonthCount(MIRRORED, year, month, true) -
 					trueMonthCount(MIRRORED, year, month, false);
@@ -164,8 +165,8 @@ describe("which side of its twin a leap month falls on", () => {
 		const bad: string[] = [];
 		for (let year = YEARS.from; year <= YEARS.to; year++) {
 			for (let month = 1; month <= 12; month++) {
-				if (sharesNumberWithLeapMonth(PHUGPA, year, month)) continue;
-				const before = trueMonthCount(PHUGPA, year, month, false);
+				if (sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, year, month)) continue;
+				const before = trueMonthCount(PHUGPA_A2_ROUNDED, year, month, false);
 				const after = trueMonthCount(MIRRORED, year, month, false);
 				if (before !== after) bad.push(`${year}/${month}: ${before} vs ${after}`);
 			}
@@ -179,13 +180,13 @@ describe("which side of its twin a leap month falls on", () => {
 		const bad: string[] = [];
 		for (let year = YEARS.from; year <= YEARS.to; year++) {
 			for (let month = 1; month <= 12; month++) {
-				if (!sharesNumberWithLeapMonth(PHUGPA, year, month)) continue;
+				if (!sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, year, month)) continue;
 				const pairOf = (config: TraditionConfig) =>
 					[
 						trueMonthCount(config, year, month, true),
 						trueMonthCount(config, year, month, false),
 					].sort((a, b) => a - b);
-				const [b1, b2] = pairOf(PHUGPA);
+				const [b1, b2] = pairOf(PHUGPA_A2_ROUNDED);
 				const [a1, a2] = pairOf(MIRRORED);
 				if (b1 !== a1 || b2 !== a2) bad.push(`${year}/${month}: [${b1},${b2}] vs [${a1},${a2}]`);
 			}
@@ -196,7 +197,7 @@ describe("which side of its twin a leap month falls on", () => {
 
 describe("monthFromCount inverts trueMonthCount under both positions", () => {
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("recovers every month it produced under %s", (_position, config) => {
 		const bad: string[] = [];
@@ -213,7 +214,7 @@ describe("monthFromCount inverts trueMonthCount under both positions", () => {
 	});
 
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("round-trips from an arbitrary count under %s", (_position, config) => {
 		const bad: number[] = [];
@@ -244,7 +245,7 @@ describe("where a Tibetan year ends", () => {
 	});
 
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("names the chronologically last month under %s", (_position, config) => {
 		const bad: string[] = [];
@@ -263,7 +264,7 @@ describe("where a Tibetan year ends", () => {
 	});
 
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("meets the next year's first month with no gap under %s", (_position, config) => {
 		const bad: string[] = [];
@@ -293,7 +294,7 @@ describe("where a Tibetan year ends", () => {
 
 describe("monthsFor emits a year in chronological order", () => {
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("never steps the lunation backwards under %s", (_position, config) => {
 		const bad: string[] = [];
@@ -318,7 +319,7 @@ describe("monthsFor emits a year in chronological order", () => {
 			monthsFor(year, config).map((month) => month.monthCode);
 		// A year Phugpa gives a leap month, so both configs produce thirteen months.
 		const leapYear = 2151;
-		const before = codesFor(PHUGPA, leapYear);
+		const before = codesFor(PHUGPA_A2_ROUNDED, leapYear);
 		const after = codesFor(MIRRORED, leapYear);
 
 		expect(before).toHaveLength(13);
@@ -362,7 +363,7 @@ describe("the observance layer selects the right one of a twinned pair", () => {
 	};
 
 	it.each([
-		["before", PHUGPA],
+		["before", PHUGPA_A2_ROUNDED],
 		["after", MIRRORED],
 	] as const)("fires once, not in both months, under %s", (_position, tradition) => {
 		for (const choice of ["leap", "regular"] as const) {
@@ -378,11 +379,11 @@ describe("the observance layer selects the right one of a twinned pair", () => {
 		};
 		// Same physical pair of lunations either way, so the two configs must disagree about which
 		// one "regular" names — that disagreement is the whole feature.
-		expect(dayOf(PHUGPA, "regular")).not.toBe(dayOf(MIRRORED, "regular"));
+		expect(dayOf(PHUGPA_A2_ROUNDED, "regular")).not.toBe(dayOf(MIRRORED, "regular"));
 		// And "regular" under "after" must be the *earlier* of the two, which is "leap" under
 		// "before" — the pair's members are the same lunations, only relabelled.
-		expect(dayOf(MIRRORED, "regular")).toBe(dayOf(PHUGPA, "leap"));
-		expect(dayOf(MIRRORED, "leap")).toBe(dayOf(PHUGPA, "regular"));
+		expect(dayOf(MIRRORED, "regular")).toBe(dayOf(PHUGPA_A2_ROUNDED, "leap"));
+		expect(dayOf(MIRRORED, "leap")).toBe(dayOf(PHUGPA_A2_ROUNDED, "regular"));
 	});
 });
 
@@ -390,6 +391,6 @@ describe("the shipped configs", () => {
 	it("declares Phugpa's ordering explicitly rather than by omission", () => {
 		// The whole point of the field being required: `"before"` is a choice Phugpa makes, not the
 		// only possibility, and the config should say so.
-		expect(PHUGPA.leapMonthPosition).toBe("before");
+		expect(PHUGPA_A2_ROUNDED.leapMonthPosition).toBe("before");
 	});
 });

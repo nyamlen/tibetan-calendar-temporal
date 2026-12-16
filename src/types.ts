@@ -72,8 +72,8 @@ export type TibetanElement = "wood" | "fire" | "earth" | "iron" | "water";
  * These are the *year* animals, which Phugpa and Tsurphu share. The traditions differ about
  * animal names for **months** — Phugpa sets month 11 = Tiger, Tsurphu month 1 = Tiger. The month's
  * animal is computed by `monthAttributesFor`, from the `./astrology` entry point, for a config
- * carrying `naming.monthAnimals` (`PHUGPA` and `PHUGPA_HENNING`); under a config without one, such
- * as `BHUTAN` and `BHUTAN_HENNING`, it throws `TCT_ATTRIBUTE_NOT_SOURCED`.
+ * carrying `naming.monthAnimals` (`PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`); under a config without one, such
+ * as `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`, it throws `TCT_ATTRIBUTE_NOT_SOURCED`.
  */
 export type TibetanAnimal =
 	| "mouse"
@@ -651,7 +651,7 @@ export interface TibetanDate {
 	 * one planet ahead of Tibet: day 0 is *spen pa* in Tibet and *nyi ma* in Bhutan. The number
 	 * above and the Western weekday are identical in both, which is why Janson notes the difference
 	 * vanishes when dates are written in English. The name follows the tradition the date was
-	 * built with, so `isoToTibetan(day, BHUTAN).weekdayName` is already the Bhutanese name and
+	 * built with, so `isoToTibetan(day, BHUTAN_A2_ROUNDED).weekdayName` is already the Bhutanese name and
 	 * needs no second lookup; `weekdayNameFor` with a different config than the date was built
 	 * with gives a name that disagrees with it.
 	 *

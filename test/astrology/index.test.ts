@@ -13,8 +13,8 @@ import {
 } from "../../src/astrology/index.js";
 import { isoToTibetan, tibetanDateExists } from "../../src/computation/conversion.js";
 import { NAME_TABLES } from "../../src/names.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { thrownBy } from "../support/thrown.js";
 
 /**
@@ -105,7 +105,7 @@ describe("a skipped lunar day", () => {
 		// 2150 month 12 day 29 is skipped: the engine refuses to convert it, and an almanac still
 		// prints its labels. This is why `lunarDayAttributesFor` takes Tibetan fields rather than a
 		// resolved date — a `TibetanDate` for this day cannot exist.
-		expect(tibetanDateExists({ year: 2150, month: 12, day: 29 }, PHUGPA)).toBe(false);
+		expect(tibetanDateExists({ year: 2150, month: 12, day: 29 }, PHUGPA_A2_ROUNDED)).toBe(false);
 
 		const attributes = lunarDayAttributesFor({ year: 2150, month: 12, day: 29 });
 		expect(attributes.animal).toBeDefined();
@@ -127,7 +127,7 @@ describe("a skipped lunar day", () => {
 describe("the primitives and the composition agree", () => {
 	const day = iso("2026-09-01");
 	const whole = attributesFor(day);
-	const resolved = isoToTibetan(day, PHUGPA);
+	const resolved = isoToTibetan(day, PHUGPA_A2_ROUNDED);
 
 	it("on the yoga", () => {
 		expect(elementalYogaFor(day)).toBe(whole.yoga);
@@ -160,10 +160,10 @@ describe("the year entry point", () => {
 		// The reason it takes a bare year: a year picker rendering a century asks this a hundred times
 		// and never asks a day question, and the closed forms hold where the astronomy must refuse.
 		expect(yearAttributesFor(12_000).power).toBeDefined();
-		// `PHUGPA_HENNING` rather than `PHUGPA`: its exact range is the narrower of the two, because its
+		// `PHUGPA_A2_EXACT` rather than `PHUGPA_A2_ROUNDED`: its exact range is the narrower of the two, because its
 		// `a₂` denominator is 105,840 against Phugpa's 28. Phugpa itself still converts this date, which
 		// is why the suite that pins this code uses Henning's config too.
-		expect(thrownBy(() => attributesFor(iso("+012000-01-01"), PHUGPA_HENNING))?.code).toBe(
+		expect(thrownBy(() => attributesFor(iso("+012000-01-01"), PHUGPA_A2_EXACT))?.code).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 	});
@@ -175,7 +175,7 @@ describe("the yoga is unsourced under a shifted weekday", () => {
 	 * answered from either table. It was answered from the unshifted table until 2026-11-16, which
 	 * paired a Bhutanese Saturday's name with the element of a different day.
 	 */
-	const BHUTANESE = [BHUTAN, BHUTAN_HENNING];
+	const BHUTANESE = [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT];
 
 	it("is refused by the primitive with TCT_ATTRIBUTE_NOT_SOURCED, under both Bhutanese configs", () => {
 		for (const tradition of BHUTANESE) {
@@ -190,7 +190,7 @@ describe("the yoga is unsourced under a shifted weekday", () => {
 		const bad: string[] = [];
 		let day = iso("2026-09-01");
 		for (let i = 0; i < 14; i++) {
-			const code = thrownBy(() => elementalYogaFor(day, BHUTAN))?.code;
+			const code = thrownBy(() => elementalYogaFor(day, BHUTAN_A2_ROUNDED))?.code;
 			if (code !== "TCT_ATTRIBUTE_NOT_SOURCED") bad.push(`${day}: ${code}`);
 			day = day.add({ days: 1 });
 		}
@@ -198,18 +198,20 @@ describe("the yoga is unsourced under a shifted weekday", () => {
 	});
 
 	it("is reached through the config's weekdayOffset, not through the tradition's name", () => {
-		const renamed = { ...PHUGPA, name: "bhutan-looking", naming: { weekdayOffset: 1 } };
+		const renamed = { ...PHUGPA_A2_ROUNDED, name: "bhutan-looking", naming: { weekdayOffset: 1 } };
 		expect(thrownBy(() => elementalYogaFor(iso("2026-09-01"), renamed))?.code).toBe(
 			"TCT_ATTRIBUTE_NOT_SOURCED",
 		);
-		const unshifted = { ...BHUTAN, naming: { weekdayOffset: 0 } };
+		const unshifted = { ...BHUTAN_A2_ROUNDED, naming: { weekdayOffset: 0 } };
 		expect(elementalYogaFor(iso("2026-09-01"), unshifted).englishName).toBe("death");
 	});
 
 	it("leaves tibetanDateExists true for the date, and throws a RangeError rather than a skipped-day error", () => {
-		const resolved = isoToTibetan(iso("2026-09-01"), BHUTAN);
-		expect(tibetanDateExists(resolved, BHUTAN)).toBe(true);
-		expect(thrownBy(() => elementalYogaFor(iso("2026-09-01"), BHUTAN))).toBeInstanceOf(RangeError);
+		const resolved = isoToTibetan(iso("2026-09-01"), BHUTAN_A2_ROUNDED);
+		expect(tibetanDateExists(resolved, BHUTAN_A2_ROUNDED)).toBe(true);
+		expect(thrownBy(() => elementalYogaFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED))).toBeInstanceOf(
+			RangeError,
+		);
 	});
 
 	it("reports null in the composition and leaves every other attribute as it was", () => {
@@ -225,7 +227,7 @@ describe("the yoga is unsourced under a shifted weekday", () => {
 	});
 
 	it("leaves Phugpa's yoga unchanged, pinned by value", () => {
-		for (const tradition of [PHUGPA, PHUGPA_HENNING]) {
+		for (const tradition of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT]) {
 			expect(elementalYogaFor(iso("2026-09-01"), tradition).englishName).toBe("death");
 			expect(attributesFor(iso("2024-05-15"), tradition).yoga?.sanskritName.iast).toBe("maraṇa");
 			expect(attributesFor(iso("2024-05-16"), tradition).yoga?.sanskritName.iast).toBe("pratikūla");
@@ -351,7 +353,7 @@ describe("the lunar mansion for a date", () => {
 	it("refuses a malformed tradition with the config code, as every root function does", () => {
 		// Until 2026-09-24 the tradition came in a `{ tradition }` bag, and a bad bag got
 		// TCT_INVALID_ARGUMENT from the bag guard. Positional, it reaches the config validator.
-		for (const tradition of [null, 5, [], { tradition: BHUTAN }]) {
+		for (const tradition of [null, 5, [], { tradition: BHUTAN_A2_ROUNDED }]) {
 			expect(
 				thrownBy(() => lunarMansionFor(iso("2026-09-01"), tradition as never))?.code,
 				JSON.stringify(tradition),
@@ -361,26 +363,27 @@ describe("the lunar mansion for a date", () => {
 });
 
 describe("the tradition is the last parameter, positional", () => {
-	// Until 2026-09-24 these took `{ tradition }`, and from plain JavaScript a positional BHUTAN was
+	// Until 2026-09-24 these took `{ tradition }`, and from plain JavaScript a positional BHUTAN_A2_ROUNDED was
 	// read as an empty bag and silently answered Phugpa's. Each pin is a value that differs.
 	it("answers Bhutan's month as null in the composition", () => {
-		expect(attributesFor(iso("2026-09-01"), BHUTAN).month).toBeNull();
-		expect(attributesFor(iso("2026-09-01"), BHUTAN).lunarDay).toBeNull();
+		expect(attributesFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).month).toBeNull();
+		expect(attributesFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).lunarDay).toBeNull();
 	});
 
 	it("refuses Bhutan's unsourced month and lunar-day attributes", () => {
-		expect(thrownBy(() => monthAttributesFor({ year: 2153, month: 1 }, BHUTAN))?.code).toBe(
-			"TCT_ATTRIBUTE_NOT_SOURCED",
-		);
 		expect(
-			thrownBy(() => lunarDayAttributesFor({ year: 2153, month: 1, day: 1 }, BHUTAN))?.code,
+			thrownBy(() => monthAttributesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED))?.code,
+		).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
+		expect(
+			thrownBy(() => lunarDayAttributesFor({ year: 2153, month: 1, day: 1 }, BHUTAN_A2_ROUNDED))
+				?.code,
 		).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
 	});
 
 	it("gives Bhutan's mansion where it differs from Phugpa's", () => {
 		// 8 September 2026: Phugpa's month count puts the moon in mansion 6, Bhutan's in 7.
 		expect(lunarMansionFor(iso("2026-09-08")).index).toBe(6);
-		expect(lunarMansionFor(iso("2026-09-08"), BHUTAN).index).toBe(7);
+		expect(lunarMansionFor(iso("2026-09-08"), BHUTAN_A2_ROUNDED).index).toBe(7);
 	});
 });
 

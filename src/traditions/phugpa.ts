@@ -30,20 +30,20 @@ import type { TraditionConfig } from "./types.js";
  *
  * It claims to be the dates Tibetans use, and is checked day by day against four independent
  * sources; `docs/why-trust-these-dates.md` states over which years. It follows the
- * rounded `a₂ = 1/28` of the Men-Tsee-Khang almanac; see {@link PHUGPA_HENNING} for the fork.
+ * rounded `a₂ = 1/28` of the Men-Tsee-Khang almanac; see {@link PHUGPA_A2_EXACT} for the fork.
  *
  * **Deeply frozen**, correction tables included. This is the object the docs point a reader at for
- * `{ ...PHUGPA, … }`, so a mutation of it would be inherited by every later spread.
+ * `{ ...PHUGPA_A2_ROUNDED, … }`, so a mutation of it would be inherited by every later spread.
  *
  * @example
  * ```ts
- * import { PHUGPA } from "tibetan-calendar-temporal";
- * isoToTibetan(Temporal.PlainDate.from("2027-01-15"), PHUGPA);
+ * import { PHUGPA_A2_ROUNDED } from "tibetan-calendar-temporal";
+ * isoToTibetan(Temporal.PlainDate.from("2027-01-15"), PHUGPA_A2_ROUNDED);
  * ```
  */
-export const PHUGPA: TraditionConfig = deepFreeze({
-	id: "phugpa",
-	name: "Phugpa",
+export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
+	id: "phugpa-a2-rounded",
+	name: "Phugpa (rounded a₂)",
 
 	epochYear: 806,
 	epochMonth: 3,
@@ -132,7 +132,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
 	 * @remarks
 	 * `weekdayOffset` and `nineNumbers` are deliberately **not** spelled out: both defaults are
 	 * Phugpa's, and explicit defaults would be noise asserting nothing in the config the docs point at
-	 * for `{ ...PHUGPA, … }`. The unnumbered months are a sourced fact rather than a gap — Janson:
+	 * for `{ ...PHUGPA_A2_ROUNDED, … }`. The unnumbered months are a sourced fact rather than a gap — Janson:
 	 * "only Tsurphu calendars give one of the 9 numbers to each month".
 	 */
 	naming: { monthAnimals: { tigerMonth: 11, elementRule: "son-of-year" } },
@@ -144,7 +144,7 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * The traditional Tibetan almanacs do not use it: use this configuration only to conform to Henning's calendars.
  *
  * @remarks
- * Identical to {@link PHUGPA} except for the lunar anomaly's increment per lunar day, which uses the
+ * Identical to {@link PHUGPA_A2_ROUNDED} except for the lunar anomaly's increment per lunar day, which uses the
  * exact `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The exact value was proposed by
  * Minling Lochen Dharmashri སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717 CE); Edward Henning uses it in his
  * computed calendars.
@@ -152,14 +152,14 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * **This is a diagnostic, not a rival answer to "what calendar does my community use."** The two
  * configs make different claims, and the distinction is the whole reason both are exported:
  *
- * - {@link PHUGPA} claims *these are the dates Tibetans use*, and is checked against four
+ * - {@link PHUGPA_A2_ROUNDED} claims *these are the dates Tibetans use*, and is checked against four
  *   independent sources, among them FPMT's calendar, which is prepared from the Men-Tsee-Khang
  *   almanac; `docs/why-trust-these-dates.md` states over which years.
  * - This claims *these are the dates Henning's line produces*, which is what most public Tibetan
  *   calendar data descends from.
  *
- * So reach for it when a source differs from {@link PHUGPA} on about one day in 4,100 — that is
- * the fork, and this identifies it. If you do not know which you want, you want {@link PHUGPA}.
+ * So reach for it when a source differs from {@link PHUGPA_A2_ROUNDED} on about one day in 4,100 — that is
+ * the fork, and this identifies it. If you do not know which you want, you want {@link PHUGPA_A2_ROUNDED}.
  *
  * Janson's estimate of the difference is one day in 4,100. His computer search found 9
  * divergences in 1900–1999 CE and 8 in 2000–2099 CE, though 16 in the single 65-year cycle
@@ -174,15 +174,15 @@ export const PHUGPA: TraditionConfig = deepFreeze({
  * - **Janson's divergence dates**, which are reproduced, but come from the same paper the
  *   arithmetic does, so they are not external.
  * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar side with
- *   {@link PHUGPA} on the divergence dates they cover, and the suites assert that this config
+ *   {@link PHUGPA_A2_ROUNDED} on the divergence dates they cover, and the suites assert that this config
  *   differs from them there.
  *
  * @see `docs/how-it-is-calculated.md` for what `a₂` is and why a difference of one part in 105,840
  * moves a date at all.
  */
-export const PHUGPA_HENNING: TraditionConfig = deepFreeze({
-	...PHUGPA,
-	id: "phugpa-henning",
-	name: "Phugpa (Henning a₂)",
-	lunarAnomaly: { ...PHUGPA.lunarAnomaly, perDay: { num: 3781, den: 105_840 } },
+export const PHUGPA_A2_EXACT: TraditionConfig = deepFreeze({
+	...PHUGPA_A2_ROUNDED,
+	id: "phugpa-a2-exact",
+	name: "Phugpa (exact a₂)",
+	lunarAnomaly: { ...PHUGPA_A2_ROUNDED.lunarAnomaly, perDay: { num: 3781, den: 105_840 } },
 });

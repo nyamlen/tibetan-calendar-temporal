@@ -29,7 +29,7 @@ Other contributor documents adopt it when next edited; there is no sweep.
    Say a source is wrong only where the evidence shows it; where no cause is shown, say what was tested and what the independent sources do.
    Every rule names its source: Lama Zopa Rinpoche for the fire puja, Geshe Gyaltsen's explanation in Ven. Thubten Chöying's notes, with Rabten Choeling's schedule, for sojong, Janson for the arithmetic, Henning for the lunar mansions' elements.
 6. **Two valid constants differ; they do not disagree.**
-   `PHUGPA` and `PHUGPA_HENNING` are two values of one constant, both defensible, so "disagree" misdescribes them as one being wrong.
+   `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` are two values of one constant, both defensible, so "disagree" misdescribes them as one being wrong.
    "A disagreement is a bug in one of the two" stays where it is literally true: wherever the README, the guide or a doc comment describes the falsifiable claims of the calculation.
 7. **A quotation of a source is never replaced.**
    Janson, Henning, FPMT, a dictionary: their words are the evidence, and Andreas ruled that "quotes from Henning or Svante-Jensen are even stronger than anything we say, so they must not be replaced!"

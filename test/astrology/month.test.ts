@@ -6,8 +6,8 @@ import {
 } from "../../src/astrology/month.js";
 import { yearAttributes } from "../../src/astrology/year.js";
 import { hasCode } from "../../src/errors.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { JANSON_MONTH_ANIMALS } from "../fixtures/janson-attributes.js";
 import { thrownBy } from "../support/thrown.js";
 import { VERSION_CONFIGS } from "../support/versions.js";
@@ -31,7 +31,7 @@ describe("the month animal and gender, against Janson's table", () => {
 	it("reproduces both traditions' twelve animals", () => {
 		const bad: string[] = [];
 		for (const row of JANSON_MONTH_ANIMALS) {
-			const phugpa = monthAttributes(PHUGPA, 2026, row.month);
+			const phugpa = monthAttributes(PHUGPA_A2_ROUNDED, 2026, row.month);
 			const tsurphu = monthAttributes(TSURPHU, 2026, row.month);
 			if (phugpa.animal !== row.phugpa) {
 				bad.push(`month ${row.month}: Phugpa ${phugpa.animal} ≠ ${row.phugpa}`);
@@ -47,15 +47,15 @@ describe("the month animal and gender, against Janson's table", () => {
 		// The config field is `tigerMonth` rather than an animal offset precisely so this is one fact
 		// rather than two that can disagree. Janson: "Phugpa almanacs set month 11 = Tiger, while
 		// Tsurphu almanacs set month 1 = Tiger".
-		expect(monthAttributes(PHUGPA, 2026, 11).animal).toBe("tiger");
+		expect(monthAttributes(PHUGPA_A2_ROUNDED, 2026, 11).animal).toBe("tiger");
 		expect(monthAttributes(TSURPHU, 2026, 1).animal).toBe("tiger");
-		expect(monthAnimalNumber(PHUGPA, 11)).toBe(3);
+		expect(monthAnimalNumber(PHUGPA_A2_ROUNDED, 11)).toBe(3);
 		expect(monthAnimalNumber(TSURPHU, 1)).toBe(3);
 	});
 
 	it("makes odd months male and even female, in every tradition that answers", () => {
 		const bad: string[] = [];
-		for (const config of [PHUGPA, PHUGPA_HENNING, TSURPHU, VERSION_CONFIGS.mongolian]) {
+		for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, TSURPHU, VERSION_CONFIGS.mongolian]) {
 			for (const row of JANSON_MONTH_ANIMALS) {
 				const expected = row.month % 2 === 1 ? "male" : "female";
 				const got = monthAttributes(config, 2026, row.month).gender;
@@ -71,7 +71,7 @@ describe("the month animal and gender, against Janson's table", () => {
 	// animal's gender a month has: Rabbit (4) is female wherever it falls.
 	it("takes the gender from the animal, not the month number", () => {
 		const evenTiger = {
-			...PHUGPA,
+			...PHUGPA_A2_ROUNDED,
 			naming: { monthAnimals: { tigerMonth: 12, elementRule: "continuous" as const } },
 		};
 		const rows = [1, 2, 3, 4].map((month) => {
@@ -94,7 +94,7 @@ describe("the month animal and gender, against Janson's table", () => {
 		const bad: string[] = [];
 		for (let year = 2020; year <= 2040; year++) {
 			for (const row of JANSON_MONTH_ANIMALS) {
-				if (monthAttributes(PHUGPA, year, row.month).animal !== row.phugpa) {
+				if (monthAttributes(PHUGPA_A2_ROUNDED, year, row.month).animal !== row.phugpa) {
 					bad.push(`${year}-${row.month}`);
 				}
 			}
@@ -111,7 +111,7 @@ describe("the month element, against Janson's prose", () => {
 		for (let year = 1900; year <= 2100; year++) {
 			const power = yearAttributes(year + 1).power;
 			const son = ELEMENTS[(ELEMENTS.indexOf(power) + 1) % 5];
-			const got = monthAttributes(PHUGPA, year, 11).element;
+			const got = monthAttributes(PHUGPA_A2_ROUNDED, year, 11).element;
 			if (got !== son) bad.push(`${year}: month 11 is ${got}, son of ${power} is ${son}`);
 		}
 		expect(bad).toEqual([]);
@@ -125,9 +125,11 @@ describe("the month element, against Janson's prose", () => {
 		const bad: string[] = [];
 		for (let year = 1900; year <= 2100; year++) {
 			const run = [
-				monthElementNumber(PHUGPA, year, 11),
-				monthElementNumber(PHUGPA, year, 12),
-				...Array.from({ length: 10 }, (_, i) => monthElementNumber(PHUGPA, year + 1, i + 1)),
+				monthElementNumber(PHUGPA_A2_ROUNDED, year, 11),
+				monthElementNumber(PHUGPA_A2_ROUNDED, year, 12),
+				...Array.from({ length: 10 }, (_, i) =>
+					monthElementNumber(PHUGPA_A2_ROUNDED, year + 1, i + 1),
+				),
 			];
 			const start = run[0] ?? 0;
 			const expected = Array.from(
@@ -146,8 +148,8 @@ describe("the month element, against Janson's prose", () => {
 		// since the year's power element advances every two years and the son follows it.
 		const bad: string[] = [];
 		for (let year = 1900; year <= 2100; year++) {
-			const here = monthElementNumber(PHUGPA, year, 11);
-			const next = monthElementNumber(PHUGPA, year + 1, 11);
+			const here = monthElementNumber(PHUGPA_A2_ROUNDED, year, 11);
+			const next = monthElementNumber(PHUGPA_A2_ROUNDED, year + 1, 11);
 			const step = (next - here + 5) % 5;
 			if (step !== 0 && step !== 1) bad.push(`${year}→${year + 1}: ${here}→${next}`);
 		}
@@ -175,7 +177,9 @@ describe("the month element, against Janson's prose", () => {
 	it("differs from Phugpa on the element in the same year, which is the point of the two rules", () => {
 		// A guard against the two arms collapsing into one. If a refactor ever made `elementRule`
 		// unread, this is what notices.
-		const phugpa = Array.from({ length: 12 }, (_, i) => monthElementNumber(PHUGPA, 2026, i + 1));
+		const phugpa = Array.from({ length: 12 }, (_, i) =>
+			monthElementNumber(PHUGPA_A2_ROUNDED, 2026, i + 1),
+		);
 		const tsurphu = Array.from({ length: 12 }, (_, i) => monthElementNumber(TSURPHU, 2026, i + 1));
 		expect(phugpa).not.toEqual(tsurphu);
 	});
@@ -185,7 +189,7 @@ describe("the month number, which only one tradition has", () => {
 	it("is null for Phugpa, because Janson says only Tsurphu calendars carry it", () => {
 		const bad: string[] = [];
 		for (let month = 1; month <= 12; month++) {
-			const got = monthAttributes(PHUGPA, 2026, month).number;
+			const got = monthAttributes(PHUGPA_A2_ROUNDED, 2026, month).number;
 			if (got !== null) bad.push(`month ${month}: ${got}`);
 		}
 		expect(bad).toEqual([]);
@@ -236,7 +240,7 @@ describe("the month number, which only one tradition has", () => {
 
 describe("a tradition whose month attributes are unsourced refuses", () => {
 	it("throws TCT_ATTRIBUTE_NOT_SOURCED for both Bhutanese configs", () => {
-		for (const config of [BHUTAN, BHUTAN_HENNING]) {
+		for (const config of [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			const error = thrownBy(() => monthAttributes(config, 2026, 1));
 			expect(error?.code).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
 			expect(error?.message).toContain(config.name);
@@ -248,7 +252,7 @@ describe("a tradition whose month attributes are unsourced refuses", () => {
 		// and this code must stay off it: a Bhutanese date exists perfectly well, only an attribute of
 		// it is unsourced. Asserted through `hasCode`, the predicate the allowlist itself uses, so this
 		// fails if the code is ever given one of those three instead.
-		const error = thrownBy(() => monthAttributes(BHUTAN, 2026, 1));
+		const error = thrownBy(() => monthAttributes(BHUTAN_A2_ROUNDED, 2026, 1));
 		expect(error).toBeInstanceOf(RangeError);
 		for (const swallowed of [
 			"TCT_FIELD_OUT_OF_RANGE",
@@ -262,8 +266,10 @@ describe("a tradition whose month attributes are unsourced refuses", () => {
 	it("refuses the helpers too, not only the composed answer", () => {
 		// Both are exported for the lunar-day attributes, so a refusal that lived only in
 		// `monthAttributes` would leak Phugpa's answers through the back door.
-		expect(thrownBy(() => monthAnimalNumber(BHUTAN, 1))?.code).toBe("TCT_ATTRIBUTE_NOT_SOURCED");
-		expect(thrownBy(() => monthElementNumber(BHUTAN, 2026, 1))?.code).toBe(
+		expect(thrownBy(() => monthAnimalNumber(BHUTAN_A2_ROUNDED, 1))?.code).toBe(
+			"TCT_ATTRIBUTE_NOT_SOURCED",
+		);
+		expect(thrownBy(() => monthElementNumber(BHUTAN_A2_ROUNDED, 2026, 1))?.code).toBe(
 			"TCT_ATTRIBUTE_NOT_SOURCED",
 		);
 	});
@@ -272,14 +278,14 @@ describe("a tradition whose month attributes are unsourced refuses", () => {
 		// The deciding case for "absence means refuse": a Mongolian config built from Phugpa's
 		// constants must not inherit Phugpa's month animals, because Janson says Mongolia uses
 		// Tsurphu's. Here the whole `naming` block is dropped instead.
-		const { naming: _naming, ...custom } = PHUGPA;
+		const { naming: _naming, ...custom } = PHUGPA_A2_ROUNDED;
 		expect(thrownBy(() => monthAttributes(custom, 2026, 1))?.code).toBe(
 			"TCT_ATTRIBUTE_NOT_SOURCED",
 		);
 	});
 
 	it("says what is unsourced and what still answers", () => {
-		const message = thrownBy(() => monthAttributes(BHUTAN, 2026, 1))?.message ?? "";
+		const message = thrownBy(() => monthAttributes(BHUTAN_A2_ROUNDED, 2026, 1))?.message ?? "";
 		expect(message).toMatch(/no source|not sourced|no month-animal list/);
 		expect(message).toContain("calendar-day");
 	});
@@ -304,8 +310,8 @@ describe("the month element is Janson's formula for every Tiger month", () => {
 		for (const elementRule of ["son-of-year", "continuous"] as const) {
 			for (let tigerMonth = 1; tigerMonth <= 12; tigerMonth++) {
 				const config = {
-					...PHUGPA,
-					naming: { ...PHUGPA.naming, monthAnimals: { tigerMonth, elementRule } },
+					...PHUGPA_A2_ROUNDED,
+					naming: { ...PHUGPA_A2_ROUNDED.naming, monthAnimals: { tigerMonth, elementRule } },
 				};
 				for (let year = 1990; year <= 2010; year++) {
 					for (let month = 1; month <= 12; month++) {
@@ -322,7 +328,7 @@ describe("the month element is Janson's formula for every Tiger month", () => {
 
 describe("a result refuses a write, at compile time and at run time", () => {
 	it("on month attributes", () => {
-		const month = monthAttributes(PHUGPA, 2026, 1);
+		const month = monthAttributes(PHUGPA_A2_ROUNDED, 2026, 1);
 		expect(() => {
 			// @ts-expect-error -- readonly
 			month.gender = "male";

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { lcm } from "../../src/computation/arithmetic.js";
 import { trueSunDenominator } from "../../src/computation/corrections.js";
 import { deriveScaling } from "../../src/computation/scaling.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import { COARSE } from "../support/coarse-tradition.js";
 
@@ -12,19 +12,19 @@ import { COARSE } from "../support/coarse-tradition.js";
 // this is a scaling fixture, not a usable Tsurphu configuration, and it is here to prove that
 // the derived denominator really is tradition-dependent.
 const TSURPHU_E1732_SCALING_ONLY: TraditionConfig = {
-	...PHUGPA,
+	...PHUGPA_A2_ROUNDED,
 	id: "tsurphu-e1732-partial",
 	name: "Tsurphu E1732 (scaling fixture only)",
 	meanDate: {
-		...PHUGPA.meanDate,
+		...PHUGPA_A2_ROUNDED.meanDate,
 		atEpoch: { num: 2_353_745 * 7_635_600 + 1_795_153, den: 7_635_600 },
 	},
-	meanSun: { ...PHUGPA.meanSun, atEpoch: { num: -5983, den: 108_540 } },
-	lunarAnomaly: { ...PHUGPA.lunarAnomaly, atEpoch: { num: 207, den: 392 } },
+	meanSun: { ...PHUGPA_A2_ROUNDED.meanSun, atEpoch: { num: -5983, den: 108_540 } },
+	lunarAnomaly: { ...PHUGPA_A2_ROUNDED.lunarAnomaly, atEpoch: { num: 207, den: 392 } },
 };
 
 describe("deriveScaling for Phugpa", () => {
-	const scaled = deriveScaling(PHUGPA);
+	const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 
 	it("reproduces the denominators Janson's constants imply", () => {
 		expect(scaled.meanDate.den).toBe(11_312); // 2^4·7·101
@@ -65,7 +65,7 @@ describe("D is tradition-dependent, not a constant", () => {
 	it("gives Tsurphu a denominator fifteen times Phugpa's", () => {
 		const tsurphu = deriveScaling(TSURPHU_E1732_SCALING_ONLY);
 		expect(tsurphu.commonDenominator).toBe(1_534_755_600);
-		expect(tsurphu.commonDenominator).not.toBe(deriveScaling(PHUGPA).commonDenominator);
+		expect(tsurphu.commonDenominator).not.toBe(deriveScaling(PHUGPA_A2_ROUNDED).commonDenominator);
 		expect(tsurphu.meanDate.den).toBe(7_635_600);
 	});
 
@@ -77,8 +77,8 @@ describe("D is tradition-dependent, not a constant", () => {
 	});
 
 	it("absorbs the a2 fork without any other change", () => {
-		const almanac = deriveScaling(PHUGPA);
-		const henning = deriveScaling(PHUGPA_HENNING);
+		const almanac = deriveScaling(PHUGPA_A2_ROUNDED);
+		const henning = deriveScaling(PHUGPA_A2_EXACT);
 		// Henning's 3781/105840 enlarges the anomaly denominator by a factor of 30.
 		expect(henning.lunarAnomaly.den).toBe(105_840);
 		expect(henning.moonTabArgDen).toBe(3780);
@@ -92,10 +92,10 @@ describe("D is tradition-dependent, not a constant", () => {
 describe("deriveScaling for the four shipped configs", () => {
 	// The figures the `ScaledTradition` docblocks state per config.
 	const rows = [
-		{ config: PHUGPA, moonArgDen: 126, common: 102_317_040, exact: 88_032_250 },
-		{ config: BHUTAN, moonArgDen: 126, common: 102_317_040, exact: 88_032_250 },
-		{ config: PHUGPA_HENNING, moonArgDen: 3780, common: 1_534_755_600, exact: 5_868_816 },
-		{ config: BHUTAN_HENNING, moonArgDen: 3780, common: 1_534_755_600, exact: 5_868_816 },
+		{ config: PHUGPA_A2_ROUNDED, moonArgDen: 126, common: 102_317_040, exact: 88_032_250 },
+		{ config: BHUTAN_A2_ROUNDED, moonArgDen: 126, common: 102_317_040, exact: 88_032_250 },
+		{ config: PHUGPA_A2_EXACT, moonArgDen: 3780, common: 1_534_755_600, exact: 5_868_816 },
+		{ config: BHUTAN_A2_EXACT, moonArgDen: 3780, common: 1_534_755_600, exact: 5_868_816 },
 	];
 
 	it.each(rows)("derives the stated figures for $config.id", ({ config, ...expected }) => {
@@ -131,7 +131,7 @@ describe("the exact range never passes Temporal's", () => {
 	});
 
 	it("leaves the four shipped configs' bounds where the safe-integer limit puts them", () => {
-		const moved = [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING]
+		const moved = [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]
 			.map((tradition) => deriveScaling(tradition))
 			.filter(
 				(s) => s.exactToJulianDay !== Math.floor(Number.MAX_SAFE_INTEGER / s.commonDenominator),
@@ -143,7 +143,7 @@ describe("the exact range never passes Temporal's", () => {
 
 describe("the equation denominators", () => {
 	// M1.1: the list making up D was written twice in deriveScaling and re-derived in trueDate.
-	it.each([PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING])(
+	it.each([PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT])(
 		"are the table-argument denominators times 60, and D is their lcm with the mean date's ($id)",
 		(tradition) => {
 			const scaled = deriveScaling(tradition);

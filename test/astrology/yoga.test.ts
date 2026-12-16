@@ -7,7 +7,7 @@ import { isoToTibetan } from "../../src/computation/conversion.js";
 import { yearFromRoyalEra } from "../../src/computation/epoch.js";
 import { scalingFor } from "../../src/computation/scaling.js";
 import { weekdayNameFor } from "../../src/cycles.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TibetanWeekdayElement } from "../../src/types.js";
 import { YOGA_AUSPICIOUSNESS, YOGA_NAMES } from "../fixtures/yoga-names.js";
 import { thrownBy } from "../support/thrown.js";
@@ -22,7 +22,7 @@ import { thrownBy } from "../support/thrown.js";
 
 const ELEMENTS: readonly TibetanWeekdayElement[] = ["earth", "water", "fire", "wind"];
 
-const scaled = scalingFor(PHUGPA);
+const scaled = scalingFor(PHUGPA_A2_ROUNDED);
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
@@ -223,8 +223,8 @@ describe("the two halves of a doubled day", () => {
 	 */
 	it("get different yogas on 2024-05-15/16, where equality is the bug", () => {
 		// 2024-05-15 and 2024-05-16 are both Tibetan month 4 day 8; the first carries isLeapDay.
-		const first = isoToTibetan(iso("2024-05-15"), PHUGPA);
-		const second = isoToTibetan(iso("2024-05-16"), PHUGPA);
+		const first = isoToTibetan(iso("2024-05-15"), PHUGPA_A2_ROUNDED);
+		const second = isoToTibetan(iso("2024-05-16"), PHUGPA_A2_ROUNDED);
 		expect(first.day).toBe(second.day);
 		expect(first.month).toBe(second.month);
 		expect(first.isDoubledDay).toBe(true);
@@ -233,12 +233,12 @@ describe("the two halves of a doubled day", () => {
 
 		const yogaOf = (date: typeof first) => {
 			const monthCount = trueMonthCount(
-				PHUGPA,
+				PHUGPA_A2_ROUNDED,
 				yearFromRoyalEra(date.year),
 				date.month,
 				date.isLeapMonth,
 			);
-			const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA).element;
+			const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA_A2_ROUNDED).element;
 			return elementalYoga(
 				weekday,
 				mansionElement(mansionNumber(scaled, date.day, monthCount, date.isLeapDay)),
@@ -246,8 +246,8 @@ describe("the two halves of a doubled day", () => {
 		};
 
 		// The weekday element alone already differs, since the Julian days are consecutive.
-		expect(weekdayNameFor(first.tibetanWeekday, PHUGPA).element).not.toBe(
-			weekdayNameFor(second.tibetanWeekday, PHUGPA).element,
+		expect(weekdayNameFor(first.tibetanWeekday, PHUGPA_A2_ROUNDED).element).not.toBe(
+			weekdayNameFor(second.tibetanWeekday, PHUGPA_A2_ROUNDED).element,
 		);
 		expect(yogaOf(first).sanskritName.iast).not.toBe(yogaOf(second).sanskritName.iast);
 	});

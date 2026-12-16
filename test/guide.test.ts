@@ -42,8 +42,8 @@ import {
 	observancesOn,
 } from "../src/observances/index.js";
 import { parseTibetanDate } from "../src/parse.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import { SkippedDayError } from "../src/types.js";
 import { getObservancesChunked } from "./support/observances-chunked.js";
 import { thrownBy } from "./support/thrown.js";
@@ -132,7 +132,7 @@ describe("guide examples", () => {
 
 	// Until 2026-11-16 this read "named nyi ma and still reports Saturn and earth".
 	it("says a Bhutanese Saturday is nyi ma, the Sun, fire", () => {
-		const saturday = isoToTibetan(iso("2026-02-14"), BHUTAN);
+		const saturday = isoToTibetan(iso("2026-02-14"), BHUTAN_A2_ROUNDED);
 		expect(saturday.weekdayName.wylie).toBe("nyi ma");
 		expect(saturday.weekdayName.planet).toBe("sun");
 		expect(saturday.weekdayName.element).toBe("fire");
@@ -983,14 +983,14 @@ describe("guide examples", () => {
 		});
 
 		it("is right that Bhutan reports null and the primitive throws", () => {
-			expect(attributesFor(iso("2026-09-01"), BHUTAN).month).toBeNull();
-			expect(attributesFor(iso("2026-09-01"), BHUTAN).yoga).toBeNull();
-			expect(attributesFor(iso("2026-09-01"), BHUTAN).lunarMansion.index).toBe(
-				lunarMansionFor(iso("2026-09-01"), BHUTAN).index,
+			expect(attributesFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).month).toBeNull();
+			expect(attributesFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).yoga).toBeNull();
+			expect(attributesFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).lunarMansion.index).toBe(
+				lunarMansionFor(iso("2026-09-01"), BHUTAN_A2_ROUNDED).index,
 			);
 			let thrown: unknown;
 			try {
-				monthAttributesFor({ year: 2153, month: 1 }, BHUTAN);
+				monthAttributesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED);
 			} catch (error) {
 				thrown = error;
 			}
@@ -1055,7 +1055,7 @@ describe("guide examples", () => {
 			expect(springs((m) => of(m).fourSeasons.month1EarlySpring)).toEqual([1, 2, 3]);
 			expect(springs((m) => of(m).sixSeasons.month3EarlySpring)).toEqual([3, 4]);
 			expect(
-				monthNamesFor({ year: 2153, month: 1 }, BHUTAN).fourSeasons.tigerEarlySpring,
+				monthNamesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED).fourSeasons.tigerEarlySpring,
 			).toBeNull();
 			const month1 = of(1).sixSeasons.month3EarlySpring;
 			expect([month1.season, month1.part, month1.tibetanName.wylie]).toEqual([
@@ -1124,10 +1124,10 @@ describe("guide statements about observance ranges and periods", () => {
 });
 
 describe("two more cases: the year's first day, and the range's edges", () => {
-	const TRADITIONS = { PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING };
+	const TRADITIONS = { PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT };
 
 	/** The first or last whole month a tradition computes, found by galloping `addMonths`. */
-	const edgeMonth = (tradition: typeof PHUGPA, direction: 1 | -1) => {
+	const edgeMonth = (tradition: typeof PHUGPA_A2_ROUNDED, direction: 1 | -1) => {
 		let month = resolveMonth({ year: 2153, month: 1 }, tradition);
 		let step = 1;
 		for (;;) {
@@ -1149,18 +1149,18 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 		const block = fenceStarting("js", "formatTibetanDate(losarFor(2211))");
 		expect(block).toContain(`// "${formatTibetanDate(losarFor(2211))}"`);
 		expect(block).toContain(
-			`// "${formatTibetanDate(losarFor(2027, BHUTAN))}", with M01L after it`,
+			`// "${formatTibetanDate(losarFor(2027, BHUTAN_A2_ROUNDED))}", with M01L after it`,
 		);
 		expect(formatTibetanDate(losarFor(2211))).toBe("2211-M01L-02");
 		expect(
-			monthsFor(2027, BHUTAN)
+			monthsFor(2027, BHUTAN_A2_ROUNDED)
 				.slice(0, 2)
 				.map((m) => m.monthCode),
 		).toEqual(["M01", "M01L"]);
 	});
 
-	it("throws for day 1 of 1928, the year the guide names under PHUGPA", () => {
-		expect(guideText).toContain("1928 among them under `PHUGPA`");
+	it("throws for day 1 of 1928, the year the guide names under PHUGPA_A2_ROUNDED", () => {
+		expect(guideText).toContain("1928 among them under `PHUGPA_A2_ROUNDED`");
 		expect(thrownBy(() => tibetanToIso({ year: 1928, month: 1, day: 1 }))?.code).toBe(
 			"TCT_SKIPPED_DAY",
 		);
@@ -1190,11 +1190,13 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 		);
 		const comma = (n: number) => n.toLocaleString("en-US");
 		expect(guideText).toContain(
-			`that is ${comma(scaled.PHUGPA?.exactToJulianDay ?? 0)} days either side`,
+			`that is ${comma(scaled.PHUGPA_A2_ROUNDED?.exactToJulianDay ?? 0)} days either side`,
 		);
-		expect(scaled.BHUTAN?.exactToJulianDay).toBe(scaled.PHUGPA?.exactToJulianDay);
-		const henning = scaled.PHUGPA_HENNING?.commonDenominator ?? 0;
-		const almanac = scaled.PHUGPA?.commonDenominator ?? 0;
+		expect(scaled.BHUTAN_A2_ROUNDED?.exactToJulianDay).toBe(
+			scaled.PHUGPA_A2_ROUNDED?.exactToJulianDay,
+		);
+		const henning = scaled.PHUGPA_A2_EXACT?.commonDenominator ?? 0;
+		const almanac = scaled.PHUGPA_A2_ROUNDED?.commonDenominator ?? 0;
 		expect(henning / almanac).toBe(15);
 		expect(guideText).toContain(`15 times larger: ${comma(henning)} against ${comma(almanac)}`);
 	});
@@ -1258,8 +1260,8 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 	});
 
 	it("states exactRangeFor's answer as the guide prints it", () => {
-		const block = fenceStarting("js", "const range = exactRangeFor(BHUTAN);");
-		const range = exactRangeFor(BHUTAN);
+		const block = fenceStarting("js", "const range = exactRangeFor(BHUTAN_A2_ROUNDED);");
+		const range = exactRangeFor(BHUTAN_A2_ROUNDED);
 		expect(block).toContain(`// "${formatTibetanMonth(range.firstMonth)}"`);
 		expect(block).toContain(`// "${range.lastMonth.lastDay.toString()}"`);
 		expect(block).toContain(`// ${range.lastYearMonths.length}
@@ -1280,8 +1282,11 @@ describe("two more cases: the year's first day, and the range's edges", () => {
 
 	it("answers inside the table at every edge, and refuses past the exact range by as much as the guide says", () => {
 		const stated = Number(/up to (\d+) days beyond the table/.exec(guideText)?.[1]);
-		const answers = (from: Temporal.PlainDate, to: Temporal.PlainDate, tradition: typeof PHUGPA) =>
-			thrownBy(() => getObservances(from, to, EXAMPLE_OBSERVANCES, tradition)) === undefined;
+		const answers = (
+			from: Temporal.PlainDate,
+			to: Temporal.PlainDate,
+			tradition: typeof PHUGPA_A2_ROUNDED,
+		) => thrownBy(() => getObservances(from, to, EXAMPLE_OBSERVANCES, tradition)) === undefined;
 		const beyond: number[] = [];
 		for (const tradition of Object.values(TRADITIONS)) {
 			const first = datesFor(edgeMonth(tradition, -1), tradition)[0]?.isoDate;
@@ -1333,41 +1338,41 @@ describe("the year's Sanskrit names, and which English to show", () => {
 });
 
 describe("three things that make this calendar hard, under the other traditions", () => {
-	it("says the examples are PHUGPA and where the leap month sits under each", () => {
-		expect(guideText).toContain("The examples below use `PHUGPA`, the default");
+	it("says the examples are PHUGPA_A2_ROUNDED and where the leap month sits under each", () => {
+		expect(guideText).toContain("The examples below use `PHUGPA_A2_ROUNDED`, the default");
 		expect(guideText).toContain(
-			"Under `PHUGPA` the leap month is the **first** of the two,\nand under `BHUTAN` the **second**",
+			"Under `PHUGPA_A2_ROUNDED` the leap month is the **first** of the two,\nand under `BHUTAN_A2_ROUNDED` the **second**",
 		);
-		expect(PHUGPA.leapMonthPosition).toBe("before");
-		expect(BHUTAN.leapMonthPosition).toBe("after");
+		expect(PHUGPA_A2_ROUNDED.leapMonthPosition).toBe("before");
+		expect(BHUTAN_A2_ROUNDED.leapMonthPosition).toBe("after");
 	});
 
-	it("prints the BHUTAN dates the engine computes", () => {
+	it("prints the BHUTAN_A2_ROUNDED dates the engine computes", () => {
 		const block = fenceStarting(
 			"js",
-			"tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN);",
+			"tibetanToIso({ year: 2151, month: 8, day: 1, isLeapMonth: true }, BHUTAN_A2_ROUNDED);",
 		);
 		const lines = block.trim().split("\n");
 		const wrong: string[] = [];
 		for (const line of lines) {
-			const match = /^tibetanToIso\((\{.*\}), BHUTAN\);\s+\/\/ (\S+)$/.exec(line);
+			const match = /^tibetanToIso\((\{.*\}), BHUTAN_A2_ROUNDED\);\s+\/\/ (\S+)$/.exec(line);
 			if (match?.[1] === undefined || match[2] === undefined) {
 				wrong.push(`unparsed: ${line}`);
 				continue;
 			}
 			const fields = Function(`return ${match[1]}`)();
-			const got = tibetanToIso(fields, BHUTAN).toString();
+			const got = tibetanToIso(fields, BHUTAN_A2_ROUNDED).toString();
 			if (got !== match[2]) wrong.push(`${line} gives ${got}`);
 		}
 		expect(lines.length).toBe(5);
 		expect(wrong).toEqual([]);
 	});
 
-	it("states PHUGPA_HENNING's day 29 on 19 November 2025", () => {
+	it("states PHUGPA_A2_EXACT's day 29 on 19 November 2025", () => {
 		expect(guideText).toContain(
-			"under `PHUGPA_HENNING`, 19 November 2025 is the second of the two days\ncarrying day 29",
+			"under `PHUGPA_A2_EXACT`, 19 November 2025 is the second of the two days\ncarrying day 29",
 		);
-		const date = isoToTibetan(iso("2025-11-19"), PHUGPA_HENNING);
+		const date = isoToTibetan(iso("2025-11-19"), PHUGPA_A2_EXACT);
 		expect([date.month, date.day, date.isDoubledDay, date.isLeapDay]).toEqual([9, 29, true, false]);
 	});
 });
@@ -1377,7 +1382,7 @@ describe("the days the two Phugpa configs disagree on", () => {
 		const block = fenceStarting("js", "const key = (date) =>");
 		const differ = runBlock(
 			block,
-			{ isoToTibetan, PHUGPA_HENNING, Temporal },
+			{ isoToTibetan, PHUGPA_A2_EXACT, Temporal },
 			"differ",
 		) as string[];
 		const printed = /differ;\s+\/\/ (\[.*\])/.exec(block)?.[1];

@@ -60,7 +60,7 @@ relating them. Its reasons are in
 **Amended 2026-11-19, two clarifications.** Decided by Andreas after the adversarial review.
 
 - **`TraditionConfig.name` is a display label, not a name keyed by language.** It holds whatever form
-  the config's author chooses (`"Phugpa"`, `"Bhutanese (Henning a₂)"`) and is used in messages to say
+  the config's author chooses (`"Phugpa (rounded a₂)"`, `"Bhutanese (exact a₂)"`) and is used in messages to say
   which tradition refused. "Phugpa" is a Tibetan word, so `englishName` would be false, and the field
   carries no sourcing. It is the one bare `name` this rule allows; a sourced `tibetanName` can be
   added beside it later without breaking a config.

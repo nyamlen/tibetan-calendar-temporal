@@ -3,10 +3,10 @@ date: 2026-08-12
 status: accepted
 ---
 
-# `PHUGPA` ships the almanac value of `a₂`, not Henning's
+# `PHUGPA_A2_ROUNDED` ships the almanac value of `a₂`, not Henning's
 
-**Decision:** `PHUGPA` keeps `a₂ = 1/28`.
-`PHUGPA_HENNING` keeps the exact `(1 + a₁)/30 = 3781/105840` and remains exported.
+**Decision:** `PHUGPA_A2_ROUNDED` keeps `a₂ = 1/28`.
+`PHUGPA_A2_EXACT` keeps the exact `(1 + a₁)/30 = 3781/105840` and remains exported.
 The default is not a coin toss between two defensible readings — the Men-Tsee-Khang almanac
 follows `1/28`, and Janson verified that himself against a printed edition.
 
@@ -108,7 +108,7 @@ tested and ruled out, and they do not bear on this decision: `1/28` is closer on
   rather than assumed.
 - The three divergence dates are pinned as regression tests against the almanac line. If a future
   change flips them, the calendar has silently become Henning's.
-- `PHUGPA_HENNING` stays exported, but **the two configs make different kinds of claim**, and an
+- `PHUGPA_A2_EXACT` stays exported, but **the two configs make different kinds of claim**, and an
   earlier version of this line got that wrong. It said the Henning variant "is a real tradition
   followed by real calendars". That claims more than the evidence supports: we know Henning's
   *software* uses the exact value and that Dharmashri *proposed* it, and we have no evidence that any
@@ -119,16 +119,16 @@ tested and ruled out, and they do not bear on this decision: `1/28` is closer on
 
   | Config | Claim | Evidence |
   |---|---|---|
-  | `PHUGPA` | **these are the dates Tibetans use** | Men-Tsee-Khang via FPMT's grids, plus two independent implementations |
-  | `PHUGPA_HENNING` | **these are the dates Henning's line produces** | Henning's published archives, and the three divergence dates |
+  | `PHUGPA_A2_ROUNDED` | **these are the dates Tibetans use** | Men-Tsee-Khang via FPMT's grids, plus two independent implementations |
+  | `PHUGPA_A2_EXACT` | **these are the dates Henning's line produces** | Henning's published archives, and the three divergence dates |
 
   Both are true and both are checkable; they are simply not the same statement. The variant is
   exported as the **diagnostic** for reconciling against a Henning-derived source — which is most
   public Tibetan calendar data — not as a rival answer to "what calendar does my community use". A
-  consumer who does not know about the fork uses `PHUGPA` and is right.
+  consumer who does not know about the fork uses `PHUGPA_A2_ROUNDED` and is right.
 
   Deleting it would hide the fork rather than resolve it: the three divergence dates would still be
   there, and a user whose source disagreed on one day in 4,100 would have no way to find out why.
-  `BHUTAN_HENNING` additionally carries the whole day-by-day Bhutan tiling (its window is in
+  `BHUTAN_A2_EXACT` additionally carries the whole day-by-day Bhutan tiling (its window is in
   `docs/development/testing.md`), since that fixture
   descends from Henning — removing the variants would delete the main Bhutanese gate.

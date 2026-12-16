@@ -97,8 +97,8 @@ export {
 	resolveDate,
 } from "./navigation.js";
 export { parseTibetanDate, parseTibetanMonth } from "./parse.js";
-export { BHUTAN, BHUTAN_HENNING } from "./traditions/bhutan.js";
-export { PHUGPA, PHUGPA_HENNING } from "./traditions/phugpa.js";
+export { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "./traditions/bhutan.js";
+export { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "./traditions/phugpa.js";
 export type {
 	MeanMotion,
 	Rational,

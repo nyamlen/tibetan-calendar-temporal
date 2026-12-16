@@ -14,8 +14,8 @@ import {
 	nextNewMoon,
 	resolveDate,
 } from "../src/navigation.js";
-import { BHUTAN } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import { SkippedDayError } from "../src/types.js";
 import { thrownBy } from "./support/thrown.js";
 
@@ -82,8 +82,8 @@ describe("lunationFromMonth and monthFromLunation", () => {
 	});
 
 	it("respects the tradition it is given", () => {
-		const n = lunationFromMonth({ year: 2226, month: 9 }, PHUGPA_HENNING);
-		expect(monthFromLunation(n, PHUGPA_HENNING).firstDay.toString()).toBe("2099-10-14");
+		const n = lunationFromMonth({ year: 2226, month: 9 }, PHUGPA_A2_EXACT);
+		expect(monthFromLunation(n, PHUGPA_A2_EXACT).firstDay.toString()).toBe("2099-10-14");
 		expect(monthFromLunation(n).firstDay.toString()).toBe("2099-10-15");
 	});
 
@@ -505,7 +505,7 @@ describe("nextFullMoon and nextNewMoon", () => {
 
 	/**
 	 * The case `day === 15` gets wrong, with a real date rather than a scan: 2026-12-23 carries the
-	 * full moon of 2153 M11 on the day numbered **14**. Measured under `PHUGPA` over 2,500
+	 * full moon of 2153 M11 on the day numbered **14**. Measured under `PHUGPA_A2_ROUNDED` over 2,500
 	 * lunations from month 1 of Tibetan 2000 (1873 CE) to month 2 of 2202 (2075 CE), 57 of them —
 	 * about one in forty-four — put the full moon on 14 rather than 15, and 58 put the new moon on 29
 	 * rather than 30. A consumer testing the number is silently wrong that often.
@@ -583,28 +583,28 @@ describe("nextFullMoon and nextNewMoon", () => {
 	});
 
 	it("refuses a starting day outside the exact range", () => {
-		expect(codeOf(() => nextFullMoon(iso("+012000-01-01"), PHUGPA_HENNING))).toBe(
+		expect(codeOf(() => nextFullMoon(iso("+012000-01-01"), PHUGPA_A2_EXACT))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 	});
 
 	/**
-	 * The second bound, and it is not the same check as the first. `PHUGPA_HENNING` runs out of
+	 * The second bound, and it is not the same check as the first. `PHUGPA_A2_EXACT` runs out of
 	 * exactness at +011356-03-03, so a day a fortnight earlier is itself perfectly computable while
 	 * the next full moon after it is not. Without the guard on the *result*, that case would answer
 	 * from arithmetic the tradition refuses rather than throwing.
 	 */
 	it("refuses a phase that falls past the bound although the starting day does not", () => {
-		// +011356-03-02 is the last day PHUGPA_HENNING can compute; the full moon after it is not.
-		expect(codeOf(() => nextFullMoon(iso("+011356-03-02"), PHUGPA_HENNING))).toBe(
+		// +011356-03-02 is the last day PHUGPA_A2_EXACT can compute; the full moon after it is not.
+		expect(codeOf(() => nextFullMoon(iso("+011356-03-02"), PHUGPA_A2_EXACT))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 		// One day earlier the phase lands exactly on the bound and is answerable, which is what makes
 		// the line above the *result* guard rather than the input one.
-		expect(nextFullMoon(iso("+011356-03-01"), PHUGPA_HENNING).isoDate.toString()).toBe(
+		expect(nextFullMoon(iso("+011356-03-01"), PHUGPA_A2_EXACT).isoDate.toString()).toBe(
 			"+011356-03-02",
 		);
-		// And the same day is fine under PHUGPA, whose range is far wider — so this is the tradition's
+		// And the same day is fine under PHUGPA_A2_ROUNDED, whose range is far wider — so this is the tradition's
 		// bound biting, not a broken date.
 		expect(() => nextFullMoon(iso("+011356-03-02"))).not.toThrow();
 	});
@@ -734,7 +734,7 @@ describe("addMonthsToDate", () => {
 		const landing = (
 			from: { year: number; month: number; day: number; isLeapDay?: boolean },
 			months: number,
-			tradition = PHUGPA,
+			tradition = PHUGPA_A2_ROUNDED,
 		) => {
 			const stepped = addMonthsToDate(from, months, { tradition });
 			return `${stepped.year}-${stepped.month}${stepped.isLeapMonth ? "L" : ""}-${stepped.day} ${stepped.isLeapDay ? "leap" : "regular"} ${stepped.isoDate}`;
@@ -743,24 +743,28 @@ describe("addMonthsToDate", () => {
 		it("returns the start itself when adding 0 to a leap half (2104 M02 day 7)", () => {
 			expect(landing(leapStartOf(2104, 2, 7), 0)).toBe("2104-2-7 leap 1977-03-26");
 			expect(landing({ year: 2104, month: 2, day: 7 }, 0)).toBe("2104-2-7 regular 1977-03-27");
-			expect(landing(leapStartOf(2102, 11, 7), 0, BHUTAN)).toBe("2102-11-7 leap 1975-12-09");
+			expect(landing(leapStartOf(2102, 11, 7), 0, BHUTAN_A2_ROUNDED)).toBe(
+				"2102-11-7 leap 1975-12-09",
+			);
 		});
 
 		it("lands a leap-half start on the leap half of a doubled target", () => {
 			expect(landing(leapStartOf(2100, 7, 6), 3)).toBe("2100-10-6 leap 1973-11-30");
-			expect(landing(leapStartOf(2102, 11, 7), 4, BHUTAN)).toBe("2103-2-7 leap 1976-04-06");
+			expect(landing(leapStartOf(2102, 11, 7), 4, BHUTAN_A2_ROUNDED)).toBe(
+				"2103-2-7 leap 1976-04-06",
+			);
 		});
 
 		it("lands a regular-half start on the regular half of a doubled target", () => {
 			expect(landing({ year: 2100, month: 7, day: 6 }, 3)).toBe("2100-10-6 regular 1973-12-01");
-			expect(landing({ year: 2102, month: 11, day: 7 }, 4, BHUTAN)).toBe(
+			expect(landing({ year: 2102, month: 11, day: 7 }, 4, BHUTAN_A2_ROUNDED)).toBe(
 				"2103-2-7 regular 1976-04-07",
 			);
 		});
 
 		it("lands an ordinary start on the regular half of a doubled target", () => {
 			expect(landing({ year: 2100, month: 1, day: 24 }, 1)).toBe("2100-2-24 regular 1973-04-27");
-			expect(landing({ year: 2100, month: 1, day: 19 }, 1, BHUTAN)).toBe(
+			expect(landing({ year: 2100, month: 1, day: 19 }, 1, BHUTAN_A2_ROUNDED)).toBe(
 				"2100-2-19 regular 1973-03-23",
 			);
 		});
@@ -771,12 +775,14 @@ describe("addMonthsToDate", () => {
 
 		it("lands a leap-half start on the single day of a target that is not doubled", () => {
 			expect(landing(leapStartOf(2100, 7, 6), 1)).toBe("2100-8-6 regular 1973-10-02");
-			expect(landing(leapStartOf(2102, 11, 7), 1, BHUTAN)).toBe("2102-11L-7 regular 1976-01-08");
+			expect(landing(leapStartOf(2102, 11, 7), 1, BHUTAN_A2_ROUNDED)).toBe(
+				"2102-11L-7 regular 1976-01-08",
+			);
 		});
 
 		it("falls down from a skipped number onto the SECOND half of a doubled lower day", () => {
 			expect(landing({ year: 2104, month: 9, day: 25 }, 1)).toBe("2104-10-24 regular 1977-12-05");
-			expect(landing({ year: 2106, month: 6, day: 8 }, 1, BHUTAN)).toBe(
+			expect(landing({ year: 2106, month: 6, day: 8 }, 1, BHUTAN_A2_ROUNDED)).toBe(
 				"2106-7-7 regular 1979-08-30",
 			);
 		});
@@ -800,11 +806,11 @@ describe("addMonthsToDate", () => {
 
 	// Tibetan 2027 to 2227 is 1900 to 2101 CE; the first assertion in each sweep pins that.
 	// Per tradition: steps from an ordinary day, those whose target carries the number, and those
-	// of the latter that hit a doubled target. PHUGPA's last two are the figures quoted in
+	// of the latter that hit a doubled target. PHUGPA_A2_ROUNDED's last two are the figures quoted in
 	// src/navigation.ts.
 	for (const [name, tradition, expectedSteps, expectedCarrying, expectedDoubled] of [
-		["PHUGPA", PHUGPA, 70119, 67321, 1631],
-		["BHUTAN", BHUTAN, 70135, 67328, 1639],
+		["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED, 70119, 67321, 1631],
+		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED, 70135, 67328, 1639],
 	] as const) {
 		it(`${name}: a +1 month step from an ordinary day elapses 29 or 30 days and keeps the number or its skip fallback, over Tibetan 2027-2227`, () => {
 			const months: ReturnType<typeof datesFor>[] = [];
@@ -901,18 +907,18 @@ describe("addMonthsToDate", () => {
 		expect(bad).toEqual([]);
 	});
 
-	it("takes the tradition through the options bag rather than defaulting to PHUGPA", () => {
+	it("takes the tradition through the options bag rather than defaulting to PHUGPA_A2_ROUNDED", () => {
 		// Threaded, not ignored: the answer must track addMonths under the SAME config. Asserting a
 		// literal here would pass just as well with the config dropped, since the two traditions
 		// agree on every month's first day in all but four Tibetan years between 1500 and 2500
 		// (1373 to 2373 CE), and on every month boundary in all but five.
 		const bad: string[] = [];
-		for (const tradition of [PHUGPA, PHUGPA_HENNING]) {
+		for (const tradition of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT]) {
 			for (let step = -6; step <= 6; step++) {
 				const date = addMonthsToDate({ year: 2151, month: 1, day: 10 }, step, { tradition });
 				const month = addMonths({ year: 2151, month: 1 }, step, tradition);
 				if (date.monthCode !== month.monthCode || date.year !== month.year) {
-					bad.push(`${tradition === PHUGPA ? "PHUGPA" : "HENNING"} ${step}`);
+					bad.push(`${tradition === PHUGPA_A2_ROUNDED ? "PHUGPA_A2_ROUNDED" : "HENNING"} ${step}`);
 				}
 			}
 		}
@@ -921,11 +927,13 @@ describe("addMonthsToDate", () => {
 
 	it("names the key `tradition`, as every other bag does", () => {
 		// Until 2026-09-24 this bag's key was `config`, while ./observances' `config` is an
-		// ObservanceConfig — and `{ tradition: BHUTAN }`, the key everywhere else, was silently
+		// ObservanceConfig — and `{ tradition: BHUTAN_A2_ROUNDED }`, the key everywhere else, was silently
 		// ignored. Tibetan 2150 M01 day 10 is 2023-03-01 under Phugpa and 2023-03-02 under Bhutan.
 		const date = { year: 2150, month: 1, day: 10 };
 		expect(String(addMonthsToDate(date, 0).isoDate)).toBe("2023-03-01");
-		expect(String(addMonthsToDate(date, 0, { tradition: BHUTAN }).isoDate)).toBe("2023-03-02");
+		expect(String(addMonthsToDate(date, 0, { tradition: BHUTAN_A2_ROUNDED }).isoDate)).toBe(
+			"2023-03-02",
+		);
 	});
 
 	it("is a no-op at zero on a date that exists", () => {
@@ -1054,7 +1062,7 @@ describe("addMonthsToDate's options bag", () => {
 
 	it("refuses the old `config` key rather than silently answering Phugpa's date", () => {
 		// @ts-expect-error -- `config` is not a key of this bag since 2026-09-24, which is under test
-		const error = thrownBy(() => addMonthsToDate(date, 0, { config: BHUTAN }));
+		const error = thrownBy(() => addMonthsToDate(date, 0, { config: BHUTAN_A2_ROUNDED }));
 		expect(error?.code).toBe("TCT_INVALID_ARGUMENT");
 		expect(error?.message).toContain('"config"');
 		expect(error?.message).toContain("{ overflow, tradition }");
@@ -1063,7 +1071,7 @@ describe("addMonthsToDate's options bag", () => {
 	it("refuses an unknown key through a variable, which TypeScript does not check", () => {
 		// Excess-property checking applies to a literal only; `tsc` accepts this call, measured
 		// 2026-09-24, so the runtime refusal is the only guard a TypeScript caller has here too.
-		const options = { config: BHUTAN, overflow: "reject" as const };
+		const options = { config: BHUTAN_A2_ROUNDED, overflow: "reject" as const };
 		expect(codeOf(() => addMonthsToDate(date, 1, options))).toBe("TCT_INVALID_ARGUMENT");
 	});
 
@@ -1076,9 +1084,9 @@ describe("addMonthsToDate's options bag", () => {
 		);
 		// An inherited `config` was honoured before the rename; after it, only a refusal stops an
 		// inherited key from quietly bringing Phugpa back.
-		expect(codeOf(() => addMonthsToDate(date, 1, Object.create({ config: BHUTAN })))).toBe(
-			"TCT_INVALID_ARGUMENT",
-		);
+		expect(
+			codeOf(() => addMonthsToDate(date, 1, Object.create({ config: BHUTAN_A2_ROUNDED }))),
+		).toBe("TCT_INVALID_ARGUMENT");
 	});
 
 	it("still accepts an omitted bag and a plain one", () => {

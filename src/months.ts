@@ -47,7 +47,7 @@ import { type ScaledTradition, scalingFor } from "./computation/scaling.js";
 import { assertInternal, assertSafeYear, describe } from "./errors.js";
 import { monthCodeOf } from "./format.js";
 import { deepFreeze } from "./freeze.js";
-import { PHUGPA } from "./traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "./traditions/phugpa.js";
 import type { TraditionConfig } from "./traditions/types.js";
 import { validatedTradition } from "./traditions/validate.js";
 import type {
@@ -157,7 +157,7 @@ export function boundedMonthDays(
 	const last = lastDayOfMonth(scaled, monthCount);
 	// Both ends, because the first day comes from the previous month's last, which nothing else
 	// checks. The bound is symmetric in the Julian day, so checking only the last day answered a
-	// month straddling the negative end while `resolveMonth` refused it (`PHUGPA_HENNING`, royal
+	// month straddling the negative end while `resolveMonth` refused it (`PHUGPA_A2_EXACT`, royal
 	// year −20652, month 3). At the positive end this check is a no-op: the first day never lies
 	// past the last.
 	assertExactJulianDay(scaled, first, subject);
@@ -173,8 +173,8 @@ export function boundedMonthDays(
  */
 // Keyed on the **config**, not the year alone. A cache ignoring it would serve one tradition's
 // months for another, and the configs do diverge: royal-era 2226 M09 begins 2099-10-15 under
-// `PHUGPA` and 2099-10-14 under `PHUGPA_HENNING`, `BHUTAN` and `BHUTAN_HENNING`. Between royal-era
-// 1500 and 2500 only a handful of years differ between `PHUGPA` and `PHUGPA_HENNING`, so a
+// `PHUGPA_A2_ROUNDED` and 2099-10-14 under `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`. Between royal-era
+// 1500 and 2500 only a handful of years differ between `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`, so a
 // config-blind cache would pass almost every test written against it, which is what makes it
 // worth stating.
 // A `WeakMap` on the outside so a caller's throwaway config does not pin its months forever, the
@@ -243,10 +243,10 @@ export function describeMonth(
  * Janson §8 defines Losar as one day after the last day of regular month 12 of the preceding year,
  * and consecutive months take consecutive true month counts — a leap month and its twin take
  * `rounded − 1` and `rounded` in the order the tradition's `leapMonthPosition` gives, so the
- * sequence has no gap. Losar is therefore the first day of the year's first month. Under `PHUGPA`
- * and `PHUGPA_HENNING`, where the leap month comes first, that month is leap month 1 where one
+ * sequence has no gap. Losar is therefore the first day of the year's first month. Under `PHUGPA_A2_ROUNDED`
+ * and `PHUGPA_A2_EXACT`, where the leap month comes first, that month is leap month 1 where one
  * exists and regular month 1 otherwise: the year beginning 6 February 2000 (royal-era 2127) opens
- * with a leap month 1 and needs no special case. Under `BHUTAN` and `BHUTAN_HENNING` the leap month
+ * with a leap month 1 and needs no special case. Under `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` the leap month
  * follows its twin, so the year always opens with regular month 1 and a leap month can end it.
  *
  * `year` is the **royal era**, matching {@link TibetanDate.year}: 2153, not 2026.
@@ -268,7 +268,10 @@ export function describeMonth(
  * leapYear.map((m) => m.monthCode);        // ["M01", …, "M06L", "M06", …, "M12"]
  * ```
  */
-export function monthsFor(year: number, tradition: TraditionConfig = PHUGPA): TibetanMonth[] {
+export function monthsFor(
+	year: number,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
+): TibetanMonth[] {
 	// The validated copy is both what is read and what the cache is keyed on.
 	tradition = validatedTradition(tradition);
 	const cachedYears = monthCache.get(tradition);
@@ -351,20 +354,20 @@ const exactRangeCache = new WeakMap<TraditionConfig, ExactRange>();
  *
  * The result and its two arrays are frozen, and a fresh object is returned on every call.
  *
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_TRADITION_CONFIG` if `tradition` is not a valid config.
  *
  * @example
  * ```ts
- * // PHUGPA, the default config:
+ * // PHUGPA_A2_ROUNDED, the default config:
  * const range = exactRangeFor();
  * range.firstMonth.firstDay.toString();  // "-245737-10-29"
  * range.lastMonth.lastDay.toString();    // "+236311-12-11"
  * range.lastYearMonths.length;           // 9
  * ```
  */
-export function exactRangeFor(tradition: TraditionConfig = PHUGPA): ExactRange {
+export function exactRangeFor(tradition: TraditionConfig = PHUGPA_A2_ROUNDED): ExactRange {
 	tradition = validatedTradition(tradition);
 	let range = exactRangeCache.get(tradition);
 	if (range === undefined) {
@@ -448,7 +451,7 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
  * records as compiling silently and recursing.
  *
  * @param month - The month to resolve. `isLeapMonth` defaults to `false`, the regular month.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `month` is not an object naming a Tibetan
  * month, or its `year` or `month` is absent or not a number, or `isLeapMonth` is present and not a
@@ -467,7 +470,7 @@ function computeExactRange(scaled: ScaledTradition): ExactRange {
  */
 export function resolveMonth(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanMonth {
 	const { fields, scaled, monthCount, first, last } = boundedMonth(
 		"resolveMonth",
@@ -511,7 +514,7 @@ export function resolveMonth(
  */
 export function daysInMonth(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): number {
 	const { first, last } = boundedMonth("daysInMonth", month, "month", tradition);
 	return last - first + 1;
@@ -531,7 +534,10 @@ export function daysInMonth(
  * that is not a number included; `TCT_OUTSIDE_EXACT_RANGE` if it falls beyond the tradition's
  * derivable range; `TCT_INVALID_TRADITION_CONFIG` if `tradition` is not a valid config.
  */
-export function hasLeapMonth(year: number, tradition: TraditionConfig = PHUGPA): boolean {
+export function hasLeapMonth(
+	year: number,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
+): boolean {
 	// Named for the leap **month** rather than as `isLeapYear`, because every other `leap` name in
 	// this API, `TibetanDate.isLeapMonth` and `TibetanDate.isLeapDay`, denotes the thing that is
 	// duplicated rather than the container holding it. A Tibetan leap year has a thirteenth
@@ -552,14 +558,14 @@ export function hasLeapMonth(year: number, tradition: TraditionConfig = PHUGPA):
  * Varying that threshold alone over 2151 — Janson's 48, 46, 57 and 0 — gives Phugpa 6, the Mongolian
  * version 5, the Bhutanese 10, and Tsurphu no leap month that year at all.
  *
- * **Those are threshold-only figures, and the shipped `BHUTAN` config is not one of them.** It also
- * sets `leapMonthPosition`, which changes the numbering: `leapMonthNumberFor(2151, BHUTAN)` is **8**,
+ * **Those are threshold-only figures, and the shipped `BHUTAN_A2_ROUNDED` config is not one of them.** It also
+ * sets `leapMonthPosition`, which changes the numbering: `leapMonthNumberFor(2151, BHUTAN_A2_ROUNDED)` is **8**,
  * not 10. Quote such a figure with the constant it varies, never as "the Bhutanese answer".
  *
  * Where the leap month *sits* relative to its twin is `TraditionConfig.leapMonthPosition`.
  * Phugpa, Tsurphu and the Mongolian version place it **before** the regular month
  * sharing the number; Bhutan numbers from the **preceding** month, so its leap month follows —
- * `monthsFor(2151, BHUTAN)` runs `... M08 M08L ...`. See [traditions.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md).
+ * `monthsFor(2151, BHUTAN_A2_ROUNDED)` runs `... M08 M08L ...`. See [traditions.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md).
  *
  * @throws RangeError with code `TCT_FIELD_OUT_OF_RANGE` if `year` is not a safe integer, a value
  * that is not a number included; `TCT_OUTSIDE_EXACT_RANGE` if it falls beyond the tradition's
@@ -573,7 +579,7 @@ export function hasLeapMonth(year: number, tradition: TraditionConfig = PHUGPA):
  */
 export function leapMonthNumberFor(
 	year: number,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): number | undefined {
 	const closed = closedFormYear(`leapMonthNumberFor(${describe(year)})`, year, tradition);
 	return leapMonthOfYearY(closed.tradition, closed.y);
@@ -591,7 +597,7 @@ export function leapMonthNumberFor(
  * that is not a number included; `TCT_OUTSIDE_EXACT_RANGE` if it falls beyond the tradition's
  * derivable range; `TCT_INVALID_TRADITION_CONFIG` if `tradition` is not a valid config.
  */
-export function monthsInYear(year: number, tradition: TraditionConfig = PHUGPA): number {
+export function monthsInYear(year: number, tradition: TraditionConfig = PHUGPA_A2_ROUNDED): number {
 	const closed = closedFormYear(`monthsInYear(${describe(year)})`, year, tradition);
 	return isLeapYear(closed.tradition, closed.y) ? 13 : 12;
 }
@@ -606,7 +612,7 @@ export function monthsInYear(year: number, tradition: TraditionConfig = PHUGPA):
  * **Why this is not `for (let d = 1; d <= month.days; d++)`.** Date numbers always run 1–30 while
  * the span is 29 or 30 *calendar days*, because some numbers are skipped and some are carried by
  * two consecutive days. Counting to `days` therefore produces a grid that is wrong in most months —
- * under `PHUGPA`, 2,333 of the 2,473 months of Tibetan 2000–2199 (1873–2073 CE), 94%, lack at least
+ * under `PHUGPA_A2_ROUNDED`, 2,333 of the 2,473 months of Tibetan 2000–2199 (1873–2073 CE), 94%, lack at least
  * one number. This walks the calendar days instead, which is also the right model for a UI: one
  * cell per day, labelled by conversion.
  *
@@ -618,7 +624,7 @@ export function monthsInYear(year: number, tradition: TraditionConfig = PHUGPA):
  *
  * @param month - The month to lay out. Accepts a {@link TibetanMonth} from `monthsFor` directly, or
  * a hand-built `{ year, month, isLeapMonth }`.
- * @param tradition - Astronomical constants. Defaults to `PHUGPA`.
+ * @param tradition - Astronomical constants. Defaults to `PHUGPA_A2_ROUNDED`.
  *
  * @throws RangeError with code `TCT_INVALID_ARGUMENT` if `month` is not an object naming a Tibetan
  * month, or its `year` or `month` is absent or not a number, or `isLeapMonth` is present and not a
@@ -637,7 +643,7 @@ export function monthsInYear(year: number, tradition: TraditionConfig = PHUGPA):
  */
 export function datesFor(
 	month: TibetanMonthFields,
-	tradition: TraditionConfig = PHUGPA,
+	tradition: TraditionConfig = PHUGPA_A2_ROUNDED,
 ): TibetanDate[] {
 	const { first, last } = boundedMonth("datesFor", month, "month", tradition);
 

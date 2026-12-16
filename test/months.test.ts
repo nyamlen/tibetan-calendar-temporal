@@ -18,8 +18,8 @@ import {
 	resolveMonth,
 } from "../src/months.js";
 import { addMonths, lunationFromMonth, monthFromLunation } from "../src/navigation.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import type { TibetanMonth } from "../src/types.js";
 import { fineTradition } from "./support/fine-tradition.js";
 
@@ -121,7 +121,7 @@ describe("monthsFor", () => {
 	/**
 	 * `monthsFor` was not memoised, so every consumer stepping a month grid paid for a full
 	 * month-boundary computation two or three times per step. The cache must key on the config as
-	 * well as the year — a cache ignoring it would serve PHUGPA results for PHUGPA_HENNING.
+	 * well as the year — a cache ignoring it would serve PHUGPA_A2_ROUNDED results for PHUGPA_A2_EXACT.
 	 */
 	it("memoises per year without letting one caller corrupt another", () => {
 		const first = monthsFor(2151);
@@ -150,15 +150,15 @@ describe("monthsFor", () => {
 	 * The cache must key on the config, not the year alone, or it serves one tradition's months for
 	 * another. Royal-era 2226 is one of only four Tibetan years between 1500 and 2500 (1373 to 2373
 	 * CE) where the two shipped configs disagree on a month's first day, five by any month boundary
-	 * — M09 begins 2099-10-15 under `PHUGPA` and 2099-10-14 under
-	 * `PHUGPA_HENNING` — which is exactly why the test names it rather than a convenient year: a
+	 * — M09 begins 2099-10-15 under `PHUGPA_A2_ROUNDED` and 2099-10-14 under
+	 * `PHUGPA_A2_EXACT` — which is exactly why the test names it rather than a convenient year: a
 	 * config-blind cache passes everywhere else.
 	 */
 	it("keeps the two traditions apart in the cache", () => {
 		const phugpaFirst = monthsFor(2226)
 			.find((m) => m.monthCode === "M09")
 			?.firstDay.toString();
-		const henning = monthsFor(2226, PHUGPA_HENNING).find((m) => m.monthCode === "M09");
+		const henning = monthsFor(2226, PHUGPA_A2_EXACT).find((m) => m.monthCode === "M09");
 		expect(phugpaFirst).toBe("2099-10-15");
 		expect(henning?.firstDay.toString()).toBe("2099-10-14");
 		// Ask for the first one again, after the second has been through the cache.
@@ -275,8 +275,8 @@ describe("monthsFor", () => {
 		expect(codeOf(() => monthsFor(1.5))).toBe("TCT_FIELD_OUT_OF_RANGE");
 		expect(codeOf(() => monthsFor(Number.NaN))).toBe("TCT_FIELD_OUT_OF_RANGE");
 		expect(codeOf(() => monthsFor("2153" as unknown as number))).toBe("TCT_FIELD_OUT_OF_RANGE");
-		expect(codeOf(() => monthsFor(12_000, PHUGPA_HENNING))).toBe("TCT_OUTSIDE_EXACT_RANGE");
-		expect(codeOf(() => monthsFor(2153, { ...PHUGPA, moonTab: [] }))).toBe(
+		expect(codeOf(() => monthsFor(12_000, PHUGPA_A2_EXACT))).toBe("TCT_OUTSIDE_EXACT_RANGE");
+		expect(codeOf(() => monthsFor(2153, { ...PHUGPA_A2_ROUNDED, moonTab: [] }))).toBe(
 			"TCT_INVALID_TRADITION_CONFIG",
 		);
 	});
@@ -322,7 +322,7 @@ describe("daysInMonth", () => {
 		expect(codeOf(() => daysInMonth({ year: 2153, month: 5, isLeapMonth: true }))).toBe(
 			"TCT_NO_SUCH_LEAP_MONTH",
 		);
-		expect(codeOf(() => daysInMonth({ year: 12_000, month: 1 }, PHUGPA_HENNING))).toBe(
+		expect(codeOf(() => daysInMonth({ year: 12_000, month: 1 }, PHUGPA_A2_EXACT))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 	});
@@ -353,8 +353,8 @@ describe("the scalars agree with the list", () => {
 	});
 
 	it("takes the royal era, not Janson's Y", () => {
-		expect(hasLeapMonth(2153)).toBe(isLeapYear(PHUGPA, 2026));
-		expect(leapMonthNumberFor(2153)).toBe(leapMonthOfYearY(PHUGPA, 2026));
+		expect(hasLeapMonth(2153)).toBe(isLeapYear(PHUGPA_A2_ROUNDED, 2026));
+		expect(leapMonthNumberFor(2153)).toBe(leapMonthOfYearY(PHUGPA_A2_ROUNDED, 2026));
 		expect(monthsInYear(2153)).toBe(hasLeapMonth(2153) ? 13 : 12);
 	});
 
@@ -364,9 +364,9 @@ describe("the scalars agree with the list", () => {
 	 * that bound `monthsFor` refuses rather than answering approximately.
 	 */
 	it("answers beyond the range where monthsFor refuses", () => {
-		expect(codeOf(() => monthsFor(12_000, PHUGPA_HENNING))).toBe("TCT_OUTSIDE_EXACT_RANGE");
-		expect(typeof hasLeapMonth(12_000, PHUGPA_HENNING)).toBe("boolean");
-		expect(monthsInYear(12_000, PHUGPA_HENNING)).toBeGreaterThanOrEqual(12);
+		expect(codeOf(() => monthsFor(12_000, PHUGPA_A2_EXACT))).toBe("TCT_OUTSIDE_EXACT_RANGE");
+		expect(typeof hasLeapMonth(12_000, PHUGPA_A2_EXACT)).toBe("boolean");
+		expect(monthsInYear(12_000, PHUGPA_A2_EXACT)).toBeGreaterThanOrEqual(12);
 	});
 
 	it("codes malformed input", () => {
@@ -378,7 +378,7 @@ describe("the scalars agree with the list", () => {
 		]) {
 			expect(codeOf(call)).toBe("TCT_FIELD_OUT_OF_RANGE");
 		}
-		expect(codeOf(() => hasLeapMonth(2153, { ...PHUGPA, moonTab: [] }))).toBe(
+		expect(codeOf(() => hasLeapMonth(2153, { ...PHUGPA_A2_ROUNDED, moonTab: [] }))).toBe(
 			"TCT_INVALID_TRADITION_CONFIG",
 		);
 	});
@@ -429,8 +429,9 @@ describe("closed-form overflow guard", () => {
 	 */
 	it("answers the leap-year closed forms exactly at 2e13, 1e14 and 3e14, past the month-count bound", () => {
 		const bigMod = (a: bigint, m: bigint): bigint => ((a % m) + m) % m;
-		const beta = 67 * PHUGPA.epochMonth - PHUGPA.intercalationIndexAtEpoch - 17;
-		const gammaStar = bigMod(BigInt(-24 * PHUGPA.epochYear - beta), 65n);
+		const beta =
+			67 * PHUGPA_A2_ROUNDED.epochMonth - PHUGPA_A2_ROUNDED.intercalationIndexAtEpoch - 17;
+		const gammaStar = bigMod(BigInt(-24 * PHUGPA_A2_ROUNDED.epochYear - beta), 65n);
 		const bad: string[] = [];
 		for (const y of [2e13, 1e14, 3e14]) {
 			for (let k = 0; k < 130; k++) {
@@ -452,37 +453,38 @@ describe("closed-form overflow guard", () => {
 
 	it("answers correctly just inside the bound, and refuses just outside, checked against a BigInt reference", () => {
 		const bigMod = (a: bigint, m: bigint): bigint => ((a % m) + m) % m;
-		const beta = 67 * PHUGPA.epochMonth - PHUGPA.intercalationIndexAtEpoch - 17;
-		const gammaStar = bigMod(BigInt(-24 * PHUGPA.epochYear - beta), 65n);
+		const beta =
+			67 * PHUGPA_A2_ROUNDED.epochMonth - PHUGPA_A2_ROUNDED.intercalationIndexAtEpoch - 17;
+		const gammaStar = bigMod(BigInt(-24 * PHUGPA_A2_ROUNDED.epochYear - beta), 65n);
 		const referenceIsLeapYear = (year: number): boolean =>
 			bigMod(24n * BigInt(year) + gammaStar, 65n) >= 41n;
 
 		// The leap-year guard's own limit, mirrored from its derivation rather than transcribed.
 		const leapYearLimit = Math.min(
 			Math.floor((Number.MAX_SAFE_INTEGER - 12) / 12),
-			Math.floor((Number.MAX_SAFE_INTEGER - 65) / 24) - Math.abs(PHUGPA.epochYear),
+			Math.floor((Number.MAX_SAFE_INTEGER - 65) / 24) - Math.abs(PHUGPA_A2_ROUNDED.epochYear),
 		);
 		// The month-count guard's limit, which binds first for the lunation paths.
 		const countLimit = Math.floor(
 			(Number.MAX_SAFE_INTEGER -
 				67 * 11 -
-				Math.abs(PHUGPA.intercalationIndexAtEpoch) -
-				Math.abs(65 - PHUGPA.leapIndexThreshold)) /
+				Math.abs(PHUGPA_A2_ROUNDED.intercalationIndexAtEpoch) -
+				Math.abs(65 - PHUGPA_A2_ROUNDED.leapIndexThreshold)) /
 				(67 * 12),
 		);
 		expect(countLimit).toBeLessThan(leapYearLimit);
 
 		for (let offset = 0; offset < 50; offset++) {
-			const y = PHUGPA.epochYear + leapYearLimit - offset;
+			const y = PHUGPA_A2_ROUNDED.epochYear + leapYearLimit - offset;
 			expect(hasLeapMonth(y + 127), `Y=${y}`).toBe(referenceIsLeapYear(y));
 		}
-		expect(codeOf(() => hasLeapMonth(PHUGPA.epochYear + leapYearLimit + 128))).toBe(
+		expect(codeOf(() => hasLeapMonth(PHUGPA_A2_ROUNDED.epochYear + leapYearLimit + 128))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 
 		// The edge of the month-count guard, through a path that uses it: inside answers, one past
 		// refuses. Each lunation is checked for the 1-or-2 step to its neighbour, which is what noise broke.
-		const insideRoyal = PHUGPA.epochYear + countLimit + 127;
+		const insideRoyal = PHUGPA_A2_ROUNDED.epochYear + countLimit + 127;
 		const first = lunationFromMonth({ year: insideRoyal, month: 1 });
 		const second = lunationFromMonth({ year: insideRoyal, month: 2 });
 		expect([1, 2]).toContain(second - first);
@@ -490,7 +492,9 @@ describe("closed-form overflow guard", () => {
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 		expect(
-			codeOf(() => lunationFromMonth({ year: PHUGPA.epochYear - countLimit - 128, month: 1 })),
+			codeOf(() =>
+				lunationFromMonth({ year: PHUGPA_A2_ROUNDED.epochYear - countLimit - 128, month: 1 }),
+			),
 		).toBe("TCT_OUTSIDE_EXACT_RANGE");
 	});
 });
@@ -574,10 +578,10 @@ describe("datesFor", () => {
 	});
 
 	it("refuses a month outside the exact range", () => {
-		// PHUGPA_HENNING runs out around royal era 11,483. Both sides of that are pinned, so the
+		// PHUGPA_A2_EXACT runs out around royal era 11,483. Both sides of that are pinned, so the
 		// bound cannot silently tighten into refusing dates it can compute.
-		expect(datesFor({ year: 11_480, month: 1 }, PHUGPA_HENNING)).toHaveLength(30);
-		expect(codeOf(() => datesFor({ year: 11_490, month: 1 }, PHUGPA_HENNING))).toBe(
+		expect(datesFor({ year: 11_480, month: 1 }, PHUGPA_A2_EXACT)).toHaveLength(30);
+		expect(codeOf(() => datesFor({ year: 11_490, month: 1 }, PHUGPA_A2_EXACT))).toBe(
 			"TCT_OUTSIDE_EXACT_RANGE",
 		);
 	});
@@ -621,7 +625,7 @@ describe("every TibetanMonth is frozen", () => {
 	};
 
 	it("monthsFor's entries refuse a write, on a miss and on a hit", () => {
-		const config = { ...PHUGPA };
+		const config = { ...PHUGPA_A2_ROUNDED };
 		const miss = monthsFor(2153, config);
 		expect(writeDays(at(miss, 0))).toThrow(TypeError);
 		const hit = monthsFor(2153, config);
@@ -651,7 +655,7 @@ describe("every TibetanMonth is frozen", () => {
 
 describe("the monthsFor cache holds at most 64 years per config", () => {
 	it("the least recently used year comes back as new objects after 64 others", () => {
-		const config = { ...PHUGPA };
+		const config = { ...PHUGPA_A2_ROUNDED };
 		const first = at(monthsFor(2100, config), 0);
 		expect(at(monthsFor(2100, config), 0)).toBe(first);
 		for (let year = 2101; year <= 2164; year++) monthsFor(year, config);
@@ -661,7 +665,7 @@ describe("the monthsFor cache holds at most 64 years per config", () => {
 	});
 
 	it("a year touched again is kept, and the next oldest is evicted instead", () => {
-		const config = { ...PHUGPA };
+		const config = { ...PHUGPA_A2_ROUNDED };
 		const first = at(monthsFor(2100, config), 0);
 		const second = at(monthsFor(2101, config), 0);
 		for (let year = 2102; year <= 2163; year++) monthsFor(year, config);
@@ -673,13 +677,13 @@ describe("the monthsFor cache holds at most 64 years per config", () => {
 });
 
 describe("exactRangeFor", () => {
-	const SHIPPED = { PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING };
+	const SHIPPED = { PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT };
 	// From the guide's table "The calculation has edges", measured 2026-12-05.
 	const TABLE = [
-		[PHUGPA, -245591, 10, "-245737-10-29", 236420, 9, "+236311-12-11"],
-		[BHUTAN, -245591, 10, "-245737-10-29", 236420, 9, "+236311-12-11"],
-		[PHUGPA_HENNING, -20652, 4, "-020781-08-23", 11482, 3, "+011356-02-16"],
-		[BHUTAN_HENNING, -20652, 4, "-020781-08-23", 11482, 3, "+011356-02-16"],
+		[PHUGPA_A2_ROUNDED, -245591, 10, "-245737-10-29", 236420, 9, "+236311-12-11"],
+		[BHUTAN_A2_ROUNDED, -245591, 10, "-245737-10-29", 236420, 9, "+236311-12-11"],
+		[PHUGPA_A2_EXACT, -20652, 4, "-020781-08-23", 11482, 3, "+011356-02-16"],
+		[BHUTAN_A2_EXACT, -20652, 4, "-020781-08-23", 11482, 3, "+011356-02-16"],
 	] as const;
 
 	it("matches the guide's table", () => {
@@ -742,29 +746,41 @@ describe("exactRangeFor", () => {
 	// `epochYear` would not help: it only renames years. "Lone" is a leap month whose twin lies
 	// outside the range.
 	it.each([
-		["PHUGPA", PHUGPA, 48, "first", ["M11L", "M11", "M12"]],
+		["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED, 48, "first", ["M11L", "M11", "M12"]],
 		[
-			"PHUGPA, lone leap month",
-			PHUGPA,
+			"PHUGPA_A2_ROUNDED, lone leap month",
+			PHUGPA_A2_ROUNDED,
 			31,
 			"last",
 			["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10L"],
 		],
-		["BHUTAN", BHUTAN, 61, "first", ["M10", "M10L", "M11", "M12"]],
-		["BHUTAN, lone leap month", BHUTAN, 63, "first", ["M09L", "M10", "M11", "M12"]],
+		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED, 61, "first", ["M10", "M10L", "M11", "M12"]],
 		[
-			"BHUTAN",
-			BHUTAN,
+			"BHUTAN_A2_ROUNDED, lone leap month",
+			BHUTAN_A2_ROUNDED,
+			63,
+			"first",
+			["M09L", "M10", "M11", "M12"],
+		],
+		[
+			"BHUTAN_A2_ROUNDED",
+			BHUTAN_A2_ROUNDED,
 			46,
 			"last",
 			["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M08L"],
 		],
-		["PHUGPA_HENNING", PHUGPA_HENNING, 49, "last", ["M01", "M02L", "M02", "M03"]],
-		["PHUGPA_HENNING, lone leap month", PHUGPA_HENNING, 45, "last", ["M01", "M02", "M03", "M04L"]],
-		["BHUTAN_HENNING", BHUTAN_HENNING, 62, "last", ["M01", "M01L", "M02"]],
+		["PHUGPA_A2_EXACT", PHUGPA_A2_EXACT, 49, "last", ["M01", "M02L", "M02", "M03"]],
 		[
-			"BHUTAN_HENNING, lone leap month",
-			BHUTAN_HENNING,
+			"PHUGPA_A2_EXACT, lone leap month",
+			PHUGPA_A2_EXACT,
+			45,
+			"last",
+			["M01", "M02", "M03", "M04L"],
+		],
+		["BHUTAN_A2_EXACT", BHUTAN_A2_EXACT, 62, "last", ["M01", "M01L", "M02"]],
+		[
+			"BHUTAN_A2_EXACT, lone leap month",
+			BHUTAN_A2_EXACT,
 			49,
 			"first",
 			["M03L", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12"],
@@ -797,8 +813,8 @@ describe("exactRangeFor", () => {
 	});
 
 	it("returns a fresh frozen result", () => {
-		const a = exactRangeFor(PHUGPA);
-		const b = exactRangeFor(PHUGPA);
+		const a = exactRangeFor(PHUGPA_A2_ROUNDED);
+		const b = exactRangeFor(PHUGPA_A2_ROUNDED);
 		expect(a).not.toBe(b);
 		expect(a.firstYearMonths).not.toBe(b.firstYearMonths);
 		expect(a.lastYearMonths).not.toBe(b.lastYearMonths);
@@ -811,14 +827,16 @@ describe("exactRangeFor", () => {
 	});
 
 	it("derives the range per config", () => {
-		// Keeps `id: "phugpa"`, so a range keyed on the id rather than the config fails here.
-		const shifted = { ...PHUGPA, epochYear: 807 };
-		expect(shifted.id).toBe("phugpa");
-		expect(exactRangeFor(shifted).firstMonth.year).not.toBe(exactRangeFor(PHUGPA).firstMonth.year);
+		// Keeps `id: "phugpa-a2-rounded"`, so a range keyed on the id rather than the config fails here.
+		const shifted = { ...PHUGPA_A2_ROUNDED, epochYear: 807 };
+		expect(shifted.id).toBe("phugpa-a2-rounded");
+		expect(exactRangeFor(shifted).firstMonth.year).not.toBe(
+			exactRangeFor(PHUGPA_A2_ROUNDED).firstMonth.year,
+		);
 	});
 
 	it("does not disturb monthsFor's cache", () => {
-		const config = { ...PHUGPA };
+		const config = { ...PHUGPA_A2_ROUNDED };
 		const saved = at(monthsFor(2100, config), 0);
 		for (let year = 2101; year <= 2163; year++) monthsFor(year, config);
 		exactRangeFor(config);
@@ -828,7 +846,7 @@ describe("exactRangeFor", () => {
 });
 
 describe("skippedDays and doubledDays", () => {
-	const isoOf = (m: TibetanMonth, day: number, isLeapDay: boolean, t: typeof PHUGPA) =>
+	const isoOf = (m: TibetanMonth, day: number, isLeapDay: boolean, t: typeof PHUGPA_A2_ROUNDED) =>
 		tibetanToIso(
 			{ year: m.year, month: m.month, isLeapMonth: m.isLeapMonth, day, isLeapDay },
 			t,
@@ -841,7 +859,7 @@ describe("skippedDays and doubledDays", () => {
 		let months = 0;
 		// The edge cases the sweep exists for, counted so a narrowed sweep cannot quietly lose them.
 		const seen = { skipped1: 0, doubled1: 0, skipped30: 0, doubled30: 0, leapWithDoubled: 0 };
-		for (const t of [PHUGPA, BHUTAN]) {
+		for (const t of [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED]) {
 			for (let year = 2100; year <= 2200; year++) {
 				for (const m of monthsFor(year, t)) {
 					months++;
@@ -878,12 +896,12 @@ describe("skippedDays and doubledDays", () => {
 	});
 
 	it("match the almanac examples", () => {
-		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA).doubledDays).toEqual([30]);
-		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA_HENNING).doubledDays).toEqual([29]);
-		expect(resolveMonth({ year: 2152, month: 9 }, BHUTAN).doubledDays).toEqual([28]);
-		expect(resolveMonth({ year: 2151, month: 8, isLeapMonth: true }, BHUTAN).doubledDays).toEqual([
-			6, 24,
-		]);
+		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA_A2_ROUNDED).doubledDays).toEqual([30]);
+		expect(resolveMonth({ year: 2152, month: 9 }, PHUGPA_A2_EXACT).doubledDays).toEqual([29]);
+		expect(resolveMonth({ year: 2152, month: 9 }, BHUTAN_A2_ROUNDED).doubledDays).toEqual([28]);
+		expect(
+			resolveMonth({ year: 2151, month: 8, isLeapMonth: true }, BHUTAN_A2_ROUNDED).doubledDays,
+		).toEqual([6, 24]);
 	});
 
 	it("are frozen", () => {
@@ -895,13 +913,16 @@ describe("skippedDays and doubledDays", () => {
 
 	// A month built on any route carries the same fields, so filling them only in `monthsFor` fails.
 	it("are the same on every route", () => {
-		const sample: [typeof PHUGPA, { year: number; month: number; isLeapMonth?: boolean }][] = [
-			[PHUGPA, { year: 2152, month: 9 }],
-			[PHUGPA_HENNING, { year: 2152, month: 9 }],
-			[BHUTAN, { year: 2152, month: 9 }],
-			[BHUTAN, { year: 2151, month: 8, isLeapMonth: true }],
-			[PHUGPA, { year: 2151, month: 6, isLeapMonth: true }],
-			[PHUGPA, { year: 2104, month: 1 }],
+		const sample: [
+			typeof PHUGPA_A2_ROUNDED,
+			{ year: number; month: number; isLeapMonth?: boolean },
+		][] = [
+			[PHUGPA_A2_ROUNDED, { year: 2152, month: 9 }],
+			[PHUGPA_A2_EXACT, { year: 2152, month: 9 }],
+			[BHUTAN_A2_ROUNDED, { year: 2152, month: 9 }],
+			[BHUTAN_A2_ROUNDED, { year: 2151, month: 8, isLeapMonth: true }],
+			[PHUGPA_A2_ROUNDED, { year: 2151, month: 6, isLeapMonth: true }],
+			[PHUGPA_A2_ROUNDED, { year: 2104, month: 1 }],
 		];
 		for (const [t, fields] of sample) {
 			const listed = monthsFor(fields.year, t).find(
@@ -913,7 +934,7 @@ describe("skippedDays and doubledDays", () => {
 			expect(monthFromLunation(listed.lunation, t)).toEqual(listed);
 			expect(addMonths(previous, 1, t)).toEqual(listed);
 		}
-		for (const t of [PHUGPA, BHUTAN, PHUGPA_HENNING, BHUTAN_HENNING]) {
+		for (const t of [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_EXACT]) {
 			const range = exactRangeFor(t);
 			for (const m of [...range.firstYearMonths, ...range.lastYearMonths]) {
 				expect(resolveMonth(m, t)).toEqual(m);

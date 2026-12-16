@@ -10,8 +10,8 @@
  *
  * A leap month **shares its number with an adjacent month**, so a leap year contains two months
  * carrying one number. Which of the two is the leap month is the tradition's to say, through
- * {@link ../traditions/types.TraditionConfig.leapMonthPosition}: the first under `PHUGPA` and
- * `PHUGPA_HENNING`, the second under `BHUTAN` and `BHUTAN_HENNING`. Janson's general rule is the
+ * {@link ../traditions/types.TraditionConfig.leapMonthPosition}: the first under `PHUGPA_A2_ROUNDED` and
+ * `PHUGPA_A2_EXACT`, the second under `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`. Janson's general rule is the
  * first, a leap month taking the number of the following month; the Bhutanese version takes the
  * number of the preceding month. A month is therefore identified by the triple `(Y, M, isLeap)`,
  * and separately by a linear *true month count* `n` that ignores year boundaries and is zero for
@@ -217,8 +217,8 @@ export function beta(tradition: TraditionConfig): number {
  * Janson's `γ*`, the constant of the closed-form leap-year rule.
  *
  * @remarks
- * `γ* = (−24·Y₀ − β) mod 65`, which is 33 for `PHUGPA` and `PHUGPA_HENNING` and 28 for `BHUTAN` and
- * `BHUTAN_HENNING`. Janson notes the value is the same for every epoch of a given version, since
+ * `γ* = (−24·Y₀ − β) mod 65`, which is 33 for `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` and 28 for `BHUTAN_A2_ROUNDED` and
+ * `BHUTAN_A2_EXACT`. Janson notes the value is the same for every epoch of a given version, since
  * the leap years themselves do not depend on the epoch (§5, "Leap years").
  */
 function gammaStar(tradition: TraditionConfig): number {
@@ -273,7 +273,7 @@ export function intercalationIndex(
  * @remarks
  * A leap month is inserted when the intercalation index is
  * {@link ../traditions/types.TraditionConfig.leapIndexThreshold} or one more than it — **48 or 49**
- * for `PHUGPA` and `PHUGPA_HENNING`, **57 or 58** for `BHUTAN` and `BHUTAN_HENNING`, and in
+ * for `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`, **57 or 58** for `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`, and in
  * Janson's other versions 0-or-1 for Tsurphu and 46-or-47 for the Mongolian. The threshold is
  * config, never a literal.
  *
@@ -305,8 +305,8 @@ export function sharesNumberWithLeapMonth(
  * a configurable rule is a silent inconsistency. Subtracting one for a leap month is what gives
  * the two months sharing a number their consecutive counts.
  *
- * `n` is zero for the month that begins at the epoch — month 2 of 806 for `PHUGPA`, month 3 of
- * 1754 for `BHUTAN` — and increases by exactly one per month, leap months included.
+ * `n` is zero for the month that begins at the epoch — month 2 of 806 for `PHUGPA_A2_ROUNDED`, month 3 of
+ * 1754 for `BHUTAN_A2_ROUNDED` — and increases by exactly one per month, leap months included.
  *
  * **Which month of a twinned pair takes the adjustment depends on
  * {@link ../traditions/types.TraditionConfig.leapMonthPosition}, and it is not a sign flip.** The
@@ -357,10 +357,10 @@ export function trueMonthCount(
  * "The last month of the year" is not `(12, isLeap: false)` in general. The two positions are
  * mirror images at the two ends of a year. Under
  * {@link ../traditions/types.TraditionConfig.leapMonthPosition} `"before"` a year may **open** with
- * a leap month 1 — the years beginning in 2000 and 2019 do, under `PHUGPA` and `PHUGPA_HENNING`,
+ * a leap month 1 — the years beginning in 2000 and 2019 do, under `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT`,
  * and Janson's Losar remark records the first. Under `"after"` it may instead **close** with a
  * leap month 12, and then `(12, isLeap: false)` names the second-to-last month — the years
- * beginning in 2002 and 2021 do, under `BHUTAN` and `BHUTAN_HENNING`.
+ * beginning in 2002 and 2021 do, under `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`.
  */
 export function lastMonthCountOfYear(tradition: TraditionConfig, year: number): number {
 	// Only "after" can close a year with a leap month; under "before" the leap twin of month 12 sits
@@ -418,8 +418,8 @@ export function monthFromCount(tradition: TraditionConfig, monthCount: number): 
  * Returns whether year `Y` contains a leap month, by Janson's closed form.
  *
  * @remarks
- * `(24·Y + γ*) mod 65 ≥ 41`, with `γ* = 33` for `PHUGPA` and `PHUGPA_HENNING` and `γ* = 28` for
- * `BHUTAN` and `BHUTAN_HENNING`; the 41 and the 65 do not vary with the config.
+ * `(24·Y + γ*) mod 65 ≥ 41`, with `γ* = 33` for `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` and `γ* = 28` for
+ * `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`; the 41 and the 65 do not vary with the config.
  *
  * This is an independent derivation from the {@link sharesNumberWithLeapMonth} route, which tests the
  * intercalation index directly. The two agree for every year, and the test suite asserts that as a
@@ -602,10 +602,10 @@ export function firstDayOfMonth(scaled: ScaledTradition, monthCount: number): nu
  * @remarks
  * One day after the last day of the preceding year's last month. Janson §8 recommends this route,
  * stated for month 12, because the alternatives break in two real cases: the year may open with a
- * **leap month 1**, as the year beginning in 2000 CE did under `PHUGPA`, and its first day may be
+ * **leap month 1**, as the year beginning in 2000 CE did under `PHUGPA_A2_ROUNDED`, and its first day may be
  * **day 2** when day 1 is skipped.
  * Working back from the previous year's last month is correct in both.
- * That month is {@link lastMonthCountOfYear}'s, which under `BHUTAN` can be a leap month 12.
+ * That month is {@link lastMonthCountOfYear}'s, which under `BHUTAN_A2_ROUNDED` can be a leap month 12.
  *
  * Janson's Losar remark confirms that Losar is the first day of the year even when that day falls
  * in a leap month, unlike other holidays which are usually not observed in leap months.

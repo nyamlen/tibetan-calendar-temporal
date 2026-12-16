@@ -11,12 +11,12 @@
  */
 
 import { isoToTibetan } from "../../src/computation/conversion.js";
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import { FPMT_OBSERVANCES, type FpmtObservanceRow } from "../fixtures/fpmt-observances.js";
 
 /** Every FPMT row whose month, day or leap-month flag the engine computes differently. */
-export function fpmtNumberingMismatches(config: TraditionConfig = PHUGPA) {
+export function fpmtNumberingMismatches(config: TraditionConfig = PHUGPA_A2_ROUNDED) {
 	return FPMT_OBSERVANCES.filter((row) => {
 		const t = isoToTibetan(Temporal.PlainDate.from(row.iso), config);
 		return (
@@ -72,7 +72,7 @@ export interface MoonComparison {
  * which the engine puts on the 27th (12/29, day 30 skipped) and FPMT on the 28th.
  */
 export function fpmtMoonComparison(
-	config: TraditionConfig = PHUGPA,
+	config: TraditionConfig = PHUGPA_A2_ROUNDED,
 	rows: readonly FpmtObservanceRow[] = FPMT_OBSERVANCES,
 ): MoonComparison {
 	const tibetan = (iso: Temporal.PlainDate) => isoToTibetan(iso, config);

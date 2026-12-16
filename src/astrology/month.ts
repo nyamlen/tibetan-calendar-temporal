@@ -187,7 +187,7 @@ export function monthElementNumber(
  * ```ts
  * // Phugpa, whose Tiger month is month 11. Month 1 of the Fire Horse year beginning in 2026 —
  * // iron, because the run opened with earth in month 11 of 2025, the son of 2026's fire.
- * monthAttributes(PHUGPA, 2026, 1);
+ * monthAttributes(PHUGPA_A2_ROUNDED, 2026, 1);
  * // { animal: "dragon", gender: "male", element: "iron", number: null }
  * ```
  *

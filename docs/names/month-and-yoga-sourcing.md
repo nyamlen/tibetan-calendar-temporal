@@ -74,7 +74,7 @@ Each is a fixed rule, and `monthNamesFor` computes all four and returns them sid
 | Anchored on the animals | The Tiger month = early spring | `fourSeasons.tigerEarlySpring` | Janson; the tradition's `monthAnimals` decides which month is Tiger, so it is `null` where that is unsourced |
 | Six seasons | Month 3 = early spring, two months to a season | `sixSeasons.month3EarlySpring` | Henning pp. 358–359 — [below](#six-seasons) |
 
-The options bag's `tradition` defaults to `PHUGPA`, as it does everywhere on the surface.
+The options bag's `tradition` defaults to `PHUGPA_A2_ROUNDED`, as it does everywhere on the surface.
 That is **not** a default *system*: the tradition only decides which month is Tiger, and every system is always returned.
 That no system is a tradition's default is deliberate — the authorities disagree about whose system is whose ([below](#the-original-kālacakra-system-is-attested-outside-jansons-lineage)).
 
@@ -190,7 +190,7 @@ The keys are contract.
 | `cold` | hemanta हेमन्त, p. 1304: "winter, the cold season" |
 | `dewy` | śiśira शिशिर, p. 1076: "the cool or dewy season" |
 
-For month 1 of royal-era year 2153 (the Tibetan year that began at Losar 2026), with the default `PHUGPA`, the month is `mchu`:
+For month 1 of royal-era year 2153 (the Tibetan year that began at Losar 2026), with the default `PHUGPA_A2_ROUNDED`, the month is `mchu`:
 
 ```ts
 monthNamesFor({ year: 2153, month: 1 }).sixSeasons.month3EarlySpring;

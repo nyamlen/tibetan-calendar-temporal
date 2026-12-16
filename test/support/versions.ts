@@ -6,7 +6,7 @@
  * refuses exports from a test file.
  *
  * **These are not runnable calendars, and must not be copied into `src/` as though they were.**
- * Each is `PHUGPA` with three fields replaced — the epoch's intercalation index, the leap-index
+ * Each is `PHUGPA_A2_ROUNDED` with three fields replaced — the epoch's intercalation index, the leap-index
  * threshold, and the leap month's position. Everything astronomical is still Phugpa's, because
  * `docs/sources/traditions.md` records why the other versions' `m₀`, `s₀` and `a₀` are not yet safe to
  * transcribe.
@@ -23,7 +23,7 @@
  * implies, and the leap-month agreement across 2000–2030 is the evidence for it.
  */
 
-import { PHUGPA } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 
 /**
@@ -31,7 +31,7 @@ import type { TraditionConfig } from "../../src/traditions/types.js";
  *
  * @remarks
  * Month 1 is Tiger and the element cycle runs on continuously rather than restarting from the year's
- * element — both the opposite of Phugpa's, which is why a config spread from `PHUGPA` must replace
+ * element — both the opposite of Phugpa's, which is why a config spread from `PHUGPA_A2_ROUNDED` must replace
  * the `naming` block rather than inherit it.
  *
  * The nine month numbers are **not** shared, and until 2026-09-13 this block wrongly carried them
@@ -50,9 +50,9 @@ export const VERSIONS = ["phugpa", "tsurphu", "mongolian", "bhutanese"] as const
 export type Version = (typeof VERSIONS)[number];
 
 export const VERSION_CONFIGS: Record<Version, TraditionConfig> = {
-	phugpa: PHUGPA,
+	phugpa: PHUGPA_A2_ROUNDED,
 	tsurphu: {
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		intercalationIndexAtEpoch: 0,
 		leapIndexThreshold: 0,
 		leapMonthPosition: "before",
@@ -60,7 +60,7 @@ export const VERSION_CONFIGS: Record<Version, TraditionConfig> = {
 	},
 	/** Janson: Mongolia uses Tsurphu's rules for the month animal, gender and element. */
 	mongolian: {
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		intercalationIndexAtEpoch: 46,
 		leapIndexThreshold: 46,
 		leapMonthPosition: "before",
@@ -75,13 +75,13 @@ export const VERSION_CONFIGS: Record<Version, TraditionConfig> = {
 	 * regular month sharing its number.
 	 */
 	bhutanese: {
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		intercalationIndexAtEpoch: 0,
 		leapIndexThreshold: 57,
 		leapMonthPosition: "after",
-		// The month block is deliberately **replaced rather than inherited**: spreading `PHUGPA` copies
+		// The month block is deliberately **replaced rather than inherited**: spreading `PHUGPA_A2_ROUNDED` copies
 		// its `naming`, which would hand this config Phugpa's month animals — the one thing Janson
-		// gives no Bhutanese list for. `weekdayOffset: 1` is what the shipped `BHUTAN` carries.
+		// gives no Bhutanese list for. `weekdayOffset: 1` is what the shipped `BHUTAN_A2_ROUNDED` carries.
 		naming: { weekdayOffset: 1 },
 	},
 };

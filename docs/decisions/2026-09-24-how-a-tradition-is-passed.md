@@ -30,8 +30,8 @@ Until 2026-09-24 the tradition was passed four ways: positional `config?` on 22 
   they replaced on 2026-08-26, so the collision was inherited, never chosen.
 - **From plain JavaScript, a mix-up gave a silent wrong answer.** Every bag ignored unknown keys,
   and a bag function read a positional `TraditionConfig` as an empty bag. Measured on `dist/`:
-  `addMonthsToDate(f, 0, { tradition: BHUTAN })`, `attributesFor(d, BHUTAN)` and
-  `monthNamesFor(m, BHUTAN)` all answered Phugpa's. TypeScript rejects each of those calls; plain
+  `addMonthsToDate(f, 0, { tradition: BHUTAN_A2_ROUNDED })`, `attributesFor(d, BHUTAN_A2_ROUNDED)` and
+  `monthNamesFor(m, BHUTAN_A2_ROUNDED)` all answered Phugpa's. TypeScript rejects each of those calls; plain
   JavaScript and a cast do not.
 
 ## Why a consumer cannot be asked to know the entry point
@@ -51,7 +51,7 @@ what happens if one arrives.
   `check:conventions` rule 13 would see it if it were ever exported.
 - **The unknown-key refusal in `assertQueryOptions` applies to bags.** A `TraditionConfig` refuses
   unknown keys in its own validator, with `TCT_INVALID_TRADITION_CONFIG`, as an `ObservanceConfig`
-  does with its code; `{ ...PHUGPA, extra }` is therefore refused, and a misspelt field is not a
+  does with its code; `{ ...PHUGPA_A2_ROUNDED, extra }` is therefore refused, and a misspelt field is not a
   setting that silently does nothing. `assertQueryOptions` checks
   inherited keys as well as own ones, because the call sites read `options.tradition`, which honours
   an inherited key — but **stops at `Object.prototype`**. A bare `for…in` went past it for a few

@@ -22,10 +22,10 @@ body:
       label: Tradition
       description: The tradition export you passed, or the default if you passed none.
       options:
-        - PHUGPA (the default)
-        - PHUGPA_HENNING
-        - BHUTAN
-        - BHUTAN_HENNING
+        - PHUGPA_A2_ROUNDED (the default)
+        - PHUGPA_A2_EXACT
+        - BHUTAN_A2_ROUNDED
+        - BHUTAN_A2_EXACT
         - a custom config
     validations:
       required: true

@@ -5,7 +5,7 @@ import { isoToTibetan } from "../src/computation/conversion.js";
 import { royalEraFromYear } from "../src/computation/epoch.js";
 import * as root from "../src/index.js";
 import * as observances from "../src/observances/index.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
 import { BHUTAN_UNPAIRED_LEAPS_IN_JANSON_YEARS } from "./fixtures/bhutan.js";
 import { CROSS_VERSION_LEAP } from "./fixtures/cross-version-leap.js";
 import { ESZTHOFF_DATES } from "./fixtures/crosscheck-eszthoff.js";
@@ -202,9 +202,9 @@ const LOSAR_WINDOW = windowOf(LOSAR_DATES.map((row) => ({ iso: row.losar })));
 const tibetanYears = (
 	first: Temporal.PlainDate,
 	last: Temporal.PlainDate,
-	tradition = root.PHUGPA,
+	tradition = root.PHUGPA_A2_ROUNDED,
 ) => [isoToTibetan(first, tradition).year, isoToTibetan(last, tradition).year];
-const wholeYears = (firstYear: number, lastYear: number, tradition = root.PHUGPA) =>
+const wholeYears = (firstYear: number, lastYear: number, tradition = root.PHUGPA_A2_ROUNDED) =>
 	tibetanYears(plain(`${firstYear}-01-01`), plain(`${lastYear}-12-31`), tradition);
 const FPMT_WINDOW = windowOf(FPMT_OBSERVANCES);
 const RABTEN_WINDOW = windowOf(RABTEN_SOJONG);
@@ -286,8 +286,8 @@ const RGOB_FEATURES = (() => {
 	let doubled = 0;
 	let losar = 0;
 	for (const row of RGOB_DAYS) {
-		const date = isoToTibetan(plain(row.iso), BHUTAN);
-		const previous = isoToTibetan(plain(row.iso).subtract({ days: 1 }), BHUTAN);
+		const date = isoToTibetan(plain(row.iso), BHUTAN_A2_ROUNDED);
+		const previous = isoToTibetan(plain(row.iso).subtract({ days: 1 }), BHUTAN_A2_ROUNDED);
 		if (previous.month === date.month && date.day - previous.day === 2) skipped += 1;
 		if (date.isLeapDay) doubled += 1;
 		if (date.month === 1 && date.day === 1 && !date.isLeapMonth) losar += 1;
@@ -347,7 +347,7 @@ const CLAIMS: readonly Claim[] = [
 		expected: () => [
 			short(bhutanStart),
 			short(trustedEnd),
-			...tibetanYears(bhutanStart, trustedEnd, BHUTAN_HENNING),
+			...tibetanYears(bhutanStart, trustedEnd, BHUTAN_A2_EXACT),
 			count(TRUSTED_DAYS),
 		],
 	},
@@ -370,7 +370,7 @@ const CLAIMS: readonly Claim[] = [
 		expected: () => [
 			RGOB_WINDOW.first.year,
 			RGOB_WINDOW.last.year,
-			...wholeYears(RGOB_WINDOW.first.year, RGOB_WINDOW.last.year, BHUTAN),
+			...wholeYears(RGOB_WINDOW.first.year, RGOB_WINDOW.last.year, BHUTAN_A2_ROUNDED),
 			RGOB_DAYS.length,
 		],
 	},
@@ -632,7 +632,7 @@ const CLAIMS: readonly Claim[] = [
 			word(RGOB_DAYS.length),
 			RGOB_WINDOW.first.year,
 			RGOB_WINDOW.last.year,
-			...wholeYears(RGOB_WINDOW.first.year, RGOB_WINDOW.last.year, BHUTAN),
+			...wholeYears(RGOB_WINDOW.first.year, RGOB_WINDOW.last.year, BHUTAN_A2_ROUNDED),
 			word(RGOB_FEATURES.skipped),
 			word(RGOB_FEATURES.doubled),
 		],
@@ -645,7 +645,7 @@ const CLAIMS: readonly Claim[] = [
 			short(bhutanStart),
 			short(trustedEnd),
 			count(TRUSTED_DAYS),
-			bhutanDayMismatches(BHUTAN_HENNING).length === 0 ? "all" : "<not all>",
+			bhutanDayMismatches(BHUTAN_A2_EXACT).length === 0 ? "all" : "<not all>",
 		],
 	},
 	{
@@ -653,7 +653,9 @@ const CLAIMS: readonly Claim[] = [
 		pattern:
 			/\| Royal Government of Bhutan \| the government's own published calendar, read from a scan by a person \| (.+?) \| (.+?) \| (\d+), chosen rather than consecutive \| (\w+) \|/,
 		expected: () => {
-			const wrong = RGOB_DAYS.filter((row) => isoToTibetan(plain(row.iso), BHUTAN).day !== row.day);
+			const wrong = RGOB_DAYS.filter(
+				(row) => isoToTibetan(plain(row.iso), BHUTAN_A2_ROUNDED).day !== row.day,
+			);
 			return [
 				short(RGOB_WINDOW.first),
 				short(RGOB_WINDOW.last),
@@ -684,7 +686,7 @@ const CLAIMS: readonly Claim[] = [
 		pattern:
 			/validates the \*Henning\* variant of the Bhutanese configuration, not the default one; the (\w+) differ on (\w+) days inside the window\./,
 		expected: () => [
-			word([BHUTAN, BHUTAN_HENNING].length),
+			word([BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT].length),
 			word(a2ForkDivergences(bhutanStart, trustedEnd).length),
 		],
 	},
@@ -1232,7 +1234,7 @@ describe("why-trust-these-dates claims", () => {
 	});
 
 	it("refuses month and lunar-day attributes and the yoga for both Bhutanese traditions", () => {
-		const codes = [BHUTAN, BHUTAN_HENNING].flatMap((tradition) => [
+		const codes = [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT].flatMap((tradition) => [
 			thrownBy(() => astrology.elementalYogaFor(Temporal.PlainDate.from("2026-09-01"), tradition))
 				?.code,
 			thrownBy(() => astrology.monthAttributesFor({ year: 2153, month: 1 }, tradition))?.code,
@@ -1304,7 +1306,7 @@ describe("why-trust-these-dates claims", () => {
 					testingDocument,
 				);
 			const bhutan =
-				/^\| `BHUTAN_HENNING`, day by day \| (.+?) – (.+?) \(Tibetan (\d+)–(\d+)\) \|/m.exec(
+				/^\| `BHUTAN_A2_EXACT`, day by day \| (.+?) – (.+?) \(Tibetan (\d+)–(\d+)\) \|/m.exec(
 					testingDocument,
 				);
 			expect([union?.slice(1), bhutan?.slice(1)]).toEqual([
@@ -1316,7 +1318,7 @@ describe("why-trust-these-dates claims", () => {
 				[
 					short(bhutanStart),
 					short(trustedEnd),
-					...tibetanYears(bhutanStart, trustedEnd, BHUTAN_HENNING).map(String),
+					...tibetanYears(bhutanStart, trustedEnd, BHUTAN_A2_EXACT).map(String),
 				],
 			]);
 		});

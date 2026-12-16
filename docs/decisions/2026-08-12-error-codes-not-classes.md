@@ -132,7 +132,7 @@ The guidance the current messages follow, in case a new throw site needs one:
   which.
 - **The offending value**, rendered unambiguously — `"3"` is not `3`.
 - **The tradition, where the limit is a property of the tradition** rather than of the package.
-  `PHUGPA_HENNING` runs out of exactness fifteen times sooner than `PHUGPA`, so a caller who hits
+  `PHUGPA_A2_EXACT` runs out of exactness fifteen times sooner than `PHUGPA_A2_ROUNDED`, so a caller who hits
   it on one config and not the other has to be told which refused.
 - **A number the caller can act on.** A raw Julian day in the tens of millions is not one; its ISO
   year is.

@@ -7,8 +7,8 @@ import { weekdayNameFor } from "../src/cycles.js";
 import { hasLeapMonth, leapMonthNumberFor, monthsFor, monthsInYear } from "../src/months.js";
 import { lunationFromMonth, monthsBetween } from "../src/navigation.js";
 import { EXAMPLE_OBSERVANCES, getObservances } from "../src/observances/index.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../src/traditions/types.js";
 import { validatedTradition } from "../src/traditions/validate.js";
 import { asTibetanWeekday } from "../src/types.js";
@@ -20,7 +20,7 @@ const iso = (s: string) => Temporal.PlainDate.from(s);
 
 /** A config with one field replaced by something the arithmetic cannot use. */
 const broken = (patch: Record<string, unknown>): TraditionConfig =>
-	({ ...PHUGPA, ...patch }) as unknown as TraditionConfig;
+	({ ...PHUGPA_A2_ROUNDED, ...patch }) as unknown as TraditionConfig;
 
 /**
  * `TraditionConfig` is the documented extension point and was accepted unchecked until now.
@@ -33,7 +33,7 @@ const broken = (patch: Record<string, unknown>): TraditionConfig =>
  */
 describe("tradition config validation", () => {
 	it("accepts the shipped configs", () => {
-		expect(() => validatedTradition(PHUGPA)).not.toThrow();
+		expect(() => validatedTradition(PHUGPA_A2_ROUNDED)).not.toThrow();
 	});
 
 	it("rejects a missing or non-object config", () => {
@@ -58,7 +58,7 @@ describe("tradition config validation", () => {
 		}
 	});
 
-	// The failure this was written for: a partial mean motion. `{ ...PHUGPA, lunarAnomaly: { perDay:
+	// The failure this was written for: a partial mean motion. `{ ...PHUGPA_A2_ROUNDED, lunarAnomaly: { perDay:
 	// x } }` is the shape a reader most plausibly writes when adapting a config, and it used to reach
 	// `scaleMeanMotion` and die on `undefined.den`.
 	it("names the exact path of a malformed mean motion", () => {
@@ -77,7 +77,7 @@ describe("tradition config validation", () => {
 	});
 
 	it("rejects a rational with a non-integer numerator", () => {
-		const patch = { meanSun: { ...PHUGPA.meanSun, atEpoch: { num: 1.5, den: 60 } } };
+		const patch = { meanSun: { ...PHUGPA_A2_ROUNDED.meanSun, atEpoch: { num: 1.5, den: 60 } } };
 		expect(thrownBy(() => validatedTradition(broken(patch)))?.message).toContain(
 			"meanSun.atEpoch.num",
 		);
@@ -85,7 +85,9 @@ describe("tradition config validation", () => {
 
 	it("rejects a rational with a zero, negative or fractional denominator", () => {
 		for (const den of [0, -28, 2.5, Number.NaN]) {
-			const patch = { lunarAnomaly: { ...PHUGPA.lunarAnomaly, perDay: { num: 1, den } } };
+			const patch = {
+				lunarAnomaly: { ...PHUGPA_A2_ROUNDED.lunarAnomaly, perDay: { num: 1, den } },
+			};
 			const error = thrownBy(() => validatedTradition(broken(patch)));
 			expect(error?.message).toContain("lunarAnomaly.perDay.den");
 		}
@@ -103,7 +105,7 @@ describe("tradition config validation", () => {
 	});
 
 	it("rejects a non-finite entry inside a correction table", () => {
-		const moonTab = [...PHUGPA.moonTab];
+		const moonTab = [...PHUGPA_A2_ROUNDED.moonTab];
 		moonTab[3] = Number.NaN;
 		expect(thrownBy(() => validatedTradition(broken({ moonTab })))?.message).toContain(
 			"moonTab[3]",
@@ -114,16 +116,16 @@ describe("tradition config validation", () => {
 		// Since 2026-09-24 a function whose only choice is the tradition takes it positionally, so the
 		// likeliest bad argument from a migrating caller is the old bag. Without this the message was
 		// "id must be a non-empty string", which names a field the caller never meant to write.
-		const bag = { tradition: PHUGPA } as unknown as TraditionConfig;
+		const bag = { tradition: PHUGPA_A2_ROUNDED } as unknown as TraditionConfig;
 		const error = thrownBy(() => validatedTradition(bag));
 		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(error?.message).toMatch(/\{ tradition \}/);
 		expect(error?.message).toMatch(/itself/);
 		// A real config that happens to carry an extra `tradition` key is judged on its fields first,
 		// and then refused for the key, like any other unknown one.
-		expect(thrownBy(() => validatedTradition(broken({ tradition: PHUGPA })))?.message).toContain(
-			'"tradition"',
-		);
+		expect(
+			thrownBy(() => validatedTradition(broken({ tradition: PHUGPA_A2_ROUNDED })))?.message,
+		).toContain('"tradition"');
 		expect(thrownBy(() => validatedTradition(broken({ id: "", tradition: 1 })))?.message).toMatch(
 			/id must be/,
 		);
@@ -131,7 +133,7 @@ describe("tradition config validation", () => {
 
 	it("suggests the spread that fixes it", () => {
 		expect(thrownBy(() => validatedTradition(broken({ moonTab: [] })))?.message).toContain(
-			"...PHUGPA",
+			"...PHUGPA_A2_ROUNDED",
 		);
 	});
 
@@ -163,14 +165,17 @@ describe("tradition config validation", () => {
 	it("validates shape and not astronomy", () => {
 		// The epoch shifted by exactly one day: every field is the right type and in range, and every
 		// date it produces is off by one.
-		const atEpoch = PHUGPA.meanDate.atEpoch;
+		const atEpoch = PHUGPA_A2_ROUNDED.meanDate.atEpoch;
 		const plausibleButWrong = broken({
 			id: "invented",
-			meanDate: { ...PHUGPA.meanDate, atEpoch: { ...atEpoch, num: atEpoch.num + atEpoch.den } },
+			meanDate: {
+				...PHUGPA_A2_ROUNDED.meanDate,
+				atEpoch: { ...atEpoch, num: atEpoch.num + atEpoch.den },
+			},
 		});
 		expect(() => validatedTradition(plausibleButWrong)).not.toThrow();
 		expect(isoToTibetan(iso("2026-08-12"), plausibleButWrong).day).not.toBe(
-			isoToTibetan(iso("2026-08-12"), PHUGPA).day,
+			isoToTibetan(iso("2026-08-12"), PHUGPA_A2_ROUNDED).day,
 		);
 	});
 
@@ -234,15 +239,15 @@ describe("tradition config validation", () => {
  */
 describe("derived search window", () => {
 	it("reproduces the proved ±3 for the shipped traditions", () => {
-		expect(deriveScaling(PHUGPA).searchHalfWidth).toBe(3);
-		expect(deriveScaling(PHUGPA_HENNING).searchHalfWidth).toBe(3);
+		expect(deriveScaling(PHUGPA_A2_ROUNDED).searchHalfWidth).toBe(3);
+		expect(deriveScaling(PHUGPA_A2_EXACT).searchHalfWidth).toBe(3);
 	});
 
 	// The two numbers the written proof rests on: |true_date - mean_date| <= (25 + 11)/60 = 0.6
 	// days. Pinned here so the proof and the tables cannot drift apart silently.
 	it("pins the table magnitudes the proof quotes", () => {
-		expect(Math.max(...PHUGPA.moonTab.map(Math.abs))).toBe(25);
-		expect(Math.max(...PHUGPA.sunTab.map(Math.abs))).toBe(11);
+		expect(Math.max(...PHUGPA_A2_ROUNDED.moonTab.map(Math.abs))).toBe(25);
+		expect(Math.max(...PHUGPA_A2_ROUNDED.sunTab.map(Math.abs))).toBe(11);
 	});
 
 	it("widens the window for a tradition with larger corrections", () => {
@@ -298,15 +303,15 @@ describe("derived search window", () => {
  */
 describe("the naming block", () => {
 	it("accepts a config with no naming at all", () => {
-		const { naming: _naming, ...bare } = PHUGPA;
+		const { naming: _naming, ...bare } = PHUGPA_A2_ROUNDED;
 		expect(() => validatedTradition(bare)).not.toThrow();
 	});
 
 	it("accepts a naming block that omits weekdayOffset", () => {
-		// PHUGPA itself is this case: it carries month naming and no offset, because an explicit 0
+		// PHUGPA_A2_ROUNDED itself is this case: it carries month naming and no offset, because an explicit 0
 		// would be noise in the config the docs point at for spreading.
-		expect(PHUGPA.naming?.weekdayOffset).toBeUndefined();
-		expect(() => validatedTradition(PHUGPA)).not.toThrow();
+		expect(PHUGPA_A2_ROUNDED.naming?.weekdayOffset).toBeUndefined();
+		expect(() => validatedTradition(PHUGPA_A2_ROUNDED)).not.toThrow();
 	});
 
 	it("rejects a weekdayOffset that is present and wrong", () => {
@@ -334,10 +339,10 @@ describe("the naming block", () => {
 
 	it("rejects the pre-2026-09-13 months block rather than ignoring it", () => {
 		// The retired name gets a message saying where its rules went, rather than the bare unknown-key
-		// refusal every other stray key gets; a config spreading PHUGPA.naming and adding Tsurphu's rules
+		// refusal every other stray key gets; a config spreading PHUGPA_A2_ROUNDED.naming and adding Tsurphu's rules
 		// under it would otherwise keep Phugpa's animals.
 		const months = { tigerMonth: 1, elementRule: "continuous", numbers: true };
-		const naming = { ...PHUGPA.naming, months };
+		const naming = { ...PHUGPA_A2_ROUNDED.naming, months };
 		const error = thrownBy(() => validatedTradition(broken({ naming })));
 		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(error?.message).toContain("naming.monthAnimals");
@@ -433,12 +438,18 @@ describe("values the arithmetic cannot take", () => {
 	// leave a config's own epoch outside it, and then the config holds no whole month.
 	it("refuses a config whose epoch month lies outside its exact range", () => {
 		const error = thrownBy(() =>
-			validatedTradition(fineTradition(100_003, PHUGPA.meanDate.atEpoch)),
+			validatedTradition(fineTradition(100_003, PHUGPA_A2_ROUNDED.meanDate.atEpoch)),
 		);
 		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(error?.message).toContain("epoch month");
 		expect(thrownBy(() => validatedTradition(fineTradition(100_003)))).toBeUndefined();
-		for (const config of [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING, COARSE]) {
+		for (const config of [
+			PHUGPA_A2_ROUNDED,
+			PHUGPA_A2_EXACT,
+			BHUTAN_A2_ROUNDED,
+			BHUTAN_A2_EXACT,
+			COARSE,
+		]) {
 			expect(
 				thrownBy(() => validatedTradition(config)),
 				config.id,
@@ -463,7 +474,7 @@ describe("values the arithmetic cannot take", () => {
 
 	it("refuses a meanDate.perDay that is zero or negative as a config fault, not an engine bug", () => {
 		for (const num of [0, -11_135]) {
-			const meanDate = { ...PHUGPA.meanDate, perDay: { num, den: 11_312 } };
+			const meanDate = { ...PHUGPA_A2_ROUNDED.meanDate, perDay: { num, den: 11_312 } };
 			const error = thrownBy(() => isoToTibetan(iso("2026-01-01"), broken({ meanDate })));
 			expect(error?.code, `${num}`).toBe("TCT_INVALID_TRADITION_CONFIG");
 			expect(error?.message).toContain("meanDate.perDay");
@@ -474,7 +485,7 @@ describe("values the arithmetic cannot take", () => {
 	// l = 30n + d alone, which is m₁ = 30·m₂. Break it and the mean date drifts from the seed by
 	// n·(m₁ − 30m₂), without bound.
 	it("refuses a meanDate whose perMonth is not 30 times its perDay", () => {
-		const meanDate = { ...PHUGPA.meanDate, perMonth: { num: 167_125, den: 5656 } };
+		const meanDate = { ...PHUGPA_A2_ROUNDED.meanDate, perMonth: { num: 167_125, den: 5656 } };
 		const error = thrownBy(() => isoToTibetan(iso("2026-01-01"), broken({ meanDate })));
 		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(error?.message).toContain("meanDate.perMonth");
@@ -484,14 +495,14 @@ describe("values the arithmetic cannot take", () => {
 		expect(error?.message).not.toContain("every version");
 		// The same rational over another denominator is the same relation and is accepted.
 		const same = {
-			...PHUGPA.meanDate,
+			...PHUGPA_A2_ROUNDED.meanDate,
 			perMonth: { num: 167_025 * 3, den: 5656 * 3 },
 			perDay: { num: 11_135 * 5, den: 11_312 * 5 },
 		};
 		expect(thrownBy(() => validatedTradition(broken({ meanDate: same })))).toBeUndefined();
 	});
 
-	// `{ ...BHUTAN, naming: { weekdayOfset: 1 } }` named 2026-03-01 `nyi ma` where BHUTAN gives
+	// `{ ...BHUTAN_A2_ROUNDED, naming: { weekdayOfset: 1 } }` named 2026-03-01 `nyi ma` where BHUTAN_A2_ROUNDED gives
 	// `zla ba`, and a top-level `nineNumbers` lost Tsurphu's month numbers the same silent way.
 	it("refuses an unknown key in a config, its naming block and the blocks inside it", () => {
 		const cases: [string, Record<string, unknown>][] = [
@@ -512,7 +523,7 @@ describe("values the arithmetic cannot take", () => {
 			expect(error?.message, key).toContain(JSON.stringify(key));
 		}
 		// Every shipped config, and a config spread from one, still passes.
-		for (const config of [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING]) {
+		for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			expect(thrownBy(() => validatedTradition({ ...config, id: "mine" }))).toBeUndefined();
 		}
 	});
@@ -572,7 +583,7 @@ describe("denominator independence", () => {
 		const key = (t: ReturnType<typeof isoToTibetan>) =>
 			`${t.year}-${t.month}-${t.day}${t.isLeapMonth ? "L" : ""}${t.isLeapDay ? "d" : ""}`;
 		const problems: string[] = [];
-		for (const config of [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING]) {
+		for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			const base = deriveScaling(config);
 			for (const k of [5, 7]) {
 				const other = multiplied(config, k);
@@ -657,10 +668,10 @@ describe("denominator independence", () => {
 
 describe("a tradition mutated after its first use", () => {
 	const spread = (): TraditionConfig => ({
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		id: "mutated-after-use",
-		moonTab: [...PHUGPA.moonTab],
-		sunTab: [...PHUGPA.sunTab],
+		moonTab: [...PHUGPA_A2_ROUNDED.moonTab],
+		sunTab: [...PHUGPA_A2_ROUNDED.sunTab],
 	});
 	const day = iso("2026-08-12");
 	// Every seventh day across about eight years, so a mutated constant that moves one month shows.
@@ -693,7 +704,7 @@ describe("a tradition mutated after its first use", () => {
 	it("does not mix a stale search window with replaced tables", () => {
 		const t = spread();
 		const first = project(t);
-		(t as unknown as { moonTab: number[] }).moonTab = PHUGPA.moonTab.map((n) => n * 10);
+		(t as unknown as { moonTab: number[] }).moonTab = PHUGPA_A2_ROUNDED.moonTab.map((n) => n * 10);
 		expect(thrownBy(() => project(t))?.code).toBeUndefined();
 		expect(project(t)).toBe(first);
 	});
@@ -713,11 +724,11 @@ describe("a tradition mutated after its first use", () => {
 describe("elementalYogaFor reads the validated copy", () => {
 	const day = iso("2026-09-01");
 	const fresh = (): TraditionConfig => ({
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		id: "yoga-mutated-after-use",
-		moonTab: [...PHUGPA.moonTab],
-		sunTab: [...PHUGPA.sunTab],
-		naming: { ...PHUGPA.naming },
+		moonTab: [...PHUGPA_A2_ROUNDED.moonTab],
+		sunTab: [...PHUGPA_A2_ROUNDED.sunTab],
+		naming: { ...PHUGPA_A2_ROUNDED.naming },
 	});
 
 	it("keeps answering when weekdayOffset is changed after first use", () => {
@@ -741,7 +752,7 @@ describe("elementalYogaFor reads the validated copy", () => {
 describe("a tradition structuredClone cannot copy", () => {
 	it("is refused with the config's code, not a DOMException", () => {
 		// A Proxy with no traps passes every read the validator makes, then the copy refuses it.
-		const proxied = new Proxy({ ...PHUGPA, id: "proxied" }, {}) as TraditionConfig;
+		const proxied = new Proxy({ ...PHUGPA_A2_ROUNDED, id: "proxied" }, {}) as TraditionConfig;
 		const error = thrownBy(() => isoToTibetan(iso("2026-08-12"), proxied));
 		expect(error?.code).toBe("TCT_INVALID_TRADITION_CONFIG");
 		expect(error?.message).toMatch(/could not be copied/);
@@ -750,11 +761,11 @@ describe("a tradition structuredClone cannot copy", () => {
 
 describe("validatedTradition's private copy", () => {
 	const spread = (): TraditionConfig => ({
-		...PHUGPA,
+		...PHUGPA_A2_ROUNDED,
 		id: "copy-protocol",
-		moonTab: [...PHUGPA.moonTab],
-		sunTab: [...PHUGPA.sunTab],
-		naming: { ...PHUGPA.naming },
+		moonTab: [...PHUGPA_A2_ROUNDED.moonTab],
+		sunTab: [...PHUGPA_A2_ROUNDED.sunTab],
+		naming: { ...PHUGPA_A2_ROUNDED.naming },
 	});
 	// Valid for its first read and `undefined` for every later one: the first validation reads it once,
 	// the clone reads it again, and the copy is then plain data holding the invalid value.
@@ -764,7 +775,7 @@ describe("validatedTradition's private copy", () => {
 		Object.defineProperty(config, "epochYear", {
 			enumerable: true,
 			configurable: true,
-			get: () => (reads++ === 0 ? PHUGPA.epochYear : undefined),
+			get: () => (reads++ === 0 ? PHUGPA_A2_ROUNDED.epochYear : undefined),
 		});
 		return config;
 	};
@@ -850,10 +861,10 @@ describe("a mean motion whose denominators cannot be scaled exactly", () => {
 		"a meanDate whose common denominator leaves the lunar mansion inexact": broken({
 			id: "mansion-inexact",
 			meanDate: {
-				...PHUGPA.meanDate,
+				...PHUGPA_A2_ROUNDED.meanDate,
 				atEpoch: {
-					num: PHUGPA.meanDate.atEpoch.num * 300_007 + 1,
-					den: PHUGPA.meanDate.atEpoch.den * 300_007,
+					num: PHUGPA_A2_ROUNDED.meanDate.atEpoch.num * 300_007 + 1,
+					den: PHUGPA_A2_ROUNDED.meanDate.atEpoch.den * 300_007,
 				},
 			},
 		}),
@@ -866,7 +877,7 @@ describe("a mean motion whose denominators cannot be scaled exactly", () => {
 			meanDate: {
 				perMonth: { num: 3, den: 10 },
 				perDay: { num: 1, den: 100 },
-				atEpoch: PHUGPA.meanDate.atEpoch,
+				atEpoch: PHUGPA_A2_ROUNDED.meanDate.atEpoch,
 			},
 		}),
 	};
@@ -902,8 +913,11 @@ describe("a mean motion whose denominators cannot be scaled exactly", () => {
 				broken({
 					id: "huge-epoch",
 					lunarAnomaly: {
-						...PHUGPA.lunarAnomaly,
-						atEpoch: { num: Number.MAX_SAFE_INTEGER - 1, den: PHUGPA.lunarAnomaly.atEpoch.den },
+						...PHUGPA_A2_ROUNDED.lunarAnomaly,
+						atEpoch: {
+							num: Number.MAX_SAFE_INTEGER - 1,
+							den: PHUGPA_A2_ROUNDED.lunarAnomaly.atEpoch.den,
+						},
 					},
 				}),
 			),
@@ -929,19 +943,19 @@ describe("a mean motion whose denominators cannot be scaled exactly", () => {
 			num: r.num * 10_000,
 			den: r.den * 10_000,
 		});
-		const motion = (m: typeof PHUGPA.meanDate) => ({
+		const motion = (m: typeof PHUGPA_A2_ROUNDED.meanDate) => ({
 			perMonth: scale(m.perMonth),
 			perDay: scale(m.perDay),
 			atEpoch: scale(m.atEpoch),
 		});
 		const t = broken({
 			id: "scaled",
-			meanDate: motion(PHUGPA.meanDate),
-			meanSun: motion(PHUGPA.meanSun),
-			lunarAnomaly: motion(PHUGPA.lunarAnomaly),
+			meanDate: motion(PHUGPA_A2_ROUNDED.meanDate),
+			meanSun: motion(PHUGPA_A2_ROUNDED.meanSun),
+			lunarAnomaly: motion(PHUGPA_A2_ROUNDED.lunarAnomaly),
 		});
 		const day = iso("2026-08-12");
-		expect(isoToTibetan(day, t)).toEqual({ ...isoToTibetan(day, PHUGPA) });
+		expect(isoToTibetan(day, t)).toEqual({ ...isoToTibetan(day, PHUGPA_A2_ROUNDED) });
 	});
 });
 
@@ -951,34 +965,40 @@ describe("an array where the tradition validator expects a record", () => {
 		thrownBy(() => monthsInYear(2153, tradition as TraditionConfig))?.code;
 
 	it.each([
-		["naming given as an array", { ...PHUGPA, naming: [] }],
-		["the whole config as an array", Object.assign([], PHUGPA)],
+		["naming given as an array", { ...PHUGPA_A2_ROUNDED, naming: [] }],
+		["the whole config as an array", Object.assign([], PHUGPA_A2_ROUNDED)],
 		[
 			"naming.nineNumbers given as an array",
-			{ ...PHUGPA, naming: { ...PHUGPA.naming, nineNumbers: [] } },
+			{ ...PHUGPA_A2_ROUNDED, naming: { ...PHUGPA_A2_ROUNDED.naming, nineNumbers: [] } },
 		],
 		[
 			"naming.monthAnimals given as an array",
-			{ ...PHUGPA, naming: { ...PHUGPA.naming, monthAnimals: [] } },
+			{ ...PHUGPA_A2_ROUNDED, naming: { ...PHUGPA_A2_ROUNDED.naming, monthAnimals: [] } },
 		],
-		["a rational given as an array", { ...PHUGPA, meanSun: { ...PHUGPA.meanSun, perDay: [] } }],
+		[
+			"a rational given as an array",
+			{ ...PHUGPA_A2_ROUNDED, meanSun: { ...PHUGPA_A2_ROUNDED.meanSun, perDay: [] } },
+		],
 	])("refuses %s", (_label, tradition) => {
 		expect(codeFor(tradition)).toBe(INVALID);
 	});
 
 	it.each([
-		["PHUGPA", PHUGPA],
-		["PHUGPA_HENNING", PHUGPA_HENNING],
-		["BHUTAN", BHUTAN],
-		["BHUTAN_HENNING", BHUTAN_HENNING],
-		["a spread of PHUGPA", { ...PHUGPA }],
+		["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED],
+		["PHUGPA_A2_EXACT", PHUGPA_A2_EXACT],
+		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED],
+		["BHUTAN_A2_EXACT", BHUTAN_A2_EXACT],
+		["a spread of PHUGPA_A2_ROUNDED", { ...PHUGPA_A2_ROUNDED }],
 		[
 			"a naming block with a null prototype",
-			{ ...PHUGPA, naming: Object.assign(Object.create(null), PHUGPA.naming) },
+			{
+				...PHUGPA_A2_ROUNDED,
+				naming: Object.assign(Object.create(null), PHUGPA_A2_ROUNDED.naming),
+			},
 		],
-		["structuredClone(PHUGPA)", structuredClone(PHUGPA)],
-		["a JSON round trip of PHUGPA", JSON.parse(JSON.stringify(PHUGPA))],
-		["a JSON round trip of BHUTAN", JSON.parse(JSON.stringify(BHUTAN))],
+		["structuredClone(PHUGPA_A2_ROUNDED)", structuredClone(PHUGPA_A2_ROUNDED)],
+		["a JSON round trip of PHUGPA_A2_ROUNDED", JSON.parse(JSON.stringify(PHUGPA_A2_ROUNDED))],
+		["a JSON round trip of BHUTAN_A2_ROUNDED", JSON.parse(JSON.stringify(BHUTAN_A2_ROUNDED))],
 	])("accepts %s", (_label, tradition) => {
 		expect(monthsInYear(2153, tradition as TraditionConfig)).toBeGreaterThanOrEqual(12);
 	});
@@ -986,7 +1006,7 @@ describe("an array where the tradition validator expects a record", () => {
 
 describe("a result refuses a write, at compile time and at run time", () => {
 	it("on a shipped config's rationals and mean motions", () => {
-		const { meanDate } = PHUGPA;
+		const { meanDate } = PHUGPA_A2_ROUNDED;
 		expect(() => {
 			// @ts-expect-error -- readonly
 			meanDate.perMonth.num = 1;

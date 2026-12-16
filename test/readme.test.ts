@@ -20,8 +20,8 @@ import {
 } from "../src/months.js";
 import { addMonths, monthsBetween, nextFullMoon } from "../src/navigation.js";
 import { EXAMPLE_OBSERVANCES, getObservances } from "../src/observances/index.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
@@ -155,7 +155,7 @@ describe("README usage examples", () => {
 	it("shows the documented difference between the two traditions", () => {
 		const day = iso("2025-11-19");
 		expect(formatTibetanDate(isoToTibetan(day))).toBe("2152-M09-30 (leap)");
-		expect(formatTibetanDate(isoToTibetan(day, PHUGPA_HENNING))).toBe("2152-M09-29");
+		expect(formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT))).toBe("2152-M09-29");
 	});
 
 	/**
@@ -307,7 +307,7 @@ describe("README navigation examples", () => {
 });
 
 describe("the README's exact-range row", () => {
-	// Until 2026-09-23 the row said PHUGPA "does not [run out], within Temporal's own range". It does,
+	// Until 2026-09-23 the row said PHUGPA_A2_ROUNDED "does not [run out], within Temporal's own range". It does,
 	// around ISO year 236,312. Read the four years out of the row, and hold each to the engine on both
 	// sides: a year one inside converts, a year one past refuses with the code.
 	const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
@@ -315,7 +315,7 @@ describe("the README's exact-range row", () => {
 		readme.split("\n").find((line) => line.startsWith("| `TCT_OUTSIDE_EXACT_RANGE` |")) ?? "";
 	const year = (text: string) => Number(text.replace("−", "-").replaceAll(",", ""));
 	const stated =
-		/`PHUGPA` and `BHUTAN` are exact from about ISO year (−?[\d,]+) to ([\d,]+); `PHUGPA_HENNING` and `BHUTAN_HENNING` from about (−?[\d,]+) to ([\d,]+)\./.exec(
+		/`PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` are exact from about ISO year (−?[\d,]+) to ([\d,]+); `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` from about (−?[\d,]+) to ([\d,]+)\./.exec(
 			row,
 		);
 
@@ -326,13 +326,17 @@ describe("the README's exact-range row", () => {
 	it("says the year functions answer far past those ranges, with the example it gives", () => {
 		expect(row).toContain("`hasLeapMonth(300000)` answers");
 		expect(hasLeapMonth(300000)).toBeTypeOf("boolean");
-		expect(hasLeapMonth(300000, PHUGPA_HENNING)).toBeTypeOf("boolean");
+		expect(hasLeapMonth(300000, PHUGPA_A2_EXACT)).toBeTypeOf("boolean");
 	});
 
 	const ranges = [
-		{ configs: [PHUGPA, BHUTAN], from: year(stated?.[1] ?? "0"), to: year(stated?.[2] ?? "0") },
 		{
-			configs: [PHUGPA_HENNING, BHUTAN_HENNING],
+			configs: [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED],
+			from: year(stated?.[1] ?? "0"),
+			to: year(stated?.[2] ?? "0"),
+		},
+		{
+			configs: [PHUGPA_A2_EXACT, BHUTAN_A2_EXACT],
 			from: year(stated?.[3] ?? "0"),
 			to: year(stated?.[4] ?? "0"),
 		},

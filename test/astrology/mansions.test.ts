@@ -11,15 +11,20 @@ import { sunEquation, trueSun, trueSunDenominator } from "../../src/computation/
 import { yearFromRoyalEra } from "../../src/computation/epoch.js";
 import { meanSun } from "../../src/computation/mean-astronomy.js";
 import { scalingFor } from "../../src/computation/scaling.js";
-import { BHUTAN, BHUTAN_HENNING } from "../../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 
-const scaled = scalingFor(PHUGPA);
+const scaled = scalingFor(PHUGPA_A2_ROUNDED);
 
 /** The true month count for the month an ISO date falls in, and that date's lunar day. */
 const resolve = (iso: string) => {
-	const date = isoToTibetan(Temporal.PlainDate.from(iso), PHUGPA);
-	const month = trueMonthCount(PHUGPA, yearFromRoyalEra(date.year), date.month, date.isLeapMonth);
+	const date = isoToTibetan(Temporal.PlainDate.from(iso), PHUGPA_A2_ROUNDED);
+	const month = trueMonthCount(
+		PHUGPA_A2_ROUNDED,
+		yearFromRoyalEra(date.year),
+		date.month,
+		date.isLeapMonth,
+	);
 	return { day: date.day, monthCount: month, jd: julianDayFromIso(date.isoDate) };
 };
 
@@ -37,7 +42,7 @@ describe("the denominators are what the derivation says", () => {
 	});
 
 	it("keeps 27 × the denominator a safe integer for every shipped tradition", () => {
-		for (const config of [PHUGPA, PHUGPA_HENNING, BHUTAN, BHUTAN_HENNING]) {
+		for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT, BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 			const den = mansionDenominator(scalingFor(config));
 			expect(Number.isSafeInteger(den * 27)).toBe(true);
 		}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isoToTibetan, tibetanDateExists } from "../../src/computation/conversion.js";
-import { PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_EXACT } from "../../src/traditions/phugpa.js";
 import { ESZTHOFF_DATES } from "../fixtures/crosscheck-eszthoff.js";
 import { LOTSAWA_DATES } from "../fixtures/crosscheck-lotsawa.js";
 import type { CrosscheckRow } from "../fixtures/crosscheck-row.js";
@@ -56,7 +56,7 @@ describe("Lotsawa House Phugpa calculator, 2023-02-21 to 2028-02-25", () => {
 	// the agreement above proves less than it appears to.
 	it("disagrees with Henning's a2 exactly where Janson says it should", () => {
 		const disagreements = LOTSAWA_DATES.filter((row) => {
-			const t = isoToTibetan(iso(row.iso), PHUGPA_HENNING);
+			const t = isoToTibetan(iso(row.iso), PHUGPA_A2_EXACT);
 			return t.day !== row.day || t.isDoubledDay !== row.isDoubledDay;
 		}).map((row) => row.iso);
 

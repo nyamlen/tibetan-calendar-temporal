@@ -31,8 +31,8 @@ The threshold is also not one number with one meaning.
 Janson publishes the Bhutanese leap rule **twice**: 57-or-58 against the simplified intercalation
 index this package computes, and 59-or-60 against the traditional index, which is that index
 increased by 2 for the leap month and all later months until it passes 65 (his `β* = 2`).
-A threshold of 59 alone does not state the second rule: `{ ...BHUTAN, leapIndexThreshold: 59 }` is a
-different calendar from `BHUTAN`, differing on 177 of the 3,650 days from 2020-01-01, the first being
+A threshold of 59 alone does not state the second rule: `{ ...BHUTAN_A2_ROUNDED, leapIndexThreshold: 59 }` is a
+different calendar from `BHUTAN_A2_ROUNDED`, differing on 177 of the 3,650 days from 2020-01-01, the first being
 2022-02-02.
 So the field takes a value relative to the index the engine computes, and what a value pairs with is
 a fact about a tradition, not about a number.
@@ -41,12 +41,12 @@ assertions belong.
 
 ## Why it cannot be derived from the config's identity
 
-There is no tradition enum to switch on. `PHUGPA`, `PHUGPA_HENNING`, `BHUTAN` and `BHUTAN_HENNING`
+There is no tradition enum to switch on. `PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`
 are configs, not members of a closed set, and consumers are documented as building their own.
 
 The only candidate discriminator is `id`, which `TraditionConfig`'s own docblock rules out:
 branching on it is the anti-pattern a `"phugpa" | "tsurphu"` selector would be, because `id` is
-**consumer-settable**. `{ ...PHUGPA, id: "my-almanac" }` is a documented use.
+**consumer-settable**. `{ ...PHUGPA_A2_ROUNDED, id: "my-almanac" }` is a documented use.
 
 ## What this stops a contributor doing
 

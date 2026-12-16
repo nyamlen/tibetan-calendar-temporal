@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const load = (path) => import(pathToFileURL(join(repo, path)).href);
-const { isoToTibetan, weekdayNameFor, PHUGPA } = await load("dist/index.js");
+const { isoToTibetan, weekdayNameFor, PHUGPA_A2_ROUNDED } = await load("dist/index.js");
 const { lunarMansionFor, LUNAR_MANSIONS } = await load("dist/astrology/index.js");
 // Node strips the fixture's erasable types on import.
 const { FPMT_OBSERVANCES } = await load("test/fixtures/fpmt-observances.ts");
@@ -70,12 +70,12 @@ const days = FPMT_OBSERVANCES.flatMap((row) => {
 		.split("")
 		.map((letter) => LETTERS[letter]);
 	if (pair.some((element) => element === undefined)) return [];
-	const date = isoToTibetan(Temporal.PlainDate.from(row.iso), PHUGPA);
-	const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA).element;
+	const date = isoToTibetan(Temporal.PlainDate.from(row.iso), PHUGPA_A2_ROUNDED);
+	const weekday = weekdayNameFor(date.tibetanWeekday, PHUGPA_A2_ROUNDED).element;
 	if (!pair.includes(weekday)) return [];
 	const forced = [...pair];
 	forced.splice(forced.indexOf(weekday), 1);
-	return [{ iso: row.iso, forced: forced[0], engine: lunarMansionFor(date, PHUGPA) }];
+	return [{ iso: row.iso, forced: forced[0], engine: lunarMansionFor(date, PHUGPA_A2_ROUNDED) }];
 });
 if (days.length !== 1821) failures.push(`expected 1,821 days, selected ${days.length}`);
 

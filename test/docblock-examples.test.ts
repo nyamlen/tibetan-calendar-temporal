@@ -59,8 +59,8 @@ import {
 } from "../src/navigation.js";
 import { composeObservances, EXAMPLE_OBSERVANCES } from "../src/observances/index.js";
 import { parseTibetanMonth } from "../src/parse.js";
-import { BHUTAN, BHUTAN_HENNING } from "../src/traditions/bhutan.js";
-import { PHUGPA, PHUGPA_HENNING } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import { asTibetanWeekday, type TibetanWeekday } from "../src/types.js";
 import { thrownBy } from "./support/thrown.js";
 
@@ -132,12 +132,12 @@ describe("docblock examples", () => {
 		});
 
 		it("losarFor opens in a leap month 1 under the Phugpa configs only, in 2000 and 2019", () => {
-			for (const config of [PHUGPA, PHUGPA_HENNING]) {
+			for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT]) {
 				expect(losarFor(2000 + 127, config).monthCode).toBe("M01L");
 				expect(losarFor(2019 + 127, config).monthCode).toBe("M01L");
 			}
 			const inLeapMonth: number[] = [];
-			for (const config of [BHUTAN, BHUTAN_HENNING]) {
+			for (const config of [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 				for (let y = 1447; y <= 2500; y++) {
 					if (losarFor(y + 127, config).isLeapMonth) inLeapMonth.push(y);
 				}
@@ -146,7 +146,7 @@ describe("docblock examples", () => {
 		});
 
 		it("isoFromJulianDay states each config's exactness bound as an ISO year", () => {
-			const bounds = (config: typeof PHUGPA) => {
+			const bounds = (config: typeof PHUGPA_A2_ROUNDED) => {
 				const reach = scalingFor(config).exactToJulianDay;
 				return [
 					isoFromJulianDay(-reach, config).year,
@@ -154,10 +154,10 @@ describe("docblock examples", () => {
 					thrownBy(() => isoFromJulianDay(reach + 1, config))?.code,
 				];
 			};
-			for (const config of [PHUGPA, BHUTAN]) {
+			for (const config of [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED]) {
 				expect(bounds(config)).toEqual([-245_737, 236_312, "TCT_OUTSIDE_EXACT_RANGE"]);
 			}
-			for (const config of [PHUGPA_HENNING, BHUTAN_HENNING]) {
+			for (const config of [PHUGPA_A2_EXACT, BHUTAN_A2_EXACT]) {
 				expect(bounds(config)).toEqual([-20_781, 11_356, "TCT_OUTSIDE_EXACT_RANGE"]);
 			}
 		});
@@ -165,8 +165,8 @@ describe("docblock examples", () => {
 		it("tibetanWeekday numbers 2007-01-01 as Monday, 2, and no tradition moves the number", () => {
 			expect(tibetanWeekday(2_454_102)).toBe(2);
 			const day = Temporal.PlainDate.from("2026-09-01");
-			const phugpa = isoToTibetan(day, PHUGPA);
-			const bhutan = isoToTibetan(day, BHUTAN);
+			const phugpa = isoToTibetan(day, PHUGPA_A2_ROUNDED);
+			const bhutan = isoToTibetan(day, BHUTAN_A2_ROUNDED);
 			expect(phugpa.tibetanWeekday).toBe(3);
 			expect(bhutan.tibetanWeekday).toBe(3);
 			expect(phugpa.weekdayName.wylie).toBe("mig dmar");
@@ -176,13 +176,13 @@ describe("docblock examples", () => {
 
 	describe("calendar.ts", () => {
 		it("lastMonthCountOfYear names a leap month 1 opening and a leap month 12 closing", () => {
-			for (const config of [PHUGPA, PHUGPA_HENNING]) {
+			for (const config of [PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT]) {
 				for (const y of [2000, 2019]) {
 					const first = monthFromCount(config, lastMonthCountOfYear(config, y - 1) + 1);
 					expect(first).toEqual({ year: y, month: 1, isLeap: true });
 				}
 			}
-			for (const config of [BHUTAN, BHUTAN_HENNING]) {
+			for (const config of [BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT]) {
 				for (const y of [2002, 2021]) {
 					const last = monthFromCount(config, lastMonthCountOfYear(config, y));
 					expect(last).toEqual({ year: y, month: 12, isLeap: true });
@@ -192,11 +192,11 @@ describe("docblock examples", () => {
 
 		it("isLeapYear's γ* is 33 for the Phugpa configs and 28 for the Bhutanese", () => {
 			const wrong: string[] = [];
-			const gammas: [typeof PHUGPA, number][] = [
-				[PHUGPA, 33],
-				[PHUGPA_HENNING, 33],
-				[BHUTAN, 28],
-				[BHUTAN_HENNING, 28],
+			const gammas: [typeof PHUGPA_A2_ROUNDED, number][] = [
+				[PHUGPA_A2_ROUNDED, 33],
+				[PHUGPA_A2_EXACT, 33],
+				[BHUTAN_A2_ROUNDED, 28],
+				[BHUTAN_A2_EXACT, 28],
 			];
 			for (const [config, gamma] of gammas) {
 				for (let y = 1000; y <= 3000; y++) {
@@ -208,13 +208,17 @@ describe("docblock examples", () => {
 		});
 
 		it("trueMonthCount is zero at the epoch month and states what isLeap does without a twin", () => {
-			expect(trueMonthCount(PHUGPA, 806, 2, false)).toBe(0);
-			expect(trueMonthCount(BHUTAN, 1754, 3, false)).toBe(0);
+			expect(trueMonthCount(PHUGPA_A2_ROUNDED, 806, 2, false)).toBe(0);
+			expect(trueMonthCount(BHUTAN_A2_ROUNDED, 1754, 3, false)).toBe(0);
 			// 2026 month 3 has no twin under either config.
-			expect(sharesNumberWithLeapMonth(PHUGPA, 2026, 3)).toBe(false);
-			expect(sharesNumberWithLeapMonth(BHUTAN, 2026, 3)).toBe(false);
-			expect(trueMonthCount(PHUGPA, 2026, 3, true)).toBe(trueMonthCount(PHUGPA, 2026, 2, false));
-			expect(trueMonthCount(BHUTAN, 2026, 3, true)).toBe(trueMonthCount(BHUTAN, 2026, 3, false));
+			expect(sharesNumberWithLeapMonth(PHUGPA_A2_ROUNDED, 2026, 3)).toBe(false);
+			expect(sharesNumberWithLeapMonth(BHUTAN_A2_ROUNDED, 2026, 3)).toBe(false);
+			expect(trueMonthCount(PHUGPA_A2_ROUNDED, 2026, 3, true)).toBe(
+				trueMonthCount(PHUGPA_A2_ROUNDED, 2026, 2, false),
+			);
+			expect(trueMonthCount(BHUTAN_A2_ROUNDED, 2026, 3, true)).toBe(
+				trueMonthCount(BHUTAN_A2_ROUNDED, 2026, 3, false),
+			);
 		});
 	});
 
@@ -246,13 +250,13 @@ describe("docblock examples", () => {
 
 	describe("corrections.ts", () => {
 		it("trueDate's example floors to JD 2015531", () => {
-			const scaled = deriveScaling(PHUGPA);
+			const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 			expect(Math.floor(trueDate(scaled, 30, 0) / scaled.commonDenominator)).toBe(2_015_531);
 		});
 	});
 
 	describe("scaling.ts and mean-astronomy.ts", () => {
-		const scaled = deriveScaling(PHUGPA);
+		const scaled = deriveScaling(PHUGPA_A2_ROUNDED);
 
 		it("derives Phugpa's common denominator", () => {
 			expect(scaled.commonDenominator).toBe(102_317_040);
@@ -308,7 +312,7 @@ describe("docblock examples", () => {
 			// nothing for Tsurphu. Only `leapIndexThreshold` varies here — Janson's 48/0/46/57 — so
 			// this pins the claim that the answer is tradition-specific, not the other constants.
 			const forThreshold = (leapIndexThreshold: number) =>
-				leapMonthNumberFor(2151, { ...PHUGPA, leapIndexThreshold });
+				leapMonthNumberFor(2151, { ...PHUGPA_A2_ROUNDED, leapIndexThreshold });
 
 			expect(forThreshold(48)).toBe(6);
 			expect(forThreshold(46)).toBe(5);
@@ -323,10 +327,10 @@ describe("docblock examples", () => {
 			expect(leap.days).toBe(30);
 		});
 
-		it("leapMonthNumberFor gives BHUTAN's leap month 8 in 2151, after its twin", () => {
-			expect(leapMonthNumberFor(2151, BHUTAN)).toBe(8);
+		it("leapMonthNumberFor gives BHUTAN_A2_ROUNDED's leap month 8 in 2151, after its twin", () => {
+			expect(leapMonthNumberFor(2151, BHUTAN_A2_ROUNDED)).toBe(8);
 			expect(
-				monthsFor(2151, BHUTAN)
+				monthsFor(2151, BHUTAN_A2_ROUNDED)
 					.map((month) => month.monthCode)
 					.slice(6, 10),
 			).toEqual(["M07", "M08", "M08L", "M09"]);
@@ -349,7 +353,7 @@ describe("docblock examples", () => {
 			expect(names.fourSeasons.tigerEarlySpring?.part).toBe("late");
 			expect(names.sixSeasons.month3EarlySpring.season).toBe("dewy");
 			expect(
-				monthNamesFor({ year: 2153, month: 1 }, BHUTAN).fourSeasons.tigerEarlySpring,
+				monthNamesFor({ year: 2153, month: 1 }, BHUTAN_A2_ROUNDED).fourSeasons.tigerEarlySpring,
 			).toBeNull();
 		});
 	});
@@ -485,7 +489,7 @@ describe("docblock examples", () => {
 	});
 	describe("astrology/month.ts and astrology/lunar-day.ts", () => {
 		it("states Phugpa's month 1 of 2026 correctly", () => {
-			expect(monthAttributes(PHUGPA, 2026, 1)).toMatchObject({
+			expect(monthAttributes(PHUGPA_A2_ROUNDED, 2026, 1)).toMatchObject({
 				animal: "dragon",
 				gender: "male",
 				element: "iron",
@@ -494,7 +498,7 @@ describe("docblock examples", () => {
 		});
 
 		it("states the four labels of its first lunar day correctly", () => {
-			const day = lunarDayAttributes(PHUGPA, 2026, 1, 1);
+			const day = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, 1, 1);
 			expect(day).toMatchObject({
 				animal: "tiger",
 				element: "water",
@@ -507,21 +511,21 @@ describe("docblock examples", () => {
 
 	describe("astrology/mansions.ts", () => {
 		it("states the mansion of 1 September 2026 as 26", () => {
-			const resolved = isoToTibetan(Temporal.PlainDate.from("2026-09-01"), PHUGPA);
+			const resolved = isoToTibetan(Temporal.PlainDate.from("2026-09-01"), PHUGPA_A2_ROUNDED);
 			expect([resolved.year, resolved.month, resolved.day]).toEqual([2153, 7, 19]);
-			const scaled = scalingFor(PHUGPA);
+			const scaled = scalingFor(PHUGPA_A2_ROUNDED);
 			expect(trueMonthCount(scaled.tradition, yearFromRoyalEra(2153), 7, false)).toBe(15095);
 			expect(mansionNumber(scaled, 19, 15095)).toBe(26);
 		});
 	});
 
 	describe("astrology/index.ts", () => {
-		it("states the yoga of 1 September 2026, and its refusal under BHUTAN", () => {
+		it("states the yoga of 1 September 2026, and its refusal under BHUTAN_A2_ROUNDED", () => {
 			const date = Temporal.PlainDate.from("2026-09-01");
 			expect(attributesFor(date).yoga?.englishName).toBe("death");
 			expect(elementalYogaFor(date).englishName).toBe("death");
-			expect(attributesFor(date, BHUTAN).yoga).toBeNull();
-			expect(thrownBy(() => elementalYogaFor(date, BHUTAN))?.code).toBe(
+			expect(attributesFor(date, BHUTAN_A2_ROUNDED).yoga).toBeNull();
+			expect(thrownBy(() => elementalYogaFor(date, BHUTAN_A2_ROUNDED))?.code).toBe(
 				"TCT_ATTRIBUTE_NOT_SOURCED",
 			);
 		});
@@ -553,7 +557,7 @@ describe("docblock examples", () => {
 				"nam gru",
 			]);
 			expect(attributesFor(date).year.power).toBe("fire");
-			expect(attributesFor(date, BHUTAN).month).toBeNull();
+			expect(attributesFor(date, BHUTAN_A2_ROUNDED).month).toBeNull();
 			expect(elementalYoga("fire", "water").sanskritName.iast).toBe("maraṇa");
 			expect(elementalYoga("water", "fire").favorable).toBe(false);
 			expect(elementalYoga("water", "fire")).toBe(elementalYoga("fire", "water"));
@@ -562,8 +566,8 @@ describe("docblock examples", () => {
 	});
 
 	describe("traditions/*.ts", () => {
-		it("BHUTAN's example states Losar 2130 as 4 March 2003", () => {
-			expect(losarFor(2130, BHUTAN).isoDate.toString()).toBe("2003-03-04");
+		it("BHUTAN_A2_ROUNDED's example states Losar 2130 as 4 March 2003", () => {
+			expect(losarFor(2130, BHUTAN_A2_ROUNDED).isoDate.toString()).toBe("2003-03-04");
 		});
 
 		it("epochMonth states which month true month count 0 is, per leap month position", () => {
@@ -576,7 +580,12 @@ describe("docblock examples", () => {
 				intercalationIndexAtEpoch: number,
 			) =>
 				monthFromCount(
-					{ ...PHUGPA, leapMonthPosition, leapIndexThreshold, intercalationIndexAtEpoch },
+					{
+						...PHUGPA_A2_ROUNDED,
+						leapMonthPosition,
+						leapIndexThreshold,
+						intercalationIndexAtEpoch,
+					},
 					0,
 				);
 			const picture = (m: { month: number; isLeap: boolean }) =>
@@ -587,18 +596,18 @@ describe("docblock examples", () => {
 			const after = [58, 59, 60, 61].map((beta) => picture(countZero("after", 57, beta)));
 			expect(after).toEqual(["month 3", "leap month 2", "leap month 2", "month 2"]);
 
-			expect(picture(monthFromCount(PHUGPA, 0))).toBe("month 2");
-			expect(picture(monthFromCount(BHUTAN, 0))).toBe("month 3");
+			expect(picture(monthFromCount(PHUGPA_A2_ROUNDED, 0))).toBe("month 2");
+			expect(picture(monthFromCount(BHUTAN_A2_ROUNDED, 0))).toBe("month 3");
 		});
 
 		it("leapIndexThreshold states that 59 is not Bhutan stated against the traditional index", () => {
 			const differing = (leapIndexThreshold: number) => {
 				const start = Temporal.PlainDate.from("2020-01-01");
-				const other = { ...BHUTAN, leapIndexThreshold };
+				const other = { ...BHUTAN_A2_ROUNDED, leapIndexThreshold };
 				let count = 0;
 				for (let day = 0; day < 3650; day++) {
 					const date = start.add({ days: day });
-					const a = isoToTibetan(date, BHUTAN);
+					const a = isoToTibetan(date, BHUTAN_A2_ROUNDED);
 					const b = isoToTibetan(date, other);
 					if (a.lunation !== b.lunation || a.isLeapMonth !== b.isLeapMonth) count++;
 				}

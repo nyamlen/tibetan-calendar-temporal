@@ -178,7 +178,7 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
 
 - [x] **Make reporting a wrong date easy on GitHub** (Andreas, 2026-12-02). Done in 1.1.0; Andreas confirmed the forms render on GitHub (2026-12-06).
       Issues are on, and `package.json#bugs`, `SECURITY.md` and the README's `TCT_INTERNAL` row point to them, but nothing tells a reporter what a usable report contains, and neither the README's opening nor `CONTRIBUTING.md` mentions issues at all (checked 2026-12-02).
-      - An issue form `.github/ISSUE_TEMPLATE/wrong-date.yml` for a wrong date, name or value, asking for: the Western date; the tradition export (`PHUGPA`, `PHUGPA_HENNING`, `BHUTAN`, `BHUTAN_HENNING`); the function called and what it returned; what was expected; and the published source for the expectation (almanac, edition, page), which is required, because a claim with no source cannot be checked.
+      - An issue form `.github/ISSUE_TEMPLATE/wrong-date.yml` for a wrong date, name or value, asking for: the Western date; the tradition export (`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT`); the function called and what it returned; what was expected; and the published source for the expectation (almanac, edition, page), which is required, because a claim with no source cannot be checked.
       - An issue form `api-or-docs.yml` for an API or documentation problem.
       - `.github/ISSUE_TEMPLATE/config.yml` turning blank issues off for everyone but maintainers. It carries no vulnerability link: with private vulnerability reporting on, GitHub lists its own "Report a security vulnerability" entry, and a link of ours showed it twice.
       - One sentence near the top of the README and a section in `CONTRIBUTING.md` pointing to the forms.
@@ -560,7 +560,7 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
     "this tradition's" without naming it; rule 18 names "a stray opener above it" as the cause
     even for a `//` line with no gutter.
   - No wrong date results: the `isoToTibetan` search evaluates `trueDate` a little past the exact
-    range's end, where 3 of 7 values at the `PHUGPA_HENNING` boundary exceed 2⁵³.
+    range's end, where 3 of 7 values at the `PHUGPA_A2_EXACT` boundary exceed 2⁵³.
   - Release-time generator guards, each fixture reviewed as a diff when regenerated:
     `fetch-fpmt-observances.mjs` never checks a fetched page is the month it asked for and
     accepts a caption implying two leap pairs (`6A-7B`); `fetch-steinert-fixtures.mjs` checks
@@ -804,7 +804,7 @@ nothing and reports success.
       `eb2f73a`, `12e2e21`, `beb24e1` and `ae39e72`: `assertTibetanShape`, `assertTibetanRanges`,
       `monthCountFor`, `julianDayOfFields` and `boundedMonth` are the guard homes listed in
       CLAUDE.md. `boundedMonth` bounds both ends of a month, which fixed a lower-bound defect
-      under `PHUGPA_HENNING`, and seven functions that reported errors under another function's
+      under `PHUGPA_A2_EXACT`, and seven functions that reported errors under another function's
       name now name themselves, pinned by `test/error-subjects.test.ts`.
 - [x] **Should the attribute functions be bounded by the exact range at all, and should the
       three refusal orders be unified?** Decided 2026-11-15 by Andreas and implemented the same
@@ -819,7 +819,7 @@ nothing and reports success.
 
 - **The Drukpa calendar — find a source for its rules, and for its Tibetan name, before modelling it.**
   Recorded 2026-11-26 at Andreas's request, from the nyamlen almanac site, which lists Drukpa in its settings as "not modelled".
-  It is a separate system, not `BHUTAN` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar, not Bhutanese evidence", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
+  It is a separate system, not `BHUTAN_A2_ROUNDED` and not Tsurphu: [validation-sources.md](../sources/validation-sources.md), section "The Drukpa Kagyu app is a different calendar, not Bhutanese evidence", shows the Drukpa app agreeing with neither the Royal Government's calendar nor our configs on which day is doubled, while Losar and the month structure match.
   Janson mentions it only in a LaTeX comment citing Berzin (a Kālacakra derivative of Tsurphu begun by Drukchen Pema Karpo in the late 16th century), with no constants, epoch or correction rules.
   **The app cannot define a model, only check one**: fitting constants to its dates and then validating against the same dates is a test that cannot fail, and the app is a single source of unknown method.
   Modelling needs (1) a published description of the rules, such as Pema Karpo's own text or a modern study, from which a config is derived as the others were, and (2) an independent Drukpa almanac, so that the app becomes a third check rather than the only one.
@@ -944,8 +944,8 @@ nothing and reports success.
 
 - **Establish which `a₂` Bhutan's government calendar uses** (Andreas, 2026-12-12).
   The expectation is that it is not Henning's exact value, but nothing shows it:
-  `BHUTAN` and `BHUTAN_HENNING` agree on all 25 days in `test/fixtures/rgob.ts`.
-  One government calendar cell settles it: on 23 April 2020, `BHUTAN` prints day 1 of month 3 and `BHUTAN_HENNING` day 30 of month 2.
+  `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` agree on all 25 days in `test/fixtures/rgob.ts`.
+  One government calendar cell settles it: on 23 April 2020, `BHUTAN_A2_ROUNDED` prints day 1 of month 3 and `BHUTAN_A2_EXACT` day 30 of month 2.
   10 December 2001 and 10 April 2004 would do as well; see [validation-sources.md](../sources/validation-sources.md), section "The dates that would settle it".
   Web searches on 2026-12-12 found no government calendar for 2001, 2004 or 2020.
   Untried: a paper copy from a library, archive or monastery, a request to the Ministry of Home Affairs,
@@ -1080,9 +1080,9 @@ nothing and reports success.
 
   **Closed, and the way it closed is worth keeping.** This entry read "Still open for Bhutan: a
   runnable config — `m₀`, `s₀` and `a₀` remain unreconciled, so no day-level Bhutanese date is
-  claimed and `BHUTAN` is not exported" until 2026-08-21, by which time every clause of it was
-  false. `BHUTAN` and `BHUTAN_HENNING` are both exported and deeply frozen, and `BHUTAN_HENNING` is
-  validated day by day against Bhutanese calendar data, where `BHUTAN` is checked
+  claimed and `BHUTAN_A2_ROUNDED` is not exported" until 2026-08-21, by which time every clause of it was
+  false. `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` are both exported and deeply frozen, and `BHUTAN_A2_EXACT` is
+  validated day by day against Bhutanese calendar data, where `BHUTAN_A2_ROUNDED` is checked
   against twenty-five government-published days only — see
   [../src/traditions/bhutan.ts](../../src/traditions/bhutan.ts) and
   [testing.md](testing.md) for the window.
@@ -1090,7 +1090,7 @@ nothing and reports success.
   The reconciliation the entry was waiting on turned out not to be needed. It assumed Bhutan's
   epoch had to be recovered from the four-version comparison table by `x₀ = table x₀ − x₁`; in fact
   Janson's Bhutan appendix gives the epoch data directly and states that `m₀` is already "modified
-  to yield the JD", the same form `PHUGPA`'s constant takes. So the one-mean-lunar-month trap does
+  to yield the JD", the same form `PHUGPA_A2_ROUNDED`'s constant takes. So the one-mean-lunar-month trap does
   not arise for Bhutan at all — it still does for Tsurphu and Mongolia, whose epoch data he gives
   *only* in that table. The `moonTab`/`sunTab` worry dissolved the same way: the correction tables
   are defined once, in his astronomical section, and no version appendix restates them.
@@ -1107,7 +1107,7 @@ nothing and reports success.
   extent is in `docs/development/testing.md`); asking the generator for a later end refuses to write.
 
   **The route to a Tsurphu export, scoped 2026-11-24, takes Bhutan's shape.**
-  `BHUTAN_HENNING` is exported on a day-by-day sweep of Henning's data, and `BHUTAN` on a sample
+  `BHUTAN_A2_EXACT` is exported on a day-by-day sweep of Henning's data, and `BHUTAN_A2_ROUNDED` on a sample
   of independently published days. The Bhutan sweep's data came from a WordPress plugin carrying
   the output of Henning's software; for Tsurphu, Henning publishes daily calendars himself, beside
   his Phugpa and Bhutanese ones (`http://www.kalacakra.org/calendar/tdata/ts_YYYY.txt`), and
@@ -1145,7 +1145,7 @@ nothing and reports success.
 
   **What exists.** The version is expressible — `leapIndexThreshold: 46` was the only missing rule —
   and its **leap months** are checked against Janson's cross-version table
-  (`test/fixtures/cross-version-leap.ts`). The config in `test/support/versions.ts` is `PHUGPA` with
+  (`test/fixtures/cross-version-leap.ts`). The config in `test/support/versions.ts` is `PHUGPA_A2_ROUNDED` with
   three fields replaced, so its **astronomy is Phugpa's**: it answers questions about month numbering
   and nothing about day numbers. That is why nothing is exported.
 
@@ -1160,8 +1160,8 @@ nothing and reports success.
      and element, as Tsurphu does, but not Tsurphu's nine month numbers. Whether the weekday names
      and the `./astrology` attributes carry over has to be sourced, not assumed — the lesson of the
      Bhutanese `weekdayOffset`.
-  3. **External validation from two lineages**, as Bhutan has: one day by day (`BHUTAN_HENNING`) and
-     one a 25-day sample (`BHUTAN`).
+  3. **External validation from two lineages**, as Bhutan has: one day by day (`BHUTAN_A2_EXACT`) and
+     one a 25-day sample (`BHUTAN_A2_ROUNDED`).
      `@hnw/date-tibetan`'s `CalendarMongolian` derives from Janson, so it can confirm the arithmetic and cannot confirm the
      calendar. The independent candidates: published Tsagaan Sar dates; the printed Buryat almanacs
      Zurkhai's App Store listing names (Yampilov-Galsanov's "Zurkhai-3" and Atsagatsky Datsan

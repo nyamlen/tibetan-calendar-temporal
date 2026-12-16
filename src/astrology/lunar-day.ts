@@ -79,7 +79,7 @@ export interface LunarDayAttributes {
  * // Phugpa. Day 1 of month 1 of the year beginning in 2026 — a Dragon month of iron. Tiger,
  * // because every odd month opens on Tiger; water as the element after the month's iron; and
  * // water (Janson's Kham) and 7, which are what he says a Dragon month opens with.
- * const day = lunarDayAttributes(PHUGPA, 2026, 1, 1);
+ * const day = lunarDayAttributes(PHUGPA_A2_ROUNDED, 2026, 1, 1);
  * // { animal: "tiger", element: "water", trigram: "water", number: 7, tibetanNames: { … } }
  * day.tibetanNames.trigram.wylie; // "kham"
  * ```

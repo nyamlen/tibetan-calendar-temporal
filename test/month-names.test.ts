@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { monthNamesFor } from "../src/month-names.js";
-import { BHUTAN } from "../src/traditions/bhutan.js";
-import { PHUGPA } from "../src/traditions/phugpa.js";
+import { BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
 import { HENNING_SIX_SEASONS } from "./fixtures/henning-six-seasons.js";
 import { JANSON_MONTH_NAMES, JANSON_SEASONAL_STATEMENTS } from "./fixtures/janson-month-names.js";
 import { MANSION_NAMES, MANSION_PAIR_STEMS } from "./fixtures/mansion-names.js";
@@ -16,7 +16,7 @@ import { thrownBy } from "./support/thrown.js";
 import { VERSION_CONFIGS } from "./support/versions.js";
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const namesOf = (month: number, tradition = PHUGPA) =>
+const namesOf = (month: number, tradition = PHUGPA_A2_ROUNDED) =>
 	monthNamesFor({ year: 2153, month }, tradition);
 
 /** Janson writes "mid-spring"; the key spells the part out. */
@@ -268,7 +268,7 @@ describe("the six-season system", () => {
 });
 
 describe("month 1 in three traditions", () => {
-	const summary = (tradition: typeof PHUGPA) => {
+	const summary = (tradition: typeof PHUGPA_A2_ROUNDED) => {
 		const { fourSeasons, sixSeasons, mansion } = namesOf(1, tradition);
 		return {
 			month1LateWinter: jansonWords(fourSeasons.month1LateWinter),
@@ -280,7 +280,7 @@ describe("month 1 in three traditions", () => {
 	};
 
 	it("Phugpa, whose Tiger month is month 11", () => {
-		expect(summary(PHUGPA)).toEqual({
+		expect(summary(PHUGPA_A2_ROUNDED)).toEqual({
 			month1LateWinter: "late-winter",
 			month1EarlySpring: "early-spring",
 			tigerEarlySpring: "late-spring",
@@ -303,7 +303,7 @@ describe("month 1 in three traditions", () => {
 	// Tibet, see [his month-names section], but are usually not used.)" It does not say which seasonal
 	// version, which is why nothing here defaults one.
 	it("Bhutan, whose Tiger month no independent source gives", () => {
-		expect(summary(BHUTAN)).toEqual({
+		expect(summary(BHUTAN_A2_ROUNDED)).toEqual({
 			month1LateWinter: "late-winter",
 			month1EarlySpring: "early-spring",
 			tigerEarlySpring: null,
@@ -341,7 +341,7 @@ describe("the guard", () => {
 		["a bigint", () => monthNamesFor({ year: 2153, month: 1 }, 10n as never), CONFIG],
 		[
 			"the old { tradition } bag",
-			() => monthNamesFor({ year: 2153, month: 1 }, { tradition: BHUTAN } as never),
+			() => monthNamesFor({ year: 2153, month: 1 }, { tradition: BHUTAN_A2_ROUNDED } as never),
 			CONFIG,
 		],
 		[
@@ -375,7 +375,7 @@ describe("key order", () => {
 		const FOUR = ["season", "part", "tibetanName"];
 		const SIX = ["season", "part", "tibetanName", "sanskritName"];
 		const mismatches: string[] = [];
-		for (const tradition of [PHUGPA, BHUTAN]) {
+		for (const tradition of [PHUGPA_A2_ROUNDED, BHUTAN_A2_ROUNDED]) {
 			for (const month of MONTHS) {
 				const names = namesOf(month, tradition);
 				const entries: [string, object | null, string[]][] = [

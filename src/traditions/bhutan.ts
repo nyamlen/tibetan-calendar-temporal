@@ -9,7 +9,7 @@
  *
  * The epoch is Janson's own from his Bhutan appendix, not the four-version comparison table, and the
  * appendix states that `m₀` is already "modified to yield the JD" — the same form
- * {@link ../traditions/phugpa.PHUGPA}'s constant takes. So the one-mean-lunar-month offset
+ * {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED}'s constant takes. So the one-mean-lunar-month offset
  * [`docs/sources/traditions.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md) warns about does not arise here; it belongs to the comparison table's
  * common-epoch values.
  *
@@ -26,7 +26,7 @@
 // overstate it (docs/sources/traditions.md says those two "genuinely need" the table).
 
 import { deepFreeze } from "../freeze.js";
-import { PHUGPA } from "./phugpa.js";
+import { PHUGPA_A2_ROUNDED } from "./phugpa.js";
 import type { TraditionConfig } from "./types.js";
 
 /**
@@ -37,7 +37,7 @@ import type { TraditionConfig } from "./types.js";
  * **Not swept day by day.** What is checked is 25 government-published days of the Royal
  * Government of Bhutan's own calendar — day numbers, skipped days, doubled days and Losar — plus
  * Bhutan's leap months against Janson's table. The day-by-day sweep against Henning's lineage
- * validates {@link BHUTAN_HENNING} and not this config, which differs from it where `a₂` does.
+ * validates {@link BHUTAN_A2_EXACT} and not this config, which differs from it where `a₂` does.
  * `docs/why-trust-these-dates.md` states over which years and with what independence; the day counts
  * are in [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md).
  *
@@ -48,22 +48,22 @@ import type { TraditionConfig } from "./types.js";
  * differs from the government calendar on that date. Neither side is ours to overrule.
  *
  * **Deeply frozen**, correction tables included — see the remarks on
- * {@link ../traditions/phugpa.PHUGPA}, which this is spread from.
+ * {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED}, which this is spread from.
  *
  * @example
  * ```ts
- * import { BHUTAN, losarFor } from "tibetan-calendar-temporal";
- * losarFor(2130, BHUTAN).isoDate.toString(); // "2003-03-04"
+ * import { BHUTAN_A2_ROUNDED, losarFor } from "tibetan-calendar-temporal";
+ * losarFor(2130, BHUTAN_A2_ROUNDED).isoDate.toString(); // "2003-03-04"
  * ```
  */
-export const BHUTAN: TraditionConfig = deepFreeze({
+export const BHUTAN_A2_ROUNDED: TraditionConfig = deepFreeze({
 	// Spread rather than assembled field by field, so the shared constants stay shared by
 	// construction: a partial config is rejected by the validator, and one assembled by hand would
 	// silently drift from Phugpa's tables if either changed.
-	...PHUGPA,
+	...PHUGPA_A2_ROUNDED,
 
-	id: "bhutan",
-	name: "Bhutanese",
+	id: "bhutan-a2-rounded",
+	name: "Bhutanese (rounded a₂)",
 
 	/**
 	 * JD 2361807 is day 30 of month 2 of the Tibetan year beginning in 1754, and the epoch — the mean
@@ -102,19 +102,19 @@ export const BHUTAN: TraditionConfig = deepFreeze({
 	leapMonthPosition: "after",
 
 	meanDate: {
-		...PHUGPA.meanDate,
+		...PHUGPA_A2_ROUNDED.meanDate,
 		/** `m₀ = 2;4,24,552 ⟨60,60,707⟩ + 2361805 = 2361807 + 52/707`, restated over 5656 = 8·707. */
 		atEpoch: { num: 2_361_807 * 5656 + 416, den: 5656 },
 	},
 
 	meanSun: {
-		...PHUGPA.meanSun,
+		...PHUGPA_A2_ROUNDED.meanSun,
 		/** `s₀ = 0,24,10,50 ⟨27,60,60,67⟩ = 1/67`, restated over 804 = 12·67. */
 		atEpoch: { num: 12, den: 804 },
 	},
 
 	lunarAnomaly: {
-		...PHUGPA.lunarAnomaly,
+		...PHUGPA_A2_ROUNDED.lunarAnomaly,
 		/** `a₀ = 3,30 ⟨28,126⟩ = 17/147`, restated over 3528 = 24·147. */
 		atEpoch: { num: 408, den: 3528 },
 	},
@@ -136,9 +136,9 @@ export const BHUTAN: TraditionConfig = deepFreeze({
  * use this configuration only to conform to Henning's calendars.
  *
  * @remarks
- * Identical to {@link BHUTAN} except for the lunar anomaly's increment per lunar day, which uses the exact
+ * Identical to {@link BHUTAN_A2_ROUNDED} except for the lunar anomaly's increment per lunar day, which uses the exact
  * `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The same fork
- * {@link ../traditions/phugpa.PHUGPA_HENNING} records for Tibet, and it is **one fork, not two**:
+ * {@link ../traditions/phugpa.PHUGPA_A2_EXACT} records for Tibet, and it is **one fork, not two**:
  * Janson states `a₂` is the same in every version, so the choice is between almanac practice and
  * Henning's computed calendars rather than between traditions.
  *
@@ -146,15 +146,15 @@ export const BHUTAN: TraditionConfig = deepFreeze({
  * day-by-day Bhutanese calendar available descends from Henning's own software, so it follows
  * Henning's `a₂` — with the rounded value, some days of the swept window differ
  * ([`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md) has its extent). Concluding from that which value *Bhutanese almanacs* print
- * would be circular, and Janson gives no Bhutanese statement on the fork. {@link BHUTAN} therefore
- * keeps the rounded `1/28` the Tibetan almanacs use, exactly as {@link ../traditions/phugpa.PHUGPA}
+ * would be circular, and Janson gives no Bhutanese statement on the fork. {@link BHUTAN_A2_ROUNDED} therefore
+ * keeps the rounded `1/28` the Tibetan almanacs use, exactly as {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED}
  * does.
  *
- * @see {@link ../traditions/phugpa.PHUGPA_HENNING} for the divergence dates and frequency in Tibet.
+ * @see {@link ../traditions/phugpa.PHUGPA_A2_EXACT} for the divergence dates and frequency in Tibet.
  */
-export const BHUTAN_HENNING: TraditionConfig = deepFreeze({
-	...BHUTAN,
-	id: "bhutan-henning",
-	name: "Bhutanese (Henning a₂)",
-	lunarAnomaly: { ...BHUTAN.lunarAnomaly, perDay: { num: 3781, den: 105_840 } },
+export const BHUTAN_A2_EXACT: TraditionConfig = deepFreeze({
+	...BHUTAN_A2_ROUNDED,
+	id: "bhutan-a2-exact",
+	name: "Bhutanese (exact a₂)",
+	lunarAnomaly: { ...BHUTAN_A2_ROUNDED.lunarAnomaly, perDay: { num: 3781, den: 105_840 } },
 });

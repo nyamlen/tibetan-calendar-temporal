@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ObservanceConfig } from "../../src/observances/types.js";
-import { PHUGPA, PHUGPA_HENNING } from "../../src/traditions/phugpa.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import { RABTEN_SOJONG } from "../fixtures/rabten-sojong.js";
 import { getObservancesChunked } from "../support/observances-chunked.js";
 
@@ -40,8 +40,8 @@ describe("Rabten Choeling's sojong schedule, counted from an annual anchor", () 
 	});
 
 	it.each([
-		["PHUGPA_HENNING", PHUGPA_HENNING],
-		["PHUGPA", PHUGPA],
+		["PHUGPA_A2_EXACT", PHUGPA_A2_EXACT],
+		["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED],
 	])(
 		"yields exactly Rabten's days under %s, in both directions",
 		(_name, tradition) => {

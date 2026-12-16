@@ -2,7 +2,7 @@
  * An example list of holy days and practice days, showing how to write one, with FPMT's published conventions.
  *
  * @remarks
- * Plain data, like `PHUGPA`, so an institution that differs spreads it, or writes a layer for
+ * Plain data, like `PHUGPA_A2_ROUNDED`, so an institution that differs spreads it, or writes a layer for
  * `composeObservances`, rather than replacing it. It is an **example** and claims no lineage. The
  * conventions at its top are FPMT's, from its page explaining the dates: "Special days which fall on
  * double days are usually celebrated on the second day, but may be celebrated on the first day if it
