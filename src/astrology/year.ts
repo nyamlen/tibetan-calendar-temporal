@@ -66,7 +66,7 @@ const BODY_INTERMEDIATE: readonly TibetanElement[] = [
 const BODY_BY_DIFFERENCE: readonly TibetanElement[] = ["iron", "water", "fire", "earth", "wood"];
 
 /**
- * The five elements a year carries, and the three numbers that go with them.
+ * The labels a year has in the Chinese system: five elements, and the three numbers that go with them.
  *
  * @remarks
  * These are the attributes used for a person born in that year, which is why an almanac prints

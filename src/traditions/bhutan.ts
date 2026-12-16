@@ -130,25 +130,24 @@ export const BHUTAN_A2_ROUNDED: TraditionConfig = deepFreeze({
 });
 
 /**
- * The Bhutanese calendar with Edward Henning's more precise value for one number of the moon's motion:
+ * The Bhutanese calendar with the more precise value for one number of the moon's motion:
  * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
- * The traditional Tibetan almanacs do not use it, and which value Bhutanese almanacs use is not established:
+ * The Tibetan almanac of the Men-Tsee-Khang does not use it, and which value Bhutanese almanacs use is not established:
  * use this configuration only to conform to Henning's calendars.
  *
  * @remarks
  * Identical to {@link BHUTAN_A2_ROUNDED} except for the lunar anomaly's increment per lunar day, which uses the exact
  * `(1 + a₁)/30 = 3781/105840` rather than the rounded `1/28`. The same fork
  * {@link ../traditions/phugpa.PHUGPA_A2_EXACT} records for Tibet, and it is **one fork, not two**:
- * Janson states `a₂` is the same in every version, so the choice is between almanac practice and
- * Henning's computed calendars rather than between traditions.
+ * Janson states `a₂` is the same in every version, so the choice is between a rounded and
+ * an exact value rather than between traditions.
  *
  * **This is the variant the validation data supports, and that is worth stating plainly.** The only
  * day-by-day Bhutanese calendar available descends from Henning's own software, so it follows
  * Henning's `a₂` — with the rounded value, some days of the swept window differ
  * ([`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md) has its extent). Concluding from that which value *Bhutanese almanacs* print
  * would be circular, and Janson gives no Bhutanese statement on the fork. {@link BHUTAN_A2_ROUNDED} therefore
- * keeps the rounded `1/28` the Tibetan almanacs use, exactly as {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED}
- * does.
+ * keeps the rounded `1/28`, exactly as {@link ../traditions/phugpa.PHUGPA_A2_ROUNDED} does.
  *
  * @see {@link ../traditions/phugpa.PHUGPA_A2_EXACT} for the divergence dates and frequency in Tibet.
  */

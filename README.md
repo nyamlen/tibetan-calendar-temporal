@@ -2,7 +2,7 @@
 
 Compute Tibetan calendar dates in JavaScript — leap months, doubled and skipped days, moon phases, year names and observances — for almanac applications, practice calendars, and anything that has to show a Tibetan date and be right about it.
 
-It computes two calendars: **Phugpa**, the Men-Tsee-Khang standard and the basis of the almanacs most Tibetans use, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
+It computes two calendars: **Phugpa**, the most widespread version of the Tibetan calendar, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
 The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
 
 Its dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities, which do not come from Svante Janson's *Tibetan Calendar Mathematics*, the paper its arithmetic is built from, and against independent implementations written by other people — see [why you can trust these dates](docs/why-trust-these-dates.md).
@@ -113,13 +113,13 @@ It also states what is *not* established — which traditions are expressible bu
 | Language | TypeScript, types shipped | JavaScript | C, plus a Win32 program | TypeScript, types shipped |
 | Module format | CommonJS, ESM and UMD | ESM, plus a CommonJS build | not a library | ESM; `require()` also works on Node 26 |
 | Date type | legacy `Date` | `Date` + Julian day | writes text files | `Temporal.PlainDate` |
-| Traditions | Phugpa | Phugpa, Bhutanese, Mongolian, as fixed classes | Phugpa, Tsurphu, Zhönnu Pal | Phugpa, Bhutanese, each also with Henning's lunar-anomaly constant; more addable as data |
+| Traditions | Phugpa | Phugpa, Bhutanese, Mongolian, as fixed classes | Phugpa, Tsurphu, Zhönnu Pel | Phugpa, Bhutanese, each with a rounded and an exact lunar-anomaly constant; more addable as data |
 | What a date carries | a `TibetanDate` class instance | a 6-element tuple | text columns | 15 fields, names in three scripts |
 | Observances | — | — | hardcoded columns | configurable, with resolutions |
 | Astrological data | — | — | **planets, lunar mansions, eclipses** | attributes and the yoga; no planets or eclipses |
 | Stated validated range | — | — | — | every claim carries its window |
 
-Zhönnu Pal (གཞོན་ནུ་དཔལ, *zhönnu pal*) is the version of the calendar proposed in 1443 by the scholar of that name, which Henning calls the "error correction" system.
+Zhönnu Pel (གཞོན་ནུ་དཔལ, *Zhönnu Pel*) is the version of the calendar proposed in 1443 by the scholar of that name, which Henning calls the "error correction" system.
 Janson describes it as proposed but never adopted, so no almanac follows it.
 
 Henning's software computes a full astrological almanac — planets and eclipses included — which this package does not attempt, and `@hnw/date-tibetan` is the shortest route to a Mongolian date.
@@ -362,7 +362,7 @@ The full code list is in the [API section](#errors); the worked `switch` over ev
 ### Traditions
 
 **The package ships two calendars in four configurations.**
-Phugpa (*phug pa*) is the Men-Tsee-Khang standard and the basis of the almanacs most Tibetans use; Bhutanese is the calendar of the Royal Government of Bhutan.
+Phugpa (*phug pa*) is, in Janson's words, "the most widespread version" of the Tibetan calendar; Bhutanese is the calendar of the Royal Government of Bhutan.
 Each ships twice, because each has two defensible parameterisations:
 
 ```js
@@ -375,8 +375,11 @@ formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 ```
 
 The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
-`PHUGPA_A2_ROUNDED` uses `a₂ = 1/28`, the value almanacs use, and is the right default unless you need to match Henning's calendars.
-`PHUGPA_A2_EXACT` uses Henning's exact `3781/105840`.
+`PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
+`PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
+**To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
+It gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
+If you do not know which you want, keep the default: `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172), so in those years the choice makes no difference.
 `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` split the same way.
 Bhutan also places its leap month *after* the regular month sharing its number, where every other version places it before, and names its weekdays one planet ahead of Tibet — both are configuration, not special cases in the arithmetic.
 
@@ -598,8 +601,8 @@ See [Traditions](#traditions) above.
 
 | Export | Notes |
 |---|---|
-| `PHUGPA_A2_ROUNDED` | The default. Lunar anomaly increment `a₂ = 1/28`, as almanacs use |
-| `PHUGPA_A2_EXACT` | Identical but for `a₂`, Henning's exact `3781/105840`. Differs on ~1 day in 4,100 days |
+| `PHUGPA_A2_ROUNDED` | The default. Lunar anomaly increment `a₂ = 1/28`, as the Men-Tsee-Khang almanac uses |
+| `PHUGPA_A2_EXACT` | Identical but for `a₂`, the exact `3781/105840`, as Henning uses. Gives the day numbers of the Drukpa Lunar Calendar app and of Rabten Choeling's website calendar. Differs on ~1 day in 4,100 days |
 | `BHUTAN_A2_ROUNDED` | The Bhutanese calendar, with `a₂ = 1/28` as `PHUGPA_A2_ROUNDED` has. Its own epoch and constants, so its leap month is usually a different month of the same year, and now and then falls a year apart; it places a leap month after the regular month sharing its number, and names weekdays one planet ahead |
 | `BHUTAN_A2_EXACT` | Identical to `BHUTAN_A2_ROUNDED` but for `a₂`, as `PHUGPA_A2_EXACT` is to `PHUGPA_A2_ROUNDED` |
 

@@ -116,8 +116,8 @@ export type TibetanMonthDay = { readonly month: number; readonly day: number };
  * - `"monthly"` — on each of the listed day numbers, every month. A leap month's pair both carry
  *   it, because the leap-month convention is about observances that have one occurrence a year.
  * - `"annual"` — on each of the listed Tibetan month-and-day dates, once a year.
- * - `"western"` — on a Gregorian month and day, once a year: FPMT prints the Dalai Lama's birthday
- *   on 6 July, which is not a Tibetan calendar fact. A 29 February occurs in leap years only and is
+ * - `"western"` — on a Gregorian month and day, once a year: FPMT prints H.H. the Dalai Lama's
+ *   birthday on 6 July, which is not a Tibetan calendar fact. A 29 February occurs in leap years only and is
  *   not moved in the others. It reads no per-rule setting, and its results are always `"exact"`.
  *
  * - `"period"` — on every calendar day whose Tibetan date lies from `first` to `last` inclusive, in

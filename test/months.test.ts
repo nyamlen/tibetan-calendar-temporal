@@ -742,7 +742,7 @@ describe("exactRangeFor", () => {
 
 	// No shipped edge year has a leap month in its in-range part, so these configs move the leap
 	// lunations with `intercalationIndexAtEpoch` (values found 2026-12-05 by scanning 0–64), under all
-	// four traditions: the Henning pair share their base's leap rules but not its range. Shifting
+	// four traditions: the exact pair share their base's leap rules but not its range. Shifting
 	// `epochYear` would not help: it only renames years. "Lone" is a leap month whose twin lies
 	// outside the range.
 	it.each([

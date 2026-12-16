@@ -95,11 +95,11 @@ describe("the exported BHUTAN_A2_ROUNDED, not only the hand-built Bhutanese row"
 		expect(wrong).toEqual([]);
 	});
 
-	// The exported-means-validated record says the two Henning variants' leap months are validated,
+	// The exported-means-validated record says the two exact configs' leap months are validated,
 	// PHUGPA_A2_EXACT's "as Phugpa's". True by construction, since only the lunar anomaly differs and
 	// leap months depend on nothing astronomical; held here on the exports so a change to either
 	// config's leap fields is caught.
-	it("the exported Henning variants' leap months match Janson's columns", () => {
+	it("the exported exact configs' leap months match Janson's columns", () => {
 		const cases: readonly (readonly [TraditionConfig, "phugpa" | "bhutanese"])[] = [
 			[PHUGPA_A2_EXACT, "phugpa"],
 			[BHUTAN_A2_EXACT, "bhutanese"],

@@ -13,8 +13,8 @@
  * give 1,534,755,600, which Janson's Tsurphu constants give too. Deriving it is what lets a
  * further tradition be added as data rather than as a code change.
  *
- * Deriving it also handles the `a₂` fork for free: Henning's `a₂` is 3781/105,840 where the
- * almanacs' is 1/28, which changes the anomaly denominator and hence `D`, with no other edit.
+ * Deriving it also handles the `a₂` fork for free: the exact `a₂` is 3781/105,840 where the
+ * rounded one is 1/28, which changes the anomaly denominator and hence `D`, with no other edit.
  *
  * @packageDocumentation
  */
@@ -67,7 +67,7 @@ export interface ScaledTradition {
 	 * Denominator of the `moon_tab` argument, `28 · anomaly_moon`.
 	 *
 	 * @remarks
-	 * 126 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, 3,780 for the Henning pair. The argument numerator over this
+	 * 126 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`, 3,780 for the exact pair. The argument numerator over this
 	 * denominator is the anomaly numerator times {@link ScaledTradition.moonTabArgFactor}, which is
 	 * 1 when 28 divides the anomaly denominator.
 	 */
@@ -128,7 +128,7 @@ export interface ScaledTradition {
 	 * The largest Julian day number for which `JD · D` stays a safe integer.
 	 *
 	 * @remarks
-	 * 88,032,250 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` (about 8.8 × 10⁷) and 5,868,816 for the Henning pair
+	 * 88,032,250 for `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` (about 8.8 × 10⁷) and 5,868,816 for the exact pair
 	 * (about 5.9 × 10⁶). Both are far beyond any date the calendar is meaningfully applied to —
 	 * today's JD is about 2.46 × 10⁶ — but the smaller is thin enough to be worth asserting rather
 	 * than assuming.

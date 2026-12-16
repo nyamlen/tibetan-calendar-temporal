@@ -143,8 +143,8 @@ describe("public API surface", () => {
 	])("ships %s as a pair differing only in the lunar anomaly", (id, base, variant) => {
 		expect(base().id).toBe(`${id}-a2-rounded`);
 		expect(variant().id).toBe(`${id}-a2-exact`);
-		// The default is almanac practice for every tradition, and the variant is Henning's exact
-		// value. One fork, not one per tradition: Janson states a₂ is the same in every version.
+		// The base is the rounded value for every tradition, and the variant is the exact one Henning
+		// uses. One fork, not one per tradition: Janson states a₂ is the same in every version.
 		expect(base().lunarAnomaly.perDay).toEqual({ num: 1, den: 28 });
 		expect(variant().lunarAnomaly.perDay).toEqual({ num: 3781, den: 105_840 });
 

@@ -18,7 +18,7 @@
  * lunar day count `30n + d`, so they increase smoothly across month boundaries. The anomaly is
  * the exception under `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED`: their `a₂ = 1/28` is only a close approximation to
  * `(1 + a₁)/30` (Janson counts the anomaly modulo 1), which puts a small jump at the start of each
- * month. That discrepancy is the whole substance of the `a₂` fork; the Henning pair's
+ * month. That discrepancy is the whole substance of the `a₂` fork; the exact pair's
  * `a₂ = 3781/105,840` is exactly `(1 + a₁)/30` and has no jump.
  *
  * @packageDocumentation

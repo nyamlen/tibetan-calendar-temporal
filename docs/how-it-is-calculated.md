@@ -195,8 +195,9 @@ rounded:         1/28 = 3780/105840
 ```
 
 They differ by **one part in 105,840 of a circle per lunar day**, a hair.
-`1/28` is a rounded figure, much easier to work with, and it is what Tibetan almanacs use.
+`1/28` is a rounded figure, much easier to work with, and it is what the Men-Tsee-Khang almanac uses.
 The exact value was proposed by **Minling Lochen Dharmashri** སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717), and Edward Henning uses it in his computed calendars.
+The Drukpa Lunar Calendar app and Rabten Choeling's website calendar show the days the exact value gives.
 
 Why does a hair matter? Because of doubled and skipped days.
 Almost always it changes nothing: the lunar day still ends comfortably inside the same calendar day, and both values give the same answer.
@@ -207,14 +208,25 @@ The consequence is that *a different day number gets doubled or skipped*.
 The effect is therefore:
 
 - Rare — about **one day in 4,100**. Janson counts 9 divergences in 1900–1999 and 8 in 2000–2099.
-- Never large — it moves a day number by one, and **never** moves a month boundary.
+- Never large — it moves a day number by one step.
+  Very rarely that step is the first day of a month: from 2001 to 2100 (Tibetan 2127–2227) it happens once under Phugpa and once under Bhutanese.
+  In Phugpa, month 9 of 2226 begins on 15 October 2099 with the rounded value and on 14 October with the exact one.
+  In Bhutanese, month 3 of 2147 begins on 23 April 2020 with the rounded value and on 24 April with the exact one.
 - Self-correcting — the calendars are back in step within a day.
 
 But it is real, and if you compare two Tibetan calendars from different sources and find they
 differ on one date in a decade, `a₂` is very likely why.
 
-**Which value to use depends on whose calendar you want**, which is why this package ships both and
-defaults to almanac practice. See [traditions.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md) for what is established about each,
+**Which value to use depends on whose calendar you want**, which is why this package ships both.
+This is what is known for Phugpa:
+
+| Value | Config | Calendars known to use it, or to show its dates |
+|---|---|---|
+| rounded | `PHUGPA_A2_ROUNDED`, the default | the Men-Tsee-Khang almanac for 2013, whose printed times Janson checked against both values; FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, on 19 November 2025, the one day they cover on which the two values give different day numbers |
+| exact | `PHUGPA_A2_EXACT` | Rabten Choeling's website calendar; the Drukpa Lunar Calendar app; Edward Henning's own calendars, which Janson says are computed with the exact value |
+
+`PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172).
+Which value Bhutan's state calendar uses is not known. See [traditions.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/traditions.md) for what is established about each,
 and [validation-sources.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md) for the evidence and its limits.
 
 ## Where traditions differ, in summary
@@ -231,6 +243,10 @@ The mean motion rates `m₁`, `s₁`, `a₁` and the correction tables are **sha
 Janson documents. The traditions are closer than the list suggests — but each difference is enough to
 produce a calendar that looks entirely reasonable and is wrong for its intended community, which is
 why this package takes all of them as configuration rather than assuming any.
+
+**The Mongolian version**, which this package does not ship, is known as New Genden (Mongolian *Tögs buyant*, "Very virtuous").
+Janson writes that Sumpa Khenpo Yeshe Paljor, a Tibetan monk of Mongolian origin, created it in 1786 CE; its calculations start from 1747 CE, the beginning of that sixty-year cycle.
+Janson, citing Berzin, says that the Buryats and Tuvinians of Siberia follow it too, while the Kalmyks of Russia follow Phugpa.
 
 ## Why the months are named after stars
 

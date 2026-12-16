@@ -22,6 +22,11 @@
  * sunrise-to-sunrise. On a **doubled** date the two halves share one lunar day and so share
  * `lunarDay`, while `calendarDay` differs and `yoga` can — see {@link attributesFor}.
  *
+ * **The labels come from two systems.** The elements, animals, genders, trigrams and numbers of the year,
+ * month, lunar day and calendar day belong to what Janson calls "the Chinese or elemental astrological
+ * system". The lunar mansion with its element, the weekday's element and the elemental yoga made from
+ * those two belong to the Indian one.
+ *
  * **Sourcing is not uniform across this subpath, and the docs say where each piece comes from.**
  * Janson gives every cycle and the mansion arithmetic; Henning gives the element each mansion
  * carries and the ten yoga names, which Janson cites and does not derive; **favorability is in

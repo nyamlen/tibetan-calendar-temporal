@@ -5,7 +5,12 @@ import { isoToTibetan, tibetanToIso } from "../src/computation/conversion.js";
 import { rabjungFor, yearNameFor } from "../src/cycles.js";
 import { monthNamesFor } from "../src/month-names.js";
 import { datesFor, monthsFor } from "../src/months.js";
+import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
+import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
+import type { TraditionConfig } from "../src/traditions/types.js";
+import { FPMT_OBSERVANCES } from "./fixtures/fpmt-observances.js";
 import { MANSION_NAMES } from "./fixtures/mansion-names.js";
+import { longDate, phugpaDifferences, sameDateWindow } from "./support/a2-choice.js";
 
 /**
  * The figures and the month-to-mansion table in `docs/how-it-is-calculated.md`.
@@ -157,6 +162,89 @@ describe("how-it-is-calculated claims", () => {
 			expect(steps.filter((step) => step === 3)).toHaveLength(3);
 		});
 	});
+	describe("the two values of a₂", () => {
+		const stated =
+			/from (\d+) to (\d+) \(Tibetan (\d+)–(\d+)\) it happens (once) under Phugpa and (once) under Bhutanese\./.exec(
+				document,
+			);
+		const PAIRS = [
+			["Phugpa", PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT],
+			["Bhutanese", BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT],
+		] as const;
+
+		/** The one month start the document names for a version: which month, and its two first days. */
+		const named = (version: string) => {
+			const match = new RegExp(
+				`In ${version}, month (\\d+) of (\\d+) begins on (\\d+ \\w+)( \\d{4}) with the rounded value and on (\\d+ \\w+) with the exact one\\.`,
+			).exec(document);
+			if (match === null) throw new Error(`no month start named for ${version}`);
+			const [, month, year, rounded, ce, exact] = match as unknown as string[];
+			return `${year}-${month}: ${longDate(`${rounded}${ce}`)} and ${longDate(`${exact}${ce}`)}`;
+		};
+
+		it("states the window of the month starts in both eras", () => {
+			if (stated === null) throw new Error("the document's sentence did not parse");
+			const [from, to, first, last] = stated.slice(1, 5).map(Number);
+			const years = [`${from}-01-01`, `${to}-12-31`].map(
+				(day) => isoToTibetan(Temporal.PlainDate.from(day)).year,
+			);
+			// A window of whole Western years names the Tibetan years its first and last day fall in.
+			expect([first, last]).toEqual(years);
+		});
+
+		it.each(PAIRS)(
+			"moves exactly the %s month start the document names",
+			{ timeout: 60_000 },
+			(version, rounded, exact) => {
+				if (stated === null) throw new Error("the document's sentence did not parse");
+				const [from, to] = stated.slice(1, 3).map(Number) as [number, number];
+				const starts = (config: TraditionConfig) => {
+					const found = new Map<string, string>();
+					for (let year = from + 126; year <= to + 127; year++)
+						for (const month of monthsFor(year, config))
+							if (month.firstDay.year >= from && month.firstDay.year <= to)
+								found.set(
+									`${year}-${month.month}${month.isLeapMonth ? "L" : ""}`,
+									month.firstDay.toString(),
+								);
+					return found;
+				};
+				const exactStarts = starts(exact);
+				const roundedStarts = starts(rounded);
+				expect([...roundedStarts.keys()]).toEqual([...exactStarts.keys()]);
+				const moved = [...roundedStarts]
+					.filter(([month, day]) => exactStarts.get(month) !== day)
+					.map(([month, day]) => `${month}: ${day} and ${exactStarts.get(month)}`);
+				expect(moved).toEqual([named(version)]);
+			},
+		);
+
+		it("states where the choice makes no difference", { timeout: 60_000 }, () => {
+			const window = sameDateWindow(document);
+			const next = window.to.add({ days: 1 });
+			expect(window.tibetanYears).toEqual(
+				[window.from, window.to].map((day) => isoToTibetan(day).year),
+			);
+			expect(phugpaDifferences(window.from, next)).toEqual([next.toString()]);
+		});
+
+		it("names the one day FPMT's calendars cover on which the values differ, and FPMT's side", () => {
+			const day = /on (\d+ \w+ \d{4}), the one day they cover on which the two values give/.exec(
+				document,
+			)?.[1];
+			const differing = FPMT_OBSERVANCES.filter((row) => {
+				const iso = Temporal.PlainDate.from(row.iso);
+				return isoToTibetan(iso, PHUGPA_A2_ROUNDED).day !== isoToTibetan(iso, PHUGPA_A2_EXACT).day;
+			});
+			expect(differing.map((row) => row.iso)).toEqual([longDate(day ?? "").toString()]);
+			expect(differing.map((row) => row.day)).toEqual(
+				differing.map(
+					(row) => isoToTibetan(Temporal.PlainDate.from(row.iso), PHUGPA_A2_ROUNDED).day,
+				),
+			);
+		});
+	});
+
 	describe("the doubled-day rule", () => {
 		// Until 2026-09-23 the document said a day with no lunar-day end "repeats the previous one".
 		// Janson says it takes the number of the FOLLOWING day, and that the first of the pair is the

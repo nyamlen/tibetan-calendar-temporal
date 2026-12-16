@@ -762,7 +762,7 @@ export function assertArgumentsFit(
 	// `l/30 + 2`. The mean motion's numerator `n · perMonth + d · perDay + atEpoch`, with `d ≤ 30`,
 	// is then at most `|atEpoch| + (l/30 + 2) · |perMonth| + 30 · |perDay|`, and the argument's is
 	// that times the factor. Against 9 · 10¹⁵ the larger of the two bounds is about 1.2 · 10⁹ for
-	// `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` and about 2.0 · 10⁹ and 2.1 · 10⁹ for the Henning pair.
+	// `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` and about 2.0 · 10⁹ and 2.1 · 10⁹ for the exact pair.
 	const abs = (n: bigint) => (n < 0n ? -n : n);
 	const reach = BigInt(exactToJulianDay) * BigInt(meanDate.den) + abs(BigInt(meanDate.atEpoch));
 	// exact: BigInt division truncates, which under-counts by less than one day; the `+ 31` absorbs it.

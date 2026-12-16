@@ -149,7 +149,7 @@ range.lastYearMonths.length;            // 9
 **Why the range ends where it does.**
 The package gives only exact answers, and its exact arithmetic has ends.
 Every quantity is an integer over the tradition's common denominator, so a Julian day stays exact only up to `Number.MAX_SAFE_INTEGER / commonDenominator`, rounded down, either side of Julian day 0, and never past what `Temporal` can name.
-For `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` that is 88,032,250 days either side; the `_A2_EXACT` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where the almanacs use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
+For `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` that is 88,032,250 days either side; the `_A2_EXACT` range is narrower because Henning's lunar-anomaly constant, 3781/105,840 where `PHUGPA_A2_ROUNDED` and `BHUTAN_A2_ROUNDED` use 1/28, makes the common denominator 15 times larger: 1,534,755,600 against 102,317,040.
 
 `hasLeapMonth`, `leapMonthNumberFor` and `monthsInYear` are closed forms over the year and touch no lunar arithmetic, so they answer far beyond the table, up to where `24 · year` would leave the safe integers. The code bounds a year's distance from the tradition's `epochYear`, so in Western years each lower end lies nearer to year 0 than the upper end, by twice the `epochYear`.
 The years are royal era, with the Western year in brackets:

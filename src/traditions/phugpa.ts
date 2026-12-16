@@ -3,8 +3,8 @@
  * with epoch E806.
  *
  * @remarks
- * Phugpa was introduced in 1447 CE and is the most widely used version of the Tibetan calendar —
- * the one followed by the Dalai Lama. Dates computed for years before 1447 are a back-projection:
+ * Phugpa was introduced in 1447 CE and is, Janson writes, the most widespread version of the Tibetan calendar —
+ * the one followed by H.H. the Dalai Lama. Dates computed for years before 1447 are a back-projection:
  * the earlier versions of the calendar, such as the original Kālacakra Tantra (*karaṇa*) one, used
  * different constants.
  *
@@ -20,7 +20,9 @@ import type { TraditionConfig } from "./types.js";
 // after that changes nothing the engine sees; freezing is what protects this shared singleton, whose
 // mutation every later spread would pick up.
 /**
- * The Phugpa calendar, the most widely used Tibetan calendar and the one the Dalai Lama follows.
+ * The Phugpa calendar, with the rounded value of `a₂`.
+ * Phugpa, as against the Tsurphu, Bhutanese and Mongolian versions, is the most widespread version of the Tibetan calendar,
+ * and the one H.H. the Dalai Lama follows.
  * Its starting point is Janson's epoch E806.
  *
  * @remarks
@@ -28,9 +30,10 @@ import type { TraditionConfig } from "./types.js";
  * produce the same calendar. E806 is used here because it makes the true month count `n`
  * non-negative for every date after 806 CE; see {@link TraditionConfig.epochYear}.
  *
- * It claims to be the dates Tibetans use, and is checked day by day against four independent
- * sources; `docs/why-trust-these-dates.md` states over which years. It follows the
- * rounded `a₂ = 1/28` of the Men-Tsee-Khang almanac; see {@link PHUGPA_A2_EXACT} for the fork.
+ * It is checked day by day against four independent sources; `docs/why-trust-these-dates.md` states over which
+ * years. It uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does; {@link PHUGPA_A2_EXACT}
+ * uses the exact value, and gives the day numbers of the Drukpa Lunar Calendar app and of Rabten
+ * Choeling's website calendar.
  *
  * **Deeply frozen**, correction tables included. This is the object the docs point a reader at for
  * `{ ...PHUGPA_A2_ROUNDED, … }`, so a mutation of it would be inherited by every later spread.
@@ -102,7 +105,7 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
 		/**
 		 * a₂ = 1,0 ⟨28,126⟩ = 1/28.
 		 *
-		 * @defaultValue `1/28`, the value almanacs use.
+		 * @defaultValue `1/28`, the value the Men-Tsee-Khang almanac uses.
 		 *
 		 * This is a **known fork in the tradition**. Henning instead uses the mathematically more
 		 * natural `(1 + a₁)/30 = 3781/105840`, proposed by Minling Lochen Dharmashri
@@ -139,9 +142,10 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
 });
 
 /**
- * Phugpa with Edward Henning's more precise value for one number of the moon's motion:
+ * Phugpa with the more precise value for one number of the moon's motion:
  * how far it moves each lunar day through its cycle of speeding up and slowing down (`a₂`).
- * The traditional Tibetan almanacs do not use it: use this configuration only to conform to Henning's calendars.
+ * Use it to match the Drukpa Lunar Calendar app, Rabten Choeling's calendar or Henning's own calendars.
+ * The Men-Tsee-Khang almanac uses the rounded value, which is {@link PHUGPA_A2_ROUNDED}.
  *
  * @remarks
  * Identical to {@link PHUGPA_A2_ROUNDED} except for the lunar anomaly's increment per lunar day, which uses the
@@ -149,17 +153,15 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
  * Minling Lochen Dharmashri སྨིན་གླིང་ལོ་ཆེན་དྷརྨ་ཤྲཱི (1654–1717 CE); Edward Henning uses it in his
  * computed calendars.
  *
- * **This is a diagnostic, not a rival answer to "what calendar does my community use."** The two
- * configs make different claims, and the distinction is the whole reason both are exported:
+ * **Which of the two to use depends on the calendar you want to match**, and both are in use:
  *
- * - {@link PHUGPA_A2_ROUNDED} claims *these are the dates Tibetans use*, and is checked against four
- *   independent sources, among them FPMT's calendar, which is prepared from the Men-Tsee-Khang
- *   almanac; `docs/why-trust-these-dates.md` states over which years.
- * - This claims *these are the dates Henning's line produces*, which is what most public Tibetan
- *   calendar data descends from.
+ * - {@link PHUGPA_A2_ROUNDED} uses the rounded value, as the Men-Tsee-Khang almanac does.
+ * - This uses the exact value, as Henning does. On every day compared, it gives the day numbers of the
+ *   Drukpa Lunar Calendar app and of Rabten Choeling's calendar.
  *
- * So reach for it when a source differs from {@link PHUGPA_A2_ROUNDED} on about one day in 4,100 — that is
- * the fork, and this identifies it. If you do not know which you want, you want {@link PHUGPA_A2_ROUNDED}.
+ * To find out which of the two another calendar follows, look up the divergence dates below in it.
+ * If you do not know which you want, keep the default. The two configs give the same date on every day from
+ * 1 January 2026 to 5 November 2045, so between those days the choice makes no difference.
  *
  * Janson's estimate of the difference is one day in 4,100. His computer search found 9
  * divergences in 1900–1999 CE and 8 in 2000–2099 CE, though 16 in the single 65-year cycle
@@ -169,8 +171,13 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
  * What it is checked against, with the windows in
  * [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md):
  *
- * - **Rabten's sojong days**, the one external positive check: the observance's dates, not every
- *   day's number.
+ * - **The Drukpa Lunar Calendar app**: every month number and day number of chosen whole months, which
+ *   `docs/why-trust-these-dates.md` names. In both doubled months checked, the app puts a plus sign on the
+ *   second month, where {@link TibetanDate.isLeapMonth} marks the first.
+ * - **Rabten Choeling's calendar**: its sojong days, in a committed suite; its day numbers were compared
+ *   once, as [the sources record](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md)
+ *   says. It labels the second of two months with one number "leap", where
+ *   {@link TibetanDate.isLeapMonth} marks the first.
  * - **Janson's divergence dates**, which are reproduced, but come from the same paper the
  *   arithmetic does, so they are not external.
  * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar side with

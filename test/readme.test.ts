@@ -22,6 +22,7 @@ import { addMonths, monthsBetween, nextFullMoon } from "../src/navigation.js";
 import { EXAMPLE_OBSERVANCES, getObservances } from "../src/observances/index.js";
 import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
 import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
+import { phugpaDifferences, sameDateWindow } from "./support/a2-choice.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
@@ -361,6 +362,24 @@ describe("the README's exact-range row", () => {
 			});
 		}
 	}
+});
+
+describe("the README's advice to keep the default", () => {
+	const window = sameDateWindow(readFileSync(new URL("../README.md", import.meta.url), "utf8"));
+
+	it("names the window in both eras", () => {
+		const years = [window.from, window.to].map((day) => isoToTibetan(day).year);
+		expect(window.tibetanYears).toEqual(years);
+	});
+
+	it("is right that the choice makes no difference inside it", { timeout: 60_000 }, () => {
+		expect(phugpaDifferences(window.from, window.to)).toEqual([]);
+	});
+
+	it("ends the window on the last such day", () => {
+		const next = window.to.add({ days: 1 });
+		expect(phugpaDifferences(next, next)).toEqual([next.toString()]);
+	});
 });
 
 describe("the README's type-checking requirement", () => {

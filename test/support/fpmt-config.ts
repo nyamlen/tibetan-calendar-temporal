@@ -13,7 +13,7 @@ import { FPMT_OBSERVANCES, type FpmtObservanceRow } from "../fixtures/fpmt-obser
  *   passing too (checked 2026-11-11).
  * - His passing, 13 April, carries `fromYear: 2024`, the external test of a window: FPMT begins to
  *   print it in 2024.
- * - The Dalai Lama's and Sakya Trichen's birthdays carry `ageFromYear`, the external test of `age`:
+ * - The birthdays of H.H. the Dalai Lama and H.H. Sakya Trichen carry `ageFromYear`, the external test of `age`:
  *   FPMT prints the ordinal of each, which the suite matches against the result's `age`.
  *
  * `saga-dawa-month` has **no FPMT label**, so it appears in no list below and FPMT validates nothing
@@ -62,8 +62,8 @@ export interface FpmtLabelGroup {
 /**
  * FPMT's labels against the rules that produce them, spelling variants included.
  *
- * Every variant is one the fixture carries. FPMT prints the Dalai Lama's and Sakya Trichen's
- * birthdays with the ordinal, one of them with a misprint ("Sajkya") and one without the title.
+ * Every variant is one the fixture carries. FPMT prints the birthdays of H.H. the Dalai Lama
+ * and H.H. Sakya Trichen with the ordinal, one of them with a misprint ("Sajkya") and one without the title.
  * "Tsog" is one label on two rules, the 10th and the 25th: FPMT does not say which practice either
  * day is, so the pair is compared as one. A rule absent here is one FPMT does not label, and the
  * suite says nothing about it.
