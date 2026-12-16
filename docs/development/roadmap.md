@@ -824,10 +824,9 @@ nothing and reports success.
   Still to ask: who calculates it, what they call the system, whether it runs Henning's software, and how to buy the printed edition its App Store page names.
   Also open: whether any almanac in use follows the system Berzin describes for the Drukpa Kagyu and Bhutan, in [traditions.md](../sources/traditions.md#who-uses-which).
 
-- [ ] **Commit the Rabten Choeling day-number comparison as evidence** (recorded 2026-12-16).
-  The trust page ships the claim that `PHUGPA_A2_EXACT` gives the number of every day Rabten's calendar shows, 2000 to 2100, and that the calendar labels the second of two months "leap" in all 38 pairs.
-  The scripts that measured both are in the maintainer's private notes, so nobody else can rerun them.
-  Move them to `scripts/evidence/` with a README and a manifest, as `scripts/evidence/henning-mansions/` is, and link them from [validation-sources.md](../sources/validation-sources.md).
+- [x] **Commit the Rabten Choeling day-number comparison as evidence.**
+  Done 2026-12-16: [`scripts/evidence/rabten-days/`](../../scripts/evidence/rabten-days/README.md) reruns the day numbers and the leap label the trust page states.
+  Run over the whole century it also found that the element pairs match the exact value on every day and the rounded one on all but five.
 
 - **Planetary longitudes (Janson's Appendix D, "Planets") — deferred, and deliberately not part of
   `./astrology`.** Appendix D computes **geocentric longitudes for the five visible planets (Mars,

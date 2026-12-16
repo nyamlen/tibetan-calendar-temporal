@@ -305,11 +305,12 @@ in all (2026-12-16): Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with
 those eight, so the eight are the whole century's disagreement, not a sample of it. Only day numbers,
 and the month numbers at month starts, were compared, so the days that differ in a mark alone say nothing either way. One of the eight is
 **2025-11-19**, where FPMT's almanac grid, Lotsawa House, christian-steinert and eszthoff all print
-9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days compared in September 2026, in thirteen of the years, which may be
+9/30 doubled and Rabten prints 29. Its element pairs agree with `PHUGPA_A2_EXACT` on every day too, and with `PHUGPA_A2_ROUNDED` on every day but five, which may be
 Henning's computation agreeing with itself, as with his `pl_YYYY.txt` files above.
 
 **It labels the second of two months with one number "leap"**: in 2024 "month 6 previous" begins on 6 July and "month 6 later", tagged "leap" on every day, on 5 August; in 2027 "month 2 previous" begins on 9 March and "month 2 later", tagged "leap", on 7 April.
 So it is in all 38 doubled months from 2000 to 2100, and on no other day (read 2026-12-16).
+[`scripts/evidence/rabten-days/`](../../scripts/evidence/rabten-days/README.md) reruns the comparisons behind these two paragraphs.
 The Phugpa rule Janson states makes the first one the leap month; the days and their numbers are the same.
 
 Its editorial and app pages state no method, source or author for the calendar, so whether it

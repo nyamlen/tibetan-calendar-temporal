@@ -706,7 +706,7 @@ const CLAIMS: readonly Claim[] = [
 		pattern:
 			/`PHUGPA_A2_EXACT` gives its day number on \[every day compared\]\([^)]+\), 2000 to 2100 CE \(Tibetan \d+–\d+\), in a comparison made once, in December 2026\./,
 		notAssertable:
-			"compared once, on 2026-12-16; no fixture holds Rabten's day numbers, only its sojong days",
+			"compared once, on 2026-12-16, by scripts/evidence/rabten-days; no fixture holds Rabten's day numbers, only its sojong days",
 	},
 	{
 		what: "the Tibetan years of the Rabten comparison",
