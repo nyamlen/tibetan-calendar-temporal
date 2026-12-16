@@ -135,6 +135,8 @@ never quote one from this file. Three windows must not be confused:
 - **Observances, and full and new moons** — narrower: only `fpmt-observances.ts` carries labels and
   moon icons. Moon agreement is with FPMT's icons, which follow the Tibetan calendar, not astronomy (`scripts/evidence/fpmt-moons/`); count moons, not icons.
   Sojong is the exception: Rabten's schedule checks it over a wider window of its own.
+  Rabten's other holy days were compared once, over a century (`scripts/evidence/rabten-holy-days/`); no test holds them, so they widen no window.
+  Where calendars put a holy day on a doubled or skipped date is tabled in `docs/observances.md`.
 - **`./astrology` attributes** — neither. The cycles are checked only against Janson's own tables (not
   external corroboration); the lunar mansion and yoga favourability are checked for Phugpa only, with their own agreement figures
   and an unexplained residual; the yoga grading's membership is inferred from list order. Never call
