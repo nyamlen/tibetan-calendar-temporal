@@ -151,7 +151,9 @@ Rabten Choeling's calendar, published by a Buddhist centre in Switzerland, match
 
 **Both calendars mark the other month of a doubled pair.** The app puts a plus sign on the second of the two months in both pairs checked, month 6 of 2151 and month 2 of 2154. Rabten Choeling's calendar labels the second one "leap" in all 38 pairs it shows. This package, following the Phugpa rule Janson states, calls the first one the leap month. The days and their numbers are the same.
 
-Only month and day numbers were compared, not holy days: those depend on the observance rules, not on the value of `a₂`.
+Only month and day numbers were compared, not holy days, which also depend on the observance rules.
+Where the two values give a day a different number, a holy day tied to that number can move too.
+In this package's example configuration, Dharma Protector Day is day 29 of the month: in November 2025 it falls on the 18th with either value, and with the exact one on the 19th as well.
 
 Who calculates either calendar is not known, so this shows that the dates are in use, and is not independent confirmation of the arithmetic.
 

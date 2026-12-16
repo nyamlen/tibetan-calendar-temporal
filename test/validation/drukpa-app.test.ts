@@ -97,10 +97,10 @@ describe("the months the app marks with a plus sign", () => {
 			const first = engineDate(iso, PHUGPA_A2_EXACT);
 			const eve = Temporal.PlainDate.from(iso).subtract({ days: 1 }).toString();
 			const before = engineDate(eve, PHUGPA_A2_EXACT);
-			return [first.month, first.day, first.isLeapMonth, before.month, before.isLeapMonth];
+			return [iso, first.month, first.day, first.isLeapMonth, before.month, before.isLeapMonth];
 		});
 		expect(found).toEqual(
-			DRUKPA_APP_PLUS_MONTHS.map(({ month }) => [month, 1, false, month, true]),
+			DRUKPA_APP_PLUS_MONTHS.map(({ iso, month }) => [iso, month, 1, false, month, true]),
 		);
 	});
 });

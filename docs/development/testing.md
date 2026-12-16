@@ -59,7 +59,7 @@ is the same question the validation block asks from the other side. One subject 
 `computation/scaling`, so it is named for the concept and lives at the root.
 
 Moving it does not weaken the export gate: every shipped config is imported by other suites in
-`test/validation/` — `PHUGPA_A2_ROUNDED` by five of them, `PHUGPA_A2_EXACT` by four (counted 2026-11-19) — so the rule that ties an
+`test/validation/`, so the rule that ties an
 exported config to external evidence still holds without it.
 
 **`index` is a valid module name, deliberately.** `src/observances/index.ts` carries the engine
@@ -180,10 +180,11 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > `PHUGPA_A2_EXACT` instead.
 >
 > Two things that carry **no** information about the fork, so do not reach for them: Janson's
-> Losar table, which both values reproduce in full, and any list of *practice days*. The 11
+> Losar table, which both values reproduce in full, and a list of new-moon days. The 11 Phugpa
 > divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values differ
-> about which number is doubled or skipped, never about where a month boundary falls. Only a
-> day-by-day grid printing the doubled number is evidence.
+> about which number is doubled or skipped, not about where a month boundary falls. A list of *practice
+> days* is evidence only where it marks a number that moves, as the 29th does on 2025-11-19; a
+> day-by-day grid printing the doubled number is evidence on every divergence date.
 
 ### Non-Phugpa traditions: leap months only, and that is not a hedge
 

@@ -745,6 +745,28 @@ const CLAIMS: readonly Claim[] = [
 		notAssertable:
 			"Rabten's label was read once, on 2026-12-16, and no fixture holds it; the package's half is asserted with the app's plus sign above",
 	},
+	{
+		what: "the holy day the choice of value moves",
+		pattern:
+			/Where the two values give a day a different number, a holy day tied to that number can move too\. In this package's example configuration, Dharma Protector Day is day (\d+) of the month: in (\w+ \d+) it falls on the (\d+)th with either value, and with the exact one on the (\d+)th as well\./,
+		expected: () => {
+			const [first, last] = [plain("2025-11-01"), plain("2025-11-30")];
+			const daysUnder = (tradition: typeof root.PHUGPA_A2_EXACT) =>
+				observances
+					.getObservances(first, last, observances.EXAMPLE_OBSERVANCES, tradition)
+					.filter((o) => o.rule.id === "dharma-protector-day")
+					.map((o) => o.date);
+			const exact = daysUnder(root.PHUGPA_A2_EXACT);
+			const rounded = daysUnder(root.PHUGPA_A2_ROUNDED).map((d) => d.isoDate.day);
+			const only = exact.map((d) => d.isoDate.day).filter((day) => !rounded.includes(day));
+			return [
+				[...new Set(exact.map((d) => d.day))].join(", "),
+				`${monthName(first)} ${first.year}`,
+				rounded.join(", "),
+				only.join(", "),
+			];
+		},
+	},
 
 	// The Bhutanese calendar
 	{

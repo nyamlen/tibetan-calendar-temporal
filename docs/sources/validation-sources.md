@@ -102,9 +102,9 @@ christian-steinert both follow it on all three divergence dates; and FPMT's mont
 day by day.
 
 **What cannot settle `a₂`, so do not reach for it again:** Losar dates (both values reproduce
-Janson's whole 1927–2046 table) and any list of *practice days* (the 11 divergences in 1950–2050 are
-each self-correcting within a day). Only a **day-by-day grid printing the doubled or skipped number**
-is evidence.
+Janson's whole 1927–2046 table) and a list of new-moon days (Phugpa's 11 divergences in 1950–2050 are
+each self-correcting within a day). A list of *practice days* is evidence only where it marks a number that
+moves, as the 29th does on 2025-11-19. What to look for is a **day-by-day grid printing the doubled or skipped number**.
 
 ### FPMT's moon dates follow the Tibetan calendar
 
@@ -176,8 +176,7 @@ Machine has nothing, so this is a paper-archive question rather than a web one.
 Note what this does *not* undermine: everything except `a₂` is validated for Bhutan, over Henning's
 lineage by `BHUTAN_A2_EXACT`'s day-by-day sweep and over the government's own calendar by `BHUTAN_A2_ROUNDED`'s
 twenty-five days. The open question is a choice between two values that differ on about
-one day in 4,100, and `BHUTAN_A2_ROUNDED` resolves it the same way Phugpa's evidence does — toward almanac
-practice.
+one day in 4,100, and `BHUTAN_A2_ROUNDED` keeps the rounded one, as `PHUGPA_A2_ROUNDED` does.
 
 ### The Drukpa Lunar Calendar app gives Phugpa's days, not Bhutan's
 
@@ -300,16 +299,16 @@ centre in Switzerland. A day-by-day Phugpa grid printing each day's Tibetan numb
 moon phases, sojong and the weekday–mansion element pair, in cleanly parseable HTML.
 
 **Its day numbers are those of the exact `a₂`, not of `1/28`.** Between 2000 and 2100, `PHUGPA_A2_ROUNDED` and
-`PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years, and a different
-doubled-day flag alone on four more. Every day of 2000 to 2100 was compared, 36,890
+`PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years. On other days beside these only the marks of a doubled
+day differ: `isDoubledDay` on eight, `isLeapDay` on four of them. Every day of 2000 to 2100 was compared, 36,890
 in all (2026-12-16): Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with `PHUGPA_A2_ROUNDED` on every day but
 those eight, so the eight are the whole century's disagreement, not a sample of it. Only day numbers
-were compared, so the four flag-only days say nothing either way. One of the eight is
+were compared, so the days that differ in a mark alone say nothing either way. One of the eight is
 **2025-11-19**, where FPMT's almanac grid, Lotsawa House, christian-steinert and eszthoff all print
-9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days, which may be
+9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days of the thirteen years compared in September 2026, which may be
 Henning's computation agreeing with itself, as with his `pl_YYYY.txt` files above.
 
-**It labels the second of two months with one number "leap"**: in 2024 "month 6 previous" begins on 6 July and "month 6 later", tagged "leap" on every day, on 5 August; in 2027 "month 2 previous" begins on 9 March and "month 2 later", tagged "leap", on 7 April .
+**It labels the second of two months with one number "leap"**: in 2024 "month 6 previous" begins on 6 July and "month 6 later", tagged "leap" on every day, on 5 August; in 2027 "month 2 previous" begins on 9 March and "month 2 later", tagged "leap", on 7 April.
 So it is in all 38 doubled months from 2000 to 2100, and on no other day (read 2026-12-16).
 The Phugpa rule Janson states makes the first one the leap month; the days and their numbers are the same.
 

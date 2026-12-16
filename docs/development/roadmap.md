@@ -63,10 +63,10 @@ not establish. Four things came out differently from the plan:
 - **The validation sources do not straddle the fork.** `docs/development/testing.md` claimed Lotsawa House
   and christian-steinert descend from Henning's line; both were checked against Janson's three
   divergence dates and both follow `1/28`. The claim was never tested and was wrong.
-- **Practice-day lists cannot settle the fork, and neither can Losar.** The 11 divergences in
+- **Losar cannot settle the fork, and practice-day lists rarely can.** Phugpa's 11 divergences in
   1950–2050 are each self-correcting within a day: the two values disagree about which number is
-  doubled or skipped, never about where a month boundary falls. Only a day-by-day grid is
-  evidence. This ruled out the discriminator the plan was built on.
+  doubled or skipped, not about where a month boundary falls. A day-by-day grid is the evidence to
+  look for. This ruled out the discriminator the plan was built on.
 - **christian-steinert disagrees on 23 of 1,461 days**, all at skipped dates, all in the same
   direction, with Lotsawa House and eszthoff siding with the engine every time. Janson §6
   decides it in the engine's favour. The disagreement is catalogued in the suite rather than

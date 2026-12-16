@@ -378,7 +378,8 @@ The two differ in exactly one constant, the lunar anomaly increment `a₂` — h
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
-It gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
+Where two months have the same number, the app puts a plus sign on the second in both pairs checked, and this package marks the first as the leap month.
+`PHUGPA_A2_EXACT` gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
 If you do not know which you want, keep the default: `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172), so in those years the choice makes no difference.
 `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` split the same way.
 Bhutan also places its leap month *after* the regular month sharing its number, where every other version places it before, and names its weekdays one planet ahead of Tibet — both are configuration, not special cases in the arithmetic.

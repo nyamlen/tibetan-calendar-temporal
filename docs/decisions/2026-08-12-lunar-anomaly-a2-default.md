@@ -72,14 +72,15 @@ Two negative results, both worth keeping so they are not re-derived:
   A test in `test/computation/conversion.test.ts` asserts this. It is what makes the 120-date
   table a good correctness gate: it exercises the month count, leap rule and labelling rule
   without being confounded by the fork.
-- **Practice-day dates cannot distinguish them either.** Across 1950–2050 there are only 11
+- **Most practice-day dates cannot distinguish them either.** Across 1950–2050 Phugpa has only 11
   divergences, and each is self-correcting within a day: the two values disagree about *which*
   number is doubled or skipped, not about where the month boundaries fall. On 2025-11-19 the
-  observed new-moon day is 20 November under both. A published list of practice days therefore
-  carries no information about the fork — only a day-by-day grid showing the doubled number does.
+  observed new-moon day is 20 November under both. A published list of practice days carries
+  information about the fork only where it marks a number that moves: the 29th falls on 2025-11-19
+  under the exact value and not under the rounded one.
 
-This is why a *list* of practice days cannot settle the question, and why a source must print day
-numbers per day to be usable as evidence here.
+So a *list* of practice days rarely settles the question, and a source that prints a day number for
+every day is the evidence to look for.
 
 ### The grid was found, and it confirms the default
 

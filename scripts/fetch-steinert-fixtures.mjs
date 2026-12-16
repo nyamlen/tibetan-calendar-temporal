@@ -13,9 +13,9 @@
  *
  * The API returns, for every calendar day, the Tibetan month and day number plus flags for
  * doubled days and leap months — the full day-by-day mapping, not just practice days. That
- * matters: a list of practice days carries no information about the `a₂` fork, because the two
- * values only disagree about which number is doubled or skipped, never about where a month
- * boundary falls. See docs/decisions/2026-08-12-lunar-anomaly-a2-default.md.
+ * matters: a list of practice days rarely carries information about the `a₂` fork, because the two
+ * values disagree only about which number is doubled or skipped, and very rarely about a month's first
+ * day. See docs/decisions/2026-08-12-lunar-anomaly-a2-default.md.
  *
  * ## Clean-room boundary
  *
