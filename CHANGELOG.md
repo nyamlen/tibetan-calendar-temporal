@@ -3,6 +3,34 @@
 Every release states each change a consumer can see.
 A change in behaviour that raises no error is marked **Silent change**, because nothing in your code will tell you about it.
 
+## 2.0.0 — 2026-12-16
+
+No date changes: every configuration computes what it did in 1.2.0, and the default is the same one under its new name.
+
+### Changed
+
+- **Breaking:** the four tradition configs are renamed, after the one constant in which the two of each pair differ, `a₂`, rounded or exact. The old names are gone, with no aliases. Each config's `id` and `name` change with it, which raises no error: check any code that stores or compares an `id`.
+
+  | 1.x | 2.0.0 | `id` | `name` |
+  |---|---|---|---|
+  | `PHUGPA` | `PHUGPA_A2_ROUNDED` | `phugpa-a2-rounded` | Phugpa (rounded a₂) |
+  | `PHUGPA_HENNING` | `PHUGPA_A2_EXACT` | `phugpa-a2-exact` | Phugpa (exact a₂) |
+  | `BHUTAN` | `BHUTAN_A2_ROUNDED` | `bhutan-a2-rounded` | Bhutanese (rounded a₂) |
+  | `BHUTAN_HENNING` | `BHUTAN_A2_EXACT` | `bhutan-a2-exact` | Bhutanese (exact a₂) |
+
+- **Silent change:** two observances of `EXAMPLE_OBSERVANCES` name the teacher with his title, in `englishName` and `tibetanName`: "Milarepa" is now "Jetsün Milarepa" (རྗེ་བཙུན་མི་ལ་རས་པ, *jetsün milarepa*) and "Gampopa" is "Je Gampopa" (རྗེ་སྒམ་པོ་པ, *jé gampopa*). The rule ids, `milarepa` and `gampopa`, are unchanged.
+
+### Documentation
+
+- `PHUGPA_A2_EXACT` gives the month and day numbers of the Drukpa Lunar Calendar app on every day compared, and the day numbers of Rabten Choeling's website calendar. The README, the trust page, how-it-is-calculated.md and the doc comments say so, and say which month of a doubled pair each calendar marks.
+- The README says which config to use: keep the default if you do not know. The two Phugpa configs give the same date on every day from 1 January 2026 to 5 November 2045, and the two Bhutanese ones from 25 April 2020 to 1 July 2047.
+- Correction: how-it-is-calculated.md said that the choice of `a₂` never moves a month boundary. It can: from 2001 to 2100 it moves the first day of one month under Phugpa and of one under Bhutanese.
+- The trust page says that the choice of `a₂` can also move a holy day, with an example.
+- Phugpa is described as the most widespread version of the Tibetan calendar, in Janson's words, and no longer by what most Tibetans use.
+- `./astrology` says which labels belong to the Chinese system and which to the Indian one.
+- how-it-is-calculated.md tells the history of the Mongolian version, which this package does not ship.
+- The README's phonetic for གཞོན་ནུ་དཔལ is corrected to *Zhönnu Pel*.
+
 ## 1.2.0 — 2026-12-12
 
 ### Changed
