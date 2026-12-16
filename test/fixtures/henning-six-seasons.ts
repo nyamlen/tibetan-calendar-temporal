@@ -2,7 +2,7 @@
  * The six-season name of each month, from Henning's list of the Indian months.
  *
  * @remarks
- * **HAND-CURATED, and one of three deliberate exceptions to the generated-fixture rule.** The source
+ * **HAND-CURATED, and one of the deliberate exceptions to the generated-fixture rule.** The source
  * is Edward Henning, *Kālacakra and the Tibetan Calendar* (2007), Appendix I, "The Indian months",
  * pp. 358–359. The edition consulted is a scanned book with an OCR text layer, and that layer shifts the
  * table's columns against its rows, so a generator could only wrap a scrambled reading. **The pairing

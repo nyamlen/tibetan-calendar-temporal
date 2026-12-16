@@ -1652,13 +1652,14 @@ function rule6() {
 // provenance record. Hand-transcription is how a silent one-day error reaches the primary
 // correctness gate, which has happened.
 //
-// Three deliberate exceptions, and the test for all of them is narrow: the authority publishes the
+// Four deliberate exceptions, and the test for all of them is narrow: the authority publishes the
 // data in a form with nothing to parse, so a generator could only wrap a lossy reading. FPMT
 // publishes its holy days in prose announcements. The Royal Government of Bhutan publishes its
 // calendar as a scanned PDF with no text layer at all, where a generator would be OCR — and an OCR
 // misread of a Tibetan numeral is a plausible wrong date, which is the failure this package exists
 // to prevent. Henning's list of the six-season months is a scanned book whose OCR layer shifts the
 // table's columns against its rows, so a generator would pair months with the wrong seasons.
+// The Drukpa Lunar Calendar app shows its calendar only on a phone's screen.
 //
 // "Parsing it is inconvenient" is not the test. None of these has usable markup.
 //
@@ -1673,7 +1674,12 @@ function rule6() {
 // one that fails, so the category is stated rather than left to coincidence.
 // ---------------------------------------------------------------------------------------
 function rule7() {
-	const HAND_CURATED = new Set(["fpmt-holy-days.ts", "rgob.ts", "henning-six-seasons.ts"]);
+	const HAND_CURATED = new Set([
+		"fpmt-holy-days.ts",
+		"rgob.ts",
+		"henning-six-seasons.ts",
+		"drukpa-app.ts",
+	]);
 
 	for (const fixture of tracked("test/fixtures/*.ts")) {
 		const name = basename(fixture, ".ts");

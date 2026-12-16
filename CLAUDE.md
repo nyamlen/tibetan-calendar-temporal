@@ -104,13 +104,14 @@ Every fixture in `test/fixtures/` comes from a script in `scripts/` — the Jans
 Re-run the script; never edit the output. Hand-copying is how a one-day error reaches the primary
 correctness gate. Parse a source's markup, never a summarised rendering.
 
-**Three exceptions are hand-curated**, and the test is narrow: the authority publishes **nothing
+**Four exceptions are hand-curated**, and the test is narrow: the authority publishes **nothing
 usable to parse**, so a generator could only wrap a lossy reading. "Inconvenient to parse" is not the
 test. They are `fpmt-holy-days.ts` (prose announcements), `rgob.ts` (a scanned PDF with no text layer,
-the only non-Henning Bhutanese source, its numerals **read by a human on purpose**) and
-`henning-six-seasons.ts` (a scan whose OCR shifts columns against rows, pairing confirmed by eye).
-Each file's header holds its justification. **Do not regenerate, extend from a machine reading, or
-delete any of them.**
+the only non-Henning Bhutanese source, its numerals **read by a human on purpose**),
+`henning-six-seasons.ts` (a scan whose OCR shifts columns against rows, pairing confirmed by eye) and
+`drukpa-app.ts` (a phone app's screen, read by two AI models and then compared with the app by Andreas).
+Each file's header holds its justification. **Do not regenerate, extend from a machine reading that no
+person has checked, or delete any of them.**
 
 `test/fixtures/crosscheck-row.ts` declares only types, so it is exempt from provenance; do not widen
 that exemption to a file declaring a `const`. It stays in `test/fixtures/` because

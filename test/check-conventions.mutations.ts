@@ -21,8 +21,8 @@
  * - **X1–X7** prove the containment added on 2026-09-12: a throw must not cost the findings already
  *   collected, a path in the index but not on disk is reported rather than read, and the registry
  *   refuses a missing or mismatched rule.
- * - **X8** proves the six-season fixture passes Rule 7 because it is allowlisted, not because some
- *   script happens to mention its name.
+ * - **X8** and **X17** prove the six-season and Drukpa app fixtures pass Rule 7 because they are
+ *   allowlisted, not because some script happens to mention their names.
  * - **X9–X10** prove Rule 15 beyond its own row: its exempt file must hold the check in code, and
  *   the destructured form is caught. **X11** proves the error-table half of Rule 16, which R16 does
  *   not reach. **X12** proves Rule 4's public-docblock scope, widened the same day, and **X13** that
@@ -668,10 +668,21 @@ const X: readonly Row[] = [
 		apply: (tree) =>
 			tree.edit(
 				CHECKER,
-				(source) => source.replace(', "henning-six-seasons.ts"', ""),
+				(source) => source.replace('\t\t"henning-six-seasons.ts",\n', ""),
 				"henning-six-seasons.ts in HAND_CURATED",
 			),
 		must: ["fixture provenance", "test/fixtures/henning-six-seasons.ts"],
+	},
+	{
+		id: "X17",
+		what: "the Drukpa app fixture, taken out of Rule 7's allowance",
+		apply: (tree) =>
+			tree.edit(
+				CHECKER,
+				(source) => source.replace('\t\t"drukpa-app.ts",\n', ""),
+				"drukpa-app.ts in HAND_CURATED",
+			),
+		must: ["fixture provenance", "test/fixtures/drukpa-app.ts"],
 	},
 	// Three blind spots the adversarial review found (X1.4, X1.5, claim-3.5), one row per rule. They
 	// sit here rather than in R because R holds one row per rule number.

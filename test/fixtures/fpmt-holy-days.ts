@@ -16,7 +16,7 @@
  * - Lhabab Duchen — 22nd of month 9
  *
  * @remarks
- * **Hand-curated, not generated** — the exception to this directory's rule, because FPMT
+ * **Hand-curated, not generated** — an exception to this directory's rule, because FPMT
  * publishes these in prose announcements with no API or machine-readable feed. Three things keep
  * the risk that `docs/development/testing.md` warns about in check: the list is short enough to check by eye,
  * every row carries the URL it came from, and every row was independently confirmed against
