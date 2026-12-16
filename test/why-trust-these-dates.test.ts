@@ -758,11 +758,13 @@ const CLAIMS: readonly Claim[] = [
 					.map((o) => o.date);
 			const exact = daysUnder(root.PHUGPA_A2_EXACT);
 			const rounded = daysUnder(root.PHUGPA_A2_ROUNDED).map((d) => d.isoDate.day);
-			const only = exact.map((d) => d.isoDate.day).filter((day) => !rounded.includes(day));
+			const exactDays = exact.map((d) => d.isoDate.day);
+			const both = exactDays.filter((day) => rounded.includes(day));
+			const only = exactDays.filter((day) => !rounded.includes(day));
 			return [
 				[...new Set(exact.map((d) => d.day))].join(", "),
 				`${monthName(first)} ${first.year}`,
-				rounded.join(", "),
+				both.length === rounded.length ? both.join(", ") : `<rounded: ${rounded.join(", ")}>`,
 				only.join(", "),
 			];
 		},

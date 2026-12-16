@@ -102,7 +102,7 @@ christian-steinert both follow it on all three divergence dates; and FPMT's mont
 day by day.
 
 **What cannot settle `a₂`, so do not reach for it again:** Losar dates (both values reproduce
-Janson's whole 1927–2046 table) and a list of new-moon days (Phugpa's 11 divergences in 1950–2050 are
+Janson's whole 1927–2046 table) and a list of new-moon days between 1950 and 2050 (Phugpa's 11 divergences in those years are
 each self-correcting within a day). A list of *practice days* is evidence only where it marks a number that
 moves, as the 29th does on 2025-11-19. What to look for is a **day-by-day grid printing the doubled or skipped number**.
 
@@ -299,13 +299,13 @@ centre in Switzerland. A day-by-day Phugpa grid printing each day's Tibetan numb
 moon phases, sojong and the weekday–mansion element pair, in cleanly parseable HTML.
 
 **Its day numbers are those of the exact `a₂`, not of `1/28`.** Between 2000 and 2100, `PHUGPA_A2_ROUNDED` and
-`PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years. On other days beside these only the marks of a doubled
-day differ: `isDoubledDay` on eight, `isLeapDay` on four of them. Every day of 2000 to 2100 was compared, 36,890
+`PHUGPA_A2_EXACT` give a different day number on **eight days**, in seven years. On eight further days only the marks of a doubled
+day differ: `isDoubledDay` on all eight, `isLeapDay` on four of them. Every day of 2000 to 2100 was compared, 36,890
 in all (2026-12-16): Rabten agrees with `PHUGPA_A2_EXACT` on every day, and with `PHUGPA_A2_ROUNDED` on every day but
-those eight, so the eight are the whole century's disagreement, not a sample of it. Only day numbers
-were compared, so the days that differ in a mark alone say nothing either way. One of the eight is
+those eight, so the eight are the whole century's disagreement, not a sample of it. Only day numbers,
+and the month numbers at month starts, were compared, so the days that differ in a mark alone say nothing either way. One of the eight is
 **2025-11-19**, where FPMT's almanac grid, Lotsawa House, christian-steinert and eszthoff all print
-9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days of the thirteen years compared in September 2026, which may be
+9/30 doubled and Rabten prints 29. Its element pairs agree with the engine on all 4,748 days compared in September 2026, in thirteen of the years, which may be
 Henning's computation agreeing with itself, as with his `pl_YYYY.txt` files above.
 
 **It labels the second of two months with one number "leap"**: in 2024 "month 6 previous" begins on 6 July and "month 6 later", tagged "leap" on every day, on 5 August; in 2027 "month 2 previous" begins on 9 March and "month 2 later", tagged "leap", on 7 April.

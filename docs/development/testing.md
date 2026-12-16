@@ -180,7 +180,7 @@ A window of days gives the Tibetan years holding its first and last day; a windo
 > `PHUGPA_A2_EXACT` instead.
 >
 > Two things that carry **no** information about the fork, so do not reach for them: Janson's
-> Losar table, which both values reproduce in full, and a list of new-moon days. The 11 Phugpa
+> Losar table, which both values reproduce in full, and a list of new-moon days between 1950 and 2050. The 11 Phugpa
 > divergences in 1950–2050 CE (Tibetan 2076–2177) are each self-correcting within a day — the two values differ
 > about which number is doubled or skipped, not about where a month boundary falls. A list of *practice
 > days* is evidence only where it marks a number that moves, as the 29th does on 2025-11-19; a
