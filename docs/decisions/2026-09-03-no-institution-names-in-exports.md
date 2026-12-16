@@ -36,9 +36,14 @@ true.
 
 An `ObservanceConfig` is a **convention**, where published sources legitimately disagree.
 A `TraditionConfig` is a **falsifiable claim** about a calendrical system Janson describes.
-That is why `PHUGPA_A2_ROUNDED`, `BHUTAN_A2_ROUNDED` and the unexported Tsurphu and Mongolian configs keep their names:
-they identify an objective system, not one institution's choice among several defensible ones.
+That is why the configs are named for a version, `PHUGPA`, `BHUTAN` and the unexported Tsurphu and Mongolian:
+a version is an objective system, not one institution's choice among several defensible ones.
 Do not "consistency-fix" those to match this rule.
+
+The second half of a config's name states the value of `a₂`, rounded or exact (decided 2026-12-16, for 2.0.0).
+It was `_HENNING` for the exact value and nothing for the rounded one, which named a person who uses the value, not what it is, and made the other config look like the only calendar in use.
+`PHUGPA_A2_EXACT` also gives the days of calendars that have no known tie to Henning.
+No config is named for a calendar it matches, such as the Drukpa Lunar Calendar app: it would be `PHUGPA_A2_EXACT` under a second name, and removing an export is breaking.
 
 The scope is every exported identifier, not this one config.
 When adding an export, name it for its role; if the only accurate name would be an institution's,

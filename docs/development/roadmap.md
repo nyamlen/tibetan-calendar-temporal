@@ -130,7 +130,8 @@ question of a Tibetan calendar had no correct public answer.
 | 1.0.4 | **Published 2026-11-23**, metadata only: the description now matches the GitHub About, and the keywords `mongolian` and `tsurphu` are removed until those calendars ship. The registry cut the description at 255 characters (see "Package description shortened" under Outstanding). Tag `v1.0.4` on `5d72ef5`, same route and attestation |
 | 1.0.5 | **Published 2026-11-24**, documentation and metadata only: the description shortened to 251 characters, the README restructured (one-line summary of each entry point, a Quick start, a shorter body), and the guide gains "What each code covers" and a note on shipping a Tibetan font. Tag `v1.0.5` on `499a0b1`, same route and attestation |
 | 1.1.0 | **Published 2026-12-06**, the almanac site's findings: `exactRangeFor`, `skippedDays` and `doubledDays` on every month, declared observance tags, `Rabjung` frozen and `readonly` with `englishName` and both saṃvatsara lists, the epoch-month check on tradition configs, the shipped-document and doc-comment fixes, issue forms, and the homepage nyamlen.app. Tag `v1.1.0` on `018c4fc`, same route and attestation (`npm view` shows `gitHead` `018c4fc` and an SLSA v1 provenance) |
-| 1.2.0 | **Published 2026-12-12**: every object a function returns is frozen and `readonly`, and the shipped documents and doc comments are rewritten in plain language, each figure below full agreement followed by what the evidence shows ([decisions/2026-12-12-documentation-language.md](../decisions/2026-12-12-documentation-language.md)). Tag `v1.2.0` on `6025a16`, same route and attestation (`npm view` shows `gitHead` `6025a16` and an SLSA v1 provenance). Holds `latest` |
+| 1.2.0 | **Published 2026-12-12**: every object a function returns is frozen and `readonly`, and the shipped documents and doc comments are rewritten in plain language, each figure below full agreement followed by what the evidence shows ([decisions/2026-12-12-documentation-language.md](../decisions/2026-12-12-documentation-language.md)). Tag `v1.2.0` on `6025a16`, same route and attestation (`npm view` shows `gitHead` `6025a16` and an SLSA v1 provenance) |
+| 2.0.0 | **Published 2026-12-16**: the four configs are renamed after their value of `a₂` (`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT`), with no aliases; the documents say which calendars each value matches, the Drukpa Lunar Calendar app among them; and Jetsün Milarepa and Je Gampopa are named with their titles. No date, constant or default changes. Tag `v2.0.0` on `ec96d26`, same route and attestation (`npm view` shows `gitHead` `ec96d26` and an SLSA v1 provenance). Holds `latest` |
 
 The repository went public on 2026-11-22, before the 1.0.0 publish, because npm generates provenance only for a public repository.
 
@@ -823,6 +824,11 @@ nothing and reports success.
   Still to ask: who calculates it, what they call the system, whether it runs Henning's software, and how to buy the printed edition its App Store page names.
   Also open: whether any almanac in use follows the system Berzin describes for the Drukpa Kagyu and Bhutan, in [traditions.md](../sources/traditions.md#who-uses-which).
 
+- [ ] **Commit the Rabten Choeling day-number comparison as evidence** (recorded 2026-12-16).
+  The trust page ships the claim that `PHUGPA_A2_EXACT` gives the number of every day Rabten's calendar shows, 2000 to 2100, and that the calendar labels the second of two months "leap" in all 38 pairs.
+  The scripts that measured both are in the maintainer's private notes, so nobody else can rerun them.
+  Move them to `scripts/evidence/` with a README and a manifest, as `scripts/evidence/henning-mansions/` is, and link them from [validation-sources.md](../sources/validation-sources.md).
+
 - **Planetary longitudes (Janson's Appendix D, "Planets") — deferred, and deliberately not part of
   `./astrology`.** Appendix D computes **geocentric longitudes for the five visible planets (Mars,
   Mercury, Jupiter, Venus, Saturn) plus Rahu**, the lunar ascending node — via mean heliocentric
@@ -883,13 +889,11 @@ nothing and reports success.
   (pp. 95–126), which reads prose reliably; the correction is confirmed by its own derivation,
   135 lunar days × 0;0,14,0,12.
 
-- **Three findings the nyamlen site is waiting for** (recorded 2026-12-12; 1.2.0 closes none of them).
+- **Three findings the nyamlen site is waiting for** (recorded 2026-12-12; 2.0.0 closes the first).
   Each is in the site repository's `docs/package-findings.md`, under the heading quoted here, with the site change that follows it.
 
-  - [ ] **"Nothing that ships says which attributes are Chinese and which Indian".**
-    Partly done: the month, lunar-day and calendar-day doc comments and `YearAttributes.cyclePosition` name the Chinese system.
-    Neither the `./astrology` module comment nor the `YearAttributes` doc comment says it of the year's elements, animal and numbers, or says which attributes are Indian.
-    Janson's Appendix E says which: it opens with "the Chinese or elemental astrological system" and goes on to "further attributes in the Indian system".
+  - [x] **"Nothing that ships says which attributes are Chinese and which Indian".**
+    Done in 2.0.0: the `./astrology` module comment names both systems and what belongs to each, and the `YearAttributes` doc comment names the Chinese one.
   - [ ] **"The nine numbers' colours and directions are not in the output".**
     The site asks for Janson's table "The 9 numbers and their attributes" (colour, element, direction) with each number.
     This reopens "Appendix E's association tables" below, where the contested colours are the obstacle.

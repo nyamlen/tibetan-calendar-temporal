@@ -242,6 +242,9 @@ Before explaining a residual by a formula, check whether the source uses the sam
   or a resolved `TibetanDate`, never loose fields. One-calendar functions (`addDays`, `daysBetween`,
   `addMonthsToDate`) keep loose fields: **put the guard where the ambiguity is**. Ship narrow; widening
   later is free, narrowing never is.
+- **An exported config is named `<VERSION>_A2_<ROUNDED|EXACT>`**, after the calendar version and the one
+  constant in which a pair differs, and its `id` is the same in kebab case; Tsurphu and Mongolian would follow
+  it. State agreement with a source as a fact about the config, never about "the default", which can change.
 - **A `TraditionConfig` is exported only once its dates are checked against an external calendar**,
   and its docblock says what that check was (a day-by-day tiling vs a sample). A suite in
   `test/validation/` must **import** it (rule 10; its reach is in
@@ -437,6 +440,9 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
 - **A shipped sentence that quantifies — every tradition, both edges, any year — is asserted over
   every case it names**, not one: a test that tries only the case where it holds passes a false
   sentence. Check it against Bhutan, where the traditions diverge most.
+- **"Never" and "does not depend on" are claims to sweep before writing**, in a reviewed or approved text
+  too: the figure checks cannot see a sentence without a figure. "`a₂` never moves a month boundary" and
+  "holy days do not depend on `a₂`" both read as obvious, and both were false.
 - A shipped document's relative links must resolve in the tarball (`check-pack` enforces it); link
   repo-only files by absolute URL, and never link a shipped file by absolute URL. A docblock ships
   too, in the `.d.ts`: it names an unshipped file only by absolute URL (rule 19).
