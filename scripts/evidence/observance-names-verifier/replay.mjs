@@ -18,7 +18,7 @@ if (mut === "roundtrip")
 const wikipediaListPlusMilarepa = (t) => {
 	const j = JSON.parse(t);
 	const slot = Object.values(j.query.pages)[0].revisions[0].slots.main;
-	slot["*"] += "\n* མི་ལ་རས་པ།\n";
+	slot["*"] += "\n* རྗེ་བཙུན་མི་ལ་རས་པ།\n";
 	return JSON.stringify(j);
 };
 
@@ -64,14 +64,20 @@ const edits = {
 	"wikipedia-one-group": [
 		(u) =>
 			u.includes("purl.bdrc.io/resource/P1853") ||
-			u.includes("25-tshig") ||
-			(u.includes("bo.wikipedia.org") && u.includes("rvprop=content")),
+			u.includes("34-dung") ||
+			(u.includes("bo.wikipedia.org") &&
+				u.endsWith(`titles=${encodeURIComponent("བོད་ཀྱི་མཁས་དབང་།")}`)),
 		(t, _body, url) =>
 			url.includes("bo.wikipedia.org")
 				? wikipediaListPlusMilarepa(t)
 				: t
-						.replaceAll("mi la ras pa/", "mi la ras ba/")
-						.replace(/^mi la ras pa\|.*$/gm, "mi la ras ba|x"),
+						.replaceAll("rje btsun mi la ras pa/", "rje btsun mi la ras ba/")
+						.replace(/^rje btsun mi la ras pa\|.*$/gm, "rje btsun mi la ras ba|x"),
+	],
+	// Gampopa's passage gives him another title, chos rje: a near spelling is no witness
+	"passage-wrong": [
+		(u) => u.includes("gampopa-guru-yoga"),
+		(t) => t.replaceAll("རྗེ་སྒམ་པོ་པ", "ཆོས་རྗེ་སྒམ་པོ་པ"),
 	],
 	// check 5: a marked word attested only by an index that check 3 rejects (Jaschke's lists bdud 'joms)
 	"check5-index-only": [
@@ -82,7 +88,9 @@ const edits = {
 	"record-column": [
 		(u) => u.includes("phonetics.pl"),
 		(t, body) =>
-			body.startsWith("input=mi+la+ras+pa&") ? t.replace(">milarepa<", ">milarepax<") : t,
+			body.startsWith("input=rje+btsun-mi+la+ras+pa&")
+				? t.replace(">jetsün milarepa<", ">jetsün milarepax<")
+				: t,
 	],
 	// check 5: the dung dkar headword that justifies the lha babs gateException is gone
 	"gate-exception-stale": [

@@ -584,9 +584,9 @@ They and the levels are authored, and the tags are unsourced: no publisher found
 | `saga-dawa-duchen` | Lord Buddha's birth, enlightenment and parinirvana | `annual` | `everyone` | `duchen`, `merit-multiplying` |  |
 | `chokhor-duchen` | Lord Buddha's first teaching | `annual` | `everyone` | `duchen`, `merit-multiplying` |  |
 | `lhabab-duchen` | Lord Buddha's descent from God Realm of Thirty Three | `annual` | `everyone` | `duchen`, `merit-multiplying` |  |
-| `milarepa` | Milarepa | `annual` | `everyone` | `anniversary` |  |
+| `milarepa` | Jetsün Milarepa | `annual` | `everyone` | `anniversary` |  |
 | `guru-rinpoche` | Guru Rinpoche | `annual` | `everyone` | `anniversary` |  |
-| `gampopa` | Gampopa | `annual` | `everyone` | `anniversary` |  |
+| `gampopa` | Je Gampopa | `annual` | `everyone` | `anniversary` |  |
 | `karmapa-16` | Sixteenth Karmapa | `annual` | `everyone` | `anniversary` |  |
 | `tsongkhapa` | Lama Tsong Khapa | `annual` | `everyone` | `anniversary` |  |
 | `sakya-pandita` | Sakya Pandita | `annual` | `everyone` | `anniversary` |  |

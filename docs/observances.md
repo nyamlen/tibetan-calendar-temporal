@@ -116,7 +116,7 @@ Whether centres use established Tibetan headings for these groups is a question 
 | Practice | Level | Labels | Basis for the level |
 |---|---|---|---|
 | The four great occasions | For everyone | `duchen`, `merit-multiplying` | authored |
-| Seven lineage anniversaries, named as FPMT prints them — Milarepa, Guru Rinpoche, Gampopa, Sixteenth Karmapa, Lama Tsong Khapa, Sakya Pandita, Dudjom Rinpoche | For everyone | `anniversary` | authored (the names are FPMT's labels, verbatim; the label does not say whether a day is a birth or a passing, and FPMT does not either) |
+| Seven lineage anniversaries — Jetsün Milarepa, Guru Rinpoche, Je Gampopa, Sixteenth Karmapa, Lama Tsong Khapa, Sakya Pandita, Dudjom Rinpoche | For everyone | `anniversary` | authored (the names are FPMT's labels, with the title added to Jetsün Milarepa and Je Gampopa; the label does not say whether a day is a birth or a passing, and FPMT does not either) |
 | Saga Dawa, the 4th month | For everyone | `merit-multiplying` | authored |
 | Vow renewal, counted | No empowerment needed | `practice` | authored |
 | Medicine Buddha puja, 8th and 15th | No empowerment needed | `practice` | cited: the example means *Medicine Buddha: The Wish-Granting Sovereign*, whose FPMT listing says "Anyone with faith can perform this practice" |
@@ -138,14 +138,16 @@ The level's basis, above, is a separate question from the name's, and so is the 
 
 FPMT does not print every label identically from year to year, and a shipped name is **one printing exactly**, measured from `test/fixtures/fpmt-observances.ts` (2022-2026): the descent düchen prints "Lord Buddha's Descent from God Realm of 33" in 2022 to 2025 and "Lord Buddha's descent from God Realm of Thirty Three" in 2026, and the birth düchen prints "enlightenment" in 2022 to 2025 and "Enlightenment" in 2026.
 The shipped descent name is 2026's, and the shipped birth name is the lower-case printing of 2022 to 2025.
-The other nine names print identically in every year the fixture holds them.
+The other seven cited names print identically in every year the fixture holds them.
+FPMT prints "Milarepa" and "Gampopa" without a title, and the example adds one.
 
 | Rule or group | English name | Basis |
 |---|---|---|
 | The descent düchen | "Lord Buddha's descent from God Realm of Thirty Three" | cited: FPMT's 2026 printing, verbatim; 2022 to 2025 print "Descent" and "of 33" |
 | The birth düchen | "Lord Buddha's birth, enlightenment and parinirvana" | cited: FPMT's printing for 2022 to 2025, verbatim; 2026 prints "Enlightenment" |
 | The other two düchens | "Day of Miracles", "Lord Buddha's first teaching" | cited: FPMT's labels, verbatim, in every year |
-| The seven anniversaries | "Milarepa", "Guru Rinpoche", "Gampopa", "Sixteenth Karmapa", "Lama Tsong Khapa", "Sakya Pandita", "Dudjom Rinpoche" | cited: FPMT's labels, verbatim, in every year the fixture holds them |
+| Two of the seven anniversaries | "Jetsün Milarepa", "Je Gampopa" | authored: FPMT's labels "Milarepa" and "Gampopa" with the teacher's title added, as a sign of respect; [observance-sourcing.md](names/observance-sourcing.md) gives the sources of the titles |
+| The other five anniversaries | "Guru Rinpoche", "Sixteenth Karmapa", "Lama Tsong Khapa", "Sakya Pandita", "Dudjom Rinpoche" | cited: FPMT's labels, verbatim, in every year the fixture holds them |
 | Heruka Day | "Heruka Day" | authored, composed from the dedication Philippe Cornu's *Tibetan Astrology*, summarising Dudjom Rinpoche, gives the 10th: "the 10th day of the month is sacred to Heruka"; the words "Heruka Day" are not his |
 | Ḍākinī Day | "Ḍākinī Day" | authored, composed from Cornu's "25th day: Day of the dakinis"; the spelling and the word order are not his |
 | Dharma Protector Day | "Dharma Protector Day" | authored, composed from Cornu's "29th day: Day of the Dharmapalas, protectors of the Dharma"; the words are not his |

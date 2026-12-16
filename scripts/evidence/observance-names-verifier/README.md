@@ -6,7 +6,7 @@ It proves that each check of the verifier fails, with its own message, when its 
 ## What is here
 
 - `harness.sh` — the runner.
-  It copies the shipped verifier, its two readers, the shared THL module (`scripts/thl.mjs`), the boundary file (`scripts/word-boundaries.data.json`) and the Rigpa data file into a scratch tree with its own `test/fixtures/`, runs an unmutated **control**, eighteen **mutants**, and the control again.
+  It copies the shipped verifier, its two readers, the shared THL module (`scripts/thl.mjs`), the boundary file (`scripts/word-boundaries.data.json`) and the Rigpa data file into a scratch tree with its own `test/fixtures/`, runs an unmutated **control**, nineteen **mutants**, and the control again.
   It refuses to start if a scratch copy differs from the repository's file, and it never writes into the repository.
   `ONLY="control name name ..." bash harness.sh` runs just the named runs, to fit a batch under a tool's time limit.
   It refuses (exit 2, with a message) a list that omits `control`, because a batch without a control proves nothing, and a list that names a run the harness does not have.
@@ -15,7 +15,7 @@ It proves that each check of the verifier fails, with its own message, when its 
   A mutant whose edit changes nothing aborts the run, so a mutant cannot pass by doing nothing.
 - `record.mjs` — the preload that records the responses during a real run of the verifier.
   It stores the two copyrighted dictionaries (`25-tshig-mdzod-chen-mo-Tib`, `34-dung-dkar-tshig-mdzod-chen-mo-Tib`) as headwords only, because the project may gate on those dictionaries and never store their text.
-- `recorded-manifest.json` — the URL, request body, status, size and SHA-256 of each of the 40 responses of the run that wrote the committed fixture.
+- `recorded-manifest.json` — the URL, request body, status, size and SHA-256 of each of the 42 responses of the run that wrote the committed fixture.
   **The responses themselves are not in the repository**: they are third-party pages, and the project does not vendor what can be re-fetched.
 - `check-recording.mjs` — compares a directory of recorded responses with the manifest and names every one that is missing or has changed.
 - Nothing it prints is kept: each run writes to `$CONV/out/` (`out-<mutant>.txt`, `harness.log` if you redirect it, and the raw control fixture), which the next run recreates.
@@ -32,7 +32,7 @@ It proves that each check of the verifier fails, with its own message, when its 
 4. `CONV=$CONV bash harness.sh` (Git Bash on Windows).
    About ten minutes: each run loads about 17 MB of dictionary text and runs the verifier's own predicate proofs first.
    If a tool limits a call to ten minutes, run it in two batches with `ONLY`, each naming `control`; each batch then reports its own two controls.
-5. Expect `pass 20 fail 0` (two controls and eighteen mutants); each `ONLY` batch prints its own count, two controls and its mutants.
+5. Expect `pass 21 fail 0` (two controls and nineteen mutants); each `ONLY` batch prints its own count, two controls and its mutants.
 
 ## The baseline
 
@@ -58,6 +58,7 @@ The verifier's move onto `scripts/thl.mjs` on 2026-11-15 was held to that: every
 | `karmapa-google-removed` | 3, `karmapa-16` needs both witnesses | `… not 2 (Lotsawa House)` |
 | `karmapa-lotsawa-removed` | 3, `karmapa-16` needs both witnesses | `… not 2 (Google Books record)` |
 | `wikipedia-one-group` | 3, a Wikipedia title and list item are one group | `… not 2 (Tibetan Wikipedia)` |
+| `passage-wrong` | 3, a passage that prints *chos rje*, another title, is no witness (`gampopa`) | `… not 2 (Tibetan Wikipedia)` |
 | `check5-index-only` | 5, a marked word must be an exact headword in a dictionary check 3 accepts | `word "bdud 'joms" of "bdud 'joms-rin po che" is no headword in` |
 | `thl-correction` | 5, a correction self-invalidates | `correction for karmapa-16 is no longer justified` |
 | `record-column` | 5, THL's answer for an unaltered name differs from the record's column | `not the record's` |

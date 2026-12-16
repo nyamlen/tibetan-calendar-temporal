@@ -46,15 +46,16 @@ const OBSERVANCE_KEYS = [
 	"sa ga zla ba dus chen",
 	"chos 'khor dus chen",
 	"lha babs dus chen",
-	"mi la ras pa",
 	"gu ru rin po che",
-	"sgam po pa",
 	"rgyal dbang karma pa bcu drug pa",
 	"rje tsong kha pa",
 	"sa skya paN+Di ta",
 	"bdud 'joms rin po che",
 	"sa ga zla ba",
 ];
+
+/** The two teachers named with their titles since 2026-12-16. */
+const TITLED_KEYS = ["rje btsun mi la ras pa", "rje sgam po pa"];
 
 const EXCEPTION_KEYS = [
 	"dus kyi pho nya",
@@ -110,12 +111,16 @@ describe("word boundaries", () => {
 	it("pins each row's ruling date", () => {
 		const wrong = Object.entries(rows)
 			.filter(([key, row]) => {
-				const want = OBSERVANCE_KEYS.includes(key) ? "Andreas, 2026-11-11" : "Andreas, 2026-11-15";
+				const want = TITLED_KEYS.includes(key)
+					? "Andreas, 2026-12-16"
+					: OBSERVANCE_KEYS.includes(key)
+						? "Andreas, 2026-11-11"
+						: "Andreas, 2026-11-15";
 				return row.ruling !== want;
 			})
 			.map(([key]) => key);
 		expect(wrong).toEqual([]);
-		expect(OBSERVANCE_KEYS.filter((key) => !(key in rows))).toEqual([]);
+		expect([...OBSERVANCE_KEYS, ...TITLED_KEYS].filter((key) => !(key in rows))).toEqual([]);
 	});
 
 	it("a two-syllable row exists only to carry a gateException", () => {
@@ -163,5 +168,7 @@ describe("word boundaries", () => {
 		expect(marked("sa ga zla ba")).toBe("sa ga-zla ba");
 		expect(marked("rje tsong kha pa")).toBe("rje-tsong kha pa");
 		expect(marked("gu ru rin po che")).toBe("gu ru-rin po che");
+		expect(marked("rje btsun mi la ras pa")).toBe("rje btsun-mi la ras pa");
+		expect(marked("rje sgam po pa")).toBe("rje-sgam po pa");
 	});
 });

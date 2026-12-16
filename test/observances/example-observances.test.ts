@@ -10,9 +10,9 @@ const rule = (id: string): ObservanceRule => {
 };
 
 const ANNIVERSARIES = [
-	["milarepa", "Milarepa", 1, 14],
+	["milarepa", "Jetsün Milarepa", 1, 14],
 	["guru-rinpoche", "Guru Rinpoche", 5, 10],
-	["gampopa", "Gampopa", 6, 15],
+	["gampopa", "Je Gampopa", 6, 15],
 	["karmapa-16", "Sixteenth Karmapa", 9, 9],
 	["tsongkhapa", "Lama Tsong Khapa", 10, 25],
 	["sakya-pandita", "Sakya Pandita", 11, 14],

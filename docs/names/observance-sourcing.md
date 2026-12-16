@@ -28,20 +28,22 @@ Every other rule — the Medicine Buddha and Tārā pujas, Heruka Day, Ḍākin�
 ### The seven anniversaries
 
 Decided by Andreas on 2026-11-11: the seven lineage anniversaries are **named as FPMT's calendar prints them**, carry the label `anniversary`, and ship a Tibetan name for the person.
-The English names are FPMT's labels verbatim — each is a label in its fixture, so they are **cited**, not authored.
+The English names of five are FPMT's labels verbatim — each is a label in its fixture, so they are **cited**, not authored.
+Jetsün Milarepa and Je Gampopa are **authored**: FPMT prints "Milarepa" and "Gampopa", and Andreas decided on 2026-12-16 that a teacher is always named with their title.
+The titles have sources: the [Karmapa's office](https://kagyuoffice.org/a-few-words-on-the-vast-activities-of-gampopa-founder-of-the-dakpo-kagyu-on-the-anniversary-of-his-parinirvana/) writes "Jetsun Milarepa", and [Dakini Translations](https://dakinitranslations.com/2022/08/14/brief-biography-of-je-gampopa-by-17th-karmapa/) "Je Gampopa".
 The label says only that the day commemorates the person; it does not say whether it is a birth or a passing, and neither does FPMT.
 
 | Rule | English name (FPMT's label) | Wylie | Script | Word boundaries marked | THL phonetics, joined by word |
 |---|---|---|---|---|---|
-| `milarepa` | Milarepa | `mi la ras pa` | མི་ལ་རས་པ | `mi la ras pa` | *milarepa* |
+| `milarepa` | Jetsün Milarepa (FPMT: Milarepa) | `rje btsun mi la ras pa` | རྗེ་བཙུན་མི་ལ་རས་པ | `rje btsun-mi la ras pa` | *jetsün milarepa* |
 | `guru-rinpoche` | Guru Rinpoche | `gu ru rin po che` | གུ་རུ་རིན་པོ་ཆེ | `gu ru-rin po che` | *guru rinpoché* |
-| `gampopa` | Gampopa | `sgam po pa` | སྒམ་པོ་པ | `sgam po pa` | *gampopa* |
+| `gampopa` | Je Gampopa (FPMT: Gampopa) | `rje sgam po pa` | རྗེ་སྒམ་པོ་པ | `rje-sgam po pa` | *jé gampopa* |
 | `karmapa-16` | Sixteenth Karmapa | `rgyal dbang karma pa bcu drug pa` | རྒྱལ་དབང་ཀརྨ་པ་བཅུ་དྲུག་པ | `rgyal dbang-karma pa-bcu drug pa` | *gyelwang karmapa chudrukpa* (a correction: THL returns *gyelwang kama(?)pa chudrukpa*) |
 | `tsongkhapa` | Lama Tsong Khapa | `rje tsong kha pa` | རྗེ་ཙོང་ཁ་པ | `rje-tsong kha pa` | *jé tsongkhapa* |
 | `sakya-pandita` | Sakya Pandita | `sa skya paN+Di ta` | ས་སྐྱ་པཎྜི་ཏ | `sa skya-paN+Di ta` | *sakya pandita* (a correction: THL returns *sakya pandi(?)ta*) |
 | `dudjom-rinpoche` | Dudjom Rinpoche | `bdud 'joms rin po che` | བདུད་འཇོམས་རིན་པོ་ཆེ | `bdud 'joms-rin po che` | *dünjom rinpoché* |
 
-The last column in both tables is what THL's converter returned on 2026-11-11 for the marked Wylie in "Words separated by" mode; the verifier reproduces it on every run, and a different result is a finding.
+The last column in both tables is what THL's converter returned on 2026-11-11, and for the two titled names on 2026-12-16, for the marked Wylie in "Words separated by" mode; the verifier reproduces it on every run, and a different result is a finding.
 
 **Two of THL's results carry its own uncertainty marker, "(?)":** *kama(?)pa* and *pandi(?)ta*.
 THL's converter page says its output cannot be 100% accurate and that someone who understands the text should check it.
@@ -82,7 +84,7 @@ The same sources the other name verifiers already read, through [scripts/tibetan
 | THL's own phonetics converter | A published standard | The `phonetic` field |
 
 **For the seven persons a further kind of source is needed, and the Buddhist Digital Resource Center was accepted for it on 2026-11-11.**
-The public-domain dictionaries are from 1881 and 1902, so they can carry the historical figures — Milarepa, Guru Rinpoche, Gampopa, Sakya Pandita, Tsong Khapa — but **cannot carry the two modern ones**, the Sixteenth Karmapa (1924–1981) and Dudjom Rinpoche (1904–1987).
+The public-domain dictionaries are from 1881 and 1902, so they can carry the historical figures — Jetsün Milarepa, Guru Rinpoche, Je Gampopa, Sakya Pandita, Je Tsongkhapa — but **cannot carry the two modern ones**, the Sixteenth Karmapa (1924–1981) and Dudjom Rinpoche (1904–1987).
 The Buddhist Digital Resource Center's person records are accepted as a biographical authority; they are readable by the verifier and state Wylie names, not script.
 
 **Andreas ruled on 2026-11-11, after the first run, on what may count as a witness:**
@@ -106,6 +108,11 @@ The Buddhist Digital Resource Center's person records are accepted as a biograph
   Rigpa Wiki answers the verifier with a Cloudflare challenge (403), so the passages were **read in a browser and pasted by Andreas, and are held as data, not fetched**; see "The four Rigpa Wiki passages" under Results.
   Rigpa Wiki is wiki text whose lineage is not independent of THL-style transcriptions, so it counts as **one** group, and the dictionary head word is another.
 
+**Andreas approved one more on 2026-12-16: a passage of running text** on a named page of Lotsawa House or Tibetan Wikipedia (for a person).
+The passage must state the spelling as whole syllables; only the genitive *འི* may follow its last syllable.
+A passage that puts *ཆོས* before the name's *རྗེ* prints another title, *chos rje*, and is refused.
+A passage belongs to its site's one group, with that site's headings, titles and list.
+
 A person passes with two independent groups stating the spelling, BDRC's record being the identity anchor (it must be the right person and carry the name's core).
 A source that prints a near spelling — another honorific, a numeral, a different word division — is not a witness.
 If a name cannot be attested by two groups, it ships English only, and Andreas decides.
@@ -122,7 +129,7 @@ Every one of the fourteen names must pass all of them, or it ships **English onl
    **A term:** its head word (the whole term where it is a single word), with the page or entry cited, in two of the groups: a Jäschke page read from the image, the Mahāvyutpatti's pairing, a headword of the *tshig mdzod chen mo* or *dung dkar* (gate only; both together are one group, per Andreas' ruling), and — for the four düchens — a Rigpa Wiki passage printing the whole term (one group; human-supplied, not fetched).
    Das counts only where a page was read, and none was.
    Das against the Mahāvyutpatti is one witness where both attest, since Das partly rests on the canonical lexicons.
-   **A person:** two independent groups, each stating the **proposed spelling itself** — equal to it or opening with it as whole words, honorifics kept — from BDRC's person record, a gate-only headword, Lotsawa House (a master's heading or a work's title page; one group), Tibetan Wikipedia (title and list are one group), or a Google Books catalogue record whose title opens with it; BDRC's record must also be the right person.
+   **A person:** two independent groups, each stating the **proposed spelling itself** — equal to it or opening with it as whole words, honorifics kept — from BDRC's person record, a gate-only headword, Lotsawa House (a master's heading, a work's title page or a passage of running text; one group), Tibetan Wikipedia (title, list and passage are one group), or a Google Books catalogue record whose title opens with it; BDRC's record must also be the right person.
    **There is no exception:** every name meets the same rule.
 4. **The sense is read, not the presence.**
    A headword's entry must state the calendar, ritual or biographical sense, not merely exist: `dus chen` and `zla ba` have other senses, and the homograph trap is the one [month-and-yoga-sourcing.md](month-and-yoga-sourcing.md) records.
@@ -163,7 +170,13 @@ The verifier refuses to emit if any check fails, and a check placed after the em
     Andreas read four Rigpa Wiki pages in his own browser and pasted what they print: each prints the whole term, with exactly our Tibetan and Wylie, including `sa ga zla ba dus chen` (not the genitive) and `chos 'khor dus chen`.
     Supplying them **approves Rigpa Wiki as a witness type**, as a whole-term witness, counted as one group; the four passages are held as human-supplied data in `scripts/observance-name-rigpa-passages.data.json`, not fetched.
 
+13. **Decided 2026-12-16:** Milarepa and Gampopa are named with their titles, `rje btsun mi la ras pa` and `rje sgam po pa`, marked `rje btsun-mi la ras pa` and `rje-sgam po pa`; and a passage of running text may count as a source for a person's name.
+
 ## Results of the run
+
+**Run of 2026-12-16, with the two titled names: all 14 names pass, and the fixture was written again.**
+The other twelve names are unchanged, but for one added witness: the *tshig mdzod chen mo* now heads *sa skya paN+Di ta* in the aggregate, as the *dung dkar* does.
+What follows is the run that settled the rules.
 
 **Run of 2026-11-11, after Andreas' rulings (`npm run verify:observance-names`): all 14 names pass the same rule, and the verifier wrote `test/fixtures/observance-names.ts`.**
 The first run, before the rulings, passed 5 of 14; the second passed 13; the third passed 14 with one name under an exception, which the approvals of items 11 and 12 then removed.
@@ -239,19 +252,20 @@ Its search needs a credential that its web page embeds, which this verifier does
 
 | Rule | BDRC record | Witnesses stating the proposed spelling |
 |---|---|---|
-| `milarepa` | P1853 | BDRC (`mi la ras pa`); *tshig mdzod chen mo* headword (gate); Tibetan Wikipedia title |
+| `milarepa` | P1853 | BDRC (`rje btsun mi la ras pa`); *dung dkar* headword (gate); Tibetan Wikipedia title *རྗེ་བཙུན་མི་ལ་རས་པ་* |
 | `guru-rinpoche` | P4956 | BDRC (`gu ru rin po che`); Tibetan Wikipedia title *གུ་རུ་རིན་པོ་ཆེ་*, **a redirect** to the Padmasambhava article |
-| `gampopa` | P1844 | BDRC (`sgam po pa bsod nams rin chen`); *dung dkar* headword `sgam po pa` (gate) |
+| `gampopa` | P1844 | a passage on Lotsawa House, *རྗེ་སྒམ་པོ་པའི་དུས་གསུམ་རྣམ་ཐར*, in the colophon of a guru yoga (`jokyab-pema-trinle-nyingpo/gampopa-guru-yoga`); a passage in Tibetan Wikipedia's article on the First Karmapa, *རྗེ་སྒམ་པོ་པ་ཁུ་དབོན་གཉིས་དང་མཇལ* (revision 150278, 31 July 2025); BDRC states `sgam po pa bsod nams rin chen`, **not** the proposed form |
 | `karmapa-16` | P865 | the Google Books catalogue record `id=s61Sj5amlx0C` (below); and Lotsawa House's title page for the prayer *རྒྱལ་དབང་ཀརྨ་པ་བཅུ་དྲུག་པ་ཆེན་པོའི་ཞབས་བརྟན།*; BDRC states only the numeral form |
 | `tsongkhapa` | P64 | *dung dkar* headword `rje tsong kha pa blo bzang grags pa` (gate; opens with the name); Lotsawa House heading *རྗེ་ཙོང་ཁ་པ།*; BDRC states `tsong kha pa blo bzang grags pa` and `rje rin po che blo bzang grags pa`, **not** the proposed form |
-| `sakya-pandita` | P1056 | BDRC (`sa skya paN+Di ta kun dga' rgyal mtshan`); *dung dkar* headword `sa skya paN+Di ta` (gate) |
+| `sakya-pandita` | P1056 | BDRC (`sa skya paN+Di ta kun dga' rgyal mtshan`); *tshig mdzod chen mo* and *dung dkar* headword `sa skya paN+Di ta` (gate, one group) |
 | `dudjom-rinpoche` | P736 | Lotsawa House heading *བདུད་འཇོམས་རིན་པོ་ཆེ།*; Tibetan Wikipedia's list of Tibetan scholars; BDRC states `bdud 'joms 'jigs bral ye shes rdo rje`, **not** the proposed form |
 
 Tibetan Wikipedia's list of Tibetan scholars was read at revision 130662 (9 January 2016, the latest revision on 2026-11-11), so Dudjom's list witness is not at risk of a recent edit.
 A Wikipedia title and a list item count as **one** witness group, being one site and one editing community.
 
-Two witnesses are weak and are recorded as such: *guru-rinpoche*'s second witness is a Wikipedia redirect title, and *dudjom-rinpoche*'s two are web pages, a heading and a list.
-For `tsongkhapa` and `dudjom-rinpoche` BDRC is the identity anchor and **not** a witness to the spelling, which is what keeping the honorific costs.
+Some witnesses are weak and are recorded as such: *guru-rinpoche*'s second witness is a Wikipedia redirect title, *dudjom-rinpoche*'s two are web pages, a heading and a list, and *gampopa*'s two are passages of running text, which either site may edit.
+No dictionary read heads `rje sgam po pa`, so if one of those passages goes, the verifier refuses.
+For `gampopa`, `tsongkhapa` and `dudjom-rinpoche` BDRC is the identity anchor and **not** a witness to the spelling, which is what keeping the honorific costs.
 
 ### The Sixteenth Karmapa
 
@@ -279,10 +293,10 @@ The other twelve phonetics are THL's output unchanged and equal the tables above
 
 ### Proved by mutation
 
-A scratch copy of the verifier, with its own `scripts/` and `test/fixtures/`, was run against **recorded** responses (40 recorded during the real run that wrote the fixture); each mutant alters one served response, one converter output or the Rigpa data file as the verifier reads it (three mutants alter two responses), and every mutant is asserted on its failure **message**, with no fixture written.
+A scratch copy of the verifier, with its own `scripts/` and `test/fixtures/`, was run against **recorded** responses (42 recorded during the real run of 2026-12-16 that wrote the fixture); each mutant alters one served response, one converter output or the Rigpa data file as the verifier reads it (three mutants alter two responses), and every mutant is asserted on its failure **message**, with no fixture written.
 The control is unmutated, exits 0 and writes the fixture, and was run first and last.
-There are **17 mutants** beside the control: the 14 in the table below, and three added when the phonetics step moved to the shared module (`record-column`, `boundary-row-missing`, `gate-exception-stale`), which the harness README lists with the messages they assert.
-The harness, the replay preload, the recording preload, and a manifest of the 40 responses (URL and SHA-256, not the third-party pages themselves) are in [scripts/evidence/observance-names-verifier/](../../scripts/evidence/observance-names-verifier/README.md), with a README that says how to record the sources again and run them.
+There are **19 mutants** beside the control: the 15 in the table below, and four added with the shared phonetics module (`record-column`, `boundary-row-missing`, `gate-exception-stale`, `gate-exception-needless`), which the harness README lists with the messages they assert.
+The harness, the replay preload, the recording preload, and a manifest of the 42 responses (URL and SHA-256, not the third-party pages themselves) are in [scripts/evidence/observance-names-verifier/](../../scripts/evidence/observance-names-verifier/README.md), with a README that says how to record the sources again and run them.
 
 | Mutant | Check | Message asserted |
 |---|---|---|
@@ -298,7 +312,8 @@ The harness, the replay preload, the recording preload, and a manifest of the 40
 | the Rigpa data file is missing | 3, the Rigpa path | `the Rigpa Wiki witness file is missing or unreadable` |
 | the Google Books title loses its first letter | 3, `karmapa-16` needs both | `"rgyal dbang karma pa bcu drug pa" has 1 independent witness(es) stating that spelling, not 2 (Lotsawa House)` |
 | the Lotsawa House work title loses its spelling | 3, `karmapa-16` needs both | `"rgyal dbang karma pa bcu drug pa" has 1 independent witness(es) stating that spelling, not 2 (Google Books record)` |
-| `milarepa` loses BDRC and the dictionary and gains both a Wikipedia title and a list item | 3, Wikipedia is one group | `"mi la ras pa" has 1 independent witness(es) stating that spelling, not 2 (Tibetan Wikipedia)` |
+| `milarepa` loses BDRC and the dictionary and gains both a Wikipedia title and a list item | 3, Wikipedia is one group | `"rje btsun mi la ras pa" has 1 independent witness(es) stating that spelling, not 2 (Tibetan Wikipedia)` |
+| Gampopa's Lotsawa House passage prints *chos rje sgam po pa*, another title | 3, a passage must state the spelling | `"rje sgam po pa" has 1 independent witness(es) stating that spelling, not 2 (Tibetan Wikipedia)` |
 | the dictionaries lose `bdud 'joms`, which only the Jäschke index still lists | 5, a marked word must be an exact headword in a dictionary check 3 accepts | `word "bdud 'joms" of "bdud 'joms-rin po che" is no headword in` |
 | THL returns *karmapa* for the Karmapa | 5, correction | `correction for karmapa-16 is no longer justified` |
 

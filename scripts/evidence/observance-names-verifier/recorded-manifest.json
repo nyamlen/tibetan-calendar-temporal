@@ -24,37 +24,45 @@
 		"sha256": "539aef65eb24aa1619df1f496733257e5ab87aaab793cab4444636efb9207bbd"
 	},
 	{
+		"key": "11a4a05bb3da17cd92f598a5220b1c5d61b27feb",
+		"url": "https://bo.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=%E0%BD%80%E0%BD%A2%E0%BE%A8%E0%BC%8B%E0%BD%94%E0%BC%8B%E0%BD%91%E0%BD%B4%E0%BD%A6%E0%BC%8B%E0%BD%82%E0%BD%A6%E0%BD%B4%E0%BD%98%E0%BC%8B%E0%BD%98%E0%BD%81%E0%BE%B1%E0%BD%BA%E0%BD%93%E0%BC%8B%E0%BD%94%E0%BC%8B",
+		"body": "",
+		"status": 200,
+		"bytes": 16838,
+		"sha256": "f20b225ea07bea010cdead73e5a48128373b384dab2d463df9321e26700fa953"
+	},
+	{
+		"key": "152f833c77118529149edc1bb74e04fa5d66b735",
+		"url": "https://www.lotsawahouse.org/bo/tibetan-masters/jokyab-pema-trinle-nyingpo/gampopa-guru-yoga",
+		"body": "",
+		"status": 200,
+		"bytes": 22706,
+		"sha256": "06a24416bf1ad790520e83a381f0daaa7926cfc3fc2517844b566fd1f0db3d67"
+	},
+	{
 		"key": "16cd9f7ae67c1d6af25a2101832ac40b8e81019f",
 		"url": "https://raw.githubusercontent.com/christiansteinert/tibetan-dictionary/master/_input/dictionaries/public/25-tshig-mdzod-chen-mo-Tib",
 		"body": "",
 		"status": 200,
-		"reduced": true,
-		"bytes": 865998,
-		"sha256": "cb45e370dd57481da62c4e031ccbdd300fb9e32049ab66355e3ca8746559693a"
-	},
-	{
-		"key": "198ab0e18218164746e890092ac2c5dfd1ad9adf",
-		"url": "https://old.thlib.org/cgi-bin/thl/lbow/phonetics.pl",
-		"body": "input=sgam+po+pa&type=thl&words=sep&sep_join=-&send=Make+Phonetics",
-		"status": 200,
-		"bytes": 5153,
-		"sha256": "b8daf7b6d2873a4eef03a3152f888a4a099667dc81f0401eb8dcb08187fd6762"
+		"bytes": 858978,
+		"sha256": "203a4fa3cc16d8817a53704c8ba3251d21bb735deae40725700fc748c3c3c4fa",
+		"reduced": "headwords only: the copyrighted dictionary bodies are not kept"
 	},
 	{
 		"key": "1a368df9f218e201b4fa36ab1a6efbd53c6f13b7",
 		"url": "https://purl.bdrc.io/resource/P1844",
 		"body": "",
 		"status": 200,
-		"bytes": 14045,
-		"sha256": "be5b986be067379391162397b226204e4f55bf57bfeefa4610fd1c5235393028"
+		"bytes": 18595,
+		"sha256": "07fa6b654cda7e6e764fd1c1d7857eb125a187bcc4800d8ac273e2eb7618af82"
 	},
 	{
 		"key": "1f592f14fee9175fb3fd843e922b1760051eafb1",
 		"url": "https://purl.bdrc.io/resource/P1853",
 		"body": "",
 		"status": 200,
-		"bytes": 10337,
-		"sha256": "300bd627d1bfaca88fcbdf86fee3ac412938a71599510d671f8ab5a68fee3409"
+		"bytes": 14887,
+		"sha256": "f9a6658d0fd50a05ce96881e7376aa11976c135e34a13cf907811b4ad0061627"
 	},
 	{
 		"key": "22d3de3849b787bb5903f6dd4423a062e8aacb56",
@@ -77,8 +85,8 @@
 		"url": "https://purl.bdrc.io/resource/P865",
 		"body": "",
 		"status": 200,
-		"bytes": 13892,
-		"sha256": "cc1e3739e86274b2d51c30a4627709be4e55f9fda13a37ad73750674af30b4e2"
+		"bytes": 18442,
+		"sha256": "cbeec8f91d9874bfd867b0dae903bfd3fdc452589b119aacba8f34235772fc3f"
 	},
 	{
 		"key": "4c7425698ce1673ed625e623338d10441b120383",
@@ -93,24 +101,24 @@
 		"url": "https://books.google.com/books/about/x.html?id=s61Sj5amlx0C",
 		"body": "",
 		"status": 200,
-		"bytes": 57536,
-		"sha256": "0f70d1dbc379594b2c7ecaecfa4514ce791445935d4816f01ae4687e467a5118"
+		"bytes": 57357,
+		"sha256": "20baf3aec3ce1c38785349d32eaa9d61f94ca35f40132d91599112153cf753f1"
 	},
 	{
 		"key": "4f7f52940be16aa507fab81e227f24fc3d52343f",
 		"url": "https://purl.bdrc.io/resource/P736",
 		"body": "",
 		"status": 200,
-		"bytes": 11471,
-		"sha256": "b7e9ae39f8cb9b117dc998b33dbf202a598d0a3215959aa64c16487fbfb25060"
+		"bytes": 16021,
+		"sha256": "8dd727c384792eaf2d1107e043b2289ea8bd4eb10103d1ff861e17a5204c78a0"
 	},
 	{
 		"key": "51aeffc5469db57fb6a3f56dcac60a280e41936b",
 		"url": "https://purl.bdrc.io/resource/P1056",
 		"body": "",
 		"status": 200,
-		"bytes": 18789,
-		"sha256": "e99ff67e766c6e9a9142f555b9bec4e541ebff3964f90d78b8b1ac04d24b0137"
+		"bytes": 23339,
+		"sha256": "6520a4628c11f130c08ae2702a4139814349174870138e1c601e5adb29d8c2b3"
 	},
 	{
 		"key": "57dece5733ba5dc08d515da9991139d656213c2e",
@@ -137,12 +145,20 @@
 		"sha256": "16bed29667a0b478554851969afacb7f0d23e0756c8382c77682d5a0767cd6e6"
 	},
 	{
+		"key": "746875508f498feea137796050f417a6aa4b1fb5",
+		"url": "https://bo.wikipedia.org/w/api.php?action=query&redirects=1&format=json&titles=%E0%BD%A2%E0%BE%97%E0%BD%BA%E0%BC%8B%E0%BD%96%E0%BD%99%E0%BD%B4%E0%BD%93%E0%BC%8B%E0%BD%98%E0%BD%B2%E0%BC%8B%E0%BD%A3%E0%BC%8B%E0%BD%A2%E0%BD%A6%E0%BC%8B%E0%BD%94%E0%BC%8B",
+		"body": "",
+		"status": 200,
+		"bytes": 197,
+		"sha256": "f8450f191a33c7d05bd02f1e7f3601a8daff8784909966d204b876921e7f25fc"
+	},
+	{
 		"key": "758d49c01b9c47ea7f7a14758ffdc5e289d6d828",
 		"url": "https://www.lotsawahouse.org/bo/tibetan-masters/dudjom-rinpoche/",
 		"body": "",
 		"status": 200,
-		"bytes": 83003,
-		"sha256": "d11f4a8b54aff224e93bd0e91cbf363a1dcef1c55a4a7f3211cd1d8973f9ff10"
+		"bytes": 84660,
+		"sha256": "8e3a22b46e5ef3ae7701800828604bacf6ef9f05df7e8e1136dc7b263927fee7"
 	},
 	{
 		"key": "763cc5ea1f9508934adb7fd8ec97509a850f6d96",
@@ -157,16 +173,16 @@
 		"url": "https://www.lotsawahouse.org/bo/tibetan-masters/tsongkhapa/",
 		"body": "",
 		"status": 200,
-		"bytes": 22621,
-		"sha256": "84b889c71aec42e17b059407b9aaf9ea606761e9117a2b109c705b49eef5825b"
+		"bytes": 23336,
+		"sha256": "9639e48ba16aeed32bc3b274b90f542b43058e04762ded4ce8eb8adfcb7c112d"
 	},
 	{
 		"key": "7b88daab84c93d5fb1630bf89304741023edb029",
 		"url": "https://purl.bdrc.io/resource/P64",
 		"body": "",
 		"status": 200,
-		"bytes": 18322,
-		"sha256": "5c7efa56eb113176f744b594c1337f6a6a4c21f0c06853c1bd2dd6c1fd4f72a1"
+		"bytes": 22872,
+		"sha256": "46bdb6a4d77207747d8dc812150a70fc00e5d83237336e2b58ed51e3704033b5"
 	},
 	{
 		"key": "7fa6a2a88fb3c6da4e3628352cf85a87bffc2c41",
@@ -189,8 +205,8 @@
 		"url": "https://www.lotsawahouse.org/bo/tibetan-masters/dudjom-rinpoche/short-prayer-for-long-life-of-sixteenth-karmapa",
 		"body": "",
 		"status": 200,
-		"bytes": 14551,
-		"sha256": "a2b27f21b779bf2ee4991c4434db6732b34d46f9acbdd2c16db9b78c7f13fc75"
+		"bytes": 15398,
+		"sha256": "ec3b33b43e109a5fc7703224bb041e093f3d5dcf8c2c4b5a8d5775794fda7c76"
 	},
 	{
 		"key": "9385482780d363dfa5d4f2cfc7bf5ed27cf9069c",
@@ -209,12 +225,12 @@
 		"sha256": "16a8087c2548d71fdc898bf290f9b2438622a57b3690e84dfeb4121dcc27d76f"
 	},
 	{
-		"key": "9a0a6b3a3ae7a84b39d7ff32556c1e3e0199fdba",
-		"url": "https://bo.wikipedia.org/w/api.php?action=query&redirects=1&format=json&titles=%E0%BD%A6%E0%BE%92%E0%BD%98%E0%BC%8B%E0%BD%94%E0%BD%BC%E0%BC%8B%E0%BD%94%E0%BC%8B",
+		"key": "a630ca7de2a744d1e7bc35c83003406b18ebae50",
+		"url": "https://bo.wikipedia.org/w/api.php?action=query&redirects=1&format=json&titles=%E0%BD%A2%E0%BE%97%E0%BD%BA%E0%BC%8B%E0%BD%A6%E0%BE%92%E0%BD%98%E0%BC%8B%E0%BD%94%E0%BD%BC%E0%BC%8B%E0%BD%94%E0%BC%8B",
 		"body": "",
 		"status": 200,
-		"bytes": 132,
-		"sha256": "1f7c3761127e50d09d673ca3ea5c81c749ba6029cff220f177afc10df4aabb55"
+		"bytes": 156,
+		"sha256": "2183fa24f9504ea69df24cd5faa6529e69d43619dfb142dbecf57da4a581a0fc"
 	},
 	{
 		"key": "bf37ab78185c4cd0ff5fa5a8b62a63f3b4ece985",
@@ -225,6 +241,14 @@
 		"sha256": "42ba1b39ad115ce370ad11051a704283db15adb56b302466cf3462e6a02c8a72"
 	},
 	{
+		"key": "c0cb8e2d6261b5559a091f4c0fabd0c930d64a2c",
+		"url": "https://old.thlib.org/cgi-bin/thl/lbow/phonetics.pl",
+		"body": "input=rje-sgam+po+pa&type=thl&words=sep&sep_join=-&send=Make+Phonetics",
+		"status": 200,
+		"bytes": 5161,
+		"sha256": "d243a4c25c672c14aae5797d8f974b72f94da5c1b1114c63c5dc73dadd9e046f"
+	},
+	{
 		"key": "c15e94df0f0abaebb93fe700f8d51dabb2886c62",
 		"url": "https://old.thlib.org/cgi-bin/thl/lbow/phonetics.pl",
 		"body": "input=chos+%27khor-dus+chen&type=thl&words=sep&sep_join=-&send=Make+Phonetics",
@@ -233,12 +257,12 @@
 		"sha256": "f250c9011bdd85e4c006382979bea3f07bf42b032dcf736b242585772a5fcbcf"
 	},
 	{
-		"key": "c4577dba641c93a10d9a44df0e19e5588e5d7911",
-		"url": "https://bo.wikipedia.org/w/api.php?action=query&redirects=1&format=json&titles=%E0%BD%98%E0%BD%B2%E0%BC%8B%E0%BD%A3%E0%BC%8B%E0%BD%A2%E0%BD%A6%E0%BC%8B%E0%BD%94%E0%BC%8B",
-		"body": "",
+		"key": "ce4851ef36589dc5b528664641fbded00d32a18a",
+		"url": "https://old.thlib.org/cgi-bin/thl/lbow/phonetics.pl",
+		"body": "input=rje+btsun-mi+la+ras+pa&type=thl&words=sep&sep_join=-&send=Make+Phonetics",
 		"status": 200,
-		"bytes": 139,
-		"sha256": "e341f2a5a11301eaf6c3ebf92d5e38a8ab6e578ecbdaae908d61f1bf2b53ee1a"
+		"bytes": 5174,
+		"sha256": "ec9025f2ff6f6ab0bb3a49f40c9e65c6fdf0b4a7c7b2031aec6d96ef07f3aaae"
 	},
 	{
 		"key": "d0e56c1cc4812e81e95652c8b880925ac8abacb8",
@@ -247,14 +271,6 @@
 		"status": 200,
 		"bytes": 335979,
 		"sha256": "ac369a9f66f48a20257cf07c336d878e44128e537ac7a51ba27c2fc80dbf45eb"
-	},
-	{
-		"key": "d3f24306a08ded75f92de425a1f4226f6f0f7e5b",
-		"url": "https://old.thlib.org/cgi-bin/thl/lbow/phonetics.pl",
-		"body": "input=mi+la+ras+pa&type=thl&words=sep&sep_join=-&send=Make+Phonetics",
-		"status": 200,
-		"bytes": 5156,
-		"sha256": "387ba31af96f22efb984bc31415f85988d5fd7b29ac7e0402f7974b72e289b3d"
 	},
 	{
 		"key": "d48852695398a99884f9edcd0a942bcc3b13ca4d",
@@ -285,17 +301,17 @@
 		"url": "https://purl.bdrc.io/resource/P4956",
 		"body": "",
 		"status": 200,
-		"bytes": 17615,
-		"sha256": "9a572c83bcaaaca8670ffb75a2e4fb1eb14c903da7020e129b2184c17830a4b9"
+		"bytes": 22165,
+		"sha256": "935ce91e5359ef9a1390e28174666d8de63ed016123c560c8bf508f648ff20ea"
 	},
 	{
 		"key": "e3a1678bfc560985a393459da036d9657e2d82d4",
 		"url": "https://raw.githubusercontent.com/christiansteinert/tibetan-dictionary/master/_input/dictionaries/public/34-dung-dkar-tshig-mdzod-chen-mo-Tib",
 		"body": "",
 		"status": 200,
-		"reduced": true,
 		"bytes": 301773,
-		"sha256": "c48626e75f23232b85899e7c3d17204e22e039ad405ce20ffe24986029239c49"
+		"sha256": "c48626e75f23232b85899e7c3d17204e22e039ad405ce20ffe24986029239c49",
+		"reduced": "headwords only: the copyrighted dictionary bodies are not kept"
 	},
 	{
 		"key": "e86dd4f094cf21c542709cd5aee1f58d30133689",

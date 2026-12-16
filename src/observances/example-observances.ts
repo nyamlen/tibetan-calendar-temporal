@@ -28,8 +28,9 @@
  *
  * ## English names
  *
- * The four great days and the seven anniversaries carry FPMT's own labels, word for word, each
- * following one year's printing where FPMT's varies. The Heruka, Ḍākinī and Dharma Protector day
+ * The four great days and five of the seven anniversaries carry FPMT's own labels, word for word, each
+ * following one year's printing where FPMT's varies. Jetsün Milarepa and Je Gampopa are FPMT's
+ * "Milarepa" and "Gampopa" with the teacher's title added. The Heruka, Ḍākinī and Dharma Protector day
  * names are authored, composed from the dedications Cornu's summary of Dudjom Rinpoche gives those
  * days. The others, and the level names and the config's own, are authored too. [`docs/observances.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/observances.md)
  * gives each name's basis.
@@ -177,12 +178,17 @@ export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 
 		// ---- Seven persons, each on one Tibetan date ----
 		//
-		// Named by FPMT's labels. The label does not say whether the day is a birth or a passing,
+		// Named by FPMT's labels, with the teacher's title added to the two that print none, Jetsün Milarepa and
+		// Je Gampopa. The label does not say whether the day is a birth or a passing,
 		// and FPMT does not either, so neither does the tag.
 		{
 			id: "milarepa",
-			englishName: "Milarepa",
-			tibetanName: { tibetan: "མི་ལ་རས་པ", wylie: "mi la ras pa", phonetic: "milarepa" },
+			englishName: "Jetsün Milarepa",
+			tibetanName: {
+				tibetan: "རྗེ་བཙུན་མི་ལ་རས་པ",
+				wylie: "rje btsun mi la ras pa",
+				phonetic: "jetsün milarepa",
+			},
 			level: "everyone",
 			tags: ["anniversary"],
 			when: { type: "annual", dates: [{ month: 1, day: 14 }] },
@@ -197,8 +203,8 @@ export const EXAMPLE_OBSERVANCES: ObservanceConfig = deepFreeze({
 		},
 		{
 			id: "gampopa",
-			englishName: "Gampopa",
-			tibetanName: { tibetan: "སྒམ་པོ་པ", wylie: "sgam po pa", phonetic: "gampopa" },
+			englishName: "Je Gampopa",
+			tibetanName: { tibetan: "རྗེ་སྒམ་པོ་པ", wylie: "rje sgam po pa", phonetic: "jé gampopa" },
 			level: "everyone",
 			tags: ["anniversary"],
 			when: { type: "annual", dates: [{ month: 6, day: 15 }] },

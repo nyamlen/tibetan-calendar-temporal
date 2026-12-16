@@ -24,7 +24,9 @@
  *    kept — equal to it or opening with it as whole words — from BDRC's person record, a gate-only
  *    headword, Lotsawa House's Tibetan page heading or a work's title page, Tibetan Wikipedia (title and list are one group), or a
  *    Google Books catalogue record whose published title opens with it; BDRC's record is also the
- *    identity anchor. Das's index is never a witness, because the aggregate's indexes list headwords
+ *    identity anchor. A passage of running text on Lotsawa House or Tibetan Wikipedia may state it too
+ *    (Andreas, 2026-12-16): the row names the page, the match is on whole syllables, and the passage
+ *    belongs to its site's one group. Das's index is never a witness, because the aggregate's indexes list headwords
  *    their book does not print.
  * 4. **The sense is read, not the presence.** A Jäschke sense is carried as data read from the page
  *    image (archive.org `tibetanenglishdi00jsuoft`, image n = printed page + 25) with the index
@@ -161,8 +163,8 @@ const NAMES = [
 		id: "milarepa",
 		kind: "person",
 		anchor: "mi la ras pa",
-		wylie: "mi la ras pa",
-		recordPhonetic: "milarepa",
+		wylie: "rje btsun mi la ras pa",
+		recordPhonetic: "jetsün milarepa",
 		bdrc: "P1853",
 	},
 	{
@@ -177,8 +179,10 @@ const NAMES = [
 		id: "gampopa",
 		kind: "person",
 		anchor: "sgam po pa",
-		wylie: "sgam po pa",
-		recordPhonetic: "gampopa",
+		wylie: "rje sgam po pa",
+		recordPhonetic: "jé gampopa",
+		lotsawaPassage: "jokyab-pema-trinle-nyingpo/gampopa-guru-yoga",
+		wikipediaPassage: "ཀརྨ་པ་དུས་གསུམ་མཁྱེན་པ་",
 		bdrc: "P1844",
 	},
 	{
@@ -333,6 +337,22 @@ function ewtsLabels(record) {
 /** Whether a label states `wylie`: equal to it, or opening with it as whole words. */
 const labelStates = (label, wylie) => label === wylie || label.startsWith(`${wylie} `);
 
+/**
+ * The first place running Tibetan text states `script`, with up to four syllables after it, or null.
+ *
+ * Whole syllables only: no Tibetan letter may touch the name on either side, except the genitive འི on
+ * its last syllable. The syllable before it is free, because running text puts a tsheg there, but for
+ * one: after ཆོས the name's རྗེ belongs to ཆོས་རྗེ, another title, and a near spelling is no witness.
+ */
+function passageStating(text, script) {
+	const letter = "[\\u0F40-\\u0FBC]";
+	const found = new RegExp(
+		`(?<!${letter})(?<!ཆོས་)${script}(?:འི)?(?!${letter})(?:་${letter}+){0,4}`,
+		"u",
+	).exec(text);
+	return found?.[0] ?? null;
+}
+
 /** Numeric and the four named HTML entities, as Google Books writes a Tibetan title. */
 function decodeEntities(text) {
 	return text
@@ -364,6 +384,16 @@ function proveOwnPredicates() {
 		["tsong kha pa blo bzang grags pa", "rje tsong kha pa", false],
 	]) {
 		if (labelStates(label, wylie) !== want) broken.push(`labelStates(${label}, ${wylie})`);
+	}
+	for (const [text, want] of [
+		["མཚོས་རྗེ་སྒམ་པོ་པའི་དུས་གསུམ་རྣམ་ཐར་ལ་", "རྗེ་སྒམ་པོ་པའི་དུས་གསུམ་རྣམ་ཐར"],
+		["གསན། རྗེ་སྒམ་པོ་པ།", "རྗེ་སྒམ་པོ་པ"],
+		["ཆོས་རྗེ་སྒམ་པོ་པའི་", null],
+		["དཔལ་སྒམ་པོ་པའི་", null],
+		["རྗེ་སྒམ་པོ་པས་", null],
+		["བརྗེ་སྒམ་པོ་པ་", null],
+	]) {
+		if (passageStating(text, "རྗེ་སྒམ་པོ་པ") !== want) broken.push(`passageStating(${text})`);
 	}
 	if (decodeEntities("&#97;&#98;&amp;&lt;") !== "ab&<")
 		broken.push("decodeEntities read an entity wrongly");
@@ -568,11 +598,15 @@ async function wikipediaTitleFor(script) {
 	};
 }
 
-const wikipediaListData = await wikipediaJson(
-	`https://bo.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=${encodeURIComponent("བོད་ཀྱི་མཁས་དབང་།")}`,
-);
-const wikipediaList =
-	Object.values(wikipediaListData.query?.pages ?? {})[0]?.revisions?.[0]?.slots?.main?.["*"] ?? "";
+/** The wikitext of a Tibetan Wikipedia article, or "" if there is none. */
+async function wikipediaArticle(title) {
+	const data = await wikipediaJson(
+		`https://bo.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&titles=${encodeURIComponent(title)}`,
+	);
+	return Object.values(data.query?.pages ?? {})[0]?.revisions?.[0]?.slots?.main?.["*"] ?? "";
+}
+
+const wikipediaList = await wikipediaArticle("བོད་ཀྱི་མཁས་དབང་།");
 if (wikipediaList.length < 500)
 	fail("all", 3, "the Tibetan Wikipedia list article could not be read, or has shrunk");
 
@@ -774,6 +808,31 @@ for (const name of NAMES) {
 				fail(name.id, 3, `Lotsawa House lookup failed: ${error.message}`);
 			}
 		}
+		if (name.lotsawaPassage) {
+			try {
+				const html = await fetchWithRetry(
+					`https://www.lotsawahouse.org/bo/tibetan-masters/${name.lotsawaPassage}`,
+					undefined,
+					"Lotsawa House",
+				);
+				const passage = passageStating(html.replace(/<[^>]+>/g, " "), name.tibetan);
+				if (passage !== null)
+					groups.set(
+						"Lotsawa House",
+						[
+							groups.get("Lotsawa House") ?? [],
+							{
+								source: "Lotsawa House, a passage of running text",
+								entry: `/bo/tibetan-masters/${name.lotsawaPassage} (${passage})`,
+								page: null,
+							},
+						].flat(),
+					);
+				else states.push(`no passage of Lotsawa House's ${name.lotsawaPassage} states it`);
+			} catch (error) {
+				fail(name.id, 3, `Lotsawa House lookup failed: ${error.message}`);
+			}
+		}
 		if (name.googleBooks) {
 			try {
 				const html = await fetchWithRetry(
@@ -806,7 +865,22 @@ for (const name of NAMES) {
 				page: null,
 			});
 		else states.push("not listed in the Tibetan Wikipedia article བོད་ཀྱི་མཁས་དབང་།");
-		// A title and a list item are one site and one editing community: one group, however many pages.
+		if (name.wikipediaPassage) {
+			const passage = passageStating(await wikipediaArticle(name.wikipediaPassage), name.tibetan);
+			await sleep(1500);
+			if (passage !== null)
+				wikipedia.push({
+					source: "Tibetan Wikipedia, a passage of running text",
+					entry: `${name.wikipediaPassage} (${passage})`,
+					page: null,
+				});
+			else
+				states.push(
+					`no passage of the Tibetan Wikipedia article ${name.wikipediaPassage} states it`,
+				);
+		}
+		// A title, a list item and a passage are one site and one editing community: one group, however
+		// many pages.
 		if (wikipedia.length > 0) groups.set("Tibetan Wikipedia", wikipedia);
 		for (const w of groups.values()) name.provenance.witnesses.push(...[w].flat());
 		const variant = JAESCHKE_VARIANTS[name.id];

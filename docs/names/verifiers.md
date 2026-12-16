@@ -65,8 +65,8 @@ a report — say that these passages are human-supplied. Do not work around the 
 
 **The approved witness types are a short list, and each counts once as a group.** For a person: BDRC's
 person record (identity anchor, and a spelling witness only where it states the proposed spelling), a
-gate-only headword, a Lotsawa House page heading or a work's own title page (one group), Tibetan
-Wikipedia's title or list (one group), and a Google Books catalogue record whose published title
+gate-only headword, a Lotsawa House page heading, a work's own title page or a passage of running text (one group), Tibetan
+Wikipedia's title, list or a passage (one group), and a Google Books catalogue record whose published title
 opens with the exact spelling. For a term: a dictionary head word read from a page image or entry, the
 Mahāvyutpatti's pairing, and Rigpa Wiki as a whole-term witness, human-supplied. Check 5 tests each word of a
 marked name whole against the headwords of the Mahāvyutpatti and the two Tibetan–Tibetan dictionaries, through
