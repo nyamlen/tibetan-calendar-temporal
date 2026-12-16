@@ -45,6 +45,20 @@ Every practice day found in the calendars examined so far is fixed in one of six
   Such an anniversary begins in a stated year: a passing anniversary must not appear in the years before the passing.
   The shipped example carries none, because a living teacher's birthday changes when they pass; the guide shows one as a worked example.
 
+### Where three calendars put a holy day
+
+| Calendar | Date carried by two days | Skipped date | Two months with one number |
+|---|---|---|---|
+| **Rabten Choeling's website** | first day | day after | yearly days in the first month |
+| **Drukpa Lunar Calendar app** | first day | day before | yearly days in the first month |
+| **FPMT, yearly days** | usually the second day | day before | first month |
+| **FPMT, monthly days** | both days | not marked | both months |
+
+Sojong is counted and follows none of these rows, and Rabten Choeling's calendar marks a new moon on the day before when day 30 is skipped.
+FPMT states its rule for yearly days; the other rows are read from the dates each calendar prints.
+Rabten Choeling's were compared from 2000 to 2100 CE ([evidence](../scripts/evidence/rabten-holy-days/README.md)).
+The app's rest on eight months, which hold only three doubled and two skipped holy days and one yearly day in a doubled month.
+
 ## Who a practice is for
 
 Not every practice day is for everyone.

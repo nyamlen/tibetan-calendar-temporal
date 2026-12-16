@@ -824,6 +824,14 @@ nothing and reports success.
   Still to ask: who calculates it, what they call the system, whether it runs Henning's software, and how to buy the printed edition its App Store page names.
   Also open: whether any almanac in use follows the system Berzin describes for the Drukpa Kagyu and Bhutan, in [traditions.md](../sources/traditions.md#who-uses-which).
 
+- [ ] **Document that the engine gives the holy days of Rabten Choeling's calendar and of the Drukpa Lunar Calendar app.**
+  Measured 2026-12-16: with `PHUGPA_A2_EXACT` it gives both calendars' holy days once a config states each one's conventions, so no engine change is needed.
+  [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) reruns the Rabten comparison and lists its exceptions; the app's marks were read once and are not committed.
+  - [ ] Andreas compares the holy-day squares read from the eight app screenshots with the app; then they join `test/fixtures/drukpa-app.ts`, with a test that they follow `doubledDay: "first"`, `skippedDay: "preceding"` and `leapMonth: "leap"`.
+    The eight months hold only three doubled and two skipped holy days, so read a few more months with one first.
+  - [ ] Add the reviewed sentences to [why-trust-these-dates.md](../why-trust-these-dates.md), [validation-sources.md](../sources/validation-sources.md) and [testing.md](testing.md).
+    The first ships, so its suite registers each new figure in the same commit.
+
 - [x] **Commit the Rabten Choeling day-number comparison as evidence.**
   Done 2026-12-16: [`scripts/evidence/rabten-days/`](../../scripts/evidence/rabten-days/README.md) reruns the day numbers and the leap label the trust page states.
   Run over the whole century it also found that the element pairs match the exact value on every day and the rounded one on all but five.
