@@ -54,6 +54,12 @@ Every practice day found in the calendars examined so far is fixed in one of six
 | **FPMT, yearly days** | usually the second day | day before | first month |
 | **FPMT, monthly days** | both days | not marked | both months |
 
+**On most days the three calendars agree, whichever `a₂` they follow.**
+FPMT's dates follow `PHUGPA_A2_ROUNDED`, and those of Rabten Choeling and the app `PHUGPA_A2_EXACT`.
+Those two configs give the same day number on every day from 20 November 2025 to 5 November 2045 CE (Tibetan 2152–2172), and before that they last differed on 19 November 2025.
+So in those years a holy day that falls on different days in two of these calendars almost always does so because their conventions for doubled and skipped dates differ, not because of `a₂`.
+In 2024, 4 of month 6 was carried by two days: Rabten Choeling's calendar and the app keep Chökhor Düchen on the first, 9 July, and FPMT on the second, 10 July.
+
 Sojong is counted and follows none of these rows, and Rabten Choeling's calendar marks a new moon on the day before when day 30 is skipped.
 FPMT states its rule for yearly days; the other rows are read from the dates each calendar prints.
 Rabten Choeling's were compared from 2000 to 2100 CE ([evidence](../scripts/evidence/rabten-holy-days/README.md)).
