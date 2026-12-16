@@ -381,7 +381,7 @@ The two differ in exactly one constant, the lunar anomaly increment `a₂` — h
 Where two months have the same number, the app puts a plus sign on the second in both pairs checked, and this package marks the first as the leap month.
 `PHUGPA_A2_EXACT` gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
 If you do not know which you want, keep the default: `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172), so in those years the choice makes no difference.
-`BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` split the same way.
+For Bhutan the choice is the same one: `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` give the same date on every day from 25 April 2020 to 1 July 2047 (Tibetan 2147–2174).
 Bhutan also places its leap month *after* the regular month sharing its number, where every other version places it before, and names its weekdays one planet ahead of Tibet — both are configuration, not special cases in the arithmetic.
 
 They differ on about **one day in 4,100 days** — nine days in the twentieth century and eight in the twenty-first, `2025-11-19` above being one of them.

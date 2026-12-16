@@ -22,7 +22,7 @@ import { addMonths, monthsBetween, nextFullMoon } from "../src/navigation.js";
 import { EXAMPLE_OBSERVANCES, getObservances } from "../src/observances/index.js";
 import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
 import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
-import { phugpaDifferences, sameDateWindow } from "./support/a2-choice.js";
+import { a2Differences, sameDateWindow } from "./support/a2-choice.js";
 
 const iso = (s: string) => Temporal.PlainDate.from(s);
 
@@ -373,12 +373,24 @@ describe("the README's advice to keep the default", () => {
 	});
 
 	it("is right that the choice makes no difference inside it", { timeout: 60_000 }, () => {
-		expect(phugpaDifferences(window.from, window.to)).toEqual([]);
+		expect(a2Differences(window.from, window.to)).toEqual([]);
 	});
 
 	it("ends the window on the last such day", () => {
 		const next = window.to.add({ days: 1 });
-		expect(phugpaDifferences(next, next)).toEqual([next.toString()]);
+		expect(a2Differences(next, next)).toEqual([next.toString()]);
+	});
+});
+
+describe("the README's window for the two Bhutanese configs", () => {
+	it("is true on every day, and both its ends are the last such days", { timeout: 60_000 }, () => {
+		const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+		const { from, to, tibetanYears } = sameDateWindow(readme, "BHUTAN");
+		const [before, after] = [from.subtract({ days: 1 }), to.add({ days: 1 })];
+		expect(tibetanYears).toEqual(
+			[from, to].map((day) => isoToTibetan(day, BHUTAN_A2_ROUNDED).year),
+		);
+		expect(a2Differences(before, after, "BHUTAN")).toEqual([before, after].map(String));
 	});
 });
 

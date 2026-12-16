@@ -10,7 +10,7 @@ import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js"
 import type { TraditionConfig } from "../src/traditions/types.js";
 import { FPMT_OBSERVANCES } from "./fixtures/fpmt-observances.js";
 import { MANSION_NAMES } from "./fixtures/mansion-names.js";
-import { longDate, phugpaDifferences, sameDateWindow } from "./support/a2-choice.js";
+import { a2Differences, longDate, sameDateWindow } from "./support/a2-choice.js";
 
 /**
  * The figures and the month-to-mansion table in `docs/how-it-is-calculated.md`.
@@ -225,7 +225,7 @@ describe("how-it-is-calculated claims", () => {
 			expect(window.tibetanYears).toEqual(
 				[window.from, window.to].map((day) => isoToTibetan(day).year),
 			);
-			expect(phugpaDifferences(window.from, next)).toEqual([next.toString()]);
+			expect(a2Differences(window.from, next)).toEqual([next.toString()]);
 		});
 
 		it("names the one day FPMT's calendars cover on which the values differ, and FPMT's side", () => {
