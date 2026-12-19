@@ -18,7 +18,7 @@ How the dates this package computes are checked against published calendars is i
 - [Three lengths, all called a month](#three-lengths-all-called-a-month)
 - [Doubled and skipped days, the part that surprises everyone](#doubled-and-skipped-days-the-part-that-surprises-everyone)
 - [Mean motion, then corrections](#mean-motion-then-corrections)
-- [What `a₂` is, and why there are two of them](#what-a₂-is-and-why-there-are-two-of-them)
+- [What `a₂` is, and why there are two of them](#what-a-is-and-why-there-are-two-of-them)
 - [Where traditions differ, in summary](#where-traditions-differ-in-summary)
 - [Why the months are named after stars](#why-the-months-are-named-after-stars)
 - [The sixty-year cycle: one cycle, two reckonings, two name lists](#the-sixty-year-cycle-one-cycle-two-reckonings-two-name-lists)

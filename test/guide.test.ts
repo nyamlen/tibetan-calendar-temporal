@@ -44,6 +44,7 @@ import {
 import { parseTibetanDate } from "../src/parse.js";
 import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../src/traditions/bhutan.js";
 import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../src/traditions/phugpa.js";
+import type { TraditionNaming } from "../src/traditions/types.js";
 import { SkippedDayError } from "../src/types.js";
 import { getObservancesChunked } from "./support/observances-chunked.js";
 import { thrownBy } from "./support/thrown.js";
@@ -1402,6 +1403,24 @@ describe("what a tradition config holds, and making your own", () => {
 		expect(Object.keys(BHUTAN_A2_ROUNDED)).toEqual(Object.keys(PHUGPA_A2_ROUNDED));
 	});
 
+	// `naming`'s members are optional, so no shipped config carries all of them and Object.keys cannot
+	// list them. The list is held against the type both ways at typecheck, and the row against the list.
+	it("names every member of naming in the naming row", () => {
+		const namingMembers = [
+			"weekdayOffset",
+			"monthAnimals",
+			"nineNumbers",
+		] as const satisfies readonly (keyof TraditionNaming)[];
+		type Missing = Exclude<keyof TraditionNaming, (typeof namingMembers)[number]>;
+		const complete: [Missing] extends [never] ? true : false = true;
+		expect(complete).toBe(true);
+		const namingRow = fieldTable.find((row) => row[0] === "`naming`");
+		expect(backticked(namingRow?.[1])).toEqual([...namingMembers]);
+		expect(namingRow?.[2]).toBe(`\`${Object.keys(PHUGPA_A2_ROUNDED.naming ?? {}).join("`, `")}\``);
+		expect(namingRow?.[3]).toBe(`\`weekdayOffset: ${BHUTAN_A2_ROUNDED.naming?.weekdayOffset}\``);
+		expect(Object.keys(BHUTAN_A2_ROUNDED.naming ?? {})).toEqual(["weekdayOffset"]);
+	});
+
 	it("prints each config's own scalar values", () => {
 		const cells = (field: string) => fieldTable.find((row) => row[0] === field) ?? [];
 		for (const [column, config] of [
@@ -1557,5 +1576,41 @@ describe("how the two kinds of config meet", () => {
 		);
 		const rule = EXAMPLE_OBSERVANCES.rules.find((r) => r.id === "saga-dawa-duchen");
 		expect(rule?.when).toEqual({ type: "annual", dates: [{ month: 4, day: 15 }] });
+	});
+
+	// The sentence says which lunations differ and that the numbers agree again from month 6, so every
+	// month of 2154 is compared, lunation by lunation, and not only the one day it names.
+	it("is right about which months of 2154 the two traditions number differently", () => {
+		expect(guideText).toContain(
+			"so the two calendars number three lunations differently: from 7 April 2027, Phugpa's months 2, 3 and 4 are Bhutan's 3, 4 and 5.",
+		);
+		expect(guideText).toContain(
+			"The lunation on either side carries the same number in both but is the leap month in only one, Phugpa's leap 2 before them and Bhutan's leap 5 after, and from month 6 the two agree again.",
+		);
+		const phugpa = monthsFor(2154, PHUGPA_A2_ROUNDED);
+		const bhutan = monthsFor(2154, BHUTAN_A2_ROUNDED);
+		// Pair the months by position: `lunation` counts from each config's own epoch, so it differs
+		// across traditions; the same lunation starts on the same day or one day apart.
+		expect(phugpa).toHaveLength(bhutan.length);
+		const apart = phugpa.map((m, i) =>
+			Math.abs(m.firstDay.until(bhutan[i]?.firstDay ?? m.firstDay).days),
+		);
+		expect(Math.max(...apart)).toBeLessThanOrEqual(1);
+		const pairs = phugpa.map((m, i) => [m, bhutan[i]] as const);
+		const differing = pairs.filter(([p, b]) => p.month !== b?.month);
+		expect(differing.map(([p]) => p.monthCode)).toEqual(["M02", "M03", "M04"]);
+		expect(differing.map(([, b]) => b?.monthCode)).toEqual(["M03", "M04", "M05"]);
+		expect(differing[0]?.[0].firstDay.toString()).toBe("2027-04-07");
+		const leapMarkOnly = pairs.filter(
+			([p, b]) => p.month === b?.month && p.isLeapMonth !== b?.isLeapMonth,
+		);
+		expect(leapMarkOnly.map(([p, b]) => `${p.monthCode}/${b?.monthCode}`)).toEqual([
+			"M02L/M02",
+			"M05/M05L",
+		]);
+		const fromMonth6 = phugpa.findIndex((m) => m.monthCode === "M06");
+		expect(phugpa.slice(fromMonth6).map((m) => m.monthCode)).toEqual(
+			bhutan.slice(fromMonth6).map((m) => m.monthCode),
+		);
 	});
 });

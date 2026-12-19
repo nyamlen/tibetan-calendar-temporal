@@ -13,6 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { headingSlug, INVISIBLE } from "./heading-slug.ts";
 
 const root = execFileSync("git", ["rev-parse", "--show-toplevel"], {
 	encoding: "utf8",
@@ -35,23 +36,11 @@ function stripFences(markdown) {
 	return markdown.replace(/^```[\s\S]*?^```/gm, (block) => block.replace(/[^\n]/g, " "));
 }
 
-// Variation selectors and zero-width joiners. GitHub's slugger strips an emoji but keeps
-// the invisible selector trailing it, so `## ⚠️ Clean-room constraint` anchors to a slug
-// with a leading character nobody can type. Both sides of the comparison drop these, so
-// the readable form resolves; the cost is not flagging a link that uses the literal
-// GitHub slug, which is the right trade for a check that must not cry wolf.
-const INVISIBLE = /[\u{FE00}-\u{FE0F}\u{200B}-\u{200D}\u{2060}]/gu;
-
-// Otherwise mirrors GitHub's heading anchor generation: lowercase, drop punctuation,
-// spaces to hyphens. Unicode letters are kept, which matters for IAST diacritics.
-function slugify(heading) {
-	return heading
-		.trim()
-		.toLowerCase()
-		.replace(INVISIBLE, "")
-		.replace(/[^\p{L}\p{N}\s-]/gu, "")
-		.replace(/\s+/g, "-");
-}
+// GitHub's anchor, shared with test/docs-contents.test.ts. INVISIBLE holds the variation
+// selectors and zero-width joiners: GitHub's slugger strips an emoji but keeps the invisible
+// selector trailing it, so `## ⚠️ Clean-room constraint` anchors to a slug with a leading
+// character nobody can type. Both sides of the comparison drop these; heading-slug.ts says why.
+const slugify = headingSlug;
 
 // Links may percent-encode spaces or non-ASCII characters.
 function decode(value) {

@@ -87,6 +87,10 @@ nothing and concludes the year has no new year. This package has `losarFor` for 
 The difference is not a defect in either library; it is what a six-element tuple can and cannot
 express.
 
+**Its Tibetan dates use the rounded lunar anomaly increment `a₂`**, judged from its dates, not its source.
+On 2026-12-19, version 1.0.2, run outside the repository, gave the dates of `PHUGPA_A2_ROUNDED` on all nine days around 2001-02-10, 2006-05-10 and 2025-11-19, the three days from 2000 to 2026 on which the two values of `a₂` give a different day number; `PHUGPA_A2_EXACT` differs from it on five of the nine, in the day number or in which half of a doubled day it is.
+On 2025-11-19, for example, it gives 9/30, the first of a doubled day, as `PHUGPA_A2_ROUNDED` does, where `PHUGPA_A2_EXACT` gives 9/29.
+
 **If you need a Mongolian date today, use this.** That is not a hedge; it is the honest answer —
 this package can express the Mongolian calendar and deliberately does not ship it, because nothing
 has validated a Mongolian date here. `@hnw/date-tibetan` reproduces Janson's Mongolian leap months

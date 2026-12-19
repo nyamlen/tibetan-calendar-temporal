@@ -327,7 +327,7 @@ These are its fields; the declaration's docblocks give each one's full meaning a
 | `leapMonthPosition` | Whether a leap month comes before or after the regular month sharing its number | `'before'` | `'after'` |
 | `meanDate`, `meanSun`, `lunarAnomaly` | How far the date, the sun and the moon's speed cycle advance per month and per day, and where each stood at the start | Janson's Phugpa values | Janson's Bhutanese values |
 | `moonTab`, `sunTab` | The corrections that turn the mean positions into true ones | Janson's tables, the same in both | Janson's tables, the same in both |
-| `naming` | Optional labels: `weekdayOffset` (how many planets ahead the weekday names run) and `monthAnimals`, which the `./astrology` month and lunar-day animals need | `monthAnimals` | `weekdayOffset: 1` |
+| `naming` | Optional labels: `weekdayOffset` (how many planets ahead the weekday names run), `monthAnimals`, which the `./astrology` month and lunar-day animals need, and `nineNumbers` (whether months carry one of the nine numbers, which only Tsurphu calendars give) | `monthAnimals` | `weekdayOffset: 1` |
 
 `PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` differ from these only in `lunarAnomaly`, besides their `id` and `name`.
 
@@ -368,7 +368,7 @@ This is an example, not a shipped config.
 
 ### Two kinds of config
 
-`getObservances`, `observancesOn` and `nextObservance` take **two** configs, and they are unrelated
+`getObservances`, `observancesOn` and `nextObservance` take **two** configs, and they are two different
 things that happen to share a word. Getting them the wrong way round is the easiest mistake to
 make against this API, so they are contrasted here rather than left to be inferred:
 
@@ -416,7 +416,9 @@ sagaDawa(BHUTAN_A2_ROUNDED).date.isoDate.toString();  // '2027-05-20'
 ```
 
 The rule is the fifteenth of month 4 under both.
-In Tibetan year 2154, Phugpa's leap month is month 2 and Bhutan's is month 5, so from month 3 onwards the two calendars give one lunation different numbers: 20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan.
+In Tibetan year 2154, Phugpa's leap month is month 2 and Bhutan's is month 5, so the two calendars number three lunations differently: from 7 April 2027, Phugpa's months 2, 3 and 4 are Bhutan's 3, 4 and 5.
+The lunation on either side carries the same number in both but is the leap month in only one, Phugpa's leap 2 before them and Bhutan's leap 5 after, and from month 6 the two agree again.
+20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan.
 The observance config's conventions — which half of a doubled day, where a skipped day goes, which of two months sharing a number — are applied to the doubled days, skipped days and leap months the tradition computes, so changing the tradition can also change which convention a rule needs.
 
 ### What kind of day it is

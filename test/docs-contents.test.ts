@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { headingSlug } from "../scripts/heading-slug.ts";
 
 // Every shipped document opens with a contents list: a reader arriving from npm has no sidebar.
 // The documents are read from package.json#files, so one joining the tarball is covered here
@@ -8,27 +9,6 @@ import { describe, expect, it } from "vitest";
 const root = new URL("../", import.meta.url);
 const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8")) as { files: string[] };
 const documents = [...new Set(["README.md", ...pkg.files.filter((file) => file.endsWith(".md"))])];
-
-const INVISIBLE = /[\u{FE00}-\u{FE0F}\u{200B}-\u{200D}\u{2060}]/gu;
-
-// GitHub's anchor: each space becomes its own hyphen, so "67 : 65" gives "67--65".
-const githubSlug = (heading: string) =>
-	heading
-		.trim()
-		.toLowerCase()
-		.replace(INVISIBLE, "")
-		.replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "")
-		.replace(/ /g, "-");
-
-// scripts/check-links.mjs' anchor, which collapses runs of whitespace. Where the two differ, a link
-// passes check:links and breaks on GitHub, so such a heading is refused rather than linked.
-const checkLinksSlug = (heading: string) =>
-	heading
-		.trim()
-		.toLowerCase()
-		.replace(INVISIBLE, "")
-		.replace(/[^\p{L}\p{N}\s-]/gu, "")
-		.replace(/\s+/g, "-");
 
 const stripFences = (markdown: string) =>
 	markdown.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, "");
@@ -44,7 +24,7 @@ function headingsOf(markdown: string): Heading[] {
 	const headings: Heading[] = [];
 	for (const [, hashes, text] of stripFences(markdown).matchAll(/^(#{1,6})\s+(.+?)\s*#*$/gm)) {
 		if (hashes === undefined || text === undefined) continue;
-		const base = githubSlug(text);
+		const base = headingSlug(text);
 		const count = seen.get(base) ?? 0;
 		seen.set(base, count + 1);
 		headings.push({ level: hashes.length, text, anchor: count === 0 ? base : `${base}-${count}` });
@@ -82,11 +62,31 @@ describe.each(documents)("%s", (document) => {
 			.map((heading) => `${"  ".repeat(heading.level - 2)}- [${heading.text}](#${heading.anchor})`);
 		expect(contentsOf(markdown)).toEqual(expected);
 	});
+});
 
-	it("has no heading whose GitHub anchor differs from check:links'", () => {
-		const differing = headings
-			.filter((heading) => githubSlug(heading.text) !== checkLinksSlug(heading.text))
-			.map((heading) => heading.text);
-		expect(differing).toEqual([]);
+// scripts/heading-slug.ts, which check:links shares, against the anchors github-slugger 2.0.0 gives,
+// recorded 2026-12-19. The first two broke a link that both checks passed while each kept its own
+// copy of a slug that kept `₂` and collapsed runs of spaces.
+describe("the heading slug", () => {
+	it.each([
+		["What `a₂` is, and why there are two of them", "what-a-is-and-why-there-are-two-of-them"],
+		["The 67 : 65 relation", "the-67--65-relation"],
+		[
+			"Doubled and skipped days — the part that surprises everyone",
+			"doubled-and-skipped-days--the-part-that-surprises-everyone",
+		],
+		["x² and H₂O", "x-and-ho"],
+		["snake_case name", "snake_case-name"],
+		[
+			"A second sixty-year cycle: the element–animal names",
+			"a-second-sixty-year-cycle-the-elementanimal-names",
+		],
+		[
+			"Node 24 has `--harmony-temporal`, and you should not use it here",
+			"node-24-has---harmony-temporal-and-you-should-not-use-it-here",
+		],
+		["The Tibetan (Phugpa) calendar", "the-tibetan-phugpa-calendar"],
+	])("%s", (heading, anchor) => {
+		expect(headingSlug(heading)).toBe(anchor);
 	});
 });

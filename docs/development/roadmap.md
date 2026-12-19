@@ -589,6 +589,13 @@ default. This sentence read "tokens bypass 2FA entirely" until 2026-11-15.
   - **Accepted** (frozen-results review, 2026-12-12): error objects are not frozen, so `code`,
     `requested` and `cause` can be reassigned. An error is thrown, not returned, and nothing the
     package holds is shared through it.
+  - **Accepted** (contents-and-configs review, Andreas, 2026-12-19): `test/readme.test.ts`'s
+    build-your-own case rebuilds `mine` and checks the README holds the same line, rather than
+    running the README's code block; and
+    `test/docs-contents.test.ts` checks a shipped document has a `## Contents` listing every heading
+    after it, not that the list sits near the top, which the README's deliberate Quick start before
+    it would make hard to state. The field-table test reads the scalar cells and the `naming` row;
+    the rows saying "Janson's … values" and "Janson's tables" are prose it does not read.
 - [x] **Composable/additive `ObservanceConfig`s — decide before 1.0.0, not after.** Done: a
       configuration differs from another by a layer, validated and frozen, with no silent drop of
       a convention field. The names in the original entry (`DEFAULT_OBSERVANCES`, `ObservanceKind`,
@@ -1139,6 +1146,8 @@ nothing and reports success.
      step 1 can run. Until then, the README's Traditions sentence "adding Tsurphu is a new config
      object, from Janson's Appendix A.2, and no change to any computation module" is unproven. If
      the fix changes the engine, rewrite that paragraph and its `TSURPHU` sketch in the same release.
+     **Before the next release in any case**, settle that sentence or soften it: it ships to npm
+     beside "You can build your own config", which strengthens it (review, Andreas, 2026-12-19).
 
   **A cross-check candidate, lineage unknown (2026-12-12).**
   [`caltib`](https://pypi.org/project/caltib/) (Python, MIT) has a Tsurphu engine.

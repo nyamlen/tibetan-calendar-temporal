@@ -364,7 +364,9 @@ Node's erase-only type stripping (`erasableSyntaxOnly` catches violations at typ
   three subpaths. `attw` runs `--profile esm-only`: do not add `main` to green a row.
 - **`check:links`** validates relative links and fragments, and this repository's own `blob/main` URLs
   offline; fix inbound links in the same commit.
-  **Never put an em dash in a heading you link to** — this checker's slug and GitHub's differ for it.
+  Its anchors come from `scripts/heading-slug.ts`, which reproduces GitHub's (`github-slugger`) and is
+  pinned by fixed examples in `test/docs-contents.test.ts`: a subscript is dropped (`a₂` → `a`), and each
+  space becomes its own hyphen, so an em dash or `67 : 65` gives a double hyphen. Change the slug only with those examples.
 
 **Seven release-time commands are outside CI**: `coverage`, `bench`, and the five `verify:*` name
 verifiers ([docs/development/coding-standards.md](docs/development/coding-standards.md) lists them). The verifiers' committed
@@ -435,7 +437,7 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
   1.0.0**: every published tarball freezes the absolute URLs pointing at it.
 - **Every shipped document has a contents list**: `README.md` and every `.md` in `package.json#files`.
   A `## Contents` near the top links every `##` and `###` heading after it, in order; a reader arriving from npm has no sidebar.
-  `test/docs-contents.test.ts` holds each list against its headings, and refuses a heading whose GitHub anchor differs from `check:links`' (an em dash, or punctuation between spaces such as `67 : 65`).
+  `test/docs-contents.test.ts` holds each list against its headings, linked by GitHub's anchor, which it shares with `check:links`.
 - **A path rewrite leaves history alone**: `git show <sha>:docs/x.md` names the path as it was at
   that commit, and rewriting it to the new path makes the command fail. `check:links` cannot see it.
 - `package.json#files` ships `docs/guide.md`, `docs/why-trust-these-dates.md` and

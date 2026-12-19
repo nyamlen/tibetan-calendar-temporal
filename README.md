@@ -96,6 +96,7 @@ The dates are checked against calendars drawn from the almanacs published by the
 Those almanacs do not come from Janson's paper, the source of this package's arithmetic, so agreeing with them is independent evidence.
 The dates are also checked day by day against independent implementations written by other people.
 `PHUGPA_A2_EXACT` also gives the day numbers of the Drukpa Lunar Calendar app and of Rabten Choeling's website calendar, on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
+Who calculates either calendar is not known, so this shows the dates are in use, not that the arithmetic is independently confirmed.
 
 The engine itself is a clean-room implementation of Svante Janson's *Tibetan Calendar Mathematics*, written from that paper alone, and every claim it makes about agreement comes with the range of years over which that agreement was checked.
 Agreement quoted without its window is not evidence.
@@ -116,13 +117,13 @@ It also states what is *not* established — which traditions are expressible bu
 |---|---|---|---|---|
 | Language | TypeScript, types shipped | JavaScript | Python | TypeScript, types shipped |
 | Module format | CommonJS, ESM and UMD | ESM, plus a CommonJS build | Python package, no dependencies in its core | ESM; `require()` also works on Node 26 |
-| Date type | legacy `Date` | `Date` + Julian day | `datetime.date` | `Temporal.PlainDate` |
+| Date type | legacy `Date` | `Date` + Julian day | takes `datetime.date` | `Temporal.PlainDate` |
 | Traditions | Phugpa | Phugpa, Bhutanese, Mongolian, as fixed classes | Phugpa, Mongolian, Tsurphu and others, plus astronomical reforms | Phugpa, Bhutanese; more addable as data |
 | Lunar-anomaly constant `a₂` | rounded, judged from its dates | rounded, judged from its dates | not stated | rounded or exact, one config each |
 | What a date carries | a `TibetanDate` class instance | a 6-element tuple | not stated | 15 fields, names in three scripts |
 | Holy days and practice days | — | — | — | configurable rules; each result says how it reached its day |
 | Astrological data | — | — | — | attributes, the lunar mansion and the yoga; no planets or eclipses |
-| Checked against almanacs | — | — | not stated; compared with a planetary ephemeris | yes, and each agreement states the years checked |
+| Checked against almanacs | not stated | not stated | not stated; measures drift against a planetary ephemeris | yes, per config, each agreement with the years checked |
 
 The table compares libraries.
 Edward Henning's open-source calendar software is a program rather than a library, and it computes a full astrological almanac — planets and eclipses included — which this package does not attempt.
@@ -382,7 +383,7 @@ formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
 [Every field, in plain words](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), is in the guide.
 
-The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
+`PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
