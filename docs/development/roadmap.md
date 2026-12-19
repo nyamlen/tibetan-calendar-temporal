@@ -218,12 +218,14 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       Three of those days fall in 2001, 2004 and 2020: 2001-12-10 (10/25 under the rounded value, 10/26 under the exact), 2004-04-10 (2/20 against 2/21) and 2020-04-23 (3/1, first of a doubled pair, against 2/30).
       No Bhutanese calendar for those years is online: when last checked the Ministry published only 2025 and 2026, and the Wayback Machine held only the 2026 PDF. So a printed copy is needed; the next such day is 2047-07-02.
       It must be a calendar the Bhutanese state prints, not one derived from Henning's software as `test/fixtures/bhutan.ts` is, which would be circular; the right cell read off it settles the question.
+      The count's script is [`scripts/evidence/a2-divergences/`](../../scripts/evidence/a2-divergences/README.md).
       The full account is in `docs/sources/validation-sources.md`, "The dates that would settle it". Once settled, update `docs/why-trust-these-dates.md`'s "the next is in 2047 CE".
 
 - [ ] **Say "holy days" in `package.json#description` and the GitHub About, within 255 characters, at the next release** (Andreas, 2026-12-19).
       The README now says "holy days and practice days" where both still say "observances". Replacing the word alone makes the description 267 characters, past the 255 the registry keeps; `test:pack` refuses that, so it cannot ship cut, but the text has to change.
       Measured 2026-12-19: "holy days" alone gives 249; "holy days and practice days" with "independent published calendars" shortened to "published calendars" gives 255 exactly, at the limit; with "names in Tibetan script with phonetics" shortened to "Tibetan names with phonetics" alone it gives 257, still too long; with both shortenings, 245.
       **Chosen** (Andreas, 2026-12-19): keep "independent" and drop "with phonetics", 252 characters: "Tibetan calendar engine for JavaScript, built on Temporal: Phugpa and Bhutanese calendars, holy days and practice days, lunar mansion and elemental yoga, names in Tibetan script; dates checked against independent published calendars. Zero dependencies."
+      Still open, Andreas' question: "names with Tibetan script" instead (254 characters), which says the names come with Tibetan script beside their other forms, where "in" says they are written in it.
       Change both together at release, as CLAUDE.md requires: Andreas edits `package.json` in the release commit and sets the About when he publishes, since npm shows the new text only after a release and GitHub at once; the CHANGELOG line goes under Package metadata.
 
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
