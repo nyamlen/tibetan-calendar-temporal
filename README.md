@@ -1,6 +1,6 @@
 # tibetan-calendar-temporal
 
-Compute Tibetan calendar dates in JavaScript — leap months, doubled and skipped days, moon phases, year names and observances — for almanac applications, practice calendars, and anything that has to show a Tibetan date and be right about it.
+Compute Tibetan calendar dates in JavaScript — leap months, doubled and skipped days, moon phases, year names, holy days and practice days — for almanac applications, practice calendars, and anything that has to show a Tibetan date and be right about it.
 
 It computes two calendars: **Phugpa**, the most widespread version of the Tibetan calendar, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
 The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
@@ -79,7 +79,7 @@ Every claim of agreement with an almanac states the range of years it was checke
 | **Month grids** | A year's months in calendar order with their boundaries, and one entry per calendar day of a month, so a grid needs no arithmetic of its own |
 | **Date arithmetic** | Add days or months, count between two dates, find the next true full or new moon, and reduce a month to one sortable integer for a database key |
 | **Names in three renderings** | Tibetan script, Wylie, and THL Simplified phonetics (with eleven recorded corrections) for every weekday, element, gender, animal and rabjung year — each checked by machine against independent sources before it shipped |
-| **Observances** | The great holy days and the monthly cycle, as configurable rules. Each result says *how* it landed on its day, so a display can show the almanac's footnote instead of presenting a moved date as an exact one |
+| **Holy days and practice days** | The great holy days and the monthly cycle, as configurable rules. Each result says *how* it landed on its day, so a display can show the almanac's footnote instead of presenting a moved date as an exact one |
 | **Astrological attributes** | What kind of day it is, not just which day: the year's five elements, the month's and lunar day's labels, the calendar day's own, and the elemental yoga — which needs the moon's real position, not a cycle. A separate subpath, sourced piece by piece |
 | **Fast, and computed rather than looked up** | No date tables, no network, nothing asynchronous: every answer is integer arithmetic done on the spot, identical on every platform. On a 2026 laptop a conversion takes about 7 µs, a month grid about 0.14 ms and a year of observances in 2–3 ms, so it can run in a render path — [measured, with the machine](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/bench/RESULTS.md#re-recorded-2026-11-18) |
 
@@ -388,6 +388,7 @@ Every function that computes a date takes one, as its last argument or as `tradi
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
 Where two months have the same number, the app puts a plus sign on the second in both pairs checked, and this package marks the first as the leap month.
+[Why the app may mark the second month](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), and how to mark it the same way, is in the guide.
 `PHUGPA_A2_EXACT` gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
 If you do not know which you want, keep the default: `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172), so in those years the choice makes no difference.
 For Bhutan the choice is the same one: `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` give the same date on every day from 25 April 2020 to 1 July 2047 (Tibetan 2147–2174).

@@ -213,6 +213,13 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       A scratch prototype doing that matched the shipped lists on 6,000 months, 1,500 under each shipped config, and was clearly faster; the figures are not quoted here because its harness is not in `bench/`.
       Before adopting it: add a `bench/` row for a single month and re-record, test the stepped values against `trueDate` at both ends of each config's exact range, and keep `trueDate` the one statement of Janson's formula (§7), with the stepped form derived from it in a comment.
 
+- [ ] **Find a printed Bhutanese calendar for 2001, 2004 or 2020, to settle Bhutan's `a₂`** (Andreas, 2026-12-19).
+      `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` give a different day number or first-of-a-doubled-pair mark on only 11 days from 1950 to 2047 CE (14 if the second-of-a-pair mark is counted; measured 2026-12-19), so more days read from a Bhutanese calendar cannot tell them apart: every other day agrees whichever value is right.
+      Three of those days fall in 2001, 2004 and 2020: 2001-12-10 (10/25 under the rounded value, 10/26 under the exact), 2004-04-10 (2/20 against 2/21) and 2020-04-23 (3/1, first of a doubled pair, against 2/30).
+      No Bhutanese calendar for those years is online: when last checked the Ministry published only 2025 and 2026, and the Wayback Machine held only the 2026 PDF. So a printed copy is needed; the next such day is 2047-07-02.
+      It must be a calendar the Bhutanese state prints, not one derived from Henning's software as `test/fixtures/bhutan.ts` is, which would be circular; the right cell read off it settles the question.
+      The full account is in `docs/sources/validation-sources.md`, "The dates that would settle it". Once settled, update `docs/why-trust-these-dates.md`'s "the next is in 2047 CE".
+
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
       field. `rabjung` was split out of `yearName` because the Indian cycle is a numbering and the
