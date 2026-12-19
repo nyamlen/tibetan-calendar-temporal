@@ -1390,3 +1390,172 @@ describe("the days the two Phugpa configs disagree on", () => {
 		for (const date of ["2001-02-10", "2006-05-10", "2025-11-19"]) expect(differ).toContain(date);
 	});
 });
+
+describe("what a tradition config holds, and making your own", () => {
+	const fieldTable = tableRows(
+		"| Field | What it says | `PHUGPA_A2_ROUNDED` | `BHUTAN_A2_ROUNDED` |",
+	);
+
+	it("lists every field of a shipped config, and no other", () => {
+		const listed = fieldTable.flatMap((row) => backticked(row[0]));
+		expect(listed).toEqual(Object.keys(PHUGPA_A2_ROUNDED));
+		expect(Object.keys(BHUTAN_A2_ROUNDED)).toEqual(Object.keys(PHUGPA_A2_ROUNDED));
+	});
+
+	it("prints each config's own scalar values", () => {
+		const cells = (field: string) => fieldTable.find((row) => row[0] === field) ?? [];
+		for (const [column, config] of [
+			[2, PHUGPA_A2_ROUNDED],
+			[3, BHUTAN_A2_ROUNDED],
+		] as const) {
+			expect(cells("`id`, `name`")[column]).toBe(`\`'${config.id}'\`, \`'${config.name}'\``);
+			expect(cells("`epochYear`, `epochMonth`")[column]).toBe(
+				`${config.epochYear}, ${config.epochMonth}`,
+			);
+			expect(cells("`intercalationIndexAtEpoch`")[column]).toBe(
+				String(config.intercalationIndexAtEpoch),
+			);
+			expect(cells("`leapIndexThreshold`")[column]).toBe(String(config.leapIndexThreshold));
+			expect(cells("`leapMonthPosition`")[column]).toBe(`\`'${config.leapMonthPosition}'\``);
+		}
+		expect(PHUGPA_A2_ROUNDED.naming?.monthAnimals).toBeDefined();
+		expect(BHUTAN_A2_ROUNDED.naming?.weekdayOffset).toBe(1);
+		expect(PHUGPA_A2_ROUNDED.moonTab).toEqual(BHUTAN_A2_ROUNDED.moonTab);
+		expect(PHUGPA_A2_ROUNDED.sunTab).toEqual(BHUTAN_A2_ROUNDED.sunTab);
+	});
+
+	it("is right that each exact config differs from its rounded one only in lunarAnomaly, id and name", () => {
+		const differing = (a: object, b: object) =>
+			Object.keys(a).filter(
+				(key) =>
+					JSON.stringify((a as Record<string, unknown>)[key]) !==
+					JSON.stringify((b as Record<string, unknown>)[key]),
+			);
+		expect(differing(PHUGPA_A2_ROUNDED, PHUGPA_A2_EXACT)).toEqual(["id", "name", "lunarAnomaly"]);
+		expect(differing(BHUTAN_A2_ROUNDED, BHUTAN_A2_EXACT)).toEqual(["id", "name", "lunarAnomaly"]);
+	});
+
+	it("gives the leap months it prints, and refuses the partial config with the code it names", () => {
+		const block = fenceStarting("js", "const mine = { ...PHUGPA_A2_ROUNDED");
+		const [build, refuse] = block.split("\n\n");
+		const mine = runBlock(build ?? "", { PHUGPA_A2_ROUNDED, leapMonthNumberFor }, "mine");
+		expect(block).toContain(
+			`leapMonthNumberFor(2151, mine);   // ${leapMonthNumberFor(2151, mine as typeof PHUGPA_A2_ROUNDED)}`,
+		);
+		expect(leapMonthNumberFor(2151, mine as typeof PHUGPA_A2_ROUNDED)).toBe(10);
+		expect(block).toContain(
+			`Phugpa gives ${leapMonthNumberFor(2151)}, the Bhutanese calendar ${leapMonthNumberFor(2151, BHUTAN_A2_ROUNDED)}`,
+		);
+		expect(
+			thrownBy(() =>
+				runBlock(refuse ?? "", { PHUGPA_A2_ROUNDED, isoToTibetan, Temporal }, "undefined"),
+			)?.code,
+		).toBe("TCT_INVALID_TRADITION_CONFIG");
+		expect(refuse).toContain("// throws TCT_INVALID_TRADITION_CONFIG, naming leapIndexThreshold");
+		expect(
+			thrownBy(() =>
+				runBlock(refuse ?? "", { PHUGPA_A2_ROUNDED, isoToTibetan, Temporal }, "undefined"),
+			)?.message,
+		).toContain("leapIndexThreshold");
+	});
+
+	it("prints both markings of 20 March 2027", () => {
+		const block = fenceStarting("js", "const leapSecond = ");
+		const scope = { PHUGPA_A2_EXACT, Temporal, formatTibetanDate, isoToTibetan };
+		const leapSecond = runBlock(block, scope, "leapSecond") as typeof PHUGPA_A2_EXACT;
+		const day = iso("2027-03-20");
+		expect(block).toContain(
+			`formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));  // '${formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT))}'`,
+		);
+		expect(block).toContain(
+			`formatTibetanDate(isoToTibetan(day, leapSecond));       // '${formatTibetanDate(isoToTibetan(day, leapSecond))}'`,
+		);
+		expect(formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT))).toBe("2154-M02L-13");
+	});
+
+	// The guide says "Every day keeps its month and day number" with no range, so it is held over every
+	// whole year of PHUGPA_A2_EXACT's exact range, not over the years it was first measured in. Months,
+	// not days: a day sweep of the same range took 300 s. A month with the same number, the same first
+	// and last day and the same skipped and doubled days numbers every one of its days the same.
+	it("is right that every day keeps its month and day number, over the whole exact range", {
+		timeout: 180_000,
+	}, () => {
+		const leapSecond = {
+			...PHUGPA_A2_EXACT,
+			id: "leap-second",
+			name: "Leap second",
+			leapMonthPosition: "after" as const,
+		};
+		expect(guideText).toContain(
+			"Every day keeps its month and day number; only which month of each pair is the leap month changes.",
+		);
+		const { firstMonth, lastMonth } = exactRangeFor(PHUGPA_A2_EXACT);
+		const bad: string[] = [];
+		let flagged = 0;
+		for (let year = firstMonth.year + 1; year < lastMonth.year; year++) {
+			const a = monthsFor(year, PHUGPA_A2_EXACT);
+			const b = monthsFor(year, leapSecond);
+			if (a.length !== b.length) bad.push(String(year));
+			a.forEach((month, i) => {
+				const other = b[i];
+				if (
+					other === undefined ||
+					month.year !== other.year ||
+					month.month !== other.month ||
+					!month.firstDay.equals(other.firstDay) ||
+					!month.lastDay.equals(other.lastDay) ||
+					month.skippedDays.join() !== other.skippedDays.join() ||
+					month.doubledDays.join() !== other.doubledDays.join()
+				) {
+					bad.push(`${year}/${i}`);
+				}
+				if (other !== undefined && month.isLeapMonth !== other.isLeapMonth) flagged++;
+			});
+		}
+		expect(bad).toEqual([]);
+		expect(flagged).toBeGreaterThan(0);
+	});
+});
+
+describe("how the two kinds of config meet", () => {
+	it("prints the 2027 Saga Dawa Duchen it computes under each tradition", () => {
+		const block = fenceStarting("js", "const sagaDawa = (tradition) => getObservances(");
+		const sagaDawa = runBlock(
+			block.split("\n\n")[0] ?? "",
+			{ getObservances, EXAMPLE_OBSERVANCES, Temporal },
+			"sagaDawa",
+		) as (tradition: typeof PHUGPA_A2_ROUNDED) => { date: { isoDate: Temporal.PlainDate } };
+		for (const [name, tradition] of [
+			["PHUGPA_A2_ROUNDED", PHUGPA_A2_ROUNDED],
+			["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED],
+		] as const) {
+			expect(block).toContain(
+				`sagaDawa(${name}).date.isoDate.toString();  // '${sagaDawa(tradition).date.isoDate.toString()}'`,
+			);
+		}
+		expect(sagaDawa(PHUGPA_A2_ROUNDED).date.isoDate.toString()).toBe("2027-06-18");
+		expect(sagaDawa(BHUTAN_A2_ROUNDED).date.isoDate.toString()).toBe("2027-05-20");
+	});
+
+	it("names the leap months and the month each tradition gives 20 May 2027", () => {
+		expect(leapMonthNumberFor(2154, PHUGPA_A2_ROUNDED)).toBe(2);
+		expect(leapMonthNumberFor(2154, BHUTAN_A2_ROUNDED)).toBe(5);
+		expect(guideText).toContain(
+			"In Tibetan year 2154, Phugpa's leap month is month 2 and Bhutan's is month 5",
+		);
+		const may20 = iso("2027-05-20");
+		expect([
+			isoToTibetan(may20, PHUGPA_A2_ROUNDED).month,
+			isoToTibetan(may20, PHUGPA_A2_ROUNDED).day,
+		]).toEqual([3, 15]);
+		expect([
+			isoToTibetan(may20, BHUTAN_A2_ROUNDED).month,
+			isoToTibetan(may20, BHUTAN_A2_ROUNDED).day,
+		]).toEqual([4, 15]);
+		expect(guideText).toContain(
+			"20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan",
+		);
+		const rule = EXAMPLE_OBSERVANCES.rules.find((r) => r.id === "saga-dawa-duchen");
+		expect(rule?.when).toEqual({ type: "annual", dates: [{ month: 4, day: 15 }] });
+	});
+});

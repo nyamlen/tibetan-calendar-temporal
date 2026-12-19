@@ -193,6 +193,8 @@ On 2025-01-20 it gives day 22, where the Royal Government's calendar and both Bh
 
 **Not known:** who calculates the app's calendar, what they call it, and whether it runs Henning's software, which would make it no independent witness for `a₂`.
 **Its copyright is Drukpa Publications', and its seller on the App Store is Lich Viet Development Joint Stock Company** (read 2026-12-16); what part each has in the calendar is not known.
+The seller publishes two other apps, both Vietnamese lunar calendars, "Lịch Vạn Niên 2027 & Lịch Việt" and "Lịch Vạn Niên 2026, Lịch Âm" (Apple's lookup API, [`itunes.apple.com/lookup?id=1660363031&entity=software`](https://itunes.apple.com/lookup?id=1660363031&entity=software&limit=200&country=us), read 2026-12-19).
+In the Chinese and Vietnamese calendars the intercalary month follows the regular month sharing its number, which may be why the app puts its plus sign on the second of two months; nothing here establishes that.
 The App Store page gives drukpa.com as the app's website. Archived copies show that this was Drukpa Publications' own site, that it presented H.H. the Gyalwang Drukpa, who leads the northern branch of the Drukpa Kagyu, as ["the spiritual head of the Drukpa Lineage"](https://web.archive.org/web/20190121024514/http://www.drukpa.com/about-us/about-the-lineage/his-holiness-the-gyalwang-drukpa), and that it offered the app [beside its printed Lunar Calendar](https://web.archive.org/web/20181231101956/http://www.drukpa.com/shop/lunar-calendar).
 The branches, and what Berzin says, are in [traditions.md](traditions.md#who-uses-which).
 The App Store page calls the app "The same as Drukpa Lunar Calendar textbook edition and more"; no printed edition has been compared here.

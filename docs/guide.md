@@ -16,6 +16,7 @@ If a fourth section ever seems necessary, this guide is turning into a second RE
   - [Where a day begins](#where-a-day-begins)
 - [Working with the library](#working-with-the-library)
   - [Reading a date back](#reading-a-date-back)
+  - [What a tradition config holds, and making your own](#what-a-tradition-config-holds-and-making-your-own)
   - [Two kinds of config](#two-kinds-of-config)
   - [What kind of day it is](#what-kind-of-day-it-is)
   - [Customising observances](#customising-observances)
@@ -311,6 +312,60 @@ doubled day is a fact about a *resolved* date rather than a naming field. Compar
 their formatted strings will therefore report two calendars as agreeing when one has the date as
 the second half of a doubled pair and the other has it as an ordinary day. Compare the flags too.
 
+### What a tradition config holds, and making your own
+
+A `TraditionConfig` is a plain object describing one version of the calendar.
+Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
+These are its fields; the declaration's docblocks give each one's full meaning and its source:
+
+| Field | What it says | `PHUGPA_A2_ROUNDED` | `BHUTAN_A2_ROUNDED` |
+|---|---|---|---|
+| `id`, `name` | What the config is called, in code and in error messages | `'phugpa-a2-rounded'`, `'Phugpa (rounded a₂)'` | `'bhutan-a2-rounded'`, `'Bhutanese (rounded a₂)'` |
+| `epochYear`, `epochMonth` | Where the count of months starts | 806, 3 | 1754, 3 |
+| `intercalationIndexAtEpoch` | Where the leap-month pattern stood at that start | 61 | 2 |
+| `leapIndexThreshold` | The leap-month rule: the point in the pattern at which a leap month is inserted | 48 | 57 |
+| `leapMonthPosition` | Whether a leap month comes before or after the regular month sharing its number | `'before'` | `'after'` |
+| `meanDate`, `meanSun`, `lunarAnomaly` | How far the date, the sun and the moon's speed cycle advance per month and per day, and where each stood at the start | Janson's Phugpa values | Janson's Bhutanese values |
+| `moonTab`, `sunTab` | The corrections that turn the mean positions into true ones | Janson's tables, the same in both | Janson's tables, the same in both |
+| `naming` | Optional labels: `weekdayOffset` (how many planets ahead the weekday names run) and `monthAnimals`, which the `./astrology` month and lunar-day animals need | `monthAnimals` | `weekdayOffset: 1` |
+
+`PHUGPA_A2_EXACT` and `BHUTAN_A2_EXACT` differ from these only in `lunarAnomaly`, besides their `id` and `name`.
+
+To make your own, spread a shipped config and replace whole fields.
+A config missing a field, or with one out of range, is refused when first used, with `TCT_INVALID_TRADITION_CONFIG` and a message naming the field:
+
+```js
+const mine = { ...PHUGPA_A2_ROUNDED, id: 'my-calendar', name: 'My calendar', leapIndexThreshold: 57 };
+leapMonthNumberFor(2151, mine);   // 10 — Phugpa gives 6, the Bhutanese calendar 8
+
+const { leapIndexThreshold, ...partial } = PHUGPA_A2_ROUNDED;
+isoToTibetan(Temporal.PlainDate.from('2026-08-23'), { ...partial, id: 'partial', name: 'Partial' });
+// throws TCT_INVALID_TRADITION_CONFIG, naming leapIndexThreshold
+```
+
+The check is of shape, not astronomy: plausible constants that are wrong give a plausible calendar that is wrong.
+A shipped config is exported only once its dates have been checked against an almanac; a config of your own carries no such check until you make one.
+It works everywhere a shipped one does, the observance functions included, and the next section is how it relates to the other kind of config they take.
+
+**Marking the second month of a pair as the leap month.**
+The Drukpa Lunar Calendar app gives the month and day numbers of `PHUGPA_A2_EXACT` on [every day compared](why-trust-these-dates.md#phugpa-with-the-exact-value), but where two months share a number, it puts a plus sign on the second in both pairs checked, and Phugpa marks the first as the leap month.
+The app's copyright is Drukpa Publications', and its App Store seller is Lich Viet Development Joint Stock Company, which also publishes two Vietnamese lunar-calendar apps.
+In the Chinese and Vietnamese calendars the intercalary month comes after the regular month sharing its number; Janson calls that order the Chinese system, and the Bhutanese calendar uses it too.
+Whether that is why the app marks the second month is not known: its publisher has not said what the sign means.
+
+To mark the second month as the leap month, change one field:
+
+```js
+const leapSecond = { ...PHUGPA_A2_EXACT, id: 'phugpa-a2-exact-leap-second', name: 'Phugpa (exact a₂), leap month second', leapMonthPosition: 'after' };
+const day = Temporal.PlainDate.from('2027-03-20');
+
+formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));  // '2154-M02L-13'
+formatTibetanDate(isoToTibetan(day, leapSecond));       // '2154-M02-13'
+```
+
+Every day keeps its month and day number; only which month of each pair is the leap month changes.
+This is an example, not a shipped config.
+
 ### Two kinds of config
 
 `getObservances`, `observancesOn` and `nextObservance` take **two** configs, and they are unrelated
@@ -332,7 +387,7 @@ same code, and the message names the function you called and its own signature.
 | | `TraditionConfig` | `ObservanceConfig` |
 |---|---|---|
 | **Answers** | When is Tibetan day *n*? | Which days does an institution mark? |
-| **Contains** | Astronomical constants — mean motions, correction tables, epoch | Rules, the levels that group them, and three convention defaults |
+| **Contains** | Where the count starts, the leap-month rule, mean motions and correction tables, and weekday and month labels — [every field](#what-a-tradition-config-holds-and-making-your-own) | Rules, the levels that group them, and three convention defaults |
 | **Import from** | `tibetan-calendar-temporal` | `tibetan-calendar-temporal/observances` |
 | **Shipped** | `PHUGPA_A2_ROUNDED` (default), `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT` | `EXAMPLE_OBSERVANCES` (an example, never a default) |
 | **Kind of claim** | **Falsifiable** — checkable against Janson and against an almanac. A disagreement is a bug in one of the two | **Convention** — published sources legitimately differ. A difference is a difference, not a bug |
@@ -346,6 +401,23 @@ shipped one and replacing whole fields; an `ObservanceConfig` by
 like `doubledDay: '1st'` is rejected rather than silently falling through to a branch you did not
 mean. An `ObservanceConfig` is validated **whole**, every rule and every level, and not only the
 rules a queried day happens to hit: [loading one from JSON](#a-config-from-a-json-file) uses that.
+
+**How the two meet.** A rule names a Tibetan date, and the tradition decides which Western day carries it.
+So one observance config gives different days under two traditions wherever they number a year's months differently:
+
+```js
+const sagaDawa = (tradition) => getObservances(
+  Temporal.PlainDate.from('2027-01-01'), Temporal.PlainDate.from('2027-12-31'),
+  EXAMPLE_OBSERVANCES, tradition,
+).find((o) => o.rule.id === 'saga-dawa-duchen');
+
+sagaDawa(PHUGPA_A2_ROUNDED).date.isoDate.toString();  // '2027-06-18'
+sagaDawa(BHUTAN_A2_ROUNDED).date.isoDate.toString();  // '2027-05-20'
+```
+
+The rule is the fifteenth of month 4 under both.
+In Tibetan year 2154, Phugpa's leap month is month 2 and Bhutan's is month 5, so from month 3 onwards the two calendars give one lunation different numbers: 20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan.
+The observance config's conventions — which half of a doubled day, where a skipped day goes, which of two months sharing a number — are applied to the doubled days, skipped days and leap months the tradition computes, so changing the tradition can also change which convention a rule needs.
 
 ### What kind of day it is
 

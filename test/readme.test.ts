@@ -159,6 +159,28 @@ describe("README usage examples", () => {
 		expect(formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT))).toBe("2152-M09-29");
 	});
 
+	it("gives the leap months the build-your-own example prints", () => {
+		const readmeText = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+		const mine = {
+			...PHUGPA_A2_ROUNDED,
+			id: "my-calendar",
+			name: "My calendar",
+			leapIndexThreshold: 57,
+		};
+		expect(readmeText).toContain(
+			"const mine = { ...PHUGPA_A2_ROUNDED, id: 'my-calendar', name: 'My calendar', leapIndexThreshold: 57 };",
+		);
+		expect(leapMonthNumberFor(2151)).toBe(6);
+		expect(leapMonthNumberFor(2151, mine)).toBe(10);
+		expect(leapMonthNumberFor(2151, BHUTAN_A2_ROUNDED)).toBe(8);
+		expect(readmeText).toContain("leapMonthNumberFor(2151);        // 6  — Phugpa");
+		expect(readmeText).toContain(
+			"leapMonthNumberFor(2151, mine);  // 10 — Phugpa with Bhutan's leap-month threshold",
+		);
+		expect(readmeText).toContain("Bhutan's own calendar gives 8 there");
+		expect(mine.leapIndexThreshold).toBe(BHUTAN_A2_ROUNDED.leapIndexThreshold);
+	});
+
 	/**
 	 * The Interoperability section's claim that these are Julian day *numbers*, not Julian *dates*.
 	 * The worked value is the one a reader coming from an astronomy library will check first: JD
@@ -189,6 +211,24 @@ describe("README observance examples", () => {
 			"Lord Buddha's first teaching: 2026-07-18",
 			"Lord Buddha's descent from God Realm of Thirty Three: 2026-11-01",
 		]);
+	});
+
+	it("puts 2027's Saga Dawa Duchen a month apart under the two traditions, as the README says", () => {
+		const readmeText = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+		const sagaDawa = (tradition: typeof PHUGPA_A2_ROUNDED) =>
+			getObservances(iso("2027-01-01"), iso("2027-12-31"), EXAMPLE_OBSERVANCES, tradition)
+				.find((o) => o.rule.id === "saga-dawa-duchen")
+				?.date.isoDate.toString();
+		expect(sagaDawa(PHUGPA_A2_ROUNDED)).toBe("2027-06-18");
+		expect(sagaDawa(BHUTAN_A2_ROUNDED)).toBe("2027-05-20");
+		expect(readmeText).toContain(
+			"Saga Dawa Duchen in 2027 is 18 June for Phugpa and 20 May for the Bhutanese calendar",
+		);
+		expect(readmeText).toContain("Saga Dawa Duchen is the fifteenth of month 4");
+		expect(EXAMPLE_OBSERVANCES.rules.find((r) => r.id === "saga-dawa-duchen")?.when).toEqual({
+			type: "annual",
+			dates: [{ month: 4, day: 15 }],
+		});
 	});
 
 	it("says the example ships nineteen rules, fourteen of them with a Tibetan name", () => {

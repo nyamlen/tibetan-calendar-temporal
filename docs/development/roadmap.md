@@ -1133,6 +1133,12 @@ nothing and reports success.
      `calendarDayAttributesFor` must return `null` for a Tsurphu config's `number` rather than the
      Phugpa count, which would be a confident wrong answer. The internal `calendarDayAttributes`
      takes no tradition today, so it needs one, or the public function must null the field.
+  4. Building the config from Janson's four-version table was refused on 2026-12-16: its epoch lies
+     outside the range its denominators let the engine compute exactly. The Nalandabodhi calendar
+     is the almanac sample for step 2; it does not lift this refusal, which needs solving before
+     step 1 can run. Until then, the README's Traditions sentence "adding Tsurphu is a new config
+     object, from Janson's Appendix A.2, and no change to any computation module" is unproven. If
+     the fix changes the engine, rewrite that paragraph and its `TSURPHU` sketch in the same release.
 
   **A cross-check candidate, lineage unknown (2026-12-12).**
   [`caltib`](https://pypi.org/project/caltib/) (Python, MIT) has a Tsurphu engine.

@@ -378,6 +378,10 @@ formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 ```
 
 The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
+**A tradition config is a plain object describing one version of the calendar**: where its count starts, its leap-month rule, how fast the date, the sun and the moon's anomaly advance, the corrections applied to them, and how it labels weekdays and months.
+Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
+[Every field, in plain words](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), is in the guide.
+
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
@@ -393,6 +397,18 @@ All three counts are reproduced by the engine and asserted in `test/computation/
 The evidence for the default is in [docs/decisions/2026-08-12-lunar-anomaly-a2-default.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/decisions/2026-08-12-lunar-anomaly-a2-default.md).
 
 **Two other versions are not shipped: Tsurphu** (*mtshur phu*), the Karma Kagyu system, **and the Mongolian** calendar, used in Mongolia and by the Buryats and Tuvinians.
+**You can build your own config.** Spread a shipped one and replace whole fields:
+
+```js
+const mine = { ...PHUGPA_A2_ROUNDED, id: 'my-calendar', name: 'My calendar', leapIndexThreshold: 57 };
+
+leapMonthNumberFor(2151);        // 6  — Phugpa
+leapMonthNumberFor(2151, mine);  // 10 — Phugpa with Bhutan's leap-month threshold
+```
+
+Bhutan's own calendar gives 8 there: a version of the calendar is its whole set of constants, not one rule.
+Every function accepts your config in place of a shipped one, the observance functions included.
+
 Neither ships because nothing here has been validated against an almanac of its own, and an unvalidated calendar published with this library's authority is exactly the failure this project exists to avoid.
 For a Mongolian date today, `@hnw/date-tibetan` is the shortest route; see [when to use which](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/other-implementations.md).
 
@@ -431,6 +447,12 @@ duchen.map((o) => `${o.rule.englishName}: ${o.date.isoDate}`);
 ```
 
 Each `Observance` has three fields that are always there — `date`, the `TibetanDate` it falls on and always a real calendar day; `rule`, the rule that produced it, carrying `id`, `englishName`, and the `level` and `tags` the config gave it; and `resolution`, how it landed there — and two that appear only where they apply: `age`, the years since a rule's `ageFromYear`, and `period`, the first and last calendar days of the whole span a `period` rule's day belongs to.
+**The tradition decides which day a holy day falls on.**
+A rule names a Tibetan date — Saga Dawa Duchen is the fifteenth of month 4 — and the tradition config turns it into a Western day.
+The observance functions take the tradition last, after the observance config, and use `PHUGPA_A2_ROUNDED` when you pass none.
+Where two versions number a year's months differently, one rule lands a month apart: under `EXAMPLE_OBSERVANCES`, Saga Dawa Duchen in 2027 is 18 June for Phugpa and 20 May for the Bhutanese calendar.
+[How the two configs meet](docs/guide.md#two-kinds-of-config) is in the guide.
+
 The `rule` is the engine's own deeply frozen copy, made when the config was first used, and never the object you passed: changing your config afterwards changes neither this nor any later answer, and a fresh object is checked and copied again.
 
 **`EXAMPLE_OBSERVANCES` ships nineteen rules**, as an example of how to populate a config and not as any institution's calendar: the four great days (tagged `duchen`), seven persons' days (tagged `anniversary`), the whole of Saga Dawa, sojong, the fire puja, and the monthly Medicine Buddha, Tara, Heruka, Ḍākinī and Dharma Protector days.
