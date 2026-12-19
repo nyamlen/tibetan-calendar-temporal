@@ -382,6 +382,7 @@ formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 **A tradition config is a plain object describing one version of the calendar**: where its count starts, its leap-month rule, how fast the date, the sun and the moon's anomaly advance, the corrections applied to them, and how it labels weekdays and months.
 Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
 [Every field, in plain words](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), is in the guide.
+The tradition also decides which day a holy day falls on: where a rule names a Tibetan date, the tradition turns it into a Western one, as [Observances](#observances) shows.
 
 `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
@@ -451,7 +452,7 @@ duchen.map((o) => `${o.rule.englishName}: ${o.date.isoDate}`);
 ```
 
 **The tradition decides which day a holy day falls on.**
-A rule names a Tibetan date — Saga Dawa Duchen is the fifteenth of month 4 — and the tradition config turns it into a Western day.
+Where a rule names a Tibetan date — Saga Dawa Duchen is the fifteenth of month 4 — the tradition config turns it into a Western day.
 The observance functions take the tradition last, after the observance config, and use `PHUGPA_A2_ROUNDED` when you pass none.
 Where two versions number a year's months differently, one rule lands a month apart: under `EXAMPLE_OBSERVANCES`, Saga Dawa Duchen in 2027 is 18 June for Phugpa and 20 May for the Bhutanese calendar.
 [How the two configs meet](docs/guide.md#two-kinds-of-config) is in the guide.

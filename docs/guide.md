@@ -402,7 +402,7 @@ like `doubledDay: '1st'` is rejected rather than silently falling through to a b
 mean. An `ObservanceConfig` is validated **whole**, every rule and every level, and not only the
 rules a queried day happens to hit: [loading one from JSON](#a-config-from-a-json-file) uses that.
 
-**How the two meet.** A rule names a Tibetan date, and the tradition decides which Western day carries it.
+**How the two meet.** Where a rule names a Tibetan date, the tradition decides which Western day carries it.
 So one observance config gives different days under two traditions wherever they number a year's months differently:
 
 ```js
