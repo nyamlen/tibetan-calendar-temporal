@@ -81,7 +81,7 @@ Every claim of agreement with an almanac states the range of years it was checke
 | **Names in three renderings** | Tibetan script, Wylie, and THL Simplified phonetics (with eleven recorded corrections) for every weekday, element, gender, animal and rabjung year — each checked by machine against independent sources before it shipped |
 | **Holy days and practice days** | The great holy days and the monthly cycle, as configurable rules. Each result says *how* it landed on its day, so a display can show the almanac's footnote instead of presenting a moved date as an exact one |
 | **Astrological attributes** | What kind of day it is, not just which day: the year's five elements, the month's and lunar day's labels, the calendar day's own, and the elemental yoga — which needs the moon's real position, not a cycle. A separate subpath, sourced piece by piece |
-| **Fast, and computed rather than looked up** | No date tables, no network, nothing asynchronous: every answer is integer arithmetic done on the spot, identical on every platform. On a 2026 laptop a conversion takes about 7 µs, a month grid about 0.14 ms and a year of observances in 2–3 ms, so it can run in a render path — [measured, with the machine](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/bench/RESULTS.md#re-recorded-2026-11-18) |
+| **Fast, and computed rather than looked up** | No date tables, no network, nothing asynchronous: every answer is integer arithmetic done on the spot, identical on every platform. On a 2026 laptop a conversion takes about 7 µs, a month grid about 0.14 ms and a year of holy days and practice days in 2–3 ms, so it can run in a render path — [measured, with the machine](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/bench/RESULTS.md#re-recorded-2026-11-18) |
 
 Everything is a pure function over plain objects. No classes, no instances, no hidden state.
 
@@ -388,7 +388,8 @@ Every function that computes a date takes one, as its last argument or as `tradi
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
 Where two months have the same number, the app puts a plus sign on the second in both pairs checked, and this package marks the first as the leap month.
-[Why the app may mark the second month](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), and how to mark it the same way, is in the guide.
+The app's seller also publishes Vietnamese lunar calendars; in the Chinese and Vietnamese calendars, and in Bhutan's, a leap month follows the regular month with its number, which may be why the app marks the second one.
+[How to mark the second month the same way](docs/guide.md#what-a-tradition-config-holds-and-making-your-own) is in the guide.
 `PHUGPA_A2_EXACT` gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.
 If you do not know which you want, keep the default: `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` give the same date on every day from 1 January 2026 to 5 November 2045 (Tibetan 2152–2172), so in those years the choice makes no difference.
 For Bhutan the choice is the same one: `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT` give the same date on every day from 25 April 2020 to 1 July 2047 (Tibetan 2147–2174).

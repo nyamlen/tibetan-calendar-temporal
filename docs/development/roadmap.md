@@ -220,6 +220,11 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       It must be a calendar the Bhutanese state prints, not one derived from Henning's software as `test/fixtures/bhutan.ts` is, which would be circular; the right cell read off it settles the question.
       The full account is in `docs/sources/validation-sources.md`, "The dates that would settle it". Once settled, update `docs/why-trust-these-dates.md`'s "the next is in 2047 CE".
 
+- [ ] **Say "holy days" in `package.json#description` and the GitHub About, within 255 characters, at the next release** (Andreas, 2026-12-19).
+      The README now says "holy days and practice days" where both still say "observances". Replacing the word alone makes the description 267 characters, past the 255 the registry keeps; `test:pack` refuses that, so it cannot ship cut, but the text has to change.
+      Measured 2026-12-19: "holy days" alone gives 249; "holy days and practice days" with "independent published calendars" shortened to "published calendars" gives 255 exactly, at the limit; with "names in Tibetan script with phonetics" shortened to "Tibetan names with phonetics" alone it gives 257, still too long; with both shortenings, 245.
+      Change both together at release, as CLAUDE.md requires: Andreas edits `package.json` in the release commit and sets the About when he publishes, since npm shows the new text only after a release and GitHub at once; the CHANGELOG line goes under Package metadata.
+
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
       field. `rabjung` was split out of `yearName` because the Indian cycle is a numbering and the
