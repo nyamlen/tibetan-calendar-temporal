@@ -433,6 +433,9 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
   `docs/sources/`. Decide by the reader its opening names, not by whether it ships. Every one gets
   a line in `docs/README.md`, which `test/docs-index.test.ts` enforces. **Moving one is costly after
   1.0.0**: every published tarball freezes the absolute URLs pointing at it.
+- **Every shipped document has a contents list**: `README.md` and every `.md` in `package.json#files`.
+  A `## Contents` near the top links every `##` and `###` heading after it, in order; a reader arriving from npm has no sidebar.
+  `test/docs-contents.test.ts` holds each list against its headings, and refuses a heading whose GitHub anchor differs from `check:links`' (an em dash, or punctuation between spaces such as `67 : 65`).
 - **A path rewrite leaves history alone**: `git show <sha>:docs/x.md` names the path as it was at
   that commit, and rewriting it to the new path makes the command fail. `check:links` cannot see it.
 - `package.json#files` ships `docs/guide.md`, `docs/why-trust-these-dates.md` and

@@ -20,6 +20,19 @@ If the calendar itself is unfamiliar, read
 [how it is calculated](how-it-is-calculated.md)
 first.
 
+## Contents
+
+- [Where the arithmetic comes from](#where-the-arithmetic-comes-from)
+- [What has been checked, and over what years](#what-has-been-checked-and-over-what-years)
+  - [How much has actually been checked](#how-much-has-actually-been-checked)
+  - [The Tibetan (Phugpa) calendar](#the-tibetan-phugpa-calendar)
+  - [Phugpa with the exact value](#phugpa-with-the-exact-value)
+  - [The Bhutanese calendar](#the-bhutanese-calendar)
+  - [Observances](#observances)
+- [What is not established](#what-is-not-established)
+- [Why the results are identical everywhere](#why-the-results-are-identical-everywhere)
+- [How to cite this](#how-to-cite-this)
+
 ## Where the arithmetic comes from
 
 The engine implements Svante Janson's *Tibetan Calendar Mathematics*

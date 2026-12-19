@@ -4,16 +4,38 @@ The long-form companion to the [README](../README.md).
 The README shows what the library does and gives four canonical examples; this covers the parts
 that need more than a snippet.
 
-Three sections, and a question belongs to exactly one of them:
-
-- **[Understanding the calendar](#understanding-the-calendar)** — what the arithmetic has to cope
-  with, and where a day begins. No API.
-- **[Working with the library](#working-with-the-library)** — tasks: reading dates back, choosing
-  between the two kinds of config, customising observances.
-- **[Running it anywhere](#running-it-anywhere)** — Node versions, polyfills, browsers, and
-  displaying Tibetan names.
-
+Three sections, and a question belongs to exactly one of them.
 If a fourth section ever seems necessary, this guide is turning into a second README.
+
+## Contents
+
+- [Understanding the calendar](#understanding-the-calendar)
+  - [Three things that make this calendar hard](#three-things-that-make-this-calendar-hard)
+  - [Two more cases: the year's first day, and the range's edges](#two-more-cases-the-years-first-day-and-the-ranges-edges)
+  - [Why `Temporal.PlainDate`, and never `Date`](#why-temporalplaindate-and-never-date)
+  - [Where a day begins](#where-a-day-begins)
+- [Working with the library](#working-with-the-library)
+  - [Reading a date back](#reading-a-date-back)
+  - [Two kinds of config](#two-kinds-of-config)
+  - [What kind of day it is](#what-kind-of-day-it-is)
+  - [Customising observances](#customising-observances)
+  - [Day of week](#day-of-week)
+  - [Printing a date in a terminal](#printing-a-date-in-a-terminal)
+  - [A month as one sortable integer](#a-month-as-one-sortable-integer)
+  - [Naming a month](#naming-a-month)
+  - [The year's Sanskrit names, and which English to show](#the-years-sanskrit-names-and-which-english-to-show)
+  - [The obstacle year, and counting twelve from birth](#the-obstacle-year-and-counting-twelve-from-birth)
+  - [The cost of a year](#the-cost-of-a-year)
+  - [The cost in time](#the-cost-in-time)
+  - [Handling errors](#handling-errors)
+- [Running it anywhere](#running-it-anywhere)
+  - [Node, and the failure mode worth knowing in advance](#node-and-the-failure-mode-worth-knowing-in-advance)
+  - [From CommonJS](#from-commonjs)
+  - [Using a polyfill](#using-a-polyfill)
+  - [Two Temporal implementations in one page is fine](#two-temporal-implementations-in-one-page-is-fine)
+  - [Node 24 has `--harmony-temporal`, and you should not use it here](#node-24-has---harmony-temporal-and-you-should-not-use-it-here)
+  - [Type-checking needs TypeScript 7, which the runtime requirement does not imply](#type-checking-needs-typescript-7-which-the-runtime-requirement-does-not-imply)
+  - [Displaying Tibetan names](#displaying-tibetan-names)
 
 ## Understanding the calendar
 

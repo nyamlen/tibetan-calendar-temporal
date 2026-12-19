@@ -9,6 +9,24 @@ Section references are to the structure of that paper rather than to numbered eq
 How the dates this package computes are checked against published calendars is in
 [why-trust-these-dates.md](why-trust-these-dates.md).
 
+## Contents
+
+- [The problem the calendar solves](#the-problem-the-calendar-solves)
+- [The relation of 67 to 65](#the-relation-of-67-to-65)
+- [Counting months, not dates](#counting-months-not-dates)
+- [Leap months, and which twin is the leap one](#leap-months-and-which-twin-is-the-leap-one)
+- [Three lengths, all called a month](#three-lengths-all-called-a-month)
+- [Doubled and skipped days, the part that surprises everyone](#doubled-and-skipped-days-the-part-that-surprises-everyone)
+- [Mean motion, then corrections](#mean-motion-then-corrections)
+- [What `a₂` is, and why there are two of them](#what-a₂-is-and-why-there-are-two-of-them)
+- [Where traditions differ, in summary](#where-traditions-differ-in-summary)
+- [Why the months are named after stars](#why-the-months-are-named-after-stars)
+- [The sixty-year cycle: one cycle, two reckonings, two name lists](#the-sixty-year-cycle-one-cycle-two-reckonings-two-name-lists)
+  - [The two reckonings, and why Tibet matches the southern one](#the-two-reckonings-and-why-tibet-matches-the-southern-one)
+  - [A second sixty-year cycle: the element–animal names](#a-second-sixty-year-cycle-the-elementanimal-names)
+  - [Two Sanskrit name lists, for the one cycle](#two-sanskrit-name-lists-for-the-one-cycle)
+  - [What kind of words the sixty names are](#what-kind-of-words-the-sixty-names-are)
+
 ## The problem the calendar solves
 
 Two natural cycles refuse to divide into each other. The moon takes about **29.53 days** to go from
@@ -23,7 +41,7 @@ calendar gives up on the moon entirely; the Islamic calendar gives up on the sun
 Keeping both has a price, and the Tibetan calendar pays it in two unusual coins: **leap months**, and
 **doubled and skipped days**. Almost everything strange about the calendar follows from those two.
 
-## The 67 : 65 relation
+## The relation of 67 to 65
 
 Every two or three years the calendar adds a thirteenth month, so that the months keep pace with the seasons.
 The rule behind it is a single approximation, treated as exact:
@@ -113,7 +131,7 @@ and it always lasts about twenty-nine and a half solar days. Thirty numbers cann
 day of their own in twenty-nine and a half days, and the next section is what the calendar does about
 it.
 
-## Doubled and skipped days — the part that surprises everyone
+## Doubled and skipped days, the part that surprises everyone
 
 Some day numbers in a Tibetan month occur twice and some never occur, which no Western calendar does.
 
