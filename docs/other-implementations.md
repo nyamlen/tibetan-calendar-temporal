@@ -120,6 +120,9 @@ The `caltib` package page mentions no observance layer and no names in Tibetan s
   Kālacakra कालचक्र *karaṇa* calendar
 - Version 1.20. Edward Henning died in 2016; the software is unmaintained by necessity
 
+Zhönnu Pel (གཞོན་ནུ་དཔལ, *Zhönnu Pel*) is the version of the calendar proposed in 1443 by the scholar of that name, which Henning calls the "error correction" system.
+Janson describes it as proposed but never adopted, so no almanac follows it.
+
 **Its strengths, and they are considerable.** This is the work of the leading Western authority on
 Kālacakra कालचक्र and the Tibetan calendar, refined over thirty years, and it computes far more than
 this package does. Its output carries planetary longitudes both heliocentric and geocentric, the

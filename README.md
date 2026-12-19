@@ -74,13 +74,13 @@ Every claim of agreement with an almanac states the range of years it was checke
 |---|---|
 | **Conversion, both ways** | Western ↔ Tibetan, total in both directions. Every calendar day has a Tibetan date; a Tibetan date that no day carries is reported rather than guessed |
 | **The hard cases, handled** | Leap months, doubled days and skipped days — the three things that make this calendar a calculation rather than a lookup. Roughly one of each every couple of months |
-| **Month grids** | A year's months in calendar order with their boundaries, and one entry per calendar day of a month, so a grid needs no arithmetic of its own |
+| **Two calendars, four configs** | Phugpa and Bhutanese, each in two parameterisations. Constants and rules are injected as data, so a further tradition is a config object rather than a code change |
 | **A full almanac row** | Fifteen fields per date: royal-era year, month code, day, true full and new moon, ISO and Tibetan weekday with its planet and element. The element–animal year name and the year's place in the rabjung, the sixty-year cycle, are properties of the *year*, so they are closed-form lookups rather than one value repeated on all 354 days |
+| **Month grids** | A year's months in calendar order with their boundaries, and one entry per calendar day of a month, so a grid needs no arithmetic of its own |
+| **Date arithmetic** | Add days or months, count between two dates, find the next true full or new moon, and reduce a month to one sortable integer for a database key |
 | **Names in three renderings** | Tibetan script, Wylie, and THL Simplified phonetics (with eleven recorded corrections) for every weekday, element, gender, animal and rabjung year — each checked by machine against independent sources before it shipped |
 | **Observances** | The great holy days and the monthly cycle, as configurable rules. Each result says *how* it landed on its day, so a display can show the almanac's footnote instead of presenting a moved date as an exact one |
 | **Astrological attributes** | What kind of day it is, not just which day: the year's five elements, the month's and lunar day's labels, the calendar day's own, and the elemental yoga — which needs the moon's real position, not a cycle. A separate subpath, sourced piece by piece |
-| **Two calendars, four configs** | Phugpa and Bhutanese, each in two parameterisations. Constants and rules are injected as data, so a further tradition is a config object rather than a code change |
-| **Date arithmetic** | Add days or months, count between two dates, find the next true full or new moon, and reduce a month to one sortable integer for a database key |
 | **Fast, and computed rather than looked up** | No date tables, no network, nothing asynchronous: every answer is integer arithmetic done on the spot, identical on every platform. On a 2026 laptop a conversion takes about 7 µs, a month grid about 0.14 ms and a year of observances in 2–3 ms, so it can run in a render path — [measured, with the machine](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/bench/RESULTS.md#re-recorded-2026-11-18) |
 
 Everything is a pure function over plain objects. No classes, no instances, no hidden state.
@@ -95,6 +95,7 @@ Everything is a pure function over plain objects. No classes, no instances, no h
 The dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities: day by day against FPMT's monthly calendars, prepared from the Men-Tsee-Khang almanac, and on chosen days against the Royal Government of Bhutan's own calendar.
 Those almanacs do not come from Janson's paper, the source of this package's arithmetic, so agreeing with them is independent evidence.
 The dates are also checked day by day against independent implementations written by other people.
+`PHUGPA_A2_EXACT` also gives the day numbers of the Drukpa Lunar Calendar app and of Rabten Choeling's website calendar, on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
 
 The engine itself is a clean-room implementation of Svante Janson's *Tibetan Calendar Mathematics*, written from that paper alone, and every claim it makes about agreement comes with the range of years over which that agreement was checked.
 Agreement quoted without its window is not evidence.
@@ -111,21 +112,21 @@ It also states what is *not* established — which traditions are expressible bu
 
 ## How this compares
 
-| | `tibetan-date-calculator` | `@hnw/date-tibetan` | Henning's software | this package |
+| | `tibetan-date-calculator` | `@hnw/date-tibetan` | `caltib` | this package |
 |---|---|---|---|---|
-| Language | TypeScript, types shipped | JavaScript | C, plus a Win32 program | TypeScript, types shipped |
-| Module format | CommonJS, ESM and UMD | ESM, plus a CommonJS build | not a library | ESM; `require()` also works on Node 26 |
-| Date type | legacy `Date` | `Date` + Julian day | writes text files | `Temporal.PlainDate` |
-| Traditions | Phugpa | Phugpa, Bhutanese, Mongolian, as fixed classes | Phugpa, Tsurphu, Zhönnu Pel | Phugpa, Bhutanese, each with a rounded and an exact lunar-anomaly constant; more addable as data |
-| What a date carries | a `TibetanDate` class instance | a 6-element tuple | text columns | 15 fields, names in three scripts |
-| Observances | — | — | hardcoded columns | configurable, with resolutions |
-| Astrological data | — | — | **planets, lunar mansions, eclipses** | attributes and the yoga; no planets or eclipses |
-| Stated validated range | — | — | — | every claim carries its window |
+| Language | TypeScript, types shipped | JavaScript | Python | TypeScript, types shipped |
+| Module format | CommonJS, ESM and UMD | ESM, plus a CommonJS build | Python package, no dependencies in its core | ESM; `require()` also works on Node 26 |
+| Date type | legacy `Date` | `Date` + Julian day | `datetime.date` | `Temporal.PlainDate` |
+| Traditions | Phugpa | Phugpa, Bhutanese, Mongolian, as fixed classes | Phugpa, Mongolian, Tsurphu and others, plus astronomical reforms | Phugpa, Bhutanese; more addable as data |
+| Lunar-anomaly constant `a₂` | rounded, judged from its dates | rounded, judged from its dates | not stated | rounded or exact, one config each |
+| What a date carries | a `TibetanDate` class instance | a 6-element tuple | not stated | 15 fields, names in three scripts |
+| Holy days and practice days | — | — | — | configurable rules; each result says how it reached its day |
+| Astrological data | — | — | — | attributes, the lunar mansion and the yoga; no planets or eclipses |
+| Checked against almanacs | — | — | not stated; compared with a planetary ephemeris | yes, and each agreement states the years checked |
 
-Zhönnu Pel (གཞོན་ནུ་དཔལ, *Zhönnu Pel*) is the version of the calendar proposed in 1443 by the scholar of that name, which Henning calls the "error correction" system.
-Janson describes it as proposed but never adopted, so no almanac follows it.
-
-Henning's software computes a full astrological almanac — planets and eclipses included — which this package does not attempt, and `@hnw/date-tibetan` is the shortest route to a Mongolian date.
+The table compares libraries.
+Edward Henning's open-source calendar software is a program rather than a library, and it computes a full astrological almanac — planets and eclipses included — which this package does not attempt.
+`@hnw/date-tibetan` is the shortest route to a Mongolian date, and `caltib` offers Tsurphu, which this package does not ship.
 **[When to use which →](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/other-implementations.md)**
 
 ## Requirements
@@ -377,11 +378,11 @@ formatTibetanDate(isoToTibetan(day));                   // "2152-M09-30 (leap)"
 formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 ```
 
-The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 **A tradition config is a plain object describing one version of the calendar**: where its count starts, its leap-month rule, how fast the date, the sun and the moon's anomaly advance, the corrections applied to them, and how it labels weekdays and months.
 Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
 [Every field, in plain words](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), is in the guide.
 
+The two differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
@@ -396,7 +397,6 @@ That is a long-run average rather than a schedule, and the divergences cluster: 
 All three counts are reproduced by the engine and asserted in `test/computation/conversion.test.ts`.
 The evidence for the default is in [docs/decisions/2026-08-12-lunar-anomaly-a2-default.md](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/decisions/2026-08-12-lunar-anomaly-a2-default.md).
 
-**Two other versions are not shipped: Tsurphu** (*mtshur phu*), the Karma Kagyu system, **and the Mongolian** calendar, used in Mongolia and by the Buryats and Tuvinians.
 **You can build your own config.** Spread a shipped one and replace whole fields:
 
 ```js
@@ -409,6 +409,7 @@ leapMonthNumberFor(2151, mine);  // 10 — Phugpa with Bhutan's leap-month thres
 Bhutan's own calendar gives 8 there: a version of the calendar is its whole set of constants, not one rule.
 Every function accepts your config in place of a shipped one, the observance functions included.
 
+**Two other versions are not shipped: Tsurphu** (*mtshur phu*), the Karma Kagyu system, **and the Mongolian** calendar, used in Mongolia and by the Buryats and Tuvinians.
 Neither ships because nothing here has been validated against an almanac of its own, and an unvalidated calendar published with this library's authority is exactly the failure this project exists to avoid.
 For a Mongolian date today, `@hnw/date-tibetan` is the shortest route; see [when to use which](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/other-implementations.md).
 
@@ -446,13 +447,13 @@ duchen.map((o) => `${o.rule.englishName}: ${o.date.isoDate}`);
 //   "Lord Buddha's descent from God Realm of Thirty Three: 2026-11-01" ]
 ```
 
-Each `Observance` has three fields that are always there — `date`, the `TibetanDate` it falls on and always a real calendar day; `rule`, the rule that produced it, carrying `id`, `englishName`, and the `level` and `tags` the config gave it; and `resolution`, how it landed there — and two that appear only where they apply: `age`, the years since a rule's `ageFromYear`, and `period`, the first and last calendar days of the whole span a `period` rule's day belongs to.
 **The tradition decides which day a holy day falls on.**
 A rule names a Tibetan date — Saga Dawa Duchen is the fifteenth of month 4 — and the tradition config turns it into a Western day.
 The observance functions take the tradition last, after the observance config, and use `PHUGPA_A2_ROUNDED` when you pass none.
 Where two versions number a year's months differently, one rule lands a month apart: under `EXAMPLE_OBSERVANCES`, Saga Dawa Duchen in 2027 is 18 June for Phugpa and 20 May for the Bhutanese calendar.
 [How the two configs meet](docs/guide.md#two-kinds-of-config) is in the guide.
 
+Each `Observance` has three fields that are always there — `date`, the `TibetanDate` it falls on and always a real calendar day; `rule`, the rule that produced it, carrying `id`, `englishName`, and the `level` and `tags` the config gave it; and `resolution`, how it landed there — and two that appear only where they apply: `age`, the years since a rule's `ageFromYear`, and `period`, the first and last calendar days of the whole span a `period` rule's day belongs to.
 The `rule` is the engine's own deeply frozen copy, made when the config was first used, and never the object you passed: changing your config afterwards changes neither this nor any later answer, and a fresh object is checked and copied again.
 
 **`EXAMPLE_OBSERVANCES` ships nineteen rules**, as an example of how to populate a config and not as any institution's calendar: the four great days (tagged `duchen`), seven persons' days (tagged `anniversary`), the whole of Saga Dawa, sojong, the fire puja, and the monthly Medicine Buddha, Tara, Heruka, Ḍākinī and Dharma Protector days.
