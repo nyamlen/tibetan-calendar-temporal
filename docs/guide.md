@@ -348,7 +348,7 @@ A shipped config is exported only once its dates have been checked against an al
 It works everywhere a shipped one does, the observance functions included, and the next section is how it relates to the other kind of config they take.
 
 **Marking the second month of a pair as the leap month.**
-The Drukpa Lunar Calendar app gives the month and day numbers of `PHUGPA_A2_EXACT` on [every day compared](why-trust-these-dates.md#phugpa-with-the-exact-value), but where two months share a number, it puts a plus sign on the second in both pairs checked, and Phugpa marks the first as the leap month.
+The Drukpa Lunar Calendar app gives the month and day numbers of `PHUGPA_A2_EXACT` on [every day compared](why-trust-these-dates.md#phugpa-with-the-exact-value), but where two months share a number, it puts a plus sign on the second in all three pairs checked, and Phugpa marks the first as the leap month.
 The app's copyright is Drukpa Publications', and its App Store seller is Lich Viet Development Joint Stock Company, which also publishes two Vietnamese lunar-calendar apps.
 In the Chinese and Vietnamese calendars the intercalary month comes after the regular month sharing its number; Janson calls that order the Chinese system, and the Bhutanese calendar uses it too.
 Whether that is why the app marks the second month is not known: its publisher has not said what the sign means.

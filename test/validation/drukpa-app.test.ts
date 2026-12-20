@@ -38,11 +38,11 @@ function mismatches(config: TraditionConfig) {
 }
 
 describe("the fixture is worth checking against", () => {
-	it("holds eight whole months, 243 days, in date order", () => {
+	it("holds 34 whole months, 1,028 days, in date order", () => {
 		const isos = DAYS.map((d) => d.iso);
-		expect(DRUKPA_APP_MONTHS).toHaveLength(8);
-		expect(isos).toHaveLength(243);
-		expect(new Set(isos).size).toBe(243);
+		expect(DRUKPA_APP_MONTHS).toHaveLength(34);
+		expect(isos).toHaveLength(1028);
+		expect(new Set(isos).size).toBe(1028);
 		expect([...isos].sort()).toEqual(isos);
 	});
 
@@ -86,13 +86,13 @@ describe("the other configs do not", () => {
 	it.each([
 		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED],
 		["BHUTAN_A2_EXACT", BHUTAN_A2_EXACT],
-	])("%s differs on 23 days, so the app is not Bhutan's calendar", (_name, config) => {
-		// On 21 the day number differs. On two, 2024-10-01 and 02, only the month number does, because
-		// Bhutan's leap month of 2151 is another month than Phugpa's.
+	])("%s differs on 240 days, so the app is not Bhutan's calendar", (_name, config) => {
+		// On 52 the day number differs. On the other 188 only the month number does, because Bhutan's
+		// leap months are other months than Phugpa's.
 		const bad = mismatches(config);
 		const day = (monthAndDay: string) => monthAndDay.split("/")[1];
-		expect(bad).toHaveLength(23);
-		expect(bad.filter((m) => day(m.app) !== day(m.engine))).toHaveLength(21);
+		expect(bad).toHaveLength(240);
+		expect(bad.filter((m) => day(m.app) !== day(m.engine))).toHaveLength(52);
 	});
 });
 
@@ -155,34 +155,69 @@ function squareDifferences(conventions: DrukpaConventions): string[] {
 }
 
 describe("the app's holy-day squares", () => {
-	it("are 57, in the eight months of the day numbers", () => {
-		expect(SQUARES).toHaveLength(57);
-		expect(new Set(SQUARES).size).toBe(57);
+	it("are 253, in the months of the day numbers", () => {
+		expect(SQUARES).toHaveLength(253);
+		expect(new Set(SQUARES).size).toBe(253);
 		expect(DRUKPA_APP_SQUARES.map((m) => m.yearMonth)).toEqual(
 			DRUKPA_APP_MONTHS.map((m) => m.yearMonth),
 		);
 	});
 
-	it("are the engine's holy days under PHUGPA_A2_EXACT, in both directions, but for three", () => {
+	// Each square the app has on a day no rule here covers, with the first name its day view prints
+	// (all of them are in scripts/evidence/holy-day-agreement/drukpa-readings.json). Tampei Düchen,
+	// the Fifth Gyalwang Drukpa's and Drubwang Shakya Shri's anniversaries recur on 4/7, 4/18 and 5/19.
+	const OWN_SQUARES: Readonly<Record<string, string>> = {
+		"2024-02-23": "Anniversary of Jetsun Milarepa",
+		"2024-05-14": "Tampei Düchen",
+		"2024-05-26": "Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo",
+		"2024-06-25": "Anniversary of Drubwang Shakya Shri",
+		// Andreas' words, read in the app on 2026-12-16.
+		"2024-07-27": "anniversary of the 8th Gyalwang Drukpa, Kunzig Chonang",
+		"2024-12-24": "Christmas Eve",
+		"2025-06-02": "Tampei Düchen",
+		"2025-06-14": "Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo",
+		"2026-05-17": "100 million Amitabha Buddha Recitation",
+		"2026-05-18": "100 million Amitabha Buddha Recitation",
+		"2026-05-19": "100 million Amitabha Buddha Recitation",
+		"2026-05-20": "100 million Amitabha Buddha Recitation",
+		"2026-05-21": "200 million Amitabha Buddha Recitation",
+		"2026-05-22": "200 million Amitabha Buddha Recitation",
+		"2026-05-23": "Tampei Düchen",
+		"2026-05-25": "200 million Amitabha Buddha Recitation",
+		"2026-07-04": "Anniversary of Drubwang Shakya Shri",
+		"2026-07-10": "Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026",
+		"2026-07-11": "Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026",
+		"2026-07-12": "Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026",
+		"2026-12-24": "Christmas Eve",
+		"2026-12-25": "Christmas Day",
+		"2027-01-01": "Western New Year",
+		"2027-03-29": "Western birthday of His Eminence Gyalwa Dokhampa Jigme Pema Nyinjadh",
+		"2027-06-11": "Tampei Düchen",
+		"2027-06-22": "Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo",
+		"2028-05-30": "Tampei Düchen",
+		"2028-12-25": "Christmas Day",
+		"2029-06-30": "Anniversary of Drubwang Shakya Shri",
+		"2029-12-24": "Christmas Eve",
+		"2029-12-25": "Christmas Day",
+		"2030-01-01": "Western New Year",
+		"2030-07-18": "Anniversary of Drubwang Shakya Shri",
+	};
+
+	it("are the engine's holy days under PHUGPA_A2_EXACT, in both directions, but for the app's own", () => {
 		expect(squareDifferences(DRUKPA_CONVENTIONS)).toEqual(
-			[
-				// Western New Year.
-				"app 2027-01-01",
-				// The Western birthday of H.E. Gyalwa Dokhampa.
-				"app 2027-03-29",
-				// An anniversary of the 8th Gyalwang Drukpa, 22 of the first month 6.
-				"app 2024-07-27",
-			].sort(),
+			Object.keys(OWN_SQUARES)
+				.map((iso) => `app ${iso}`)
+				.sort(),
 		);
 	});
 
-	// Pinned counts, so that a change moving fewer marks than before cannot pass. leapMonth rests on
-	// one case, Chökhor Düchen of 9 July 2024.
+	// Pinned counts, the 33 squares above included, so that a change moving fewer marks than before
+	// cannot pass. leapMonth rests on one case, Chökhor Düchen 2024: 9 July has the square, and the
+	// regular month's 6/4, 8 August, has none.
 	it.each([
-		["doubledDay", { ...DRUKPA_CONVENTIONS, doubledDay: "second" }, 9],
-		// 6, not 7: the skipped 29 of November 2027 moves onto 27 November, already a new-moon square.
-		["skippedDay", { ...DRUKPA_CONVENTIONS, skippedDay: "following" }, 6],
-		["leapMonth", { ...DRUKPA_CONVENTIONS, leapMonth: "regular" }, 4],
+		["doubledDay", { ...DRUKPA_CONVENTIONS, doubledDay: "second" }, 55],
+		["skippedDay", { ...DRUKPA_CONVENTIONS, skippedDay: "following" }, 50],
+		["leapMonth", { ...DRUKPA_CONVENTIONS, leapMonth: "regular" }, 35],
 	] as const)(
 		"differ in a pinned number of marks when %s alone is changed",
 		(_name, conventions, count) => {
@@ -193,7 +228,7 @@ describe("the app's holy-day squares", () => {
 
 describe("the months the app marks with a plus sign", () => {
 	it("are the engine's regular months, each directly after its leap month", () => {
-		expect(DRUKPA_APP_PLUS_MONTHS).toHaveLength(2);
+		expect(DRUKPA_APP_PLUS_MONTHS).toHaveLength(3);
 		const found = DRUKPA_APP_PLUS_MONTHS.map(({ iso }) => {
 			const first = engineDate(iso, PHUGPA_A2_EXACT);
 			const eve = Temporal.PlainDate.from(iso).subtract({ days: 1 }).toString();

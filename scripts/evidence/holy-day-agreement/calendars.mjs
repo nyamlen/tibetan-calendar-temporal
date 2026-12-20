@@ -38,13 +38,16 @@ export async function fpmtCalendar(repo) {
 	};
 }
 
-// The Drukpa Lunar Calendar app: nine separate months, so besides from and to it has covers(iso),
+/** The label of a Drukpa app square whose name was not read. */
+export const UNNAMED_SQUARE = "a square, its name not read";
+
+// The Drukpa Lunar Calendar app: separate months, so besides from and to it has covers(iso),
 // which every window check uses instead. Day numbers from test/fixtures/drukpa-app.ts (compared with
 // the app by Andreas) and, for March 2028, drukpa-readings.json (read by Claude); squares and their
 // names from drukpa-readings.json, whose sources say who read and who checked each.
 export async function drukpaCalendar(repo, readingsFile) {
 	const url = pathToFileURL(join(repo, "test", "fixtures", "drukpa-app.ts")).href;
-	const { DRUKPA_APP_MONTHS } = await import(url);
+	const { DRUKPA_APP_MONTHS, DRUKPA_APP_SQUARES, DRUKPA_APP_PLUS_MONTHS } = await import(url);
 	const readings = JSON.parse(readFileSync(readingsFile, "utf8"));
 	const months = [
 		...DRUKPA_APP_MONTHS,
@@ -70,7 +73,30 @@ export async function drukpaCalendar(repo, readingsFile) {
 			);
 		for (const label of square.names) marks.push({ iso: square.iso, label });
 	}
+	// The squares of the fixture's months with no entry in the readings: the month view shows no
+	// names, and no day view of them was taken. compare.mjs assigns such a square to every column
+	// whose possible days include it.
+	const read = new Set(readings.squares.map((s) => s.iso));
+	for (const { yearMonth, days } of DRUKPA_APP_SQUARES)
+		for (const day of days.split(" ")) {
+			const iso = `${yearMonth}-${day.padStart(2, "0")}`;
+			if (!read.has(iso)) marks.push({ iso, label: UNNAMED_SQUARE });
+		}
 	const isos = [...dayOf.keys()].sort();
+	// The plus sign is the app's only mark of a doubled month: on day 1 of the month it marks, and on
+	// the heading of a Western month that begins in it. Its meaning to the app's makers is not known;
+	// it is read here as the app's label. The marked month runs from the plus day while the recorded
+	// day numbers rise.
+	const leapLabelled = new Set();
+	for (const { iso } of DRUKPA_APP_PLUS_MONTHS) {
+		let day = Temporal.PlainDate.from(iso);
+		let previous = 0;
+		while (dayOf.has(day.toString()) && dayOf.get(day.toString()) >= previous) {
+			previous = dayOf.get(day.toString());
+			leapLabelled.add(day.toString());
+			day = day.add({ days: 1 });
+		}
+	}
 	return {
 		id: "drukpa",
 		name: "Drukpa Lunar Calendar app",
@@ -79,10 +105,7 @@ export async function drukpaCalendar(repo, readingsFile) {
 		covers: (iso) => dayOf.has(iso),
 		dayOf,
 		marks,
-		leapLabelled: null,
-		// DRUKPA_APP_PLUS_MONTHS: both plus signs Andreas read are outside these months.
-		leapNote:
-			"not measurable in these months: the plus sign Andreas read on 2026-12-16 is on the second of two months in both pairs checked (2024-08-05, 2027-04-07), and its meaning is not known",
+		leapLabelled,
 	};
 }
 

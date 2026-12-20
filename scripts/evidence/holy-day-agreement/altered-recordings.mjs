@@ -196,8 +196,12 @@ const SHOWS = {
 		],
 	"a holy day moved one day (the Drukpa app's Medicine Buddha day of 15 March 2027, day 7, moved to day 9)":
 		[
-			"a skipped 8 placed on the following day",
-			(_c, a) => a?.placements.drukpa.skipped.d8?.following === 1,
+			// The month view's square stays on the 15th, so the 8 is marked on both days, not moved.
+			"one skipped 8 fewer kept on the day before alone",
+			(c, a) =>
+				a !== undefined &&
+				(a.placements.drukpa.skipped.d8?.preceding ?? 0) ===
+					c.placements.drukpa.skipped.d8.preceding - 1,
 		],
 	'a misspelt label (the Drukpa app\'s "Dakini day" of 22 May 2006)': [
 		"the run stops on the unknown label",

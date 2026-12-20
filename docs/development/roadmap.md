@@ -850,7 +850,7 @@ nothing and reports success.
   Measured 2026-12-16: with `PHUGPA_A2_EXACT` it gives both calendars' holy days once a config states each one's conventions, so no engine change is needed.
   Rabten's half is held by `test/validation/rabten-holy-days.test.ts` since 2026-12-20, and [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) keeps the `PHUGPA_A2_ROUNDED` comparison; the app's marks are not committed.
   - [ ] The app's holy-day squares, compared with the app by Andreas on 2026-12-20, join `test/fixtures/drukpa-app.ts`, with a test that they follow `doubledDay: "first"`, `skippedDay: "preceding"` and `leapMonth: "leap"`.
-    The eight months hold only three doubled and two skipped holy days, so read a few more months with one first.
+    The thirty-four months hold every month from 2023 to 2030 CE in which a holy day falls on a doubled or skipped date or in a doubled month (the last 26 read 2026-12-20).
   - [ ] Add the reviewed sentences to [why-trust-these-dates.md](../why-trust-these-dates.md), [validation-sources.md](../sources/validation-sources.md) and [testing.md](testing.md).
     The first ships, so its suite registers each new figure in the same commit.
 

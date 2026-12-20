@@ -447,13 +447,13 @@ The comparison under `PHUGPA_A2_ROUNDED`, where two more new moons differ, is in
 
 ### The Drukpa Lunar Calendar app
 
-`test/fixtures/drukpa-app.ts` holds eight whole months of the app's month view, 243 days: February 2001, May 2006, July and October 2024, November 2025, and January, March and November 2027 CE (Tibetan 2127–2154).
+`test/fixtures/drukpa-app.ts` holds thirty-four whole months of the app's month view, 1,028 days: February 2001, May 2006, April 2023, February, May, June, July, August, September, October, November and December 2024, February, June and November 2025, February, May, July and December 2026, January, March, April, May, June and November 2027, May, November and December 2028, June, November and December 2029, and January, February and July 2030 CE (Tibetan 2127–2157).
 `test/validation/drukpa-app.test.ts` holds `PHUGPA_A2_EXACT` to every month number and day number, and `PHUGPA_A2_ROUNDED` to differing on Janson's three divergence dates and nowhere else.
 
-The months were chosen because the versions differ in them, so the count is not a rate.
-The app marks the second of two months with one number with a plus sign in both pairs checked: month 6 from 5 August 2024 and month 2 from 7 April 2027.
-The engine calls the first of the two the leap month, so the suite compares month numbers, and holds those two days to be the first days of the engine's regular months.
-What the plus sign means to the app's makers is not known; Rabten Choeling's calendar labels the same two months "leap".
+The months were chosen because the versions differ in them, or because a holy day falls on a doubled or skipped date in them, so the count is not a rate.
+The app marks the second of two months with one number with a plus sign in all three pairs checked: month 6 from 5 August 2024, month 2 from 7 April 2027 and month 11 from 4 January 2030.
+The engine calls the first of the two the leap month, so the suite compares month numbers, and holds those three days to be the first days of the engine's regular months.
+What the plus sign means to the app's makers is not known; Rabten Choeling's calendar labels the same three months "leap".
 What is not known about the app is in [validation-sources.md](../sources/validation-sources.md#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans).
 
 ### Where FPMT's calendars differ

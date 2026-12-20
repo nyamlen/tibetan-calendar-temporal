@@ -180,7 +180,7 @@ one day in 4,100, and `BHUTAN_A2_ROUNDED` keeps the rounded one, as `PHUGPA_A2_R
 
 ### The Drukpa Lunar Calendar app gives Phugpa's days, not Bhutan's
 
-The app (App Store id 973390275, copyright Drukpa Publications) gives the month number and day number of `PHUGPA_A2_EXACT` on every day compared: eight whole months, read from its month view on 2026-12-16.
+The app (App Store id 973390275, copyright Drukpa Publications) gives the month number and day number of `PHUGPA_A2_EXACT` on every day compared: thirty-four whole months, eight read from its month view on 2026-12-16 and twenty-six on 2026-12-20.
 `PHUGPA_A2_ROUNDED` differs from it on 2001-02-10, 2006-05-10 and 2025-11-19, the three dates Janson gives for the two values of `a₂`, and on no other day compared.
 `test/validation/drukpa-app.test.ts` holds both statements; the window is in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app).
 

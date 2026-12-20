@@ -7,7 +7,9 @@
 	"sources": {
 		"dayView": "Andreas Bothner photographed the app's day view of each square on 2026-12-20, in answer to a list of the squares Claude had read from the month views. A Sonnet agent transcribed the 55 screens without being told what to expect, and the transcription was held to the list and to the month views' day numbers (which Andreas compared with the app on 2026-12-16): every screen is a listed square with the month view's day, and every listed square has a screen but the two below. Andreas checked, when he took them, that they and the two below cover every square the eight month views show. Claude looked at five screens directly (21 Feb 2001, 18 and 20 Nov 2025, 15 Mar 2027, 26 Nov 2027), each as transcribed. The names are the transcription; no person has compared them letter by letter with the app. 9 July 2024 (Chöekhor Düchen) Andreas had also confirmed on 2026-12-16.",
 		"andreas": "Read by Andreas Bothner in the app on 2026-12-16, in answer to \"what are they called?\"; the names are his words, not the app's verbatim text.",
-		"march2028": "Read by Claude on 2026-12-19 from three screenshots Andreas took that day (the month view and the \"Important days\" list in two parts). Andreas checked that no list entry falls between the screens; the names and the day grid were not compared with the app by a person."
+		"march2028": "Read by Claude on 2026-12-19 from three screenshots Andreas took that day (the month view and the \"Important days\" list in two parts). Andreas checked that no list entry falls between the screens; the names and the day grid were not compared with the app by a person.",
+		"extraDayView": "Andreas Bothner photographed the day view of each square no holy-day column covers in the 26 months of 2026-12-20, on 2026-12-20; a Sonnet agent transcribed them, held to the month views' Tibetan days. The names are a transcription no person has compared letter by letter with the app.",
+		"sixDayViews": "Andreas Bothner photographed these six day views on 2026-12-20, for the squares the comparison could not place by date alone (the day after three skipped 29s, Chötrul Düchen 2024, the day before a skipped 30) and for 25 May 2026; Claude read them. Andreas read 24 and 25 May 2026 himself as \"200 million Amitabha Buddha Recitation\"."
 	},
 	"march2028Days": "5 6 7 8 9 10 11 12 13 14 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1/2 1 2 3 4 5",
 	"march2028FirstMonth": {
@@ -149,6 +151,70 @@
 			],
 			"source": "dayView",
 			"screen": "IMG_9747"
+		},
+		{
+			"iso": "2024-02-09",
+			"tibetanMonth": 12,
+			"tibetanDay": 30,
+			"names": [
+				"The 29th day is absent in this lunar month.",
+				"New Moon"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9853"
+		},
+		{
+			"iso": "2024-02-23",
+			"tibetanMonth": 1,
+			"tibetanDay": 14,
+			"names": [
+				"Anniversary of Jetsun Milarepa"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9821"
+		},
+		{
+			"iso": "2024-02-24",
+			"tibetanMonth": 1,
+			"tibetanDay": 15,
+			"names": [
+				"Full Moon",
+				"Anniversary of Marpa Lotsawa (Full Moon)",
+				"Chothrul Düchen (Finish)"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9854"
+		},
+		{
+			"iso": "2024-05-14",
+			"tibetanMonth": 4,
+			"tibetanDay": 7,
+			"names": [
+				"Tampei Düchen",
+				"Anniversary of Buddha Shakyamuni’s birth"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9822"
+		},
+		{
+			"iso": "2024-05-26",
+			"tibetanMonth": 4,
+			"tibetanDay": 18,
+			"names": [
+				"Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9823"
+		},
+		{
+			"iso": "2024-06-25",
+			"tibetanMonth": 5,
+			"tibetanDay": 19,
+			"names": [
+				"Anniversary of Drubwang Shakya Shri"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9824"
 		},
 		{
 			"iso": "2024-07-01",
@@ -315,6 +381,37 @@
 			"screen": "IMG_9762"
 		},
 		{
+			"iso": "2024-12-24",
+			"tibetanMonth": 10,
+			"tibetanDay": 24,
+			"names": [
+				"Christmas Eve"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9825"
+		},
+		{
+			"iso": "2025-06-02",
+			"tibetanMonth": 4,
+			"tibetanDay": 7,
+			"names": [
+				"Tampei Düchen",
+				"Anniversary of Buddha Shakyamuni’s birth"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9826"
+		},
+		{
+			"iso": "2025-06-14",
+			"tibetanMonth": 4,
+			"tibetanDay": 18,
+			"names": [
+				"Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9827"
+		},
+		{
 			"iso": "2025-11-05",
 			"tibetanMonth": 9,
 			"tibetanDay": 15,
@@ -387,6 +484,189 @@
 			],
 			"source": "dayView",
 			"screen": "IMG_9769"
+		},
+		{
+			"iso": "2026-05-16",
+			"tibetanMonth": 3,
+			"tibetanDay": 30,
+			"names": [
+				"The 29th day is absent in this lunar month",
+				"New Moon"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9852"
+		},
+		{
+			"iso": "2026-05-17",
+			"tibetanMonth": 4,
+			"tibetanDay": 1,
+			"names": [
+				"100 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9828"
+		},
+		{
+			"iso": "2026-05-18",
+			"tibetanMonth": 4,
+			"tibetanDay": 2,
+			"names": [
+				"100 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9829"
+		},
+		{
+			"iso": "2026-05-19",
+			"tibetanMonth": 4,
+			"tibetanDay": 3,
+			"names": [
+				"100 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9830"
+		},
+		{
+			"iso": "2026-05-20",
+			"tibetanMonth": 4,
+			"tibetanDay": 4,
+			"names": [
+				"100 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9831"
+		},
+		{
+			"iso": "2026-05-21",
+			"tibetanMonth": 4,
+			"tibetanDay": 5,
+			"names": [
+				"200 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9832"
+		},
+		{
+			"iso": "2026-05-22",
+			"tibetanMonth": 4,
+			"tibetanDay": 6,
+			"names": [
+				"200 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9833"
+		},
+		{
+			"iso": "2026-05-23",
+			"tibetanMonth": 4,
+			"tibetanDay": 7,
+			"names": [
+				"Tampei Düchen",
+				"Anniversary of Buddha Shakyamuni’s birth",
+				"200 million Amitabha Buddha Recitation",
+				"From 17 - 26/05/2026 at Druk Amitabha Mountain DGK Nunnery"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9834"
+		},
+		{
+			"iso": "2026-05-24",
+			"tibetanMonth": 4,
+			"tibetanDay": 8,
+			"names": [
+				"200 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal",
+				"Medicine Buddha day"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9835"
+		},
+		{
+			"iso": "2026-05-25",
+			"tibetanMonth": 4,
+			"tibetanDay": 9,
+			"names": [
+				"200 million Amitabha Buddha Recitation",
+				"100 million Amitabha Buddha Recitation",
+				"From 17-26/05/2026 at Druk Amitabha mountain, Nepal"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9836"
+		},
+		{
+			"iso": "2026-07-04",
+			"tibetanMonth": 5,
+			"tibetanDay": 19,
+			"names": [
+				"Anniversary of Drubwang Shakya Shri"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9837"
+		},
+		{
+			"iso": "2026-07-10",
+			"tibetanMonth": 5,
+			"tibetanDay": 26,
+			"names": [
+				"The 25th day is absent in this lunar month",
+				"Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9838"
+		},
+		{
+			"iso": "2026-07-11",
+			"tibetanMonth": 5,
+			"tibetanDay": 27,
+			"names": [
+				"Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9839"
+		},
+		{
+			"iso": "2026-07-12",
+			"tibetanMonth": 5,
+			"tibetanDay": 28,
+			"names": [
+				"Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9840"
+		},
+		{
+			"iso": "2026-12-24",
+			"tibetanMonth": 11,
+			"tibetanDay": 16,
+			"names": [
+				"The 15th day is absent in this lunar month",
+				"Christmas Eve"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9841"
+		},
+		{
+			"iso": "2026-12-25",
+			"tibetanMonth": 11,
+			"tibetanDay": 17,
+			"names": [
+				"Christmas Day"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9842"
 		},
 		{
 			"iso": "2027-01-01",
@@ -530,6 +810,27 @@
 			"source": "andreas"
 		},
 		{
+			"iso": "2027-06-11",
+			"tibetanMonth": 4,
+			"tibetanDay": 7,
+			"names": [
+				"Tampei Düchen",
+				"Anniversary of Buddha Shakyamuni’s birth"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9843"
+		},
+		{
+			"iso": "2027-06-22",
+			"tibetanMonth": 4,
+			"tibetanDay": 18,
+			"names": [
+				"Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9844"
+		},
+		{
 			"iso": "2027-11-06",
 			"tibetanMonth": 9,
 			"tibetanDay": 8,
@@ -670,6 +971,98 @@
 				"Western birthday of His Eminence Gyalwa Dokhampa Jigme Pema Nyinjadh"
 			],
 			"source": "march2028"
+		},
+		{
+			"iso": "2028-05-30",
+			"tibetanMonth": 4,
+			"tibetanDay": 7,
+			"names": [
+				"Tampei Düchen",
+				"Anniversary of Buddha Shakyamuni’s birth"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9845"
+		},
+		{
+			"iso": "2028-12-15",
+			"tibetanMonth": 10,
+			"tibetanDay": 30,
+			"names": [
+				"New Moon"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9856"
+		},
+		{
+			"iso": "2028-12-25",
+			"tibetanMonth": 11,
+			"tibetanDay": 9,
+			"names": [
+				"Christmas Day"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9846"
+		},
+		{
+			"iso": "2029-06-30",
+			"tibetanMonth": 5,
+			"tibetanDay": 19,
+			"names": [
+				"Anniversary of Drubwang Shakya Shri"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9847"
+		},
+		{
+			"iso": "2029-12-24",
+			"tibetanMonth": 11,
+			"tibetanDay": 19,
+			"names": [
+				"Christmas Eve"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9848"
+		},
+		{
+			"iso": "2029-12-25",
+			"tibetanMonth": 11,
+			"tibetanDay": 20,
+			"names": [
+				"Christmas Day"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9849"
+		},
+		{
+			"iso": "2030-01-01",
+			"tibetanMonth": 11,
+			"tibetanDay": 27,
+			"names": [
+				"Western New Year"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9850"
+		},
+		{
+			"iso": "2030-01-03",
+			"tibetanMonth": 11,
+			"tibetanDay": 29,
+			"names": [
+				"New Moon",
+				"Dharma Protector day"
+			],
+			"source": "sixDayViews",
+			"screen": "IMG_9857"
+		},
+		{
+			"iso": "2030-07-18",
+			"tibetanMonth": 5,
+			"tibetanDay": 19,
+			"names": [
+				"Anniversary of Drubwang Shakya Shri"
+			],
+			"source": "extraDayView",
+			"screen": "IMG_9851"
 		}
 	]
 }

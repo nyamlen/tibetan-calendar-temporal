@@ -127,6 +127,7 @@ const NUMBER_WORDS: Record<number, string> = {
 	25: "twenty-five",
 	27: "twenty-seven",
 	30: "thirty",
+	34: "thirty-four",
 	100: "hundred",
 };
 const word = (n: number) => NUMBER_WORDS[n] ?? `<${n} has no number word>`;
@@ -420,13 +421,13 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the summary table's Drukpa app row",
 		pattern:
-			/\| Phugpa days with the exact `a₂`, (\w+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) \| (\d+) \| the Drukpa Lunar Calendar app \|/,
+			/\| Phugpa days with the exact `a₂`, ([\w-]+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) \| ([\d,]+) \| the Drukpa Lunar Calendar app \|/,
 		expected: () => [
 			word(DRUKPA_APP_MONTHS.length),
 			APP_WINDOW.first.year,
 			APP_WINDOW.last.year,
 			...tibetanYears(APP_WINDOW.first, APP_WINDOW.last, root.PHUGPA_A2_EXACT),
-			APP_DAYS.length,
+			count(APP_DAYS.length),
 		],
 	},
 	{
@@ -689,12 +690,12 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the exact config's agreement with the Drukpa app, and its window",
 		pattern:
-			/on (all) (\d+) days compared, which are (\w+) whole months between (\w+ \d+) and (\w+ \d+) \(Tibetan (\d+)–(\d+)\)\./,
+			/on (all) ([\d,]+) days compared, which are ([\w-]+) whole months between (\w+ \d+) and (\w+ \d+) \(Tibetan (\d+)–(\d+)\)\./,
 		expected: () => {
 			const { first, last } = APP_WINDOW;
 			return [
 				appDifferences(root.PHUGPA_A2_EXACT).length === 0 ? "all" : "<not all>",
-				APP_DAYS.length,
+				count(APP_DAYS.length),
 				word(DRUKPA_APP_MONTHS.length),
 				`${monthName(first)} ${first.year}`,
 				`${monthName(last)} ${last.year}`,
@@ -849,7 +850,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the two months the Drukpa app marks with a plus sign",
 		pattern:
-			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in (both) pairs checked, month (\d+) of (\d+) and month (\d+) of (\d+)\./,
+			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in all (three) pairs checked, month (\d+) of (\d+), month (\d+) of (\d+) and month (\d+) of (\d+)\./,
 		expected: () => {
 			const marked = DRUKPA_APP_PLUS_MONTHS.map(({ iso }) => ({
 				date: isoToTibetan(plain(iso), root.PHUGPA_A2_EXACT),
@@ -861,7 +862,7 @@ const CLAIMS: readonly Claim[] = [
 			);
 			return [
 				second ? "second" : "<not the second>",
-				marked.length === 2 ? "both" : `<${marked.length}>`,
+				word(marked.length),
 				...marked.flatMap(({ date }) => [date.month, date.year]),
 			];
 		},
@@ -1591,7 +1592,7 @@ describe("why-trust-these-dates claims", () => {
 
 		it("the Drukpa app's months", () => {
 			const stated =
-				/holds (\w+) whole months of the app's month view, (\d+) days: (.+?) CE \(Tibetan (\d+)–(\d+)\)\./.exec(
+				/holds ([\w-]+) whole months of the app's month view, ([\d,]+) days: (.+?) CE \(Tibetan (\d+)–(\d+)\)\./.exec(
 					testingDocument,
 				);
 			const { first, last } = APP_WINDOW;

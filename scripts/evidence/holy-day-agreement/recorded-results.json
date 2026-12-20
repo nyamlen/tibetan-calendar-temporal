@@ -18,7 +18,7 @@
 		],
 		"drukpa": [
 			"2001-02-01",
-			"2028-03-31"
+			"2030-07-31"
 		]
 	},
 	"placements": {
@@ -561,62 +561,108 @@
 		"drukpa": {
 			"doubled": {
 				"d29": {
-					"first": 2
+					"first": 3
+				},
+				"d15": {
+					"first": 1
+				},
+				"d8": {
+					"first": 1
+				},
+				"chokhor": {
+					"first": 1
+				},
+				"d30": {
+					"first": 1
+				},
+				"d25": {
+					"first": 4
 				}
 			},
 			"skipped": {
+				"d29": {
+					"preceding": 4
+				},
+				"d25": {
+					"preceding": 5
+				},
+				"d15": {
+					"preceding": 2
+				},
 				"d8": {
 					"preceding": 1
 				},
-				"d29": {
+				"d10": {
 					"preceding": 1
 				},
 				"chotrul": {
 					"preceding": 1
 				},
-				"d15": {
+				"d30": {
 					"preceding": 1
 				}
 			},
-			"yearlyMonth": {},
+			"yearlyMonth": {
+				"chokhor": {
+					"first": 1
+				}
+			},
 			"monthlyInDoubledMonth": {
 				"d8": {
-					"first month: marked": 2
+					"first month: marked": 3,
+					"second month: marked": 3
 				},
 				"d10": {
-					"first month: marked": 2
+					"first month: marked": 3,
+					"second month: marked": 3
 				},
 				"d15": {
-					"first month: marked": 2
+					"first month: marked": 3,
+					"second month: marked": 3
 				},
 				"d25": {
-					"first month: marked": 1
+					"first month: marked": 3,
+					"second month: marked": 3
+				},
+				"d29": {
+					"first month: marked": 3,
+					"second month: marked": 3
+				},
+				"d30": {
+					"first month: marked": 3,
+					"second month: marked": 3
 				}
 			},
 			"plain": {
 				"d10": {
-					"on": 8
+					"on": 32
 				},
 				"d15": {
-					"on": 8
+					"on": 30
 				},
 				"d25": {
-					"on": 9
+					"on": 28
 				},
 				"d30": {
-					"on": 9
+					"on": 33
 				},
 				"losar": {
-					"on": 1
+					"on": 3
 				},
 				"d8": {
-					"on": 7
+					"on": 32
 				},
 				"d29": {
-					"on": 5
+					"on": 29
+				},
+				"chotrul": {
+					"on": 1
 				},
 				"lhabab": {
-					"on": 2
+					"on": 4
+				},
+				"chokhor": {
+					"on": 1
 				}
 			},
 			"misses": [],
@@ -2670,12 +2716,18 @@
 		},
 		"drukpa": {
 			"rounded": {
-				"printed": 61,
-				"computed": 61,
+				"printed": 231,
+				"computed": 230,
 				"byClass": {
+					"convention": 1,
 					"a₂": 2
 				},
 				"differences": [
+					{
+						"who": "drukpa",
+						"entry": "2025-02-28 d30",
+						"why": "convention"
+					},
 					{
 						"who": "drukpa",
 						"entry": "2025-11-20 d30",
@@ -2689,10 +2741,18 @@
 				]
 			},
 			"exact": {
-				"printed": 61,
-				"computed": 61,
-				"byClass": {},
-				"differences": []
+				"printed": 231,
+				"computed": 230,
+				"byClass": {
+					"convention": 1
+				},
+				"differences": [
+					{
+						"who": "drukpa",
+						"entry": "2025-02-28 d30",
+						"why": "convention"
+					}
+				]
 			}
 		}
 	},
@@ -3331,7 +3391,9 @@
 		"rabten": {
 			"second": 38
 		},
-		"drukpa": "not measurable in these months: the plus sign Andreas read on 2026-12-16 is on the second of two months in both pairs checked (2024-08-05, 2027-04-07), and its meaning is not known"
+		"drukpa": {
+			"second": 3
+		}
 	},
 	"agreement": [
 		{
@@ -3506,71 +3568,93 @@
 		{
 			"scope": "the Drukpa app's months, with the century three",
 			"from": "2001-02-01",
-			"to": "2028-03-31",
+			"to": "2030-07-31",
 			"result": {
 				"d10": {
-					"plain": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+					"plain": "26 of 26 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d15": {
-					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "21 of 21 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
 					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d25": {
-					"plain": "8 of 8 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+					"plain": "22 of 22 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d29": {
-					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"plain": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "21 of 21 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d30": {
-					"plain": "7 of 7 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "24 of 24 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "3 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
 					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+					"skipped, in a doubled month": "1 of 1 agree; 1 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"losar": {
-					"plain": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+					"plain": "3 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d8": {
-					"plain": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
-					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "27 of 27 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
 					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
-				"lhabab": {
-					"plain": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
-				},
 				"chotrul": {
+					"plain": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
 					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+				},
+				"sagaDawa": {
+					"plain": "3 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+				},
+				"chokhor": {
+					"yearly, in a year with two such months, its date doubled or skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+				},
+				"lhabab": {
+					"plain": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone"
+				},
+				"tsongkhapa": {
+					"plain": "3 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				}
 			}
 		}
 	],
 	"worthAScreenshot": {
 		"2023-04": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2150/2 d15: doubled"
 			]
 		},
 		"2024-02": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2150/12 d29: skipped"
 			]
 		},
 		"2024-05": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/4 d8: doubled"
 			]
 		},
 		"2024-06": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/4 d25: skipped"
 			]
@@ -3586,7 +3670,7 @@
 			]
 		},
 		"2024-08": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151 chokhor: doubled, in a doubled month; in a doubled month",
 				"2151/6L d29: in a doubled month",
@@ -3598,33 +3682,33 @@
 			]
 		},
 		"2024-09": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/6 d29: in a doubled month",
 				"2151/6 d30: in a doubled month"
 			]
 		},
 		"2024-11": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/9 d30: doubled"
 			]
 		},
 		"2024-12": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/9 d30: doubled"
 			]
 		},
 		"2025-02": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2151/12 d25: doubled",
 				"2151/12 d30: skipped"
 			]
 		},
 		"2025-06": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2152/4 d25: skipped"
 			]
@@ -3636,25 +3720,25 @@
 			]
 		},
 		"2026-02": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2152/12 d25: doubled"
 			]
 		},
 		"2026-05": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2153/3 d29: skipped"
 			]
 		},
 		"2026-07": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2153/5 d25: skipped"
 			]
 		},
 		"2026-12": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2153/11 d15: skipped"
 			]
@@ -3668,7 +3752,7 @@
 			]
 		},
 		"2027-04": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2154/2L d25: in a doubled month",
 				"2154/2L d29: in a doubled month",
@@ -3679,7 +3763,7 @@
 			]
 		},
 		"2027-05": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2154/2 d25: in a doubled month",
 				"2154/2 d29: in a doubled month",
@@ -3687,7 +3771,7 @@
 			]
 		},
 		"2027-06": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2154/4 d10: skipped"
 			]
@@ -3706,37 +3790,37 @@
 			]
 		},
 		"2028-05": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2155/3 d25: doubled"
 			]
 		},
 		"2028-11": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2155/9 d25: skipped"
 			]
 		},
 		"2028-12": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2155/10 d29: skipped"
 			]
 		},
 		"2029-06": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2156/4 d29: doubled"
 			]
 		},
 		"2029-11": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2156/10 d25: skipped"
 			]
 		},
 		"2029-12": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2156/10 d25: skipped",
 				"2156/11L d8: in a doubled month",
@@ -3746,7 +3830,7 @@
 			]
 		},
 		"2030-01": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2156/11L d29: in a doubled month",
 				"2156/11L d30: skipped, in a doubled month",
@@ -3757,14 +3841,14 @@
 			]
 		},
 		"2030-02": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2156/11 d29: in a doubled month",
 				"2156/11 d30: in a doubled month"
 			]
 		},
 		"2030-07": {
-			"held": false,
+			"held": true,
 			"occurrences": [
 				"2157/5 d25: doubled"
 			]
@@ -4066,59 +4150,72 @@
 		},
 		"drukpa": {
 			"d10": {
-				"occurrences": 8,
-				"agree": 8,
+				"occurrences": 33,
+				"agree": 33,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"d15": {
-				"occurrences": 9,
-				"agree": 9,
+				"occurrences": 33,
+				"agree": 33,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"d25": {
-				"occurrences": 9,
-				"agree": 9,
+				"occurrences": 37,
+				"agree": 37,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"d29": {
-				"occurrences": 8,
-				"agree": 8,
+				"occurrences": 36,
+				"agree": 36,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"d30": {
-				"occurrences": 9,
-				"agree": 9,
+				"occurrences": 35,
+				"agree": 35,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"losar": {
-				"occurrences": 1,
-				"agree": 1,
+				"occurrences": 3,
+				"agree": 3,
 				"numberedDifferently": 0,
 				"differ": []
 			},
 			"d8": {
-				"occurrences": 8,
-				"agree": 8,
+				"occurrences": 34,
+				"agree": 34,
 				"numberedDifferently": 0,
 				"differ": []
 			},
-			"lhabab": {
+			"chotrul": {
 				"occurrences": 2,
 				"agree": 2,
 				"numberedDifferently": 0,
 				"differ": []
 			},
-			"chotrul": {
-				"occurrences": 1,
-				"agree": 1,
+			"chokhor": {
+				"occurrences": 2,
+				"agree": 2,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"lhabab": {
+				"occurrences": 4,
+				"agree": 4,
 				"numberedDifferently": 0,
 				"differ": []
 			}
 		}
+	},
+	"undetermined": {
+		"fpmt": [],
+		"steinert": [],
+		"lotsawa": [],
+		"rabten": [],
+		"drukpa": []
 	}
 }

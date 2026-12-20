@@ -22,6 +22,7 @@ import {
 	lotsawaCalendar,
 	rabtenCalendar,
 	steinertCalendar,
+	UNNAMED_SQUARE,
 } from "./calendars.mjs";
 import { COLUMNS, IGNORED, LABELS, MONTHLY_COLUMNS } from "./columns.mjs";
 import { engineCalendar, loadEngine, occurrencesOf } from "./engine.mjs";
@@ -157,7 +158,23 @@ function assign(cal) {
 			if (!Object.hasOwn(IGNORED[cal.id], label)) unknown.add(label);
 			continue;
 		}
-		const fits = candidates.flatMap((column) => spanIndex[a2].get(`${column} ${iso}`) ?? []);
+		const spanFits = candidates.flatMap((column) => spanIndex[a2].get(`${column} ${iso}`) ?? []);
+		// A square whose name was not read can belong to several columns at once (a skipped 30's new
+		// moon on the 29th), so it goes to each column whose possible days include its date, never to
+		// one whose span merely touches it; it must fit at least one.
+		if (label === UNNAMED_SQUARE) {
+			const onPosition = spanFits.filter((occ) =>
+				occ.parts.some((p) => [p.on, p.first, p.second, p.preceding, p.following].includes(iso)),
+			);
+			if (onPosition.length === 0)
+				throw new Error(`${cal.id} ${iso}: an unnamed square fits no column`);
+			for (const occ of onPosition) {
+				if (!marks.has(occ.id)) marks.set(occ.id, new Set());
+				marks.get(occ.id).add(iso);
+			}
+			continue;
+		}
+		const fits = spanFits;
 		if (fits.length !== 1)
 			throw new Error(
 				`${cal.id} ${iso} "${label}": ${fits.length} columns fit (${fits.map((o) => o.id).join(", ")})`,
@@ -197,7 +214,44 @@ const printsColumn = (cal, column) =>
 	Object.values(LABELS[cal.id]).some((cs) => cs.includes(column));
 const insideWindow = (cal, occ) => [...occ.span].every((iso) => within(cal, iso));
 const occurrencesIn = (cal) =>
-	occurrences[A2[cal.id]].filter((occ) => printsColumn(cal, occ.column) && insideWindow(cal, occ));
+	occurrences[A2[cal.id]].filter(
+		(occ) => printsColumn(cal, occ.column) && insideWindow(cal, occ) && !undetermined(cal, occ),
+	);
+
+// A square whose name was not read (the Drukpa app's newer months) cannot always say which column it
+// belongs to. An occurrence is undetermined, and left out of every count, where such a square lies on
+// one of its days and either its column is one an unnamed square is never given (Chötrul Düchen on
+// 1/15 is also the full moon), or the square is on the day before or after a skipped date that is
+// another column's own day (the 30 after a skipped 29). report.undetermined lists them.
+const unnamedDays = Object.fromEntries(
+	calendars.map((c) => [
+		c.id,
+		new Set(c.marks.filter((m) => m.label === UNNAMED_SQUARE).map((m) => m.iso)),
+	]),
+);
+const plainDayOf = Object.fromEntries(
+	["rounded", "exact"].map((a2) => {
+		const index = new Map();
+		for (const occ of occurrences[a2])
+			for (const p of occ.parts)
+				if (p.on !== undefined) index.set(p.on, [...(index.get(p.on) ?? []), occ.column]);
+		return [a2, index];
+	}),
+);
+function undetermined(cal, occ) {
+	const unnamed = unnamedDays[cal.id];
+	if (unnamed.size === 0) return false;
+	const unnamedColumns = LABELS[cal.id][UNNAMED_SQUARE] ?? [];
+	for (const part of occ.parts) {
+		for (const iso of [part.on, part.first, part.second, part.preceding, part.following]) {
+			if (iso === undefined || !unnamed.has(iso)) continue;
+			if (!unnamedColumns.includes(occ.column)) return true;
+			const othersOwnDay = (plainDayOf[A2[cal.id]].get(iso) ?? []).some((c) => c !== occ.column);
+			if ((iso === part.preceding || iso === part.following) && othersOwnDay) return true;
+		}
+	}
+	return false;
+}
 
 function partPlacement(part, days) {
 	const has = (iso) => days.has(iso);
@@ -481,7 +535,14 @@ for (const cal of calendars) {
 	const firsts = cals[A2[cal.id]].months.filter((m) => m.order === 0);
 	for (const first of firsts) {
 		const second = cals[A2[cal.id]].months[cals[A2[cal.id]].months.indexOf(first) + 1];
-		if (first.days[0].iso < cal.from || second.days.at(-1).iso > cal.to) continue;
+		// A pair counts where the recording holds both months: whole, or for a calendar with gaps, at
+		// least one day of each.
+		if (
+			cal.covers
+				? !first.days.some((d) => cal.covers(d.iso)) || !second.days.some((d) => cal.covers(d.iso))
+				: first.days[0].iso < cal.from || second.days.at(-1).iso > cal.to
+		)
+			continue;
 		const a = first.days.some((d) => cal.leapLabelled.has(d.iso));
 		const b = second.days.some((d) => cal.leapLabelled.has(d.iso));
 		const which = a && b ? "both" : a ? "first" : b ? "second" : "neither";
@@ -509,7 +570,7 @@ function pairwise(scope, ids) {
 	for (const occ of occurrences.rounded) {
 		if ([...occ.span].some((iso) => iso < from || iso > to)) continue;
 		if (members.some((c) => !insideWindow(c, occ))) continue;
-		const printing = members.filter((c) => printsColumn(c, occ.column));
+		const printing = members.filter((c) => printsColumn(c, occ.column) && !undetermined(c, occ));
 		if (printing.length < 2) continue;
 		const sets = printing.map((c) => [
 			c.id,
@@ -629,6 +690,16 @@ const report = {
 	worthAScreenshot,
 	sensitivity,
 	columnTable,
+	undetermined: Object.fromEntries(
+		calendars.map((c) => [
+			c.id,
+			occurrences[A2[c.id]]
+				.filter(
+					(occ) => printsColumn(c, occ.column) && insideWindow(c, occ) && undetermined(c, occ),
+				)
+				.map((occ) => occ.id),
+		]),
+	),
 };
 if (jsonOut !== undefined) writeFileSync(jsonOut, `${JSON.stringify(report, null, "\t")}\n`);
 
@@ -756,5 +827,6 @@ function summaryOf(r) {
 		worthAScreenshot: r.worthAScreenshot,
 		sensitivity: r.sensitivity,
 		columnTable: r.columnTable,
+		undetermined: r.undetermined,
 	};
 }

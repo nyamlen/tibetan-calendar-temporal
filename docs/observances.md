@@ -63,7 +63,7 @@ In 2024, 4 of month 6 was carried by two days: Rabten Choeling's calendar and th
 Sojong is counted and follows none of these rows, and Rabten Choeling's calendar marks a new moon on the day before when day 30 is skipped.
 FPMT states its rule for yearly days; the other rows are read from the dates each calendar prints.
 Rabten Choeling's holy days are held by a test under the conventions in its row, with four known exceptions ([window and exceptions](development/testing.md#rabten-choelings-holy-days), [evidence](../scripts/evidence/rabten-holy-days/README.md)).
-The app's rest on eight months, which hold only three doubled and two skipped holy days and one yearly day in a doubled month.
+The app's rest on thirty-four months, among them every month from 2023 to 2030 CE in which a holy day falls on a doubled or skipped date or in a doubled month.
 
 ## Who a practice is for
 

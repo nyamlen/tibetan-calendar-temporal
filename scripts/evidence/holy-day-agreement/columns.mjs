@@ -96,6 +96,21 @@ export const LABELS = {
 		"Dakini day": ["d25"],
 		"Dharma Protector day": ["d29"],
 		"New Moon": ["d30"],
+		// A square of the month view whose name was not read (calendars.mjs, UNNAMED_SQUARE). It goes
+		// to every column whose possible days include its date (compare.mjs), but never to Chötrul
+		// Düchen, Saga Dawa Düchen or Je Tsongkhapa's day: their dates are also days 15 and 25, so an
+		// unnamed square there says nothing about whether the app marks them.
+		"a square, its name not read": [
+			"losar",
+			"chokhor",
+			"lhabab",
+			"d8",
+			"d10",
+			"d15",
+			"d25",
+			"d29",
+			"d30",
+		],
 	},
 };
 
@@ -161,6 +176,30 @@ export const IGNORED = {
 		"Lhumsu Zhugpei Düchen": "6/15; printed by no other calendar here",
 		"Rainy Season Retreat of 45 days begins": "6/15; printed by no other calendar here",
 		"Western New Year": "a Western date",
+		"Christmas Eve": "a Western date",
+		"Christmas Day": "a Western date",
+		"Tampei Düchen": "4/7; printed by no other calendar here",
+		"Anniversary of Buddha Shakyamuni’s birth":
+			"4/7, beside Tampei Düchen; printed by no other calendar here",
+		"Anniversary of the Fifth Gyalwang Drukpa Pagsam Wangpo": DRUKPA_ANNIVERSARY,
+		"Anniversary of Drubwang Shakya Shri": DRUKPA_ANNIVERSARY,
+		"100 million Amitabha Buddha Recitation":
+			"a gathering of 17 to 26 May 2026, not a calendar date",
+		"200 million Amitabha Buddha Recitation":
+			"a gathering of 17 to 26 May 2026, not a calendar date",
+		"From 17-26/05/2026 at Druk Amitabha mountain, Nepal": "the place and dates of that gathering",
+		"From 17 - 26/05/2026 at Druk Amitabha Mountain DGK Nunnery":
+			"the place and dates of that gathering",
+		"Pray for the long life of His Holiness Gyalwang Drukpa 6-13 July, 2026":
+			"a prayer of 6 to 13 July 2026, not a calendar date",
+		"The 25th day is absent in this lunar month":
+			"a note on the month's skipped day, not a holy day",
+		"The 15th day is absent in this lunar month":
+			"a note on the month's skipped day, not a holy day",
+		"The 29th day is absent in this lunar month":
+			"a note on the month's skipped day, not a holy day",
+		"The 29th day is absent in this lunar month.":
+			"a note on the month's skipped day, not a holy day",
 		"Western birthday of His Eminence Gyalwa Dokhampa Jigme Pema Nyinjadh":
 			"a Western-date birthday",
 		"Birthday of the present Gyalwang Drukpa and of the present Kyabje Drukpa Thuksey Rinpoche":
