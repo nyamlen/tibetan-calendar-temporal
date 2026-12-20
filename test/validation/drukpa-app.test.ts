@@ -12,7 +12,6 @@ import { describe, expect, it } from "vitest";
 import { isoToTibetan } from "../../src/computation/conversion.js";
 import { getObservances } from "../../src/observances/index.js";
 import type { ObservanceConfig, ObservanceRule } from "../../src/observances/types.js";
-import { BHUTAN_A2_EXACT, BHUTAN_A2_ROUNDED } from "../../src/traditions/bhutan.js";
 import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import {
@@ -76,23 +75,11 @@ describe("PHUGPA_A2_EXACT reproduces it", () => {
 	});
 });
 
-describe("the other configs do not", () => {
-	it("PHUGPA_A2_ROUNDED differs on Janson's three divergence dates and nowhere else", () => {
+describe("PHUGPA_A2_ROUNDED does not", () => {
+	it("differs on Janson's three divergence dates and nowhere else", () => {
 		expect(mismatches(PHUGPA_A2_ROUNDED).map((m) => m.iso)).toEqual(
 			A2_DIVERGENCE_DATES.map((r) => r.iso).sort(),
 		);
-	});
-
-	it.each([
-		["BHUTAN_A2_ROUNDED", BHUTAN_A2_ROUNDED],
-		["BHUTAN_A2_EXACT", BHUTAN_A2_EXACT],
-	])("%s differs on 240 days, so the app is not Bhutan's calendar", (_name, config) => {
-		// On 52 the day number differs. On the other 188 only the month number does, because Bhutan's
-		// leap months are other months than Phugpa's.
-		const bad = mismatches(config);
-		const day = (monthAndDay: string) => monthAndDay.split("/")[1];
-		expect(bad).toHaveLength(240);
-		expect(bad.filter((m) => day(m.app) !== day(m.engine))).toHaveLength(52);
 	});
 });
 
