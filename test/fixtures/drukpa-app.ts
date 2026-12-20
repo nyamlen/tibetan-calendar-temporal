@@ -45,6 +45,30 @@ export const DRUKPA_APP_MONTHS: readonly DrukpaAppMonth[] = [
 ];
 
 /**
+ * The Western days on which each month above shows a holy-day square, 57 in all.
+ *
+ * @remarks
+ * Claude read the squares from the eight screenshots on 2026-12-16. Andreas Bothner then took each
+ * one from the app: three he read in the app on 2026-12-16 (9 July 2024, 27 July 2024, 29 March
+ * 2027), and on 2026-12-20 he photographed the day view of the other 54, each on its listed date
+ * with the month view's Tibetan day. Only the dates are held here. The names the day views print
+ * were transcribed by an AI model and no person has compared them with the app, so they stay in
+ * `scripts/evidence/holy-day-agreement/drukpa-readings.json`. That the month views show no square
+ * besides these was read from the screenshots, not checked in the app.
+ */
+// biome-ignore format: one month per line, as above.
+export const DRUKPA_APP_SQUARES: readonly { readonly yearMonth: string; readonly days: string }[] = [
+	{ yearMonth: "2001-02", days: "1 3 8 17 21 23 24" },
+	{ yearMonth: "2006-05", days: "5 7 13 22 26 27" },
+	{ yearMonth: "2024-07", days: "1 4 5 9 14 16 21 27 30" },
+	{ yearMonth: "2024-10", days: "1 2 10 12 17 26 31" },
+	{ yearMonth: "2025-11", days: "5 11 14 18 20 28 30" },
+	{ yearMonth: "2027-01", days: "1 2 6 7 15 17 22" },
+	{ yearMonth: "2027-03", days: "2 7 8 15 17 22 29" },
+	{ yearMonth: "2027-11", days: "6 8 14 20 23 26 27" },
+];
+
+/**
  * The first day of each month the app marks with a plus sign, in the two doubled months checked.
  *
  * @remarks
