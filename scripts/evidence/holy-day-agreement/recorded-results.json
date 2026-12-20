@@ -2716,8 +2716,8 @@
 		},
 		"drukpa": {
 			"rounded": {
-				"printed": 229,
-				"computed": 229,
+				"printed": 230,
+				"computed": 230,
 				"byClass": {
 					"a₂": 2
 				},
@@ -2735,8 +2735,8 @@
 				]
 			},
 			"exact": {
-				"printed": 229,
-				"computed": 229,
+				"printed": 230,
+				"computed": 230,
 				"byClass": {},
 				"differences": []
 			}
@@ -4202,8 +4202,6 @@
 		"steinert": [],
 		"lotsawa": [],
 		"rabten": [],
-		"drukpa": [
-			"2151/12 d30"
-		]
+		"drukpa": []
 	}
 }

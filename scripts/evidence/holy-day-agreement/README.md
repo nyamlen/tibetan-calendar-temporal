@@ -16,7 +16,7 @@ Findings about the calendars themselves are logged in [calendar-findings.md](../
   The recordings themselves are the sites' and are kept outside the repository.
 - `columns.mjs` holds the table's columns and, for each calendar, every label it prints: either the columns it may belong to, or the reason it is left out.
   A label on neither list stops the run.
-- `drukpa-readings.json` holds the 100 Drukpa Lunar Calendar app squares whose names were read, one entry per square, with the names the app prints and, under `sources`, who read and who checked each (see [The Drukpa Lunar Calendar app](#the-drukpa-lunar-calendar-app)).
+- `drukpa-readings.json` holds the names of 102 of the Drukpa Lunar Calendar app's holy-day squares, one entry per square, with the names the app prints and, under `sources`, who read and who checked each (see [The Drukpa Lunar Calendar app](#the-drukpa-lunar-calendar-app)).
   The app's images are not here: they are the app's.
 - `calendars.mjs` reads each calendar into one shape; FPMT from `test/fixtures/fpmt-observances.ts`, Rabten Choeling from the pages `../rabten-days/fetch.mjs` saves, the app from `test/fixtures/drukpa-app.ts` and `drukpa-readings.json`.
   The app covers 35 separate months, not one window, so its calendar says which days it covers.
@@ -36,7 +36,7 @@ Rabten Choeling's conventions were read from the same century they are compared 
 
 Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 CE ([calendar-findings.md](../../../docs/sources/calendar-findings.md), entries 1 and 3).
 
-The Drukpa app's conventions were added after the century run, read from its first nine months and committed in `2c981f9`; the 26 months photographed later the same day test them out of sample, and they held on every occurrence.
+The Drukpa app's conventions were read from its first nine months; its other 26 months test them out of sample, and they hold on every occurrence.
 
 ## The results
 
@@ -121,19 +121,19 @@ Lotsawa House prints no Düchen days, so the yearly rows rest on the others.
 
 Its day numbers are in `test/fixtures/drukpa-app.ts`, 34 months compared with the app by Andreas (eight on 2026-12-16, twenty-six on 2026-12-20); those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot and not compared with the app by a person.
 The fixture holds the dates of the 253 squares of its months, compared with the app by Andreas with the months.
-`drukpa-readings.json` holds the names of 100 squares, 93 of them in those months and 7 in March 2028:
+`drukpa-readings.json` holds the names of 102 squares, 95 of them in those months and 7 in March 2028:
 
 - 55 day views Andreas photographed on 2026-12-20, one for each listed square, transcribed by an AI model and held to the list and to the month views' day numbers; Claude looked at five of them directly.
   Their dates are therefore the app's; their names are a transcription no person has compared letter by letter with the app.
 - 2 Andreas read in the app on 2026-12-16 (27 July 2024 and 29 March 2027), named in his words.
 - 7 in March 2028, read by Claude from three screenshots; Andreas checked that no list entry falls between the screens.
-- 36 day views Andreas photographed on 2026-12-20 in the 26 newer months: the 30 squares no holy-day column covers, 24 May 2026, and five squares the comparison could not place by their date alone; 30 transcribed by an AI model, six read by Claude.
+- 38 day views Andreas photographed on 2026-12-20 in the 26 newer months: the 30 squares no holy-day column covers, 24 May 2026, and seven squares the comparison could not place by their date alone; 30 transcribed by an AI model, eight read by Claude.
 
 Andreas checked, when he took the first 55 day views, that they and the two he read cover every square the eight month views show.
-The other 160 squares have no name read, because the month view prints none.
+The other 158 squares have no name read, because the month view prints none.
 Each lies on a date where only one column can fall, so the comparison places it by its date, and never counts it for Chötrul Düchen, Saga Dawa Düchen or Je Tsongkhapa's day, whose dates are also days 15 and 25.
-One occurrence cannot be placed so and is set aside: the skipped 30 of February 2025, whose squares on 27 and 28 February, the second of them Losar, have no name read.
-Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the app's 229 column marks and no other; under `PHUGPA_A2_ROUNDED` two differ, on 19 and 20 November 2025, the days the two values number differently.
+Where a date could not decide, the square's day view was photographed and named, so no occurrence is set aside.
+Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the app's 230 column marks and no other; under `PHUGPA_A2_ROUNDED` two differ, on 19 and 20 November 2025, the days the two values number differently.
 
 **Months from 2023 to 2030 CE worth a screenshot.**
 In these months a column the app prints falls on a doubled or skipped date or in a doubled month, under `PHUGPA_A2_EXACT`; "held" means the recording already covers it.
@@ -161,7 +161,7 @@ Steinert's suite also compares "Precepts", which it prints on days 8, 15 and 30,
 - A calendar that prints no column says nothing about it: silence is not disagreement.
 - Steinert and Lotsawa House implement the calendar arithmetic themselves (see [validation-sources.md](../../../docs/sources/validation-sources.md)); where they implement Janson too, their agreement with the engine's dates is not independent of its arithmetic.
 - Whether Steinert takes its practice list and placement from FPMT's calendar is not known; until it is, its agreement with FPMT is agreement, not corroboration.
-- The app's squares cover 35 months chosen because the versions of the calendar differ in them, or because a holy day falls on a doubled or skipped date in them, so no rate of agreement may be taken from them; the names beside 100 of them are a transcription, and 160 have no name read.
+- The app's squares cover 35 months chosen because the versions of the calendar differ in them, or because a holy day falls on a doubled or skipped date in them, so no rate of agreement may be taken from them; the names beside 102 of them are a transcription or a reading, and 158 have no name read.
 
 ### Altered recordings
 
