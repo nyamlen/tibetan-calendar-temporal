@@ -60,7 +60,7 @@ A window of days names the Tibetan years holding its first and last day; a windo
 
 ### How much has actually been checked
 
-More than **18,000 rows** of published calendar data are committed to this repository and compared
+More than **19,000 rows** of published calendar data are committed to this repository and compared
 against the engine on every change. That number is worth breaking down rather than quoting, because
 the shape of it matters more than the size:
 
@@ -69,7 +69,7 @@ the shape of it matters more than the size:
 | Bhutanese days, 1 Jan 2000 – 2 Apr 2030 (Tibetan 2126–2157) | 11,050 | one lineage (Henning's software) |
 | Phugpa days, 1 Jan 2022 – 25 Feb 2028 (Tibetan 2148–2154) | 6,944 | **four independent sources** |
 | Royal Government of Bhutan days, 2025–2026 CE (Tibetan 2151–2153) | 25 | an independent almanac |
-| Phugpa days with the exact `a₂`, eight months of 2001–2027 CE (Tibetan 2127–2154) | 243 | the Drukpa Lunar Calendar app |
+| Phugpa days with the exact `a₂`, thirty-four months of 2001–2030 CE (Tibetan 2127–2157) | 1,028 | the Drukpa Lunar Calendar app |
 | Losar, 1927–2046 CE (Tibetan 2054–2173) | 120 | Janson |
 | Leap months across four traditions, 2000–2030 CE (Tibetan 2127–2157) | 124 | Janson (for 2021–2030 CE, Tibetan 2148–2157, Janson's own values from his published source files, which he left out of the printed paper) |
 | Astrological attributes | see below | Janson's tables, and FPMT for the mansion and the yoga |
@@ -91,7 +91,7 @@ appear in both.
 The twenty-five Royal Government rows are the only genuinely independent check on Bhutanese day
 numbers, and twenty-five is what it is.
 
-So the useful summary is not "18,000 days verified". It is: **four independent Phugpa sources which
+So the useful summary is not "19,000 days verified". It is: **four independent Phugpa sources which
 between them cover every day from 1 January 2022 to 25 February 2028 (Tibetan 2148–2154), just over thirty years of
 Bhutanese dates against one lineage plus twenty-five government-published days, and 120 years of
 Losar against Janson.**
@@ -155,17 +155,17 @@ FPMT's other moons follow the Tibetan calendar rather than astronomy, and its ma
 ### Phugpa with the exact value
 
 `PHUGPA_A2_EXACT` is Phugpa with a more precise value for one number of the moon's motion, `a₂`.
-**It gives the month and day numbers of the Drukpa Lunar Calendar app** (copyright Drukpa Publications) on all 243 days compared, which are eight whole months between February 2001 and November 2027 (Tibetan 2127–2154).
+**It gives the month and day numbers of the Drukpa Lunar Calendar app** (copyright Drukpa Publications) on all 1,028 days compared, which are thirty-four whole months between February 2001 and July 2030 (Tibetan 2127–2157).
 `PHUGPA_A2_ROUNDED` differs from the app on three of those days, 10 February 2001, 10 May 2006 and 19 November 2025: the three dates Janson gives as examples of the two values leading to different days.
 
-The months were chosen because versions of the Tibetan calendar differ in them.
+The months were chosen because versions of the Tibetan calendar differ in them, or because a holy day falls on a doubled or skipped date in them.
 They show which value of `a₂` the app's day numbers match, and are not a sample to take a rate from.
 Rabten Choeling's calendar, published by a Buddhist centre in Switzerland, matches it too: `PHUGPA_A2_EXACT` gives its day number on [every day compared](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md#rabten-choelings-calendar-hennings-lunar-anomaly-value-method-unstated), 2000 to 2100 CE (Tibetan 2126–2227), in a comparison made once, in December 2026.
 
-**Both calendars mark the other month of a doubled pair.** The app puts a plus sign on the second of the two months in both pairs checked, month 6 of 2151 and month 2 of 2154. Rabten Choeling's calendar labels the second one "leap" in all 38 pairs it shows. This package, following the Phugpa rule Janson states, calls the first one the leap month. The days and their numbers are the same.
+**Both calendars mark the other month of a doubled pair.** The app puts a plus sign on the second of the two months in all three pairs checked, month 6 of 2151, month 2 of 2154 and month 11 of 2156. Rabten Choeling's calendar labels the second one "leap" in all 38 pairs it shows. This package, following the Phugpa rule Janson states, calls the first one the leap month. The days and their numbers are the same.
 
 That comparison is of month and day numbers.
-Holy days also depend on the observance rules: Rabten Choeling's are compared under [Observances](#observances) below, and the Drukpa Lunar Calendar app's are not compared here.
+Holy days also depend on the observance rules: both calendars' are compared under [Observances](#observances) below.
 Where the two values give a day a different number, a holy day tied to that number can move too.
 In this package's example configuration, Dharma Protector Day is day 29 of the month: in November 2025 it falls on the 18th with either value, and with the exact one on the 19th as well.
 
@@ -214,6 +214,17 @@ With them, `PHUGPA_A2_EXACT` gives 7,555 of the 7,556 holy days, Guru Puja days 
 The one it misses is Losar 2084, which Rabten prints on 7 March, day 1 of the second of the two months numbered 1; the engine gives 7 February, day 2 of the first, because that month has no day 1.
 The engine also gives three marks on days Rabten leaves blank, each from a date that is skipped that year: that year's Losar, a new moon in October 2066 and a yearly day in December 2087.
 Rabten states no such rule; the settings are read from its dates.
+
+**So are the holy days of three more calendars, each under its own settings.**
+The Drukpa Lunar Calendar app keeps a holy day on the first day when its day number is doubled, and on the day before when it is skipped.
+It marks 253 of the 1,028 days in its thirty-four months of 2001–2030 CE (Tibetan 2127–2157) as holy days.
+With those settings `PHUGPA_A2_EXACT` gives 220 of them, and no day the app leaves unmarked; the other 33 are the app's own observances, such as anniversaries and Western holidays, which no setting here describes.
+christian-steinert's *Tibetan Buddhist Practice Dates* keeps a practice on the second day when its day number is doubled, and on the day before when it is skipped.
+`PHUGPA_A2_ROUNDED` gives the day of 624 of the 631 practices it compares, of 2024–2027 CE (Tibetan 2150–2154); the other four of its 635 are H.H. the Dalai Lama's birthday, a Western date.
+The seven it does not give fall on three days, each beside a skipped day number, where Steinert numbers the day one higher than the engine: when two lunar days end on the same calendar day, Steinert gives that day the second number and the engine, following Janson's rule, the first, so a practice whose number Steinert skips falls one day earlier.
+The Lotsawa House calculator keeps a holy day on the first day when its day number is doubled, and on the day after when it is skipped, and prints neither the new moon nor Shakyamuni Buddha Day when day 30 is skipped; `PHUGPA_A2_ROUNDED` gives all 499 of its labels from 21 February 2023 to 25 February 2028 (Tibetan 2150–2154).
+The settings are read from their dates; christian-steinert's own event descriptions also say that a practice whose day is skipped is done "on the previous Tibetan date".
+Where all these calendars put each holy day, and whether they agree with each other, is in the [evidence for this comparison](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/holy-day-agreement/README.md).
 
 The fire-puja rule agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
 This is Lama Zopa Rinpoche's published rule, applied as he gives it.

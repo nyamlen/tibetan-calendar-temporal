@@ -136,6 +136,7 @@ never quote one from this file. Three windows must not be confused:
 - **Observances, and full and new moons** — narrower: `fpmt-observances.ts` carries FPMT's labels and
   moon icons. Moon agreement is with FPMT's icons, which follow the Tibetan calendar, not astronomy (`scripts/evidence/fpmt-moons/`); count moons, not icons.
   Rabten Choeling's calendar is the exception, with a wider window of its own: `rabten-sojong.ts` holds its sojong schedule and `rabten-holy-days.ts` its holy days, Guru Puja days and moons, the holy days under conventions read from its dates and the sojong rule as `docs/development/testing.md` sets it out.
+  christian-steinert's, Lotsawa House's and the Drukpa app's holy days are checked by tests over their own fixture windows, each under settings read from its dates; each window is in `docs/development/testing.md`.
   Where calendars put a holy day on a doubled or skipped date is tabled in `docs/observances.md`.
 - **`./astrology` attributes** — neither. The cycles are checked only against Janson's own tables (not
   external corroboration); the lunar mansion and yoga favourability are checked for Phugpa only, with their own agreement figures
@@ -357,7 +358,7 @@ Node's erase-only type stripping (`erasableSyntaxOnly` catches violations at typ
   rule, after an unmutated control. Not in `npm test`; run it when you touch the checker **or a file
   a row mutates** (`src/temporal-kind.ts`, the guards in `src/errors.ts`), because a row whose target
   moved fails only here. "Mutation target not found" means a commit moved the row's text — repoint
-  the row. A new rule needs a new row. It lives at `test/` root, not `scripts/`, because Rule 7 accepts a fixture any script names, and the harness names `fixtures/bhutan.js`.
+  the row. A new rule needs a new row. It lives at `test/` root, not `scripts/`, because Rule 7 accepts a fixture any script directly in `scripts/` names, and the harness names `fixtures/bhutan.js`.
 - **`lint:md`** does not check semantic line breaks.
 - **`check:publish` and `test:pack` are the only checks that see the published package.** `test:pack`
   packs without building (proving `prepack`), installs outside the repo and asserts values through all

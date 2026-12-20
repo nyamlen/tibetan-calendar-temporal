@@ -31,7 +31,12 @@ import {
 	trustedEnd,
 } from "./support/bhutan.js";
 import { mismatchesIn } from "./support/crosscheck.js";
-import { drukpaAppDays } from "./support/drukpa-app.js";
+import {
+	DRUKPA_APP_SQUARE_DATES,
+	DRUKPA_CONVENTIONS,
+	drukpaAppDays,
+	squareDifferences,
+} from "./support/drukpa-app.js";
 import { fpmtMoonComparison, fpmtNumberingMismatches } from "./support/fpmt.js";
 import { fpmtLabelComparison } from "./support/fpmt-config.js";
 import {
@@ -41,6 +46,12 @@ import {
 	mansionDays,
 	mansionDisagreements,
 } from "./support/fpmt-yoga.js";
+import {
+	engineLabelMarks,
+	type LabelCalendar,
+	labelDifferences,
+} from "./support/label-calendars.js";
+import { LOTSAWA, LOTSAWA_CONVENTIONS } from "./support/lotsawa-holy-days.js";
 import { getObservancesChunked } from "./support/observances-chunked.js";
 import {
 	RABTEN_CONVENTIONS,
@@ -49,6 +60,7 @@ import {
 	rabtenDifferences,
 	rabtenEngineMarks,
 } from "./support/rabten-holy-days.js";
+import { STEINERT, STEINERT_CONVENTIONS } from "./support/steinert-holy-days.js";
 import { thrownBy } from "./support/thrown.js";
 import { VERSIONS } from "./support/versions.js";
 
@@ -122,11 +134,13 @@ const NUMBER_WORDS: Record<number, string> = {
 	4: "four",
 	5: "five",
 	6: "six",
+	7: "seven",
 	8: "eight",
 	10: "ten",
 	25: "twenty-five",
 	27: "twenty-seven",
 	30: "thirty",
+	34: "thirty-four",
 	100: "hundred",
 };
 const word = (n: number) => NUMBER_WORDS[n] ?? `<${n} has no number word>`;
@@ -361,6 +375,33 @@ interface Claim {
 	notAssertable?: string;
 }
 
+// The Drukpa app's, Steinert's and Lotsawa House's holy days against the engine, by the validation
+// suites' own predicates, computed once for the claims that quote them.
+let squaresMemo: string[] | undefined;
+const drukpaSquares = () => {
+	squaresMemo ??= squareDifferences(DRUKPA_CONVENTIONS);
+	return squaresMemo;
+};
+const labelMemo = new Map<string, string[]>();
+const labelComparison = (calendar: LabelCalendar, conventions: typeof STEINERT_CONVENTIONS) => {
+	const known = labelMemo.get(calendar.name);
+	if (known !== undefined) return known;
+	const differences = labelDifferences(calendar, engineLabelMarks(calendar, conventions));
+	labelMemo.set(calendar.name, differences);
+	return differences;
+};
+/** The rows a label calendar compares, as `labelDifferences` reads them, and the rows it ignores. */
+const comparedRows = (calendar: LabelCalendar) =>
+	calendar.rows.filter((row) => Object.hasOwn(calendar.rules, row.label));
+const ignoredRows = (calendar: LabelCalendar) =>
+	calendar.rows.filter((row) => Object.hasOwn(calendar.ignored, row.label));
+/** A `doubledDay` or `skippedDay` value as the page words it. */
+const sideWord = (choice: string | undefined) =>
+	({ first: "first", second: "second", preceding: "before", following: "after" })[choice ?? ""] ??
+	`<${choice}>`;
+const fromOf = (calendar: LabelCalendar) => plain(calendar.from);
+const toOf = (calendar: LabelCalendar) => plain(calendar.to);
+
 const CLAIMS: readonly Claim[] = [
 	// What has been checked, and over what years
 	{
@@ -420,13 +461,13 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the summary table's Drukpa app row",
 		pattern:
-			/\| Phugpa days with the exact `a₂`, (\w+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) \| (\d+) \| the Drukpa Lunar Calendar app \|/,
+			/\| Phugpa days with the exact `a₂`, ([\w-]+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) \| ([\d,]+) \| the Drukpa Lunar Calendar app \|/,
 		expected: () => [
 			word(DRUKPA_APP_MONTHS.length),
 			APP_WINDOW.first.year,
 			APP_WINDOW.last.year,
 			...tibetanYears(APP_WINDOW.first, APP_WINDOW.last, root.PHUGPA_A2_EXACT),
-			APP_DAYS.length,
+			count(APP_DAYS.length),
 		],
 	},
 	{
@@ -689,12 +730,12 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the exact config's agreement with the Drukpa app, and its window",
 		pattern:
-			/on (all) (\d+) days compared, which are (\w+) whole months between (\w+ \d+) and (\w+ \d+) \(Tibetan (\d+)–(\d+)\)\./,
+			/on (all) ([\d,]+) days compared, which are ([\w-]+) whole months between (\w+ \d+) and (\w+ \d+) \(Tibetan (\d+)–(\d+)\)\./,
 		expected: () => {
 			const { first, last } = APP_WINDOW;
 			return [
 				appDifferences(root.PHUGPA_A2_EXACT).length === 0 ? "all" : "<not all>",
-				APP_DAYS.length,
+				count(APP_DAYS.length),
 				word(DRUKPA_APP_MONTHS.length),
 				`${monthName(first)} ${first.year}`,
 				`${monthName(last)} ${last.year}`,
@@ -847,9 +888,157 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
-		what: "the two months the Drukpa app marks with a plus sign",
+		what: "which calendars' holy days the Observances section compares",
 		pattern:
-			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in (both) pairs checked, month (\d+) of (\d+) and month (\d+) of (\d+)\./,
+			/Holy days also depend on the observance rules: (both) calendars' are compared under \[Observances\]\(#observances\) below\./,
+		notAssertable:
+			"names the app and Rabten Choeling, the two calendars of the paragraph above; their figures are asserted under Observances",
+	},
+	{
+		what: "the number of calendars after Rabten Choeling",
+		pattern:
+			/\*\*So are the holy days of (three) more calendars, each under its own settings\.\*\*/,
+		notAssertable: "counts the three paragraphs that follow, whose figures are asserted below",
+	},
+	{
+		what: "the settings that give the Drukpa app's holy days",
+		pattern:
+			/The Drukpa Lunar Calendar app keeps a holy day on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped\./,
+		expected: () => [
+			sideWord(DRUKPA_CONVENTIONS.doubledDay),
+			sideWord(DRUKPA_CONVENTIONS.skippedDay),
+		],
+	},
+	{
+		what: "the settings that give christian-steinert's practices",
+		pattern:
+			/keeps a practice on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped\./,
+		expected: () => [
+			sideWord(STEINERT_CONVENTIONS.doubledDay),
+			sideWord(STEINERT_CONVENTIONS.skippedDay),
+		],
+	},
+	{
+		what: "the settings that give Lotsawa House's holy days",
+		pattern:
+			/The Lotsawa House calculator keeps a holy day on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped,/,
+		expected: () => [
+			sideWord(LOTSAWA_CONVENTIONS.doubledDay),
+			sideWord(LOTSAWA_CONVENTIONS.skippedDay),
+		],
+	},
+	{
+		what: "the days the Drukpa app marks as holy days, and its window",
+		pattern:
+			/It marks ([\d,]+) of the ([\d,]+) days in its ([\w-]+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) as holy days\./,
+		expected: () => [
+			count(DRUKPA_APP_SQUARE_DATES.length),
+			count(APP_DAYS.length),
+			word(DRUKPA_APP_MONTHS.length),
+			APP_WINDOW.first.year,
+			APP_WINDOW.last.year,
+			...tibetanYears(APP_WINDOW.first, APP_WINDOW.last, root.PHUGPA_A2_EXACT),
+		],
+	},
+	{
+		what: "the app's holy days the engine gives, and the app's own",
+		pattern:
+			/With those settings `PHUGPA_A2_EXACT` gives ([\d,]+) of them, and (no) day the app leaves unmarked; the other (\d+) are the app's own observances/,
+		expected: () => {
+			const appOnly = drukpaSquares().filter((d) => d.startsWith("app ")).length;
+			const engineOnly = drukpaSquares().filter((d) => d.startsWith("engine ")).length;
+			return [
+				count(DRUKPA_APP_SQUARE_DATES.length - appOnly),
+				engineOnly === 0 ? "no" : `<${engineOnly}>`,
+				appOnly,
+			];
+		},
+	},
+	{
+		what: "Steinert's practices the engine gives, its window and the four it ignores",
+		pattern:
+			/`PHUGPA_A2_ROUNDED` gives the day of ([\d,]+) of the ([\d,]+) practices it compares, of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\); the other (\w+) of its ([\d,]+) are H\.H\. the Dalai Lama's birthday, a Western date\./,
+		expected: () => {
+			const steinertOnly = labelComparison(STEINERT, STEINERT_CONVENTIONS).filter((d) =>
+				d.startsWith(`${STEINERT.name} `),
+			).length;
+			const ignored = ignoredRows(STEINERT);
+			return [
+				count(comparedRows(STEINERT).length - steinertOnly),
+				count(comparedRows(STEINERT).length),
+				fromOf(STEINERT).year,
+				toOf(STEINERT).year,
+				...wholeYears(fromOf(STEINERT).year, toOf(STEINERT).year),
+				ignored.every((row) => row.label === "Dalai Lama Birthday")
+					? word(ignored.length)
+					: "<not all the Dalai Lama's birthday>",
+				count(STEINERT.rows.length),
+			];
+		},
+	},
+	{
+		what: "the Steinert practices the engine does not give, and why",
+		pattern:
+			/The (\w+) it does not give fall on (\w+) days, each beside a skipped day number, where Steinert numbers the day (one) higher than the engine: when two lunar days end on the same calendar day, Steinert gives that day the second number and the engine, following Janson's rule, the first, so a practice whose number Steinert skips falls (one) day earlier\./,
+		expected: () => {
+			const differences = labelComparison(STEINERT, STEINERT_CONVENTIONS);
+			const steinert = differences.filter((d) => d.startsWith(`${STEINERT.name} `));
+			const engine = differences.filter((d) => d.startsWith("engine "));
+			const dateOf = (d: string) => d.split(" ")[1] as string;
+			const days = [...new Set(steinert.map(dateOf))];
+			// On the day after each, the engine's date of the practice, Steinert prints a day number one
+			// higher than the engine's.
+			const higher = days.map((iso) => {
+				const next = plain(iso).add({ days: 1 });
+				const row = STEINERT_DATES.find((r) => r.iso === next.toString());
+				return row === undefined
+					? Number.NaN
+					: row.day - isoToTibetan(next, root.PHUGPA_A2_ROUNDED).day;
+			});
+			const earlier = steinert.map((d, i) => {
+				const twin = engine[i];
+				return twin === undefined ? Number.NaN : plain(dateOf(d)).until(plain(dateOf(twin))).days;
+			});
+			return [
+				word(steinert.length),
+				word(days.length),
+				higher.every((n) => n === 1) ? "one" : `<${higher.join(", ")}>`,
+				engine.length === steinert.length && earlier.every((n) => n === 1)
+					? "one"
+					: `<${earlier.join(", ")}>`,
+			];
+		},
+	},
+	{
+		what: "Lotsawa House's labels left out on a skipped 30, the labels the engine gives and its window",
+		pattern:
+			/prints neither the new moon nor Shakyamuni Buddha Day when day (\d+) is skipped; `PHUGPA_A2_ROUNDED` gives (all) ([\d,]+) of its labels from (.+?) to (.+?) \(Tibetan (\d+)–(\d+)\)\./,
+		expected: () => {
+			// Exactly the two labels the sentence names are left out on a skipped date, both of one day.
+			const omitted = Object.entries(LOTSAWA.rules).flatMap(([label, rule]) =>
+				[rule].flat().some((r) => r.skippedDay === "omit") ? [{ label, rule }] : [],
+			);
+			const days = new Set(
+				omitted.flatMap(({ rule }) =>
+					[rule].flat().flatMap((r) => (r.when.type === "monthly" ? r.when.days : [])),
+				),
+			);
+			const labels = omitted.map(({ label }) => label).sort();
+			const named = labels.join() === "New Moon,Shakyamuni Buddha Day" && days.size === 1;
+			return [
+				named ? ([...days][0] ?? "<none>") : `<${labels.join(", ")} on ${[...days].join(", ")}>`,
+				labelComparison(LOTSAWA, LOTSAWA_CONVENTIONS).length === 0 ? "all" : "<not all>",
+				count(comparedRows(LOTSAWA).length),
+				long(fromOf(LOTSAWA)),
+				long(toOf(LOTSAWA)),
+				...tibetanYears(fromOf(LOTSAWA), toOf(LOTSAWA)),
+			];
+		},
+	},
+	{
+		what: "the months the Drukpa app marks with a plus sign",
+		pattern:
+			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in all (three) pairs checked, month (\d+) of (\d+), month (\d+) of (\d+) and month (\d+) of (\d+)\./,
 		expected: () => {
 			const marked = DRUKPA_APP_PLUS_MONTHS.map(({ iso }) => ({
 				date: isoToTibetan(plain(iso), root.PHUGPA_A2_EXACT),
@@ -861,7 +1050,7 @@ const CLAIMS: readonly Claim[] = [
 			);
 			return [
 				second ? "second" : "<not the second>",
-				marked.length === 2 ? "both" : `<${marked.length}>`,
+				word(marked.length),
 				...marked.flatMap(({ date }) => [date.month, date.year]),
 			];
 		},
@@ -1591,7 +1780,7 @@ describe("why-trust-these-dates claims", () => {
 
 		it("the Drukpa app's months", () => {
 			const stated =
-				/holds (\w+) whole months of the app's month view, (\d+) days: (.+?) CE \(Tibetan (\d+)–(\d+)\)\./.exec(
+				/holds ([\w-]+) whole months of the app's month view, ([\d,]+) days: (.+?) CE \(Tibetan (\d+)–(\d+)\)\./.exec(
 					testingDocument,
 				);
 			const { first, last } = APP_WINDOW;

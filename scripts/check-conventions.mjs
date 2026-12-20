@@ -330,6 +330,15 @@ const importedNames = (source) => {
 	return names;
 };
 
+/**
+ * Rule 7 — a script directly in `scripts/`, where generators live. Git's pathspec `scripts/*.mjs`
+ * lets `*` cross `/`, so the shared `generators` corpus also holds `scripts/evidence/**`, whose
+ * scripts read fixtures rather than write them. This checker is excluded too: it names fixtures in
+ * its allowance, its messages and its self-tests, and none of them is its output.
+ */
+const mayBeGenerator = (file) =>
+	/^scripts\/[^/]+$/.test(file) && file !== "scripts/check-conventions.mjs";
+
 /** Rule 7 — a module declaring only types: no `export const`, `function`, `class`, `let` or `var`. */
 const carriesNoData = (source) =>
 	!codeLines(source).some(({ code }) =>
@@ -829,6 +838,24 @@ function selfTest() {
 	}
 
 	// --- Rule 7. ---
+	check(
+		"mayBeGenerator",
+		mayBeGenerator("scripts/fetch-example.mjs"),
+		true,
+		"a generator directly in scripts/ is where Rule 7 looks for a fixture's provenance.",
+	);
+	check(
+		"mayBeGenerator",
+		mayBeGenerator("scripts/evidence/holy-day-agreement/calendars.mjs"),
+		false,
+		"an evidence script that reads a fixture is not its generator; counting it hid a hand-curated fixture's missing allowance.",
+	);
+	check(
+		"mayBeGenerator",
+		mayBeGenerator("scripts/check-conventions.mjs"),
+		false,
+		"the checker names fixtures without generating any; counting it would let a fixture whose generator was deleted pass.",
+	);
 	check(
 		"carriesNoData",
 		carriesNoData("export interface Row {\n\tiso: string;\n}"),
@@ -1685,11 +1712,11 @@ function rule7() {
 		const name = basename(fixture, ".ts");
 		if (HAND_CURATED.has(`${name}.ts`)) continue;
 		if (carriesNoData(read(fixture))) continue;
-		if (!generators.some(({ source }) => source.includes(name))) {
+		if (!generators.some(({ file, source }) => mayBeGenerator(file) && source.includes(name))) {
 			fail(
 				"fixture provenance",
 				fixture,
-				`no script in scripts/ names this fixture, and it declares data. Fixtures are generated, not transcribed — add the generator and commit it alongside the output. The only exceptions are ${[...HAND_CURATED].join(", ")}, and each earns it the same narrow way: its source has no usable markup, so a generator could only wrap a lossy reading. "Parsing it is inconvenient" is not the test. A file declaring only types is exempt, having nothing to transcribe.`,
+				`no script directly in scripts/ names this fixture, and it declares data (a script in a subdirectory, such as scripts/evidence/, reads fixtures and does not count). Fixtures are generated, not transcribed — add the generator and commit it alongside the output. The only exceptions are ${[...HAND_CURATED].join(", ")}, and each earns it the same narrow way: its source has no usable markup, so a generator could only wrap a lossy reading. "Parsing it is inconvenient" is not the test. A file declaring only types is exempt, having nothing to transcribe.`,
 			);
 		}
 	}

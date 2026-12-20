@@ -388,7 +388,7 @@ The tradition also decides which day a holy day falls on: where a rule names a T
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
 `PHUGPA_A2_EXACT` uses the exact `3781/105840`, as Edward Henning's calendars do.
 **To match the Drukpa Lunar Calendar app, use `PHUGPA_A2_EXACT`**: it gives the app's month and day numbers on [every day compared](docs/why-trust-these-dates.md#phugpa-with-the-exact-value).
-Where two months have the same number, the app puts a plus sign on the second in both pairs checked, and this package marks the first as the leap month.
+Where two months have the same number, the app puts a plus sign on the second in all three pairs checked, and this package marks the first as the leap month.
 The app's seller also publishes Vietnamese lunar calendars; in the Chinese and Vietnamese calendars, and in Bhutan's, a leap month follows the regular month with its number, which may be why the app marks the second one.
 [How to mark the second month the same way](docs/guide.md#what-a-tradition-config-holds-and-making-your-own) is in the guide.
 `PHUGPA_A2_EXACT` gives the day numbers of [Rabten Choeling's website calendar](https://www.rabten.eu/en/calendar) too.

@@ -33,4 +33,5 @@ How to contribute, including the clean-room constraint, is in [CONTRIBUTING.md](
 - [sources/traditions.md](sources/traditions.md) — what differs between traditions, and two traps in the sources
 - [sources/almanac-sources.md](sources/almanac-sources.md) — where the observance and day-attribute data comes from
 - [sources/fpmt-calendar.md](sources/fpmt-calendar.md) — what FPMT's calendar prints, and how it is dated
+- [sources/calendar-findings.md](sources/calendar-findings.md) — what each compared calendar does at doubled and skipped dates that departs from its own pattern or from the others
 - [names/](names/) — the provenance of every name string, and how the name verifiers work

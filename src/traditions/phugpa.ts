@@ -172,7 +172,7 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
  * [`docs/development/testing.md`](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md):
  *
  * - **The Drukpa Lunar Calendar app**: every month number and day number of chosen whole months, which
- *   `docs/why-trust-these-dates.md` names. In both doubled months checked, the app puts a plus sign on the
+ *   `docs/why-trust-these-dates.md` names. In all three doubled months checked, the app puts a plus sign on the
  *   second month, where {@link TibetanDate.isLeapMonth} marks the first.
  * - **Rabten Choeling's calendar**: its sojong days, in a committed suite; its day numbers were compared
  *   once, as [the sources record](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/validation-sources.md)

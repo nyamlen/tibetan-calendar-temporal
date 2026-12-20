@@ -45,25 +45,29 @@ Every practice day found in the calendars examined so far is fixed in one of six
   Such an anniversary begins in a stated year: a passing anniversary must not appear in the years before the passing.
   The shipped example carries none, because a living teacher's birthday changes when they pass; the guide shows one as a worked example.
 
-### Where three calendars put a holy day
+### Where the calendars put a holy day
 
-| Calendar | Date carried by two days | Skipped date | Two months with one number |
-|---|---|---|---|
-| **Rabten Choeling's website** | first day | day after | yearly days in the first month |
-| **Drukpa Lunar Calendar app** | first day | day before | yearly days in the first month |
-| **FPMT, yearly days** | usually the second day | day before | first month |
-| **FPMT, monthly days** | both days | not marked | both months |
+| Calendar | Doubled day | Skipped day | Which doubled month is labelled leap | Yearly days in a doubled month | Monthly days in a doubled month |
+|---|---|---|---|---|---|
+| **FPMT** | yearly days: usually the second; days 8, 15 and 25: both; the new moon: the second | yearly days: the day before; day 15: the day before; day 30: the day after; days 25 and 29: not printed | the first | the first | both |
+| **christian-steinert** | the second | the day before; a skipped 30's new moon not printed | the second, called "repeated" | the first | both |
+| **Lotsawa House** | the first | the day after, marked "(carried over)"; a skipped 30's new moon and Shakyamuni Buddha Day not printed | not stated: it marks both "(+)" | Losar in both | both |
+| **Rabten Choeling's website** | the first | the day after; the new moon the day before | the second, called "leap" | the first | both |
+| **Drukpa Lunar Calendar app** | the first | the day before | the second, with a plus sign | the first | both |
 
-**On most days the three calendars agree, whichever `a₂` they follow.**
-FPMT's dates follow `PHUGPA_A2_ROUNDED`, and those of Rabten Choeling and the app `PHUGPA_A2_EXACT`.
+**On a day whose number is neither doubled nor skipped, and which every calendar numbers alike, the calendars that mark a holy day mark the same day.**
+They differ where a day is doubled or skipped, because each follows its own rule there, and in a year with a doubled first month, where Lotsawa House prints Losar in both.
+The dates of FPMT, christian-steinert and Lotsawa House follow `PHUGPA_A2_ROUNDED`, and those of Rabten Choeling and the app `PHUGPA_A2_EXACT`.
+The counts behind every cell, and on how many dates each calendar follows its value of `a₂`, are in the [evidence for the table](../scripts/evidence/holy-day-agreement/README.md#where-each-calendar-puts-a-holy-day).
 Those two configs give the same day number on every day from 20 November 2025 to 5 November 2045 CE (Tibetan 2152–2172), and before that they last differed on 19 November 2025.
 So in those years a holy day that falls on different days in two of these calendars almost always does so because their conventions for doubled and skipped dates differ, not because of `a₂`.
-In 2024, 4 of month 6 was carried by two days: Rabten Choeling's calendar and the app keep Chökhor Düchen on the first, 9 July, and FPMT on the second, 10 July.
+In 2024, day 4 of month 6, the date of Chökhor Düchen, was doubled, falling on both 9 and 10 July: Rabten Choeling's calendar and the app keep Chökhor Düchen on the first, 9 July, and FPMT and christian-steinert on the second, 10 July; Lotsawa House prints no Düchen days.
 
 Sojong is counted and follows none of these rows, and Rabten Choeling's calendar marks a new moon on the day before when day 30 is skipped.
-FPMT states its rule for yearly days; the other rows are read from the dates each calendar prints.
+FPMT states its rule for yearly days, and christian-steinert's event descriptions state its rule for a skipped day; the other cells are read from the dates each calendar prints.
 Rabten Choeling's holy days are held by a test under the conventions in its row, with four known exceptions ([window and exceptions](development/testing.md#rabten-choelings-holy-days), [evidence](../scripts/evidence/rabten-holy-days/README.md)).
-The app's rest on eight months, which hold only three doubled and two skipped holy days and one yearly day in a doubled month.
+The app's rest on thirty-four months, among them every month from 2023 to 2030 CE in which a holy day falls on a doubled or skipped date or in a doubled month.
+The holy days of christian-steinert and Lotsawa House are checked by tests too ([windows](development/testing.md#christian-steinerts-and-lotsawa-houses-holy-days)), as are the app's ([window](development/testing.md#the-drukpa-lunar-calendar-app)), and how often each calendar agrees with the engine and with the others, by kind of date, is in the [evidence for the table](../scripts/evidence/holy-day-agreement/README.md).
 
 ## Who a practice is for
 
