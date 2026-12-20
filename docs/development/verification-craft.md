@@ -98,6 +98,12 @@ It was blind to a stray `/**` that carried a `//` rationale into a shipped docbl
 Counting `/**` in each shipped `.d.ts` with comments kept caught it.
 Before trusting a check that normalises its input, name what the normalisation removes and ask whether the defect you fear lives there.
 
+**A guard's corpus can be wider than its name, and can include the guard itself.**
+Rule 7 looked for a fixture's generator in `git ls-files "scripts/*.mjs"`, and a git pathspec's `*` crosses `/`.
+So the scripts under `scripts/evidence/`, which only read fixtures, counted as generators: the hand-curated Drukpa fixture looked generated, and the row proving its allowance stopped failing.
+The checker was in the corpus too, and a self-test string naming a generator's file made the checker the provenance of that fixture.
+Before trusting a guard that searches a corpus, list the corpus, and ask whether the guard's own text is in it.
+
 ## Shipped instructions, trackers and findings
 
 **A shipped instruction is contract exactly as a shipped example is, and this project's own setup is
