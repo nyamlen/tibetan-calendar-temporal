@@ -333,9 +333,11 @@ const importedNames = (source) => {
 /**
  * Rule 7 — a script directly in `scripts/`, where generators live. Git's pathspec `scripts/*.mjs`
  * lets `*` cross `/`, so the shared `generators` corpus also holds `scripts/evidence/**`, whose
- * scripts read fixtures rather than write them.
+ * scripts read fixtures rather than write them. This checker is excluded too: it names fixtures in
+ * its allowance, its messages and its self-tests, and none of them is its output.
  */
-const isTopLevelScript = (file) => /^scripts\/[^/]+$/.test(file);
+const mayBeGenerator = (file) =>
+	/^scripts\/[^/]+$/.test(file) && file !== "scripts/check-conventions.mjs";
 
 /** Rule 7 — a module declaring only types: no `export const`, `function`, `class`, `let` or `var`. */
 const carriesNoData = (source) =>
@@ -837,16 +839,22 @@ function selfTest() {
 
 	// --- Rule 7. ---
 	check(
-		"isTopLevelScript",
-		isTopLevelScript("scripts/fetch-rabten-holy-days.mjs"),
+		"mayBeGenerator",
+		mayBeGenerator("scripts/fetch-example.mjs"),
 		true,
 		"a generator directly in scripts/ is where Rule 7 looks for a fixture's provenance.",
 	);
 	check(
-		"isTopLevelScript",
-		isTopLevelScript("scripts/evidence/holy-day-agreement/calendars.mjs"),
+		"mayBeGenerator",
+		mayBeGenerator("scripts/evidence/holy-day-agreement/calendars.mjs"),
 		false,
 		"an evidence script that reads a fixture is not its generator; counting it hid a hand-curated fixture's missing allowance.",
+	);
+	check(
+		"mayBeGenerator",
+		mayBeGenerator("scripts/check-conventions.mjs"),
+		false,
+		"the checker names fixtures without generating any; counting it would let a fixture whose generator was deleted pass.",
 	);
 	check(
 		"carriesNoData",
@@ -1704,7 +1712,7 @@ function rule7() {
 		const name = basename(fixture, ".ts");
 		if (HAND_CURATED.has(`${name}.ts`)) continue;
 		if (carriesNoData(read(fixture))) continue;
-		if (!generators.some(({ file, source }) => isTopLevelScript(file) && source.includes(name))) {
+		if (!generators.some(({ file, source }) => mayBeGenerator(file) && source.includes(name))) {
 			fail(
 				"fixture provenance",
 				fixture,

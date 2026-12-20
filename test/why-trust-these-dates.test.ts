@@ -395,6 +395,10 @@ const comparedRows = (calendar: LabelCalendar) =>
 	calendar.rows.filter((row) => Object.hasOwn(calendar.rules, row.label));
 const ignoredRows = (calendar: LabelCalendar) =>
 	calendar.rows.filter((row) => Object.hasOwn(calendar.ignored, row.label));
+/** A `doubledDay` or `skippedDay` value as the page words it. */
+const sideWord = (choice: string | undefined) =>
+	({ first: "first", second: "second", preceding: "before", following: "after" })[choice ?? ""] ??
+	`<${choice}>`;
 const fromOf = (calendar: LabelCalendar) => plain(calendar.from);
 const toOf = (calendar: LabelCalendar) => plain(calendar.to);
 
@@ -897,6 +901,33 @@ const CLAIMS: readonly Claim[] = [
 		notAssertable: "counts the three paragraphs that follow, whose figures are asserted below",
 	},
 	{
+		what: "the settings that give the Drukpa app's holy days",
+		pattern:
+			/The Drukpa Lunar Calendar app keeps a holy day on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped\./,
+		expected: () => [
+			sideWord(DRUKPA_CONVENTIONS.doubledDay),
+			sideWord(DRUKPA_CONVENTIONS.skippedDay),
+		],
+	},
+	{
+		what: "the settings that give christian-steinert's practices",
+		pattern:
+			/keeps a practice on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped\./,
+		expected: () => [
+			sideWord(STEINERT_CONVENTIONS.doubledDay),
+			sideWord(STEINERT_CONVENTIONS.skippedDay),
+		],
+	},
+	{
+		what: "the settings that give Lotsawa House's holy days",
+		pattern:
+			/The Lotsawa House calculator keeps a holy day on the (\w+) day when its day number is doubled, and on the day (\w+) when it is skipped,/,
+		expected: () => [
+			sideWord(LOTSAWA_CONVENTIONS.doubledDay),
+			sideWord(LOTSAWA_CONVENTIONS.skippedDay),
+		],
+	},
+	{
 		what: "the days the Drukpa app marks as holy days, and its window",
 		pattern:
 			/It marks ([\d,]+) of the ([\d,]+) days in its ([\w-]+) months of (\d+)–(\d+) CE \(Tibetan (\d+)–(\d+)\) as holy days\./,
@@ -998,7 +1029,7 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
-		what: "the two months the Drukpa app marks with a plus sign",
+		what: "the months the Drukpa app marks with a plus sign",
 		pattern:
 			/\*\*Both calendars mark the other month of a doubled pair\.\*\* The app puts a plus sign on the (second) of the two months in all (three) pairs checked, month (\d+) of (\d+), month (\d+) of (\d+) and month (\d+) of (\d+)\./,
 		expected: () => {
