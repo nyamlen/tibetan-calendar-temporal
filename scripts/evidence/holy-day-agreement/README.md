@@ -127,8 +127,7 @@ Its 64 squares are in `drukpa-readings.json`:
 - 2 Andreas read in the app on 2026-12-16 (27 July 2024 and 29 March 2027), named in his words.
 - 7 in March 2028, read by Claude from three screenshots; Andreas checked that no list entry falls between the screens.
 
-That the month views show no square besides these was read from the screenshots, not checked in the app.
-A square missed there could only be on a day no column covers: one on a day the engine marks would make the test below fail.
+Andreas checked, when he took the day views, that they and the two he read cover every square the eight month views show.
 Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the 61 column marks of the nine months and no other; under `PHUGPA_A2_ROUNDED` two differ, both on days whose number differs.
 
 **Months from 2023 to 2030 CE worth a screenshot.**

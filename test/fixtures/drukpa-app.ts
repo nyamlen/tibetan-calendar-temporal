@@ -54,8 +54,8 @@ export const DRUKPA_APP_MONTHS: readonly DrukpaAppMonth[] = [
  * those, each on its listed date with the month view's Tibetan day. Only the dates are held here.
  * The names the day views print were transcribed by an AI model and no person has compared them
  * with the app, so they stay in
- * `scripts/evidence/holy-day-agreement/drukpa-readings.json`. That the month views show no square
- * besides these was read from the screenshots, not checked in the app.
+ * `scripts/evidence/holy-day-agreement/drukpa-readings.json`. Andreas checked, when he took the day
+ * views, that they and the three he read cover every square the eight month views show.
  */
 // biome-ignore format: one month per line, as above.
 export const DRUKPA_APP_SQUARES: readonly { readonly yearMonth: string; readonly days: string }[] = [
