@@ -19,6 +19,7 @@ import {
 	JANSON_EPOCH,
 } from "./fixtures/janson-epoch.js";
 import { LOSAR_DATES } from "./fixtures/losar.js";
+import { RABTEN_YEARLY_DATES } from "./fixtures/rabten-holy-days.js";
 import { RABTEN_SOJONG } from "./fixtures/rabten-sojong.js";
 import { RGOB_DAYS } from "./fixtures/rgob.js";
 import { YOGA_NAMES } from "./fixtures/yoga-names.js";
@@ -41,6 +42,13 @@ import {
 	mansionDisagreements,
 } from "./support/fpmt-yoga.js";
 import { getObservancesChunked } from "./support/observances-chunked.js";
+import {
+	RABTEN_CONVENTIONS,
+	RABTEN_MARKS,
+	RABTEN_NEW_MOON_RULE,
+	rabtenDifferences,
+	rabtenEngineMarks,
+} from "./support/rabten-holy-days.js";
 import { thrownBy } from "./support/thrown.js";
 import { VERSIONS } from "./support/versions.js";
 
@@ -333,6 +341,13 @@ function between(start: RegExp, end: RegExp): string {
 }
 const paragraphs = (section: string) =>
 	section.split(/\n\s*\n/).filter((piece) => piece.trim() !== "");
+
+// Rabten Choeling's holy days against the engine, computed once for the claims that quote them.
+let rabtenDifferencesMemo: string[] | undefined;
+function rabtenComparison(): string[] {
+	rabtenDifferencesMemo ??= rabtenDifferences(rabtenEngineMarks(RABTEN_CONVENTIONS));
+	return rabtenDifferencesMemo;
+}
 
 // ---- the claims ------------------------------------------------------------------------------------
 
@@ -712,6 +727,124 @@ const CLAIMS: readonly Claim[] = [
 		what: "the Tibetan years of the Rabten comparison",
 		pattern: /, (\d+) to (\d+) CE \(Tibetan (\d+)–(\d+)\), in a comparison made once/,
 		expected: () => [2000, 2100, ...wholeYears(2000, 2100, root.PHUGPA_A2_EXACT)],
+	},
+	{
+		what: "the conventions that give Rabten Choeling's holy days",
+		pattern:
+			/keeps a holy day on the (\w+) of (\w+) days with the same number and on the day (\w+) a skipped one, and a yearly day in the (\w+) of (\w+) months with the same number; the new moon alone falls on the day (\w+) a skipped day (\d+)\./,
+		expected: () => {
+			const side = (choice: string) =>
+				({ first: "first", second: "second", preceding: "before", following: "after" })[choice] ??
+				`<${choice}>`;
+			// "leap" keeps a yearly day in the leap month, which Phugpa places first.
+			const leapFirst = root.PHUGPA_A2_EXACT.leapMonthPosition === "before";
+			const month =
+				RABTEN_CONVENTIONS.leapMonth === "leap" ? (leapFirst ? "first" : "second") : "<not leap>";
+			return [
+				side(RABTEN_CONVENTIONS.doubledDay),
+				word(2),
+				side(RABTEN_CONVENTIONS.skippedDay),
+				month,
+				word(2),
+				side(RABTEN_NEW_MOON_RULE.skippedDay),
+				...(RABTEN_NEW_MOON_RULE.when.type === "monthly" ? RABTEN_NEW_MOON_RULE.when.days : []),
+			];
+		},
+	},
+	{
+		what: "Rabten Choeling's settings that differ from the example configuration's",
+		pattern:
+			/(\w+) of its (\w+) settings, for doubled and for skipped dates, differ from the example configuration's/,
+		expected: () => {
+			const keys = ["doubledDay", "skippedDay", "leapMonth"] as const;
+			const differing = keys.filter(
+				(key) => RABTEN_CONVENTIONS[key] !== observances.EXAMPLE_OBSERVANCES[key],
+			);
+			return [
+				differing.join() === "doubledDay,skippedDay" ? word(differing.length) : `<${differing}>`,
+				word(keys.length),
+			];
+		},
+	},
+	{
+		what: "the Rabten holy days the engine gives",
+		pattern:
+			/gives ([\d,]+) of the ([\d,]+) holy days, Guru Puja days and moons Rabten prints from (\d+) to (\d+) CE \(Tibetan (\d+)–(\d+)\)\./,
+		expected: () => {
+			const rabtenOnly = rabtenComparison().filter((d) => d.startsWith("Rabten ")).length;
+			return [
+				count(RABTEN_MARKS.size - rabtenOnly),
+				count(RABTEN_MARKS.size),
+				2000,
+				2100,
+				...wholeYears(2000, 2100, root.PHUGPA_A2_EXACT),
+			];
+		},
+	},
+	{
+		what: "the Rabten holy day the engine misses",
+		pattern:
+			/The one it misses is Losar (\d+), which Rabten prints on (\d+) (\w+), day (\d+) of the (\w+) of the (\w+) months numbered (\d+); the engine gives (\d+) (\w+), day (\d+) of the first, because that month has no day (\d+)\./,
+		expected: () => {
+			const rabtenOnly = rabtenComparison().filter((d) => d.startsWith("Rabten "));
+			const [only] = rabtenOnly;
+			if (rabtenOnly.length !== 1 || !only?.endsWith(" Losar")) return [`<${rabtenOnly}>`];
+			const printed = plain(only.slice(7, 17));
+			const engineLosar = rabtenComparison()
+				.filter((d) => d.startsWith("engine ") && d.endsWith(" Losar"))
+				.map((d) => plain(d.slice(7, 17)))
+				.find((date) => date.year === printed.year);
+			if (engineLosar === undefined) return ["<no engine Losar that year>"];
+			const rabtenDay = root.isoToTibetan(printed, root.PHUGPA_A2_EXACT);
+			const engineDay = root.isoToTibetan(engineLosar, root.PHUGPA_A2_EXACT);
+			const losar = RABTEN_YEARLY_DATES.Losar;
+			return [
+				printed.year,
+				printed.day,
+				monthName(printed),
+				rabtenDay.day,
+				// The second of two months numbered alike is the regular one under Phugpa's leap-first rule.
+				rabtenDay.isLeapMonth ? "<the leap month>" : "second",
+				word(2),
+				rabtenDay.month,
+				engineLosar.day,
+				monthName(engineLosar),
+				engineDay.isLeapMonth ? engineDay.day : `<${engineDay.day}, not in the leap month>`,
+				losar?.day ?? "<no Losar date>",
+			];
+		},
+	},
+	{
+		what: "the Rabten holy days only the engine gives",
+		pattern:
+			/The engine also gives (\w+) marks on days Rabten leaves blank, each from a date that is skipped that year: that year's Losar, a new moon in (\w+) (\d+) and a yearly day in (\w+) (\d+)\./,
+		expected: () => {
+			const engineOnly = rabtenComparison()
+				.filter((d) => d.startsWith("engine "))
+				.map((d) => ({ date: plain(d.slice(7, 17)), mark: d.slice(18) }));
+			const notSkipped = engineOnly.filter(({ date, mark }) => {
+				const at = root.isoToTibetan(date, root.PHUGPA_A2_EXACT);
+				const day = mark === "new moon" ? 30 : RABTEN_YEARLY_DATES[mark]?.day;
+				return root.tibetanDateExists(
+					{ year: at.year, month: at.month, day: day ?? 0, isLeapMonth: at.isLeapMonth },
+					root.PHUGPA_A2_EXACT,
+				);
+			});
+			const newMoon = engineOnly.find(({ mark }) => mark === "new moon")?.date;
+			const yearly = engineOnly.find(
+				({ mark }) =>
+					mark !== "new moon" && mark !== "Losar" && Object.hasOwn(RABTEN_YEARLY_DATES, mark),
+			)?.date;
+			if (notSkipped.length > 0 || newMoon === undefined || yearly === undefined)
+				return [`<${engineOnly.map(({ date, mark }) => `${date} ${mark}`)}>`];
+			return [
+				word(engineOnly.length),
+				monthName(newMoon),
+				newMoon.year,
+				monthName(yearly),
+				yearly.year,
+			];
+		},
 	},
 	{
 		what: "the two months the Drukpa app marks with a plus sign",

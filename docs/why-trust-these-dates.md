@@ -164,7 +164,8 @@ Rabten Choeling's calendar, published by a Buddhist centre in Switzerland, match
 
 **Both calendars mark the other month of a doubled pair.** The app puts a plus sign on the second of the two months in both pairs checked, month 6 of 2151 and month 2 of 2154. Rabten Choeling's calendar labels the second one "leap" in all 38 pairs it shows. This package, following the Phugpa rule Janson states, calls the first one the leap month. The days and their numbers are the same.
 
-Only month and day numbers were compared, not holy days, which also depend on the observance rules.
+That comparison is of month and day numbers.
+Holy days also depend on the observance rules: Rabten Choeling's are compared under [Observances](#observances) below, and the Drukpa Lunar Calendar app's are not compared here.
 Where the two values give a day a different number, a holy day tied to that number can move too.
 In this package's example configuration, Dharma Protector Day is day 29 of the month: in November 2025 it falls on the 18th with either value, and with the exact one on the 19th as well.
 
@@ -205,6 +206,14 @@ How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Th
 Where each year's count starts, how a leap month counts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which states no method.
 The rule reproduces that schedule from 19 February 2000 to 31 December 2100, 2,490 days, in both directions.
 FPMT's own calendar departs from it for one run of 17 sojongs in 2022, and that run breaks the notes' own fortnight rule where it begins and where it ends.
+
+**Rabten Choeling's holy days are reproduced too, once a config states its conventions.**
+Its calendar keeps a holy day on the first of two days with the same number and on the day after a skipped one, and a yearly day in the first of two months with the same number; the new moon alone falls on the day before a skipped day 30.
+Two of its three settings, for doubled and for skipped dates, differ from the example configuration's, which follows FPMT.
+With them, `PHUGPA_A2_EXACT` gives 7,555 of the 7,556 holy days, Guru Puja days and moons Rabten prints from 2000 to 2100 CE (Tibetan 2126–2227).
+The one it misses is Losar 2084, which Rabten prints on 7 March, day 1 of the second of the two months numbered 1; the engine gives 7 February, day 2 of the first, because that month has no day 1.
+The engine also gives three marks on days Rabten leaves blank, each from a date that is skipped that year: that year's Losar, a new moon in October 2066 and a yearly day in December 2087.
+Rabten states no such rule; the settings are read from its dates.
 
 The fire-puja rule agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
 This is Lama Zopa Rinpoche's published rule, applied as he gives it.

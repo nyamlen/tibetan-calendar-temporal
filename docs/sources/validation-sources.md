@@ -341,6 +341,9 @@ Its sojong days are now a generated fixture, `test/fixtures/rabten-sojong.ts`, a
 [testing.md](../development/testing.md#rabten-choelings-sojong-schedule).
 The generator found that the page marks today's day with an extra attribute after its label, which a
 pattern ending at the label's closing quote silently skips.
+Its holy days, Guru Puja days and moons are a generated fixture too, `test/fixtures/rabten-holy-days.ts`, and `test/validation/rabten-holy-days.test.ts` holds the engine to them under `doubledDay: "first"`, `skippedDay: "following"` and `leapMonth: "leap"`, with the new moon on the day before when day 30 is skipped.
+The window and the four exceptions are in [testing.md](../development/testing.md#rabten-choelings-holy-days).
+Rabten states no such rule: the settings are read from its dates, and the lineage question above applies here as it does to sojong.
 
 ### Bhutan's month attributes — a negative result, recorded so it is not re-walked
 

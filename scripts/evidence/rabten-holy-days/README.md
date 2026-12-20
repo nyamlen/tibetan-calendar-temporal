@@ -11,6 +11,10 @@ Sojong is not compared here: `test/validation/rabten-sojong.test.ts` holds it.
 - `recorded-manifest.json` holds, for each page of the recording behind the result below, its URL, its number of marks and a SHA-256 of the marks.
 - `check-recording.mjs <dir>` compares a recording with the manifest (`--write` rewrites the manifest).
 - `compare.mjs <dir>` runs the comparison and exits non-zero unless every expectation holds.
+- `generator-mutants.mjs <repo> <pages dir> <scratch dir>` runs `scripts/fetch-rabten-holy-days.mjs` from a scratch copy of `scripts/` against five altered page sets, each of which it must refuse.
+
+`parse.mjs` is shared with `scripts/fetch-rabten-holy-days.mjs`, which generates `test/fixtures/rabten-holy-days.ts` from the same pages; `test/validation/rabten-holy-days.test.ts` holds the engine to that fixture.
+This folder remains the record of the comparison of 2026-12-16, including the `PHUGPA_A2_ROUNDED` figures the test leaves out.
 
 ## How to run
 

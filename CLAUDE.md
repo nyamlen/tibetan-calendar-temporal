@@ -132,10 +132,9 @@ Validation windows live in `docs/development/testing.md`; cite the window whenev
 never quote one from this file. Three windows must not be confused:
 
 - **Dates** — the union of the external sources.
-- **Observances, and full and new moons** — narrower: only `fpmt-observances.ts` carries labels and
+- **Observances, and full and new moons** — narrower: `fpmt-observances.ts` carries FPMT's labels and
   moon icons. Moon agreement is with FPMT's icons, which follow the Tibetan calendar, not astronomy (`scripts/evidence/fpmt-moons/`); count moons, not icons.
-  Sojong is the exception: Rabten's schedule checks it over a wider window of its own.
-  Rabten's other holy days were compared once, over a century (`scripts/evidence/rabten-holy-days/`); no test holds them, so they widen no window.
+  Rabten Choeling's calendar is the exception, with a wider window of its own: `rabten-sojong.ts` holds its sojong schedule and `rabten-holy-days.ts` its holy days, Guru Puja days and moons, the holy days under conventions read from its dates and the sojong rule as `docs/development/testing.md` sets it out.
   Where calendars put a holy day on a doubled or skipped date is tabled in `docs/observances.md`.
 - **`./astrology` attributes** — neither. The cycles are checked only against Janson's own tables (not
   external corroboration); the lunar mansion and yoga favourability are checked for Phugpa only, with their own agreement figures
