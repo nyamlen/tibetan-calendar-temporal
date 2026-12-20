@@ -16,10 +16,10 @@ Findings about the calendars themselves are logged in [calendar-findings.md](../
   The recordings themselves are the sites' and are kept outside the repository.
 - `columns.mjs` holds the table's columns and, for each calendar, every label it prints: either the columns it may belong to, or the reason it is left out.
   A label on neither list stops the run.
-- `drukpa-readings.json` holds the Drukpa Lunar Calendar app's 64 holy-day squares in its nine months, one entry per square, with the names the app prints and, under `sources`, who read and who checked each (see [The Drukpa Lunar Calendar app](#the-drukpa-lunar-calendar-app)).
+- `drukpa-readings.json` holds the 100 Drukpa Lunar Calendar app squares whose names were read, one entry per square, with the names the app prints and, under `sources`, who read and who checked each (see [The Drukpa Lunar Calendar app](#the-drukpa-lunar-calendar-app)).
   The app's images are not here: they are the app's.
 - `calendars.mjs` reads each calendar into one shape; FPMT from `test/fixtures/fpmt-observances.ts`, Rabten Choeling from the pages `../rabten-days/fetch.mjs` saves, the app from `test/fixtures/drukpa-app.ts` and `drukpa-readings.json`.
-  The app covers nine separate months, not one window, so its calendar says which days it covers.
+  The app covers 35 separate months, not one window, so its calendar says which days it covers.
 - `engine.mjs` gives the engine's side: every day's date, and every occurrence of every column with the days it could fall on.
 - `compare.mjs <steinert dir> <lotsawa dir> <rabten dir>` assigns each label to a column by its label and its date together, and reports where each calendar puts each column, how that compares with the engine under both values of `a₂`, which value of `a₂` each calendar's day numbers follow, and whether the calendars agree with each other, by kind of date.
   It also prints the table below, the Drukpa months worth a screenshot, and the count that decided whether Steinert's and Lotsawa House's labels were worth a test.
@@ -36,14 +36,14 @@ Rabten Choeling's conventions were read from the same century they are compared 
 
 Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 CE ([calendar-findings.md](../../../docs/sources/calendar-findings.md), entries 1 and 3).
 
-The Drukpa app's conventions were added after the century run and read from the same nine months they are compared over, so like Rabten Choeling's and FPMT's they are fitted, not predicted.
+The Drukpa app's conventions were added after the century run, read from its first nine months and committed in `2c981f9`; the 26 months photographed later the same day test them out of sample, and they held on every occurrence.
 
 ## The results
 
 The predictions were committed in `352eafa`, and the century was run after it; the Drukpa row and the table were added on 2026-12-20, and every earlier figure stayed as it was.
 Every figure below is in `recorded-results.json`, copied by hand: nothing checks that this page and that file agree.
 
-The windows: FPMT 2022–2026 CE (its fixture; Tibetan 2148–2153); Steinert, Lotsawa House and Rabten Choeling 2000–2100 CE (Tibetan 2126–2227); the Drukpa app nine months, February 2001, May 2006, July and October 2024, November 2025, January, March and November 2027, and March 2028 CE (in Tibetan 2127 to 2155).
+The windows: FPMT 2022–2026 CE (its fixture; Tibetan 2148–2153); Steinert, Lotsawa House and Rabten Choeling 2000–2100 CE (Tibetan 2126–2227); the Drukpa app 35 months from February 2001 to July 2030 CE (in Tibetan 2127 to 2157): the 34 of `test/fixtures/drukpa-app.ts` and March 2028.
 A year on this page is a Western year unless it says Tibetan.
 
 ### The table
@@ -51,7 +51,7 @@ A year on this page is a Western year unless it says Tibetan.
 A row per calendar, a column per holy day.
 Each cell is the number of occurrences in that calendar's window on which the calendar marks exactly the days the engine gives under that calendar's own conventions (the next section) and its own value of `a₂`, "k of n".
 "(+m)" counts the occurrences on which the calendar numbers a day differently from the engine, set apart because there the difference is in the date, not the holy day.
-"—" means no occurrence lies wholly inside the calendar's window: most often the calendar prints no such day, but the app does print Chökhor Düchen, on 9 July 2024, whose occurrence the script drops because the second month 6 of that year is not recorded.
+"—" means the calendar prints no such day, or, for the app's Saga Dawa Düchen and Je Tsongkhapa's day, that no square on those dates has a name read.
 Three days in from each edge of a window are left out, so that no occurrence is cut; the app's months are compared whole.
 
 | Calendar | Losar | Chötrul Düchen | Saga Dawa Düchen | Chökhor Düchen | Lhabab Düchen | Je Tsongkhapa's day | 8 | 10 | 15 | 25 | 29 | 30 |
@@ -60,7 +60,7 @@ Three days in from each edge of a window are left out, so that no occurrence is 
 | christian-steinert | 96 of 97 (+4) | 95 of 95 (+6) | 93 of 93 (+8) | 100 of 100 (+1) | 90 of 90 (+11) | 89 of 89 (+12) | 1214 of 1214 (+35) | 1207 of 1207 (+42) | 1162 of 1162 (+87) | 1118 of 1121 (+128) | 1159 of 1159 (+90) | 1205 of 1213 (+36) |
 | Lotsawa House | 101 of 101 | — | — | — | — | — | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 |
 | Rabten Choeling | 100 of 101 | 101 of 101 | 101 of 101 | 101 of 101 | 101 of 101 | 101 of 101 | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 | 1249 of 1249 | — | 1248 of 1249 |
-| Drukpa Lunar Calendar app | 1 of 1 | 1 of 1 | — | — | 2 of 2 | — | 8 of 8 | 8 of 8 | 9 of 9 | 9 of 9 | 8 of 8 | 9 of 9 |
+| Drukpa Lunar Calendar app | 3 of 3 | 2 of 2 | — | 2 of 2 | 4 of 4 | — | 34 of 34 | 33 of 33 | 33 of 33 | 37 of 37 | 36 of 36 | 35 of 35 |
 | eszthoff | — | — | — | — | — | — | — | — | — | — | — | — |
 
 **eszthoff** has no holy days: `tibetan-date-calculator` is a date library, whose npm description is "A library to calculate tibetan calendar details" and whose npm README names no holiday, Losar, festival, practice or Düchen (public metadata only, checked 2026-12-20).
@@ -83,7 +83,7 @@ Steinert's and Lotsawa House's were predicted from 2024–2027 and tested over t
 | christian-steinert, century | rounded, 8 of 8 | second, 168 of 172 (both days 4) | the day before, 110 of 117; a skipped 30's new moon not printed, 7 of 7 | the second, called "repeated", 38 of 38 | the first month, 20 of 21 (Losar 2084 not printed) | both months: 217 first and 212 second months marked, 2 unmarked, on skipped 30s |
 | Lotsawa House, century | rounded, 8 of 8 | first, 167 of 167 | the day after, marked "(carried over)", 177 of 177; a skipped 30's labels not printed, 21 of 21 | not stated: it marks both months "(+)" | Losar in both months, 4 of 4 | both months: 226 and 226 marked, 2 and 2 unmarked, on skipped 30s |
 | Rabten Choeling, century | exact, 8 of 8 | first, 156 of 156 | the day after, 169 of 169; the new moon the day before, 21 of 22 (none in October 2066) | the second, called "leap", 38 of 38 | the first month, 21 of 22 (Losar 2084 in the second) | both months, 190 of 190 |
-| Drukpa app, nine months | exact, 3 of 3 | first, 2 of 2 (both 29) | the day before, 4 of 4 (8, 15, 29 and Chötrul Düchen 2028) | not measurable here: a plus sign on the second of two months, in both pairs Andreas read (2024-08-05, 2027-04-07), meaning unknown | the first month: Chökhor Düchen 2024 on 9 July, held by `test/validation/drukpa-app.test.ts`; the script cannot count it, because the second month 6 is not recorded | the first month marked, 7 of 7; no second month of a pair is recorded |
+| Drukpa app, 35 months | exact, 3 of 3 | first, 11 of 11 | the day before, 15 of 15 | the second, with a plus sign, 3 of 3 (its meaning is not known) | the first month, 1 of 1 (Chökhor Düchen 2024) | both months: 18 occurrences in each, all marked |
 | eszthoff, 2023–2027 | rounded, 1 of 1 (from `test/fixtures/crosscheck-eszthoff.ts`) | — | — | — | — | — |
 
 The engine puts a monthly holy day in both months of a pair, always; every calendar here that can show it does the same.
@@ -96,18 +96,18 @@ Counted for each occurrence that two or more of the calendars mark, over the win
 "Agree" means every calendar that marks the occurrence marks the same days.
 An occurrence that only one calendar marks is left out of the count and shown as "+m alone": there is nothing to compare it with.
 
-| Kind of date | FPMT, Steinert, Lotsawa House, Rabten Choeling, 2022–2026 CE | Steinert, Lotsawa House, Rabten Choeling, century | The app's nine months, with those three |
+| Kind of date | FPMT, Steinert, Lotsawa House, Rabten Choeling, 2022–2026 CE | Steinert, Lotsawa House, Rabten Choeling, century | The app's 35 months, with those three |
 |---|---|---|---|
-| Plain | 351 of 351 | 6,912 of 6,912 | 39 of 39 |
-| Plain, in a doubled month | 12 of 12 | 415 of 415 | 6 of 6 |
-| Doubled | 0 of 7 | 0 of 161 | 0 of 1 |
+| Plain | 351 of 351 | 6,912 of 6,912 | 156 of 156 |
+| Plain, in a doubled month | 12 of 12 | 415 of 415 | 33 of 33 |
+| Doubled | 0 of 7 | 0 of 161 | 0 of 9 |
 | Doubled, in a doubled month | — | 0 of 9 | — |
-| Skipped | — | 0 of 105, +5 alone | 0 of 2 |
-| Skipped, in a doubled month | — | 0 of 5, +2 alone | 0 of 1 |
+| Skipped | — | 0 of 105, +5 alone | 0 of 4 |
+| Skipped, in a doubled month | — | 0 of 5, +2 alone | 1 of 2 |
 | A yearly day in a year with two such months | — | 14 of 17 | — |
-| The same, its date also doubled or skipped | 0 of 1 | 2 of 4 | — |
+| The same, its date also doubled or skipped | 0 of 1 | 2 of 4 | 0 of 1 |
 | A day the two values of `a₂` number differently | 1 of 2 | 5 of 7 | 1 of 2 |
-| A day a calendar numbers differently | 15 of 27 | 285 of 457, +3 alone | 2 of 4 |
+| A day a calendar numbers differently | 15 of 27 | 285 of 457, +3 alone | 6 of 19 |
 
 So on every plain day the calendars agree, and on every doubled or skipped date that two of them mark they do not, because each keeps its own convention there: Steinert the second day of a doubled date and the day before a skipped one, Lotsawa House and Rabten Choeling the first day and the day after, FPMT both days or none.
 The skipped dates only one calendar marks are Rabten Choeling's new moons on a skipped 30, which Steinert and Lotsawa House do not print.
@@ -119,34 +119,32 @@ Lotsawa House prints no Düchen days, so the yearly rows rest on the others.
 
 ### The Drukpa Lunar Calendar app
 
-Its day numbers are in `test/fixtures/drukpa-app.ts`, compared with the app by Andreas on 2026-12-16; those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot and not compared with the app by a person.
-Its 64 squares are in `drukpa-readings.json`:
+Its day numbers are in `test/fixtures/drukpa-app.ts`, 34 months compared with the app by Andreas (eight on 2026-12-16, twenty-six on 2026-12-20); those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot and not compared with the app by a person.
+The fixture holds the dates of the 253 squares of its months, compared with the app by Andreas with the months.
+`drukpa-readings.json` holds the names of 100 squares, 93 of them in those months and 7 in March 2028:
 
 - 55 day views Andreas photographed on 2026-12-20, one for each listed square, transcribed by an AI model and held to the list and to the month views' day numbers; Claude looked at five of them directly.
   Their dates are therefore the app's; their names are a transcription no person has compared letter by letter with the app.
 - 2 Andreas read in the app on 2026-12-16 (27 July 2024 and 29 March 2027), named in his words.
 - 7 in March 2028, read by Claude from three screenshots; Andreas checked that no list entry falls between the screens.
+- 36 day views Andreas photographed on 2026-12-20 in the 26 newer months: the 30 squares no holy-day column covers, 24 May 2026, and five squares the comparison could not place by their date alone; 30 transcribed by an AI model, six read by Claude.
 
-Andreas checked, when he took the day views, that they and the two he read cover every square the eight month views show.
-Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the 61 column marks of the nine months and no other; under `PHUGPA_A2_ROUNDED` two differ, both on days whose number differs.
+Andreas checked, when he took the first 55 day views, that they and the two he read cover every square the eight month views show.
+The other 160 squares have no name read, because the month view prints none.
+Each lies on a date where only one column can fall, so the comparison places it by its date, and never counts it for Chötrul Düchen, Saga Dawa Düchen or Je Tsongkhapa's day, whose dates are also days 15 and 25.
+One occurrence cannot be placed so and is set aside: the skipped 30 of February 2025, whose squares on 27 and 28 February, the second of them Losar, have no name read.
+Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the app's 229 column marks and no other; under `PHUGPA_A2_ROUNDED` two differ, on 19 and 20 November 2025, the days the two values number differently.
 
 **Months from 2023 to 2030 CE worth a screenshot.**
 In these months a column the app prints falls on a doubled or skipped date or in a doubled month, under `PHUGPA_A2_EXACT`; "held" means the recording already covers it.
-The script lists 31; the kinds of case not yet held, with a month for each:
-
-- a doubled 15 (April 2023), a doubled 8 (May 2024), a doubled 25 (February 2026) and a doubled 30 (November and December 2024);
-- a skipped 25 (June 2024), a skipped 10 (June 2027) and a skipped 30 (February 2025);
-- the second of two months with one number, for the monthly days (August 2024, the second month 6; April and May 2027, the second month 2);
-- a skipped 30 in a doubled month (January 2030, the first month 11).
-
-Held: July 2024, November 2025, March and November 2027, March 2028.
+The script lists 31, and all 31 are now held: the 26 not held before were photographed on 2026-12-20 and are in the fixture.
 
 ### What the tests hold
 
 These run in `npm test`; the century runs above do not.
 
 - `test/validation/rabten-holy-days.test.ts`: Rabten Choeling's century, from `test/fixtures/rabten-holy-days.ts`.
-- `test/validation/drukpa-app.test.ts`: the dates of the 57 squares of the eight months in `test/fixtures/drukpa-app.ts` (`DRUKPA_APP_SQUARES`, hand-curated: the dates are what Andreas took from the app; the names stay here) are the engine's holy days under `PHUGPA_A2_EXACT` and the app's conventions, but for Western New Year, a Western-date birthday and an anniversary, and changing any one convention adds a pinned number of differences.
+- `test/validation/drukpa-app.test.ts`: the dates of the 253 squares of the 34 months in `test/fixtures/drukpa-app.ts` (`DRUKPA_APP_SQUARES`, hand-curated: the dates are what Andreas took from the app; the names stay here) are the engine's holy days under `PHUGPA_A2_EXACT` and the app's conventions, but for the app's own 33, each listed with the name its day view prints (Western dates, anniversaries, Tampei Düchen, and a recitation and a prayer of 2026), and changing any one convention adds a pinned number of differences.
 - `test/validation/steinert-holy-days.test.ts`: Steinert's 635 practices of 2024–2027 (`test/fixtures/steinert-holy-days.ts`, generated by `scripts/fetch-steinert-fixtures.mjs` with the date fixture, which it refuses to change unasked) are the engine's under `PHUGPA_A2_ROUNDED` and its conventions, but for the fourteen marks of three days it numbers differently.
 - `test/validation/lotsawa-holy-days.test.ts`: Lotsawa House's 499 labels of 21 February 2023 to 25 February 2028 (`test/fixtures/lotsawa-holy-days.ts`, generated by `scripts/fetch-lotsawa-holy-days.mjs` from this folder's recording, which it refuses to use if a day differs from the date fixture) are the engine's under `PHUGPA_A2_ROUNDED` and its conventions, with no difference.
 
@@ -163,7 +161,7 @@ Steinert's suite also compares "Precepts", which it prints on days 8, 15 and 30,
 - A calendar that prints no column says nothing about it: silence is not disagreement.
 - Steinert and Lotsawa House implement the calendar arithmetic themselves (see [validation-sources.md](../../../docs/sources/validation-sources.md)); where they implement Janson too, their agreement with the engine's dates is not independent of its arithmetic.
 - Whether Steinert takes its practice list and placement from FPMT's calendar is not known; until it is, its agreement with FPMT is agreement, not corroboration.
-- The app's squares cover nine months chosen because the versions of the calendar differ in them, so no rate of agreement may be taken from them, and the names beside them are a transcription.
+- The app's squares cover 35 months chosen because the versions of the calendar differ in them, or because a holy day falls on a doubled or skipped date in them, so no rate of agreement may be taken from them; the names beside 100 of them are a transcription, and 160 have no name read.
 
 ### Altered recordings
 

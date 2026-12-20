@@ -2716,18 +2716,12 @@
 		},
 		"drukpa": {
 			"rounded": {
-				"printed": 231,
-				"computed": 230,
+				"printed": 229,
+				"computed": 229,
 				"byClass": {
-					"convention": 1,
 					"a₂": 2
 				},
 				"differences": [
-					{
-						"who": "drukpa",
-						"entry": "2025-02-28 d30",
-						"why": "convention"
-					},
 					{
 						"who": "drukpa",
 						"entry": "2025-11-20 d30",
@@ -2741,18 +2735,10 @@
 				]
 			},
 			"exact": {
-				"printed": 231,
-				"computed": 230,
-				"byClass": {
-					"convention": 1
-				},
-				"differences": [
-					{
-						"who": "drukpa",
-						"entry": "2025-02-28 d30",
-						"why": "convention"
-					}
-				]
+				"printed": 229,
+				"computed": 229,
+				"byClass": {},
+				"differences": []
 			}
 		}
 	},
@@ -4216,6 +4202,8 @@
 		"steinert": [],
 		"lotsawa": [],
 		"rabten": [],
-		"drukpa": []
+		"drukpa": [
+			"2151/12 d30"
+		]
 	}
 }

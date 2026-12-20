@@ -429,11 +429,25 @@ function classify(cal, entry, a2) {
 const againstEngine = {};
 const engineUnderOwnA2 = {};
 for (const cal of calendars) {
-	const printed = new Set([...calendarMarks(cal)].filter((e) => awayFromEdges(cal, e)));
+	// The days of the calendar's undetermined occurrences, wherever they lie (one reaching past a
+	// recorded month is undetermined too): neither side's marks there are compared.
+	const unplaced = new Set(
+		occurrences[A2[cal.id]]
+			.filter((occ) => printsColumn(cal, occ.column) && undetermined(cal, occ))
+			.flatMap((occ) =>
+				occ.parts.flatMap((p) =>
+					[p.on, p.first, p.second, p.preceding, p.following]
+						.filter(Boolean)
+						.map((iso) => `${iso} ${occ.column}`),
+				),
+			),
+	);
+	const compared = (e) => awayFromEdges(cal, e) && !unplaced.has(e);
+	const printed = new Set([...calendarMarks(cal)].filter(compared));
 	againstEngine[cal.id] = {};
 	for (const a2 of ["rounded", "exact"]) {
 		const tradition = a2 === "rounded" ? PHUGPA_A2_ROUNDED : PHUGPA_A2_EXACT;
-		const computed = new Set([...engineMarks(cal, tradition)].filter((e) => awayFromEdges(cal, e)));
+		const computed = new Set([...engineMarks(cal, tradition)].filter(compared));
 		if (a2 === A2[cal.id]) engineUnderOwnA2[cal.id] = computed;
 		const only = (a, b, who) =>
 			[...a]
@@ -695,7 +709,10 @@ const report = {
 			c.id,
 			occurrences[A2[c.id]]
 				.filter(
-					(occ) => printsColumn(c, occ.column) && insideWindow(c, occ) && undetermined(c, occ),
+					(occ) =>
+						printsColumn(c, occ.column) &&
+						[...occ.span].some((iso) => within(c, iso)) &&
+						undetermined(c, occ),
 				)
 				.map((occ) => occ.id),
 		]),
