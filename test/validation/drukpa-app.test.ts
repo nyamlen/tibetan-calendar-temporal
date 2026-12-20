@@ -10,8 +10,6 @@
 
 import { describe, expect, it } from "vitest";
 import { isoToTibetan } from "../../src/computation/conversion.js";
-import { getObservances } from "../../src/observances/index.js";
-import type { ObservanceConfig, ObservanceRule } from "../../src/observances/types.js";
 import { PHUGPA_A2_EXACT, PHUGPA_A2_ROUNDED } from "../../src/traditions/phugpa.js";
 import type { TraditionConfig } from "../../src/traditions/types.js";
 import {
@@ -20,7 +18,12 @@ import {
 	DRUKPA_APP_SQUARES,
 } from "../fixtures/drukpa-app.js";
 import { A2_DIVERGENCE_DATES } from "../fixtures/janson-epoch.js";
-import { drukpaAppDays } from "../support/drukpa-app.js";
+import {
+	DRUKPA_APP_SQUARE_DATES,
+	DRUKPA_CONVENTIONS,
+	drukpaAppDays,
+	squareDifferences,
+} from "../support/drukpa-app.js";
 
 const DAYS = drukpaAppDays();
 
@@ -89,62 +92,10 @@ describe("PHUGPA_A2_ROUNDED does not", () => {
 // its squares, not that the conventions are the tradition's. The days are those of the squares'
 // names in scripts/evidence/holy-day-agreement/drukpa-readings.json; the app prints Je Tsongkhapa's
 // day on no square here, and 10/25 is also its Dakini day.
-type DrukpaConventions = Pick<ObservanceConfig, "doubledDay" | "skippedDay" | "leapMonth">;
-const DRUKPA_CONVENTIONS: DrukpaConventions = {
-	doubledDay: "first",
-	skippedDay: "preceding",
-	leapMonth: "leap",
-};
-const annual = (id: string, month: number, day: number): ObservanceRule => ({
-	id,
-	englishName: id,
-	when: { type: "annual", dates: [{ month, day }] },
-});
-const DRUKPA_RULES: ObservanceRule[] = [
-	{
-		id: "monthly",
-		englishName: "monthly",
-		when: { type: "monthly", days: [8, 10, 15, 25, 29, 30] },
-	},
-	annual("Losar", 1, 1),
-	annual("Chötrul Düchen", 1, 15),
-	annual("Saga Dawa Düchen", 4, 15),
-	annual("Chökhor Düchen", 6, 4),
-	annual("Lhabab Düchen", 9, 22),
-];
-const SQUARES = DRUKPA_APP_SQUARES.flatMap(({ yearMonth, days }) =>
-	days.split(" ").map((d) => `${yearMonth}-${d.padStart(2, "0")}`),
-);
-
-function squareDifferences(conventions: DrukpaConventions): string[] {
-	const config: ObservanceConfig = {
-		id: "drukpa-app-squares",
-		englishName: "Holy days, as the Drukpa Lunar Calendar app marks them",
-		...conventions,
-		rules: DRUKPA_RULES,
-	};
-	const engine = new Set(
-		DRUKPA_APP_MONTHS.flatMap(({ yearMonth }) => {
-			const month = Temporal.PlainYearMonth.from(yearMonth);
-			return getObservances(
-				month.toPlainDate({ day: 1 }),
-				month.toPlainDate({ day: month.daysInMonth }),
-				config,
-				PHUGPA_A2_EXACT,
-			).map((o) => o.date.isoDate.toString());
-		}),
-	);
-	const app = new Set(SQUARES);
-	return [
-		...[...app].filter((iso) => !engine.has(iso)).map((iso) => `app ${iso}`),
-		...[...engine].filter((iso) => !app.has(iso)).map((iso) => `engine ${iso}`),
-	].sort();
-}
-
 describe("the app's holy-day squares", () => {
 	it("are 253, in the months of the day numbers", () => {
-		expect(SQUARES).toHaveLength(253);
-		expect(new Set(SQUARES).size).toBe(253);
+		expect(DRUKPA_APP_SQUARE_DATES).toHaveLength(253);
+		expect(new Set(DRUKPA_APP_SQUARE_DATES).size).toBe(253);
 		expect(DRUKPA_APP_SQUARES.map((m) => m.yearMonth)).toEqual(
 			DRUKPA_APP_MONTHS.map((m) => m.yearMonth),
 		);

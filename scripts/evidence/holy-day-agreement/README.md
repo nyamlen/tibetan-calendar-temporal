@@ -160,7 +160,7 @@ Steinert's suite also compares "Precepts", which it prints on days 8, 15 and 30,
 - Only Steinert's and Lotsawa House's conventions were tested out of sample.
 - A calendar that prints no column says nothing about it: silence is not disagreement.
 - Steinert and Lotsawa House implement the calendar arithmetic themselves (see [validation-sources.md](../../../docs/sources/validation-sources.md)); where they implement Janson too, their agreement with the engine's dates is not independent of its arithmetic.
-- Whether Steinert takes its practice list and placement from FPMT's calendar is not known; until it is, its agreement with FPMT is agreement, not corroboration.
+- Christian Steinert wrote on 2026-12-20 that the site's practice associations are "mostly based on calendars from the FPMT practice dates", that its dates come from calculations Alexander Berzin devised for the Tibetan Medical and Astronomical Institute, and, of using the second day of a doubled day number, "my impression was that this is what the FPMT is doing". So where Steinert and FPMT agree on a holy day, that is not corroboration; on doubled dates they differ (FPMT marks both days of a doubled 8, 15 or 25).
 - The app's squares cover 35 months chosen because the versions of the calendar differ in them, or because a holy day falls on a doubled or skipped date in them, so no rate of agreement may be taken from them; the names beside 102 of them are a transcription or a reading, and 158 have no name read.
 
 ### Altered recordings

@@ -86,11 +86,13 @@ replaced diacritics with their absence while appearing to strengthen the provena
 | Source | Lineage | Format | Coverage | Settles |
 |---|---|---|---|---|
 | `crosscheck-lotsawa.ts` | independent impl. | HTML grid | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers, doubled/skipped marks |
-| `crosscheck-steinert.ts` | independent impl. | JSON API | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers, doubled + leap-month flags |
+| `crosscheck-steinert.ts` | independent impl., from "Tibetan calendar calculations that were devised many years ago by Alexander Berzin for the Tibetan Medical/Astronomical Institute", Christian Steinert wrote (2026-12-20) | JSON API | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers, doubled + leap-month flags |
 | `crosscheck-eszthoff.ts` | independent impl. | npm package, run not read | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers |
 | `fpmt-observances.ts` | **almanac** (Men-Tsee-Khang) | HTML tables | day by day; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | day numbers — the source that settled `a₂`; since 2026-09-12 also the **lunar mansion**, via the day-quality codes; since 2026-09-19 the **full and new moons**, via its moon marks, which follow the Tibetan calendar — see [below](#fpmts-moon-dates-follow-the-tibetan-calendar) |
 | `fpmt-holy-days.ts` | almanac, via prose | hand-curated | selected days | observance placement only |
-| `drukpa-app.ts` | not known — see [below](#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans) | a phone app's screen, hand-read | chosen months; window in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app) | which `a₂` the app's dates follow |
+| `steinert-holy-days.ts` | independent impl.; Christian Steinert wrote (2026-12-20) that its practice days are "mostly based on calendars from the FPMT practice dates" | JSON API | day by day; window in [testing.md](../development/testing.md#christian-steinerts-and-lotsawa-houses-holy-days) | holy-day placement under its settings; **not** corroboration of FPMT's |
+| `lotsawa-holy-days.ts` | independent impl. | HTML grid, recorded | day by day; window in [testing.md](../development/testing.md#christian-steinerts-and-lotsawa-houses-holy-days) | holy-day placement under its settings |
+| `drukpa-app.ts` | not known — see [below](#the-drukpa-lunar-calendar-app-gives-phugpas-days-not-bhutans) | a phone app's screen, hand-read | chosen months; window in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app) | which `a₂` the app's dates follow; holy-day placement under its settings |
 | `losar.ts`, `janson-epoch.ts`, `sixty-year-cycle.ts` | Janson | LaTeX, generated | one Losar per year, and the epoch; window in [testing.md](../development/testing.md#what-that-does-and-does-not-cover) | month count, leap rule, year naming |
 
 **The Men-Tsee-Khang almanac uses `a₂ = 1/28`, and `PHUGPA_A2_ROUNDED` follows it.**
@@ -185,8 +187,12 @@ The app (App Store id 973390275, copyright Drukpa Publications) gives the month 
 `test/validation/drukpa-app.test.ts` holds both statements; the window is in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app).
 
 **It labels a doubled month differently.**
-It puts a plus sign on the second of two months with one number (month 6 of 2151, month 2 of 2154), where the Phugpa rule Janson states makes the first one the leap month.
+It puts a plus sign on the second of two months with one number (month 6 of 2151, month 2 of 2154, month 11 of 2156), where the Phugpa rule Janson states makes the first one the leap month.
 The days, the month numbers and, for month 2 of 2154, the month's attributes (female iron snake) are the engine's; what the plus sign means is not known.
+
+**Its holy days are the engine's when a holy day is kept on the first day of a doubled day number, on the day before a skipped one, and in the first month of a doubled month.**
+`test/validation/drukpa-app.test.ts` compares the 253 days the app marks as holy days in its thirty-four months with the engine's under those settings: they match, except for 33 days the app marks for observances of its own; the window is in [testing.md](../development/testing.md#the-drukpa-lunar-calendar-app).
+The names of the marked days are a transcription of the app's day views, kept in [`scripts/evidence/holy-day-agreement/`](../../scripts/evidence/holy-day-agreement/README.md#the-drukpa-lunar-calendar-app).
 
 **It is not evidence for Bhutan.**
 On 2025-01-20 it gives day 22, where the Royal Government's calendar and both Bhutanese configs give day 21.
