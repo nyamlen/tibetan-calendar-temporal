@@ -2,7 +2,7 @@
 
 Started 2026-12-20, to answer whether FPMT, christian-steinert, Lotsawa House and Rabten Choeling put the same holy days on the same days, and where each puts a holy day whose date is doubled, skipped or in a doubled month.
 The results, with their counts and windows, are added here once the century has been run.
-Findings about the calendars themselves are logged in [calendar-findings.md](calendar-findings.md).
+Findings about the calendars themselves are logged in [calendar-findings.md](../../../docs/sources/calendar-findings.md).
 
 ## What is here
 
@@ -27,7 +27,7 @@ The conventions in `compare.mjs`'s `PREDICTED` were read with `--surveyed`, whic
 That holds for Steinert and Lotsawa House only.
 Rabten Choeling's conventions were read from the same century they are compared over, and FPMT's from its five years, which are all there is: for those two the comparison shows the conventions can express the calendar, not that they predict it.
 
-Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 ([calendar-findings.md](calendar-findings.md), entries 1 and 3).
+Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 ([calendar-findings.md](../../../docs/sources/calendar-findings.md), entries 1 and 3).
 
 ## The century run, 2026-12-20
 
@@ -35,7 +35,7 @@ The predictions were committed in `352eafa`, and the century was run after it.
 The full table is still to be written here; these are its headline figures, every one from `recorded-results.json`.
 
 - **Out of sample, Lotsawa House's predicted conventions held on every occurrence** of the century, and the engine under them (`doubledDay: "first"`, `skippedDay: "following"`, the new moon `"omit"`, Losar in both months) gives exactly its 7,578 marks under `PHUGPA_A2_ROUNDED`.
-- **Steinert's missed 12 times out of sample**: seven skipped 30s on which it prints no new moon, four doubled dates on which it marks both days, and Losar 2084, which it does not print ([calendar-findings.md](calendar-findings.md), entries 3 to 5; the last was seen before the predictions were written).
+- **Steinert's missed 12 times out of sample**: seven skipped 30s on which it prints no new moon, four doubled dates on which it marks both days, and Losar 2084, which it does not print ([calendar-findings.md](../../../docs/sources/calendar-findings.md), entries 3 to 5; the last was seen before the predictions were written).
 - **On a plain day the three century calendars agree on every column**, Steinert, Lotsawa House and Rabten Choeling, except on the days a calendar numbers differently or the two values of `a₂` number differently.
   Every other difference is on a doubled or skipped date, or in a year with two months of one number, where each follows its own convention.
 - **`a₂`**: on the eight days of the century where the two values give different numbers, Steinert and Lotsawa House follow `PHUGPA_A2_ROUNDED` on all eight and Rabten Choeling `PHUGPA_A2_EXACT` on all eight; FPMT and eszthoff follow `PHUGPA_A2_ROUNDED` on the one such day in their windows (2025-11-19).

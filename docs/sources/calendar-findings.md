@@ -1,11 +1,11 @@
 # Findings in other calendars
 
-A log, kept at Andreas' request (2026-12-20), of what the calendars compared in this folder do that departs from their own pattern or from the other calendars, found while building the holy-day agreement table.
+A log, kept at Andreas' request (2026-12-20), of what the calendars compared in `scripts/evidence/holy-day-agreement/` do that departs from their own pattern or from the other calendars, found while building the holy-day agreement table.
 Each entry says what was seen, on which dates, in which recording, and how it reads against that calendar's own pattern.
 None calls a calendar wrong: a calendar states its rule rarely, and a departure may be a rule nobody here knows.
 Numbers are stable: an entry is never renumbered or removed, and a later explanation is added to it.
 
-The recordings are those of the [README](README.md), 2000 to 2100 CE, checked against `recorded-manifest.json`; Rabten Choeling's are those of [`../rabten-days/`](../rabten-days/README.md).
+The recordings are those of the [README](../../scripts/evidence/holy-day-agreement/README.md), 2000 to 2100 CE, checked against `recorded-manifest.json`; Rabten Choeling's are those of [`scripts/evidence/rabten-days/`](../../scripts/evidence/rabten-days/README.md).
 
 ## 1. Lotsawa House prints Losar in both months when the first month is doubled
 
@@ -24,7 +24,7 @@ Losar is its only yearly day, and its monthly days are in both months of each of
 
 ## 2. Rabten Choeling prints nothing on two skipped dates, where its rule elsewhere moves the day
 
-Rabten keeps a skipped date's holy day on the following day (and the new moon on the preceding one) everywhere else in the century, as [`../rabten-holy-days/`](../rabten-holy-days/README.md) records. Twice it prints nothing:
+Rabten keeps a skipped date's holy day on the following day (and the new moon on the preceding one) everywhere else in the century, as [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) records. Twice it prints nothing:
 
 - **Sangpo Chu Tsom 2087**: its date, 6 of month 11, is skipped; under its pattern the day would be 31 December 2087.
 - **The new moon of 18 October 2066**: day 30 is skipped and day 29 doubled; under its pattern the new moon would be on the second day 29, 18 October.
