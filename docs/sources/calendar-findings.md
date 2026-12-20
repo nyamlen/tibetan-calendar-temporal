@@ -1,6 +1,7 @@
 # Findings in other calendars
 
 A log, kept at Andreas' request (2026-12-20), of what the calendars compared in `scripts/evidence/holy-day-agreement/` do that departs from their own pattern or from the other calendars, found while building the holy-day agreement table.
+A year here is a Western (CE) year unless it says Tibetan.
 Each entry says what was seen, on which dates, in which recording, and how it reads against that calendar's own pattern.
 None calls a calendar wrong: a calendar states its rule rarely, and a departure may be a rule nobody here knows.
 Numbers are stable: an entry is never renumbered or removed, and a later explanation is added to it.
@@ -11,7 +12,7 @@ The recordings are those of the [README](../../scripts/evidence/holy-day-agreeme
 
 In the four years of the century whose first month is doubled, Lotsawa House prints "Losar" on day 1 of each of the two months:
 
-| Year | First month 1 | Second month 1 |
+| Year (CE) | First month 1 | Second month 1 |
 |---|---|---|
 | 2000 | 6 February | 7 March |
 | 2019 | 5 February | 7 March |
@@ -24,7 +25,8 @@ Losar is its only yearly day, and its monthly days are in both months of each of
 
 ## 2. Rabten Choeling prints nothing on two skipped dates, where its rule elsewhere moves the day
 
-Rabten keeps a skipped date's holy day on the following day (and the new moon on the preceding one) everywhere else in the century, as [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) records. Twice it prints nothing:
+Rabten keeps a skipped date's holy day on the following day (and the new moon on the preceding one) everywhere else in the century, as [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) records.
+Twice it prints nothing:
 
 - **Sangpo Chu Tsom 2087**: its date, 6 of month 11, is skipped; under its pattern the day would be 31 December 2087.
 - **The new moon of 18 October 2066**: day 30 is skipped and day 29 doubled; under its pattern the new moon would be on the second day 29, 18 October.
@@ -56,20 +58,20 @@ Nothing in its output says why these four differ.
 
 ## 6. Lotsawa House prints no new moon when day 30 is skipped
 
-In all 21 months of the century whose day 30 is skipped, Lotsawa House prints neither "Shakyamuni Buddha Day" nor "New Moon", where it moves every other skipped date's label to the following day and marks it "(carried over)".
+In all 21 months of the century whose day 30 is skipped, Lotsawa House prints neither "Shakyamuni Buddha Day" nor "New Moon", where it moves every other skipped date's labels to the following day and marks them "(carried over)", except "Amitabha Buddha Day" on a skipped 15 (entry 9).
 Day 1 of the next month would be the following day, so the label would leave its month; that may be the reason, but the calculator does not say.
 christian-steinert does the same (entry 4).
 
 ## 7. FPMT prints no Tsog or Protector puja on a skipped 25 or 29
 
-In 2022–2026, FPMT's whole recording, day 25 is skipped three times and day 29 twice, and FPMT prints no Tsog and no Protector puja in those months: the skipped 25s between 1 and 2 June 2024, 20 and 21 June 2025, and 9 and 10 July 2026, and the skipped 29s between 8 and 9 February 2024 and between 15 and 16 May 2026.
+In 2022–2026 CE (Tibetan 2148–2153), FPMT's whole recording, day 25 is skipped three times and day 29 twice, and FPMT prints no Tsog and no Protector puja in those months: the skipped 25s between 1 and 2 June 2024, 20 and 21 June 2025, and 9 and 10 July 2026, and the skipped 29s between 8 and 9 February 2024 and between 15 and 16 May 2026.
 On a skipped 15 it puts the full moon on the day before, and on a skipped 30 the new moon on the day after, one case each.
 Its moon icons mark both days of the doubled 30 of November 2025 (19 and 20 November), where its other two doubled 30s have the icon on the second day only.
 
 ## 8. christian-steinert numbers 545 days of the century differently from the engine
 
 Steinert's day numbers follow `PHUGPA_A2_ROUNDED` on all eight days of the century where the two values of `a₂` give different numbers, but on 545 days of the century its number is not the engine's under that config.
-23 of them are in 2024–2027, the figure `test/validation/crosscheck.test.ts` holds.
+23 of them are in 2024–2027 CE (Tibetan 2150–2154), the figure `test/validation/crosscheck.test.ts` holds.
 On these days its holy days follow its own numbering (for example its full moon of 17 September 2024, a day it numbers 14, because it skips 15 where the engine skips 16), so they are counted as date differences in the README, not as a different placement of the holy day.
 Lotsawa House and Rabten Choeling number every day of the century as the engine does under their own value of `a₂`; FPMT differs on three days, documented in `docs/development/testing.md`.
 
