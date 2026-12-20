@@ -53,6 +53,7 @@ Permitted: running those libraries locally and comparing *computed dates* (facts
 reading their public metadata — the README (for API ideas), npm registry metadata and the published
 tarball's file listing, none of which is source. Not permitted: copying algorithms, variable names or code
 structure, forking either, or referencing their internal decisions.
+The same holds for christian-steinert's site and the Lotsawa House calculator: read what they serve, an API's JSON or a page's rendered text, never a page's HTML, which carries their scripts.
 
 **Never add one of them as a devDependency.** A dependency is read by tooling, diffed in review and
 vendored into caches, so "installed but not read" cannot be attested. `scripts/fetch-eszthoff-fixtures.mjs`
