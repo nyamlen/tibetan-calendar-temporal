@@ -82,9 +82,26 @@ export const LABELS = {
 		"full moon": ["d15"],
 		"new moon": ["d30"],
 	},
+	// The app's names as its day view prints them (drukpa-readings.json). Je Tsongkhapa's day falls in
+	// none of its nine months.
+	drukpa: {
+		"Losar - Lunar New Year": ["losar"],
+		// The first and last day of the fifteen days of Chötrul: the last is the column, 1/15.
+		"Chothrul Düchen (Finish)": ["chotrul"],
+		"Chöekhor Düchen": ["chokhor"],
+		"Lhabab Düchen": ["lhabab"],
+		"Medicine Buddha day": ["d8"],
+		"Guru Rinpoche day": ["d10"],
+		"Full Moon": ["d15"],
+		"Dakini day": ["d25"],
+		"Dharma Protector day": ["d29"],
+		"New Moon": ["d30"],
+	},
 };
 
 const FPMT_ANNIVERSARY = "a teacher's anniversary or birthday, which no other calendar here prints";
+const DRUKPA_ANNIVERSARY =
+	"a teacher's or a manifestation's anniversary or birthday, which no other calendar here prints";
 const FPMT_SAME_COLUMN = "on days whose columns another label of FPMT's already gives";
 export const IGNORED = {
 	fpmt: {
@@ -137,5 +154,43 @@ export const IGNORED = {
 		"Sangpo Chu Tsom": "11/6; printed by no other calendar here",
 		"Chökyi Gyaltsen — Parinirvana": "a teacher's anniversary",
 		Gutor: "12/29; printed by no other calendar here",
+	},
+	drukpa: {
+		"Chothrul Düchen (Start)": "1/1, the first of Chötrul's fifteen days; Losar gives the column",
+		"Düekhor Düchen": "3/15; printed by no other calendar here",
+		"Lhumsu Zhugpei Düchen": "6/15; printed by no other calendar here",
+		"Rainy Season Retreat of 45 days begins": "6/15; printed by no other calendar here",
+		"Western New Year": "a Western date",
+		"Western birthday of His Eminence Gyalwa Dokhampa Jigme Pema Nyinjadh":
+			"a Western-date birthday",
+		"Birthday of the present Gyalwang Drukpa and of the present Kyabje Drukpa Thuksey Rinpoche":
+			DRUKPA_ANNIVERSARY,
+		"anniversary of the 8th Gyalwang Drukpa, Kunzig Chonang": DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Pema Gyalpo, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of the First Shabdrung Rinpoche, Shabdrung Ngawang Namgyal, one of the two reincarnations of Kunkhyen Pema Karpo, the Fourth Gyalwang Drukpa":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Chime Pema Jungne, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Tsokye Dorje, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Gampopa (Full Moon)": DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Nyima Ozer, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Phagmo Drupa": DRUKPA_ANNIVERSARY,
+		"Anniversary of Tsangpa Gyare Yeshe Dorje, the First Gyalwang Drukpa and the Founder of the Drukpa Lineage":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Adzom Drukpa,one of the two reincarnations of the Ninth Gyalwang Drukpa, Jigme Migyur Wangyal":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Padmasambhava, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Shakya Sengey and Guru Loden Choktse, Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Dorje Trotreng Tsal, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Guru Shantarakshita, one of Guru Padmasambhava's manifestations":
+			DRUKPA_ANNIVERSARY,
+		"Anniversary of Marpa Lotsawa (Full Moon)": DRUKPA_ANNIVERSARY,
+		"Anniversary of Jetsun Milarepa": DRUKPA_ANNIVERSARY,
 	},
 };

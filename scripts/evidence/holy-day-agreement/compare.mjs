@@ -1,9 +1,13 @@
 // node compare.mjs <steinert dir> <lotsawa dir> <rabten dir> [--surveyed] [--json <file>] [--write-recorded]
+//   [--drukpa <readings file>]
 //
-// Compares the holy days FPMT, christian-steinert, Lotsawa House and Rabten Choeling print, column by
-// column, with each other and with the engine. Imports the built dist/, so run `npm run build` first.
+// Compares the holy days FPMT, christian-steinert, Lotsawa House, Rabten Choeling and the Drukpa
+// Lunar Calendar app print, column by column, with each other and with the engine. Imports the built
+// dist/, so run `npm run build` first.
 // The recordings come from record-steinert.mjs, record-lotsawa.mjs and ../rabten-days/fetch.mjs, and
-// check-recording.mjs vouches for them. FPMT is read from its committed fixture.
+// check-recording.mjs vouches for them. FPMT is read from its committed fixture, the app from
+// test/fixtures/drukpa-app.ts and drukpa-readings.json (--drukpa replaces the latter, for
+// altered-recordings.mjs).
 //
 // --surveyed restricts Steinert and Lotsawa House to the windows surveyed before any century was
 // run (their date fixtures' windows), from which PREDICTED below was read.
@@ -12,7 +16,13 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fpmtCalendar, lotsawaCalendar, rabtenCalendar, steinertCalendar } from "./calendars.mjs";
+import {
+	drukpaCalendar,
+	fpmtCalendar,
+	lotsawaCalendar,
+	rabtenCalendar,
+	steinertCalendar,
+} from "./calendars.mjs";
 import { COLUMNS, IGNORED, LABELS, MONTHLY_COLUMNS } from "./columns.mjs";
 import { engineCalendar, loadEngine, occurrencesOf } from "./engine.mjs";
 
@@ -70,6 +80,9 @@ export const PREDICTED = {
 		yearlyMonth: "first",
 		byColumn: { d30: { skipped: "preceding" } },
 	},
+	// Added after the century run, read from the same nine months it is compared over, so like
+	// Rabten's and FPMT's a hit shows the conventions can express the app, not that they predict it.
+	drukpa: { doubled: "first", skipped: "preceding", yearlyMonth: "first", byColumn: {} },
 };
 // Occurrences a fitted calendar is known to place otherwise, by the id this script gives them. Only
 // for FPMT and Rabten, whose conventions are read from all of their data; Steinert's and Lotsawa
@@ -96,14 +109,28 @@ const occurrences = { rounded: occurrencesOf(cals.rounded), exact: occurrencesOf
 
 // Which a₂ each calendar's day numbers follow, as docs/sources/validation-sources.md records; the
 // a₂ section below measures it again.
-const A2 = { fpmt: "rounded", steinert: "rounded", lotsawa: "rounded", rabten: "exact" };
+const A2 = {
+	fpmt: "rounded",
+	steinert: "rounded",
+	lotsawa: "rounded",
+	rabten: "exact",
+	drukpa: "exact",
+};
 
 const calendars = [
 	await fpmtCalendar(repo),
 	steinertCalendar(steinertDir, surveyed ? { from: "2024-01-01", to: "2027-12-31" } : undefined),
 	lotsawaCalendar(lotsawaDir, surveyed ? { from: "2023-02-21", to: "2028-02-25" } : undefined),
 	rabtenCalendar(rabtenDir),
+	await drukpaCalendar(
+		repo,
+		args.includes("--drukpa")
+			? args[args.indexOf("--drukpa") + 1]
+			: join(dirname(fileURLToPath(import.meta.url)), "drukpa-readings.json"),
+	),
 ];
+// Whether a calendar's recording holds a day: its window, or covers() for one with gaps.
+const within = (cal, iso) => (cal.covers ? cal.covers(iso) : iso >= cal.from && iso <= cal.to);
 
 // ---- Step 2: each label to its column, by label and date together.
 function indexBySpan(occs) {
@@ -168,7 +195,7 @@ for (const [calId, iso, column, what] of KNOWN) {
 const columnOf = (id) => id.split(" ")[1];
 const printsColumn = (cal, column) =>
 	Object.values(LABELS[cal.id]).some((cs) => cs.includes(column));
-const insideWindow = (cal, occ) => [...occ.span].every((iso) => iso >= cal.from && iso <= cal.to);
+const insideWindow = (cal, occ) => [...occ.span].every((iso) => within(cal, iso));
 const occurrencesIn = (cal) =>
 	occurrences[A2[cal.id]].filter((occ) => printsColumn(cal, occ.column) && insideWindow(cal, occ));
 
@@ -320,6 +347,8 @@ const calendarMarks = (cal) => {
 // Three days in from each edge, so an occurrence cut by the window is not counted.
 const awayFromEdges = (cal, entry) => {
 	const iso = entry.slice(0, 10);
+	// The app's months are compared whole, as test/validation/drukpa-app.test.ts compares them.
+	if (cal.covers) return cal.covers(iso);
 	return (
 		iso >= Temporal.PlainDate.from(cal.from).add({ days: 3 }).toString() &&
 		iso <= Temporal.PlainDate.from(cal.to).subtract({ days: 3 }).toString()
@@ -340,12 +369,14 @@ function classify(cal, entry, a2) {
 	return "unexplained";
 }
 const againstEngine = {};
+const engineUnderOwnA2 = {};
 for (const cal of calendars) {
 	const printed = new Set([...calendarMarks(cal)].filter((e) => awayFromEdges(cal, e)));
 	againstEngine[cal.id] = {};
 	for (const a2 of ["rounded", "exact"]) {
 		const tradition = a2 === "rounded" ? PHUGPA_A2_ROUNDED : PHUGPA_A2_EXACT;
 		const computed = new Set([...engineMarks(cal, tradition)].filter((e) => awayFromEdges(cal, e)));
+		if (a2 === A2[cal.id]) engineUnderOwnA2[cal.id] = computed;
 		const only = (a, b, who) =>
 			[...a]
 				.filter((e) => !b.has(e))
@@ -363,6 +394,38 @@ for (const cal of calendars) {
 	}
 }
 
+// ---- The table: per calendar and column, the occurrences whose days the calendar marks are exactly
+// the engine's under the calendar's own a₂ and conventions. An occurrence the calendar numbers
+// differently is counted apart, and one it leaves unmarked counts as agreeing only if the engine
+// leaves it unmarked too.
+const columnTable = {};
+for (const cal of calendars) {
+	columnTable[cal.id] = {};
+	const computed = engineUnderOwnA2[cal.id];
+	for (const occ of occurrencesIn(cal)) {
+		if (![...occ.span].every((iso) => awayFromEdges(cal, `${iso} ${occ.column}`))) continue;
+		const positions = new Set(
+			occ.parts.flatMap((p) => [p.on, p.first, p.second, p.preceding, p.following]),
+		);
+		const engineDays = [...positions]
+			.filter((iso) => iso !== undefined && computed.has(`${iso} ${occ.column}`))
+			.sort()
+			.join("+");
+		const calendarDays = [...(assigned[cal.id].get(occ.id) ?? [])].sort().join("+");
+		columnTable[cal.id][occ.column] ??= {
+			occurrences: 0,
+			agree: 0,
+			numberedDifferently: 0,
+			differ: [],
+		};
+		const cell = columnTable[cal.id][occ.column];
+		cell.occurrences++;
+		if (renumbered(cal, occ)) cell.numberedDifferently++;
+		else if (engineDays === calendarDays) cell.agree++;
+		else cell.differ.push(`${occ.id} ${calendarDays || "-"}, engine ${engineDays || "-"}`);
+	}
+}
+
 // ---- The a₂ column: on the days the two values of a₂ number differently, which a calendar follows.
 const { ESZTHOFF_DATES } = await import(
 	new URL("../../../test/fixtures/crosscheck-eszthoff.ts", import.meta.url).href
@@ -375,9 +438,7 @@ const eszthoff = {
 };
 const a2Column = {};
 for (const cal of [...calendars, eszthoff]) {
-	const dates = [...divergent]
-		.filter((iso) => iso >= cal.from && iso <= cal.to && cal.dayOf.has(iso))
-		.sort();
+	const dates = [...divergent].filter((iso) => within(cal, iso) && cal.dayOf.has(iso)).sort();
 	const follows = (iso) =>
 		cal.dayOf.get(iso) === cals.rounded.dateOf.get(iso).day
 			? "rounded"
@@ -409,7 +470,7 @@ const numberedDifferently = Object.fromEntries(
 const leapLabel = {};
 for (const cal of calendars) {
 	if (cal.leapLabelled === null) {
-		leapLabel[cal.id] = "not stated: both months are marked alike";
+		leapLabel[cal.id] = cal.leapNote ?? "not stated: both months are marked alike";
 		continue;
 	}
 	const tally = {};
@@ -438,6 +499,7 @@ function pairwise(scope, ids) {
 	const result = {};
 	for (const occ of occurrences.rounded) {
 		if ([...occ.span].some((iso) => iso < from || iso > to)) continue;
+		if (members.some((c) => !insideWindow(c, occ))) continue;
 		const printing = members.filter((c) => printsColumn(c, occ.column));
 		if (printing.length < 2) continue;
 		const sets = printing.map((c) => [
@@ -464,7 +526,70 @@ function pairwise(scope, ids) {
 const agreement = [
 	pairwise("FPMT's window, all four", ["fpmt", "steinert", "lotsawa", "rabten"]),
 	pairwise("the century, three", ["steinert", "lotsawa", "rabten"]),
+	pairwise("the Drukpa app's months, with the century three", [
+		"drukpa",
+		"steinert",
+		"lotsawa",
+		"rabten",
+	]),
 ];
+
+// ---- Step 7: the Drukpa app's months worth a screenshot, 2023 to 2030 CE: those where a column it
+// prints falls on a doubled or skipped date or in a doubled month, under the a₂ its day numbers follow.
+// "held" means its recording already covers every day the occurrence could fall on.
+const drukpa = calendars.find((c) => c.id === "drukpa");
+const worthAScreenshot = {};
+for (const occ of occurrences[A2.drukpa]) {
+	if (!printsColumn(drukpa, occ.column)) continue;
+	if ([...occ.span].some((iso) => iso < "2023-01-01" || iso > "2030-12-31")) continue;
+	const special = occ.parts.filter((p) => p.kind !== "plain" || p.order !== undefined);
+	if (special.length === 0) continue;
+	const days = special.flatMap((p) =>
+		[p.on, p.first, p.second, p.preceding, p.following].filter(Boolean),
+	);
+	const kinds = special.map((p) =>
+		p.kind === "plain"
+			? "in a doubled month"
+			: p.order === undefined
+				? p.kind
+				: `${p.kind}, in a doubled month`,
+	);
+	for (const yearMonth of new Set(days.map((iso) => iso.slice(0, 7)))) {
+		worthAScreenshot[yearMonth] ??= { held: true, occurrences: [] };
+		const entry = worthAScreenshot[yearMonth];
+		entry.held &&= days
+			.filter((iso) => iso.startsWith(yearMonth))
+			.every((iso) => drukpa.covers(iso));
+		entry.occurrences.push(`${occ.id}: ${[...new Set(kinds)].join("; ")}`);
+	}
+}
+
+// ---- Step B's worth test, for Steinert and Lotsawa House over their date fixtures' windows: the
+// occurrences a test of their labels could catch a flipped convention at (a doubled or skipped date,
+// or a yearly day in a year with two such months, which the calendar marks), and how many of them
+// FPMT's fixture does not already hold, being outside its window or placed by FPMT on other days.
+const FIXTURE_WINDOWS = {
+	steinert: ["2024-01-01", "2027-12-31"],
+	lotsawa: ["2023-02-21", "2028-02-25"],
+};
+const fpmt = calendars.find((c) => c.id === "fpmt");
+const sensitivity = {};
+for (const [id, [from, to]] of Object.entries(FIXTURE_WINDOWS)) {
+	const cal = calendars.find((c) => c.id === id);
+	const tally = { sensitive: 0, heldByFpmt: 0, notHeldByFpmt: 0 };
+	for (const occ of occurrencesIn(cal)) {
+		if ([...occ.span].some((iso) => iso < from || iso > to)) continue;
+		if (occ.parts.length === 1 && occ.parts[0].kind === "plain") continue;
+		const days = [...(assigned[id].get(occ.id) ?? [])].sort().join("+");
+		if (days === "" || renumbered(cal, occ)) continue;
+		tally.sensitive++;
+		const fpmtDays = [...(assigned.fpmt.get(occ.id) ?? [])].sort().join("+");
+		if (insideWindow(fpmt, occ) && printsColumn(fpmt, occ.column) && fpmtDays === days)
+			tally.heldByFpmt++;
+		else tally.notHeldByFpmt++;
+	}
+	sensitivity[id] = tally;
+}
 
 // ---- Report.
 const report = {
@@ -476,6 +601,9 @@ const report = {
 	numberedDifferently,
 	leapLabel,
 	agreement,
+	worthAScreenshot,
+	sensitivity,
+	columnTable,
 };
 if (jsonOut !== undefined) writeFileSync(jsonOut, `${JSON.stringify(report, null, "\t")}\n`);
 
@@ -515,6 +643,38 @@ for (const { scope, from, to, result } of agreement) {
 				`  ${column} ${kind}: ${c.agree} of ${c.occurrences} agree; ${c.differ.length} differ; ${c.silentSomewhere} with a calendar silent`,
 			);
 }
+
+console.log("\n== Drukpa app months worth a screenshot, 2023 to 2030 CE");
+for (const [yearMonth, { held, occurrences: occs }] of Object.entries(worthAScreenshot).sort())
+	console.log(`  ${yearMonth}${held ? " (held)" : ""}: ${occs.join(", ")}`);
+
+console.log(
+	"\n== the table: occurrences on the engine's days under the calendar's conventions (k of n; numbered differently)",
+);
+console.log(
+	`| Calendar | ${Object.values(COLUMNS)
+		.map((c) => c.name)
+		.join(" | ")} |`,
+);
+console.log(
+	`|---|${Object.keys(COLUMNS)
+		.map(() => "---")
+		.join("|")}|`,
+);
+for (const cal of calendars) {
+	const cells = Object.keys(COLUMNS).map((column) => {
+		const c = columnTable[cal.id][column];
+		if (c === undefined) return "—";
+		return `${c.agree} of ${c.occurrences - c.numberedDifferently}${c.numberedDifferently ? ` (+${c.numberedDifferently})` : ""}`;
+	});
+	console.log(`| ${cal.name} | ${cells.join(" | ")} |`);
+}
+for (const cal of calendars)
+	for (const [column, c] of Object.entries(columnTable[cal.id]))
+		for (const d of c.differ) console.log(`  differs: ${cal.id} ${column} ${d}`);
+
+console.log("\n== step B: convention-sensitive occurrences in the date fixtures' windows");
+for (const [id, t] of Object.entries(sensitivity)) console.log(`  ${id}: ${JSON.stringify(t)}`);
 
 const missed = Object.values(placements).reduce((n, t) => n + t.misses.length, 0);
 if (surveyed && missed > 0) {
@@ -568,5 +728,8 @@ function summaryOf(r) {
 		numberedDifferently: r.numberedDifferently,
 		leapLabel: r.leapLabel,
 		agreement: agreementSummary,
+		worthAScreenshot: r.worthAScreenshot,
+		sensitivity: r.sensitivity,
+		columnTable: r.columnTable,
 	};
 }

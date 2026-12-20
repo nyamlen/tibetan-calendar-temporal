@@ -15,6 +15,10 @@
 		"rabten": [
 			"2000-01-01",
 			"2100-12-31"
+		],
+		"drukpa": [
+			"2001-02-01",
+			"2028-03-31"
 		]
 	},
 	"placements": {
@@ -552,6 +556,71 @@
 				"2193/8 d30",
 				"2211 losar"
 			],
+			"renumbered": 0
+		},
+		"drukpa": {
+			"doubled": {
+				"d29": {
+					"first": 2
+				}
+			},
+			"skipped": {
+				"d8": {
+					"preceding": 1
+				},
+				"d29": {
+					"preceding": 1
+				},
+				"chotrul": {
+					"preceding": 1
+				},
+				"d15": {
+					"preceding": 1
+				}
+			},
+			"yearlyMonth": {},
+			"monthlyInDoubledMonth": {
+				"d8": {
+					"first month: marked": 2
+				},
+				"d10": {
+					"first month: marked": 2
+				},
+				"d15": {
+					"first month: marked": 2
+				},
+				"d25": {
+					"first month: marked": 1
+				}
+			},
+			"plain": {
+				"d10": {
+					"on": 8
+				},
+				"d15": {
+					"on": 8
+				},
+				"d25": {
+					"on": 9
+				},
+				"d30": {
+					"on": 9
+				},
+				"losar": {
+					"on": 1
+				},
+				"d8": {
+					"on": 7
+				},
+				"d29": {
+					"on": 5
+				},
+				"lhabab": {
+					"on": 2
+				}
+			},
+			"misses": [],
+			"exceptions": [],
 			"renumbered": 0
 		}
 	},
@@ -2596,6 +2665,33 @@
 					}
 				]
 			}
+		},
+		"drukpa": {
+			"rounded": {
+				"printed": 61,
+				"computed": 61,
+				"byClass": {
+					"day number": 2
+				},
+				"differences": [
+					{
+						"who": "drukpa",
+						"entry": "2025-11-20 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-11-19 d30",
+						"why": "day number"
+					}
+				]
+			},
+			"exact": {
+				"printed": 61,
+				"computed": 61,
+				"byClass": {},
+				"differences": []
+			}
 		}
 	},
 	"a2Column": {
@@ -2646,6 +2742,15 @@
 				"2046-10-18 exact",
 				"2064-07-19 exact",
 				"2099-10-14 exact"
+			]
+		},
+		"drukpa": {
+			"dates": 3,
+			"exact": 3,
+			"list": [
+				"2001-02-10 exact",
+				"2006-05-10 exact",
+				"2025-11-19 exact"
 			]
 		},
 		"eszthoff": {
@@ -3210,7 +3315,8 @@
 			"2100-11-25 24, the engine 23"
 		],
 		"lotsawa": [],
-		"rabten": []
+		"rabten": [],
+		"drukpa": []
 	},
 	"leapLabel": {
 		"fpmt": {
@@ -3222,7 +3328,8 @@
 		"lotsawa": "not stated: both months are marked alike",
 		"rabten": {
 			"second": 38
-		}
+		},
+		"drukpa": "not measurable in these months: the plus sign Andreas read on 2026-12-16 is on the second of two months in both pairs checked (2024-08-05, 2027-04-07), and its meaning is not known"
 	},
 	"agreement": [
 		{
@@ -3390,6 +3497,623 @@
 					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent"
 				}
 			}
+		},
+		{
+			"scope": "the Drukpa app's months, with the century three",
+			"from": "2001-02-01",
+			"to": "2028-03-31",
+			"result": {
+				"d10": {
+					"plain": "6 of 6 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+				},
+				"d15": {
+					"plain": "5 of 5 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent",
+					"skipped": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"d25": {
+					"plain": "8 of 8 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"d29": {
+					"doubled": "0 of 1 agree; 0 with a calendar silent",
+					"plain": "4 of 4 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"d30": {
+					"plain": "7 of 7 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"losar": {
+					"plain": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"d8": {
+					"plain": "6 of 6 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"lhabab": {
+					"plain": "2 of 2 agree; 0 with a calendar silent"
+				},
+				"chotrul": {
+					"skipped": "0 of 1 agree; 0 with a calendar silent"
+				}
+			}
 		}
-	]
+	],
+	"worthAScreenshot": {
+		"2023-04": {
+			"held": false,
+			"occurrences": [
+				"2150/2 d15: doubled"
+			]
+		},
+		"2024-02": {
+			"held": false,
+			"occurrences": [
+				"2150/12 d29: skipped"
+			]
+		},
+		"2024-05": {
+			"held": false,
+			"occurrences": [
+				"2151/4 d8: doubled"
+			]
+		},
+		"2024-06": {
+			"held": false,
+			"occurrences": [
+				"2151/4 d25: skipped"
+			]
+		},
+		"2024-07": {
+			"held": true,
+			"occurrences": [
+				"2151 chokhor: doubled, in a doubled month; in a doubled month",
+				"2151/6L d8: in a doubled month",
+				"2151/6L d10: in a doubled month",
+				"2151/6L d15: in a doubled month",
+				"2151/6L d25: in a doubled month"
+			]
+		},
+		"2024-08": {
+			"held": false,
+			"occurrences": [
+				"2151 chokhor: doubled, in a doubled month; in a doubled month",
+				"2151/6L d29: in a doubled month",
+				"2151/6L d30: in a doubled month",
+				"2151/6 d8: in a doubled month",
+				"2151/6 d10: in a doubled month",
+				"2151/6 d15: in a doubled month",
+				"2151/6 d25: in a doubled month"
+			]
+		},
+		"2024-09": {
+			"held": false,
+			"occurrences": [
+				"2151/6 d29: in a doubled month",
+				"2151/6 d30: in a doubled month"
+			]
+		},
+		"2024-11": {
+			"held": false,
+			"occurrences": [
+				"2151/9 d30: doubled"
+			]
+		},
+		"2024-12": {
+			"held": false,
+			"occurrences": [
+				"2151/9 d30: doubled"
+			]
+		},
+		"2025-02": {
+			"held": false,
+			"occurrences": [
+				"2151/12 d25: doubled",
+				"2151/12 d30: skipped"
+			]
+		},
+		"2025-06": {
+			"held": false,
+			"occurrences": [
+				"2152/4 d25: skipped"
+			]
+		},
+		"2025-11": {
+			"held": true,
+			"occurrences": [
+				"2152/9 d29: doubled"
+			]
+		},
+		"2026-02": {
+			"held": false,
+			"occurrences": [
+				"2152/12 d25: doubled"
+			]
+		},
+		"2026-05": {
+			"held": false,
+			"occurrences": [
+				"2153/3 d29: skipped"
+			]
+		},
+		"2026-07": {
+			"held": false,
+			"occurrences": [
+				"2153/5 d25: skipped"
+			]
+		},
+		"2026-12": {
+			"held": false,
+			"occurrences": [
+				"2153/11 d15: skipped"
+			]
+		},
+		"2027-03": {
+			"held": true,
+			"occurrences": [
+				"2154/2L d8: skipped, in a doubled month",
+				"2154/2L d10: in a doubled month",
+				"2154/2L d15: in a doubled month"
+			]
+		},
+		"2027-04": {
+			"held": false,
+			"occurrences": [
+				"2154/2L d25: in a doubled month",
+				"2154/2L d29: in a doubled month",
+				"2154/2L d30: in a doubled month",
+				"2154/2 d8: in a doubled month",
+				"2154/2 d10: in a doubled month",
+				"2154/2 d15: in a doubled month"
+			]
+		},
+		"2027-05": {
+			"held": false,
+			"occurrences": [
+				"2154/2 d25: in a doubled month",
+				"2154/2 d29: in a doubled month",
+				"2154/2 d30: in a doubled month"
+			]
+		},
+		"2027-06": {
+			"held": false,
+			"occurrences": [
+				"2154/4 d10: skipped"
+			]
+		},
+		"2027-11": {
+			"held": true,
+			"occurrences": [
+				"2154/9 d29: skipped"
+			]
+		},
+		"2028-03": {
+			"held": true,
+			"occurrences": [
+				"2155 chotrul: skipped",
+				"2155/1 d15: skipped"
+			]
+		},
+		"2028-05": {
+			"held": false,
+			"occurrences": [
+				"2155/3 d25: doubled"
+			]
+		},
+		"2028-11": {
+			"held": false,
+			"occurrences": [
+				"2155/9 d25: skipped"
+			]
+		},
+		"2028-12": {
+			"held": false,
+			"occurrences": [
+				"2155/10 d29: skipped"
+			]
+		},
+		"2029-06": {
+			"held": false,
+			"occurrences": [
+				"2156/4 d29: doubled"
+			]
+		},
+		"2029-11": {
+			"held": false,
+			"occurrences": [
+				"2156/10 d25: skipped"
+			]
+		},
+		"2029-12": {
+			"held": false,
+			"occurrences": [
+				"2156/10 d25: skipped",
+				"2156/11L d8: in a doubled month",
+				"2156/11L d10: in a doubled month",
+				"2156/11L d15: in a doubled month",
+				"2156/11L d25: in a doubled month"
+			]
+		},
+		"2030-01": {
+			"held": false,
+			"occurrences": [
+				"2156/11L d29: in a doubled month",
+				"2156/11L d30: skipped, in a doubled month",
+				"2156/11 d8: in a doubled month",
+				"2156/11 d10: in a doubled month",
+				"2156/11 d15: in a doubled month",
+				"2156/11 d25: in a doubled month"
+			]
+		},
+		"2030-02": {
+			"held": false,
+			"occurrences": [
+				"2156/11 d29: in a doubled month",
+				"2156/11 d30: in a doubled month"
+			]
+		},
+		"2030-07": {
+			"held": false,
+			"occurrences": [
+				"2157/5 d25: doubled"
+			]
+		}
+	},
+	"sensitivity": {
+		"steinert": {
+			"sensitive": 8,
+			"heldByFpmt": 2,
+			"notHeldByFpmt": 6
+		},
+		"lotsawa": {
+			"sensitive": 15,
+			"heldByFpmt": 0,
+			"notHeldByFpmt": 15
+		}
+	},
+	"columnTable": {
+		"fpmt": {
+			"d8": {
+				"occurrences": 62,
+				"agree": 61,
+				"numberedDifferently": 1,
+				"differ": []
+			},
+			"d10": {
+				"occurrences": 62,
+				"agree": 61,
+				"numberedDifferently": 1,
+				"differ": []
+			},
+			"d15": {
+				"occurrences": 62,
+				"agree": 62,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d25": {
+				"occurrences": 61,
+				"agree": 61,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d29": {
+				"occurrences": 61,
+				"agree": 61,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d30": {
+				"occurrences": 61,
+				"agree": 60,
+				"numberedDifferently": 0,
+				"differ": [
+					"2152/9 d30 2025-11-19+2025-11-20, engine 2025-11-20"
+				]
+			},
+			"losar": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"chotrul": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"sagaDawa": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"chokhor": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"lhabab": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"tsongkhapa": {
+				"occurrences": 5,
+				"agree": 5,
+				"numberedDifferently": 0,
+				"differ": []
+			}
+		},
+		"steinert": {
+			"d29": {
+				"occurrences": 1249,
+				"agree": 1159,
+				"numberedDifferently": 90,
+				"differ": []
+			},
+			"d30": {
+				"occurrences": 1249,
+				"agree": 1205,
+				"numberedDifferently": 36,
+				"differ": [
+					"2156/11L d30 -, engine 2030-01-03",
+					"2165/12 d30 -, engine 2039-02-22",
+					"2167/1 d30 -, engine 2040-03-12",
+					"2170/7 d30 2043-10-02+2043-10-03, engine 2043-10-03",
+					"2177/1 d30 -, engine 2050-03-22",
+					"2216/7 d30 -, engine 2089-10-03",
+					"2224/7L d30 -, engine 2097-09-05",
+					"2225/7 d30 -, engine 2098-09-24"
+				]
+			},
+			"d8": {
+				"occurrences": 1249,
+				"agree": 1214,
+				"numberedDifferently": 35,
+				"differ": []
+			},
+			"d10": {
+				"occurrences": 1249,
+				"agree": 1207,
+				"numberedDifferently": 42,
+				"differ": []
+			},
+			"d15": {
+				"occurrences": 1249,
+				"agree": 1162,
+				"numberedDifferently": 87,
+				"differ": []
+			},
+			"d25": {
+				"occurrences": 1249,
+				"agree": 1118,
+				"numberedDifferently": 128,
+				"differ": [
+					"2148/4 d25 2021-06-04+2021-06-05, engine 2021-06-05",
+					"2176/6 d25 2049-08-22+2049-08-23, engine 2049-08-23",
+					"2193/5 d25 2066-07-16+2066-07-17, engine 2066-07-17"
+				]
+			},
+			"losar": {
+				"occurrences": 101,
+				"agree": 96,
+				"numberedDifferently": 4,
+				"differ": [
+					"2211 losar -, engine 2084-02-06"
+				]
+			},
+			"chotrul": {
+				"occurrences": 101,
+				"agree": 95,
+				"numberedDifferently": 6,
+				"differ": []
+			},
+			"sagaDawa": {
+				"occurrences": 101,
+				"agree": 93,
+				"numberedDifferently": 8,
+				"differ": []
+			},
+			"chokhor": {
+				"occurrences": 101,
+				"agree": 100,
+				"numberedDifferently": 1,
+				"differ": []
+			},
+			"lhabab": {
+				"occurrences": 101,
+				"agree": 90,
+				"numberedDifferently": 11,
+				"differ": []
+			},
+			"tsongkhapa": {
+				"occurrences": 101,
+				"agree": 89,
+				"numberedDifferently": 12,
+				"differ": []
+			}
+		},
+		"lotsawa": {
+			"d29": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d30": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d8": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d10": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d15": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d25": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"losar": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			}
+		},
+		"rabten": {
+			"d30": {
+				"occurrences": 1249,
+				"agree": 1248,
+				"numberedDifferently": 0,
+				"differ": [
+					"2193/8 d30 -, engine 2066-10-18"
+				]
+			},
+			"d8": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d10": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d15": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d25": {
+				"occurrences": 1249,
+				"agree": 1249,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"losar": {
+				"occurrences": 101,
+				"agree": 100,
+				"numberedDifferently": 0,
+				"differ": [
+					"2211 losar 2084-03-07, engine 2084-02-07"
+				]
+			},
+			"chotrul": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"sagaDawa": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"chokhor": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"lhabab": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"tsongkhapa": {
+				"occurrences": 101,
+				"agree": 101,
+				"numberedDifferently": 0,
+				"differ": []
+			}
+		},
+		"drukpa": {
+			"d10": {
+				"occurrences": 8,
+				"agree": 8,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d15": {
+				"occurrences": 9,
+				"agree": 9,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d25": {
+				"occurrences": 9,
+				"agree": 9,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d29": {
+				"occurrences": 8,
+				"agree": 8,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d30": {
+				"occurrences": 9,
+				"agree": 9,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"losar": {
+				"occurrences": 1,
+				"agree": 1,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"d8": {
+				"occurrences": 8,
+				"agree": 8,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"lhabab": {
+				"occurrences": 2,
+				"agree": 2,
+				"numberedDifferently": 0,
+				"differ": []
+			},
+			"chotrul": {
+				"occurrences": 1,
+				"agree": 1,
+				"numberedDifferently": 0,
+				"differ": []
+			}
+		}
+	}
 }

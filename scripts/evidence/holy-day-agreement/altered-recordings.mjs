@@ -1,9 +1,10 @@
 // node altered-recordings.mjs <steinert dir> <lotsawa dir> <rabten dir> <scratch dir>
 // Runs compare.mjs once on the unaltered recordings, which must pass, and then once per alteration
 // below on a copy of the one recording it alters, made in <scratch dir>; each altered run must fail.
+// The Drukpa app's alterations copy drukpa-readings.json and pass it with --drukpa.
 // Prints, per alteration, the line that reported it.
 import { spawnSync } from "node:child_process";
-import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +16,13 @@ if (scratch === undefined) {
 	);
 	process.exit(2);
 }
-const dirs = { steinert, lotsawa, rabten };
+// The Drukpa app's source is one committed file, not a directory; it is passed with --drukpa.
+const dirs = { steinert, lotsawa, rabten, drukpa: join(here, "drukpa-readings.json") };
+const drukpaSquare = (readings, iso, name) => {
+	const square = readings.squares.find((s) => s.iso === iso && s.names.includes(name));
+	if (square === undefined) throw new Error(`no ${name} on ${iso}`);
+	return square;
+};
 
 const editJson = (file, edit) => {
 	const value = JSON.parse(readFileSync(file, "utf8"));
@@ -107,15 +114,37 @@ const ALTERATIONS = [
 				}
 			}),
 	},
+	{
+		what: "a holy day moved one day (the Drukpa app's Medicine Buddha day of 15 March 2027, day 7, moved to day 9)",
+		source: "drukpa",
+		alter: (file) =>
+			editJson(file, (readings) => {
+				const square = drukpaSquare(readings, "2027-03-15", "Medicine Buddha day");
+				square.iso = "2027-03-16";
+				square.tibetanDay = 9;
+			}),
+	},
+	{
+		what: 'a misspelt label (the Drukpa app\'s "Dakini day" of 22 May 2006)',
+		source: "drukpa",
+		alter: (file) =>
+			editJson(file, (readings) => {
+				const square = drukpaSquare(readings, "2006-05-22", "Dakini day");
+				square.names = square.names.map((n) => (n === "Dakini day" ? "Dakini dya" : n));
+			}),
+	},
 ];
 
-const readAll = (dir) =>
-	readdirSync(dir)
-		.sort()
-		.map((name) => readFileSync(join(dir, name), "utf8"));
+const readAll = (path) =>
+	statSync(path).isFile()
+		? [readFileSync(path, "utf8")]
+		: readdirSync(path)
+				.sort()
+				.map((name) => readFileSync(join(path, name), "utf8"));
 
 const run = (overrides) => {
 	const args = ["steinert", "lotsawa", "rabten"].map((s) => overrides[s] ?? dirs[s]);
+	if (overrides.drukpa !== undefined) args.push("--drukpa", overrides.drukpa);
 	const result = spawnSync(process.execPath, [join(here, "compare.mjs"), ...args], {
 		encoding: "utf8",
 	});
@@ -130,7 +159,7 @@ const control = run({});
 console.log(`unaltered: exit ${control.status}`);
 let failed = control.status !== 0;
 for (const { what, source, alter } of ALTERATIONS) {
-	const copy = join(scratch, source);
+	const copy = join(scratch, source === "drukpa" ? "drukpa-readings.json" : source);
 	rmSync(copy, { recursive: true, force: true });
 	cpSync(dirs[source], copy, { recursive: true });
 	const before = JSON.stringify(readAll(copy));

@@ -72,3 +72,9 @@ Steinert's day numbers follow `PHUGPA_A2_ROUNDED` on all eight days of the centu
 23 of them are in 2024–2027, the figure `test/validation/crosscheck.test.ts` holds.
 On these days its holy days follow its own numbering (for example its full moon of 17 September 2024, a day it numbers 14, because it skips 15 where the engine skips 16), so they are counted as date differences in the README, not as a different placement of the holy day.
 Lotsawa House and Rabten Choeling number every day of the century as the engine does under their own value of `a₂`; FPMT differs on three days, documented in `docs/development/testing.md`.
+
+## 9. Lotsawa House moves both of day 15's labels off a skipped 15, but marks only one "(carried over)"
+
+In all 26 months of the century whose day 15 is skipped, Lotsawa House prints "Amitabha Buddha Day" and "Full Moon (carried over)" on the following day.
+Both labels have moved off the skipped date, but only the full moon carries the mark (for example 24 December 2026).
+On every other skipped date it moves the date's label and marks it (entry 6 has the exception of day 30).
