@@ -1010,16 +1010,23 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
-		what: "Lotsawa House's skipped new moon, the labels the engine gives and its window",
+		what: "Lotsawa House's labels left out on a skipped 30, the labels the engine gives and its window",
 		pattern:
-			/prints no new moon when day (\d+) is skipped; `PHUGPA_A2_ROUNDED` gives (all) ([\d,]+) of its labels from (.+?) to (.+?) \(Tibetan (\d+)–(\d+)\)\./,
+			/prints neither the new moon nor Shakyamuni Buddha Day when day (\d+) is skipped; `PHUGPA_A2_ROUNDED` gives (all) ([\d,]+) of its labels from (.+?) to (.+?) \(Tibetan (\d+)–(\d+)\)\./,
 		expected: () => {
-			const newMoon = LOTSAWA.rules["New Moon"] as {
-				when: { days: readonly number[] };
-				skippedDay?: string;
-			};
+			// Exactly the two labels the sentence names are left out on a skipped date, both of one day.
+			const omitted = Object.entries(LOTSAWA.rules).flatMap(([label, rule]) =>
+				[rule].flat().some((r) => r.skippedDay === "omit") ? [{ label, rule }] : [],
+			);
+			const days = new Set(
+				omitted.flatMap(({ rule }) =>
+					[rule].flat().flatMap((r) => (r.when.type === "monthly" ? r.when.days : [])),
+				),
+			);
+			const labels = omitted.map(({ label }) => label).sort();
+			const named = labels.join() === "New Moon,Shakyamuni Buddha Day" && days.size === 1;
 			return [
-				newMoon.skippedDay === "omit" ? (newMoon.when.days[0] ?? "<none>") : "<not omitted>",
+				named ? ([...days][0] ?? "<none>") : `<${labels.join(", ")} on ${[...days].join(", ")}>`,
 				labelComparison(LOTSAWA, LOTSAWA_CONVENTIONS).length === 0 ? "all" : "<not all>",
 				count(comparedRows(LOTSAWA).length),
 				long(fromOf(LOTSAWA)),

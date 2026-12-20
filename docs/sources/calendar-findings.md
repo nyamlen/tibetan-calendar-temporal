@@ -80,3 +80,10 @@ Lotsawa House and Rabten Choeling number every day of the century as the engine 
 In all 26 months of the century whose day 15 is skipped, Lotsawa House prints "Amitabha Buddha Day" and "Full Moon (carried over)" on the following day.
 Both labels have moved off the skipped date, but only the full moon carries the mark (for example 24 December 2026).
 On every other skipped date it moves the date's label and marks it (entry 6 has the exception of day 30).
+
+## 10. The Drukpa Lunar Calendar app's note on 20 November 2025 names a different doubled day from the one its month view shows
+
+On 20 November 2025 the app's day view carries the note "The 30th day of this month is doubled in the Lunar Calendar".
+Its month view for November 2025 prints day 29 on both 18 and 19 November, and day 30 once, on 20 November.
+The note matches the day numbers of `PHUGPA_A2_ROUNDED`, which doubles 30 that month; the month view matches `PHUGPA_A2_EXACT`, which the app's day numbers follow in every month compared.
+Nothing in the app says why the two differ.

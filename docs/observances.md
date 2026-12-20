@@ -51,7 +51,7 @@ Every practice day found in the calendars examined so far is fixed in one of six
 |---|---|---|---|---|---|
 | **FPMT** | yearly days: usually the second; days 8, 15 and 25: both; the new moon: the second | yearly days: the day before; day 15: the day before; day 30: the day after; days 25 and 29: not printed | the first | the first | both |
 | **christian-steinert** | the second | the day before; a skipped 30's new moon not printed | the second, called "repeated" | the first | both |
-| **Lotsawa House** | the first | the day after, marked "(carried over)"; a skipped 30's new moon not printed | not stated: it marks both "(+)" | Losar in both | both |
+| **Lotsawa House** | the first | the day after, marked "(carried over)"; a skipped 30's new moon and Shakyamuni Buddha Day not printed | not stated: it marks both "(+)" | Losar in both | both |
 | **Rabten Choeling's website** | the first | the day after; the new moon the day before | the second, called "leap" | the first | both |
 | **Drukpa Lunar Calendar app** | the first | the day before | the second, with a plus sign | the first | both |
 

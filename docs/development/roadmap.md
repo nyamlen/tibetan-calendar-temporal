@@ -849,7 +849,7 @@ nothing and reports success.
 - [x] **Document that the engine gives the holy days of Rabten Choeling's calendar and of the Drukpa Lunar Calendar app.**
   Done 2026-12-20, with christian-steinert's and Lotsawa House's.
   Measured 2026-12-16: with `PHUGPA_A2_EXACT` it gives both calendars' holy days once a config states each one's conventions, so no engine change is needed.
-  Rabten's half is held by `test/validation/rabten-holy-days.test.ts` since 2026-12-20, and [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) keeps the `PHUGPA_A2_ROUNDED` comparison; the app's holy-day marks are checked by `test/validation/drukpa-app.test.ts` since 2026-12-20.
+  Rabten's half is checked by `test/validation/rabten-holy-days.test.ts` since 2026-12-20, and [`scripts/evidence/rabten-holy-days/`](../../scripts/evidence/rabten-holy-days/README.md) keeps the `PHUGPA_A2_ROUNDED` comparison; the app's holy-day marks are checked by `test/validation/drukpa-app.test.ts` since 2026-12-20.
   - [x] The app's holy-day squares, compared with the app by Andreas on 2026-12-20, join `test/fixtures/drukpa-app.ts`, with a test that they follow `doubledDay: "first"`, `skippedDay: "preceding"` and `leapMonth: "leap"`.
     The thirty-four months hold every month from 2023 to 2030 CE in which a holy day falls on a doubled or skipped date or in a doubled month (the last 26 read 2026-12-20).
   - [x] Add the reviewed sentences to [why-trust-these-dates.md](../why-trust-these-dates.md), [validation-sources.md](../sources/validation-sources.md) and [testing.md](testing.md).
