@@ -20,7 +20,7 @@ In the four years of the century whose first month is doubled, Lotsawa House pri
 
 So a year has two Losars on it, a month apart.
 In the same years FPMT has no recording, Rabten prints Losar once (in the first month, except 2084, entry 2) and christian-steinert once (in the first month, except 2084, entry 3).
-Losar is its only yearly day; its monthly days are in both months of a doubled month (measured below in the README), so Losar is placed as they are.
+Losar is its only yearly day, and its monthly days are in both months of each of the century's 38 doubled months (except on a skipped 30, entry 6), so Losar is placed as they are.
 
 ## 2. Rabten Choeling prints nothing on two skipped dates, where its rule elsewhere moves the day
 
@@ -36,3 +36,39 @@ A related departure: **Losar 2084** is on day 1 of the *second* month 1, 7 March
 In 2084 day 1 of the first month 1 is skipped (Steinert numbers 7 February day 2), and Steinert prints "Tibetan New Year" on no day of that year; it prints it once in each of the other 100 years of the century.
 Its own stated rule for a skipped date is the preceding day ("the event done on the previous Tibetan date"), which for Losar would be 30 of month 12 of the year before, 6 February 2084; it leaves that day as it is (New Moon, Precepts).
 Nor does it use the second month 1, whose day 1 is 7 March 2084, as Rabten and Lotsawa House do.
+
+## 4. christian-steinert prints no new moon when day 30 is skipped
+
+Steinert keeps every other skipped date's practice on the preceding day, as its own descriptions state, and that was the prediction for day 30 too, read from 2024–2027, where no day 30 that it numbers as the engine does is skipped.
+Over the century it prints no "New Moon" in any of the seven months whose day 30 is skipped and whose days around it Steinert numbers as the engine does: the skipped 30s between 3 and 4 January 2030, 22 and 23 February 2039, 12 and 13 March 2040, 22 and 23 March 2050, 3 and 4 October 2089, 5 and 6 September 2097, and 24 and 25 September 2098.
+Its other skipped 30s fall among the days it numbers differently (entry 8).
+Lotsawa House does the same (entry 6); Rabten puts the new moon on the 29th, and FPMT, in its one case, on day 1.
+
+## 5. christian-steinert marks both days of four doubled dates
+
+Steinert keeps a doubled date's practice on the second of the two days: 27 of its 30 doubled 25s and 28 of its 29 doubled 30s in the century, and all its doubled 8s, 10s, 15s and 29s.
+Four times it marks both days:
+
+- Tsog on 4 and 5 June 2021, 22 and 23 August 2049, and 16 and 17 July 2066 (each a doubled 25);
+- New Moon on 2 and 3 October 2043 (a doubled 30).
+
+Nothing in its output says why these four differ.
+
+## 6. Lotsawa House prints no new moon when day 30 is skipped
+
+In all 21 months of the century whose day 30 is skipped, Lotsawa House prints neither "Shakyamuni Buddha Day" nor "New Moon", where it moves every other skipped date's label to the following day and marks it "(carried over)".
+Day 1 of the next month would be the following day, so the label would leave its month; that may be the reason, but the calculator does not say.
+christian-steinert does the same (entry 4).
+
+## 7. FPMT prints no Tsog or Protector puja on a skipped 25 or 29
+
+In 2022–2026, FPMT's whole recording, day 25 is skipped three times and day 29 twice, and FPMT prints no Tsog and no Protector puja in those months: the skipped 25s between 1 and 2 June 2024, 20 and 21 June 2025, and 9 and 10 July 2026, and the skipped 29s between 8 and 9 February 2024 and between 15 and 16 May 2026.
+On a skipped 15 it puts the full moon on the day before, and on a skipped 30 the new moon on the day after, one case each.
+Its moon icons mark both days of the doubled 30 of November 2025 (19 and 20 November), where its other two doubled 30s have the icon on the second day only.
+
+## 8. christian-steinert numbers 545 days of the century differently from the engine
+
+Steinert's day numbers follow `PHUGPA_A2_ROUNDED` on all eight days of the century where the two values of `a₂` give different numbers, but on 545 days of the century its number is not the engine's under that config.
+23 of them are in 2024–2027, the figure `test/validation/crosscheck.test.ts` holds.
+On these days its holy days follow its own numbering (for example its full moon of 17 September 2024, a day it numbers 14, because it skips 15 where the engine skips 16), so they are counted as date differences in the README, not as a different placement of the holy day.
+Lotsawa House and Rabten Choeling number every day of the century as the engine does under their own value of `a₂`; FPMT differs on three days, documented in `docs/development/testing.md`.

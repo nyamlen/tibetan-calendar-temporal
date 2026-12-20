@@ -393,6 +393,18 @@ for (const cal of [...calendars, eszthoff]) {
 	};
 }
 
+// ---- Every day a calendar numbers differently from the engine under its own a₂: a fact about its
+// dates, which separates a date difference from a holy-day one.
+const numberedDifferently = Object.fromEntries(
+	calendars.map((cal) => [
+		cal.id,
+		[...cal.dayOf]
+			.filter(([iso, day]) => cals[A2[cal.id]].dateOf.get(iso).day !== day)
+			.map(([iso, day]) => `${iso} ${day}, the engine ${cals[A2[cal.id]].dateOf.get(iso).day}`)
+			.sort(),
+	]),
+);
+
 // ---- Which of two months with one number a calendar labels leap.
 const leapLabel = {};
 for (const cal of calendars) {
@@ -434,8 +446,11 @@ function pairwise(scope, ids) {
 		]);
 		const speaking = sets.filter(([, s]) => s !== "");
 		const renumbering = printing.filter((c) => renumbered(c, occ)).map((c) => c.id);
-		const kind =
-			renumbering.length > 0 ? `numbered differently by ${renumbering.join(", ")}` : kindOf(occ);
+		const kind = [...occ.span].some((iso) => divergent.has(iso))
+			? "a day the two values of a₂ number differently"
+			: renumbering.length > 0
+				? `numbered differently by ${renumbering.join(", ")}`
+				: kindOf(occ);
 		result[occ.column] ??= {};
 		result[occ.column][kind] ??= { occurrences: 0, agree: 0, silentSomewhere: 0, differ: [] };
 		const cell = result[occ.column][kind];
@@ -458,6 +473,7 @@ const report = {
 	placements,
 	againstEngine,
 	a2Column,
+	numberedDifferently,
 	leapLabel,
 	agreement,
 };
@@ -482,6 +498,9 @@ for (const cal of calendars) {
 		);
 	}
 	console.log(`  leap label: ${JSON.stringify(leapLabel[cal.id])}`);
+	console.log(
+		`  days numbered differently from the engine under its a₂: ${numberedDifferently[cal.id].length}`,
+	);
 }
 console.log("\n== a₂ column");
 for (const [id, a] of Object.entries(a2Column))
@@ -546,6 +565,7 @@ function summaryOf(r) {
 		placements: placementsSummary,
 		againstEngine: r.againstEngine,
 		a2Column: r.a2Column,
+		numberedDifferently: r.numberedDifferently,
 		leapLabel: r.leapLabel,
 		agreement: agreementSummary,
 	};

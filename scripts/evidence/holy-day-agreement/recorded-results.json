@@ -1,0 +1,3395 @@
+{
+	"windows": {
+		"fpmt": [
+			"2022-01-01",
+			"2026-12-31"
+		],
+		"steinert": [
+			"2000-01-01",
+			"2100-12-31"
+		],
+		"lotsawa": [
+			"2000-01-01",
+			"2100-12-31"
+		],
+		"rabten": [
+			"2000-01-01",
+			"2100-12-31"
+		]
+	},
+	"placements": {
+		"fpmt": {
+			"doubled": {
+				"d8": {
+					"both": 2
+				},
+				"d30": {
+					"second": 2,
+					"both": 1
+				},
+				"d15": {
+					"both": 1
+				},
+				"chokhor": {
+					"second": 1
+				},
+				"d25": {
+					"both": 2
+				}
+			},
+			"skipped": {
+				"d29": {
+					"omit": 2
+				},
+				"d25": {
+					"omit": 3
+				},
+				"d30": {
+					"following": 1
+				},
+				"d15": {
+					"preceding": 1
+				}
+			},
+			"yearlyMonth": {
+				"chokhor": {
+					"first": 1
+				}
+			},
+			"monthlyInDoubledMonth": {
+				"d8": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				},
+				"d10": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				},
+				"d15": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				},
+				"d25": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				},
+				"d29": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				},
+				"d30": {
+					"first month: marked": 1,
+					"second month: marked": 1
+				}
+			},
+			"plain": {
+				"d30": {
+					"on": 58
+				},
+				"d8": {
+					"on": 59
+				},
+				"d10": {
+					"on": 61
+				},
+				"d15": {
+					"on": 60
+				},
+				"d25": {
+					"on": 56
+				},
+				"d29": {
+					"on": 59
+				},
+				"losar": {
+					"on": 5
+				},
+				"chotrul": {
+					"on": 5
+				},
+				"sagaDawa": {
+					"on": 5
+				},
+				"chokhor": {
+					"on": 4
+				},
+				"lhabab": {
+					"on": 5
+				},
+				"tsongkhapa": {
+					"on": 5
+				}
+			},
+			"misses": [],
+			"exceptions": [
+				"2152/9 d30"
+			],
+			"renumbered": 2
+		},
+		"steinert": {
+			"doubled": {
+				"d30": {
+					"second": 28,
+					"both": 1
+				},
+				"d10": {
+					"second": 29
+				},
+				"d8": {
+					"second": 21
+				},
+				"d29": {
+					"second": 20
+				},
+				"d25": {
+					"second": 27,
+					"both": 3
+				},
+				"d15": {
+					"second": 28
+				},
+				"chokhor": {
+					"second": 2
+				},
+				"chotrul": {
+					"second": 2
+				},
+				"sagaDawa": {
+					"second": 3
+				},
+				"losar": {
+					"second": 4
+				},
+				"lhabab": {
+					"second": 2
+				},
+				"tsongkhapa": {
+					"second": 2
+				}
+			},
+			"skipped": {
+				"d25": {
+					"preceding": 13
+				},
+				"d10": {
+					"preceding": 28
+				},
+				"tsongkhapa": {
+					"preceding": 4
+				},
+				"d8": {
+					"preceding": 35
+				},
+				"d15": {
+					"preceding": 17
+				},
+				"chotrul": {
+					"preceding": 6
+				},
+				"d29": {
+					"preceding": 6
+				},
+				"d30": {
+					"omit": 7
+				},
+				"chokhor": {
+					"preceding": 1
+				}
+			},
+			"yearlyMonth": {
+				"losar": {
+					"first": 3,
+					"none": 1
+				},
+				"chotrul": {
+					"first": 4
+				},
+				"chokhor": {
+					"first": 4
+				},
+				"sagaDawa": {
+					"first": 4
+				},
+				"lhabab": {
+					"first": 3
+				},
+				"tsongkhapa": {
+					"first": 2
+				}
+			},
+			"monthlyInDoubledMonth": {
+				"d8": {
+					"first month: marked": 37,
+					"second month: marked": 37
+				},
+				"d10": {
+					"first month: marked": 36,
+					"second month: marked": 38
+				},
+				"d15": {
+					"first month: marked": 36,
+					"second month: marked": 35
+				},
+				"d25": {
+					"first month: marked": 36,
+					"second month: marked": 33
+				},
+				"d29": {
+					"first month: marked": 36,
+					"second month: marked": 34
+				},
+				"d30": {
+					"first month: marked": 36,
+					"second month: marked": 35,
+					"first month: none": 2
+				}
+			},
+			"plain": {
+				"d29": {
+					"on": 1134
+				},
+				"d30": {
+					"on": 1178
+				},
+				"d8": {
+					"on": 1158
+				},
+				"d10": {
+					"on": 1150
+				},
+				"d15": {
+					"on": 1117
+				},
+				"d25": {
+					"on": 1078
+				},
+				"losar": {
+					"on": 92
+				},
+				"chotrul": {
+					"on": 87
+				},
+				"sagaDawa": {
+					"on": 90
+				},
+				"chokhor": {
+					"on": 97
+				},
+				"lhabab": {
+					"on": 88
+				},
+				"tsongkhapa": {
+					"on": 83
+				}
+			},
+			"misses": [
+				"2148/4 d25 2021-06-04+2021-06-05: doubled: both",
+				"2156/11L d30 -: skipped: omit",
+				"2165/12 d30 -: skipped: omit",
+				"2167/1 d30 -: skipped: omit",
+				"2170/7 d30 2043-10-02+2043-10-03: doubled: both",
+				"2176/6 d25 2049-08-22+2049-08-23: doubled: both",
+				"2177/1 d30 -: skipped: omit",
+				"2193/5 d25 2066-07-16+2066-07-17: doubled: both",
+				"2211 losar -: month none",
+				"2216/7 d30 -: skipped: omit",
+				"2224/7L d30 -: skipped: omit",
+				"2225/7 d30 -: skipped: omit"
+			],
+			"exceptions": [],
+			"renumbered": 460
+		},
+		"lotsawa": {
+			"doubled": {
+				"d30": {
+					"first": 29
+				},
+				"d10": {
+					"first": 29
+				},
+				"d8": {
+					"first": 21
+				},
+				"d29": {
+					"first": 22
+				},
+				"d25": {
+					"first": 33
+				},
+				"d15": {
+					"first": 29
+				},
+				"losar": {
+					"first": 4
+				}
+			},
+			"skipped": {
+				"d29": {
+					"following": 26
+				},
+				"d25": {
+					"following": 45
+				},
+				"d10": {
+					"following": 36
+				},
+				"d30": {
+					"omit": 21
+				},
+				"d8": {
+					"following": 43
+				},
+				"d15": {
+					"following": 26
+				},
+				"losar": {
+					"following": 1
+				}
+			},
+			"yearlyMonth": {
+				"losar": {
+					"both": 4
+				}
+			},
+			"monthlyInDoubledMonth": {
+				"d8": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d10": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d15": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d25": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d29": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d30": {
+					"first month: marked": 36,
+					"second month: marked": 36,
+					"first month: none": 2,
+					"second month: none": 2
+				}
+			},
+			"plain": {
+				"d29": {
+					"on": 1202
+				},
+				"d30": {
+					"on": 1200
+				},
+				"d8": {
+					"on": 1185
+				},
+				"d10": {
+					"on": 1184
+				},
+				"d15": {
+					"on": 1194
+				},
+				"d25": {
+					"on": 1171
+				},
+				"losar": {
+					"on": 100
+				}
+			},
+			"misses": [],
+			"exceptions": [],
+			"renumbered": 0
+		},
+		"rabten": {
+			"doubled": {
+				"d30": {
+					"first": 28
+				},
+				"d10": {
+					"first": 29
+				},
+				"d8": {
+					"first": 21
+				},
+				"d25": {
+					"first": 33
+				},
+				"d15": {
+					"first": 30
+				},
+				"chokhor": {
+					"first": 2
+				},
+				"chotrul": {
+					"first": 2
+				},
+				"sagaDawa": {
+					"first": 3
+				},
+				"losar": {
+					"first": 4
+				},
+				"lhabab": {
+					"first": 2
+				},
+				"tsongkhapa": {
+					"first": 2
+				}
+			},
+			"skipped": {
+				"d25": {
+					"following": 45
+				},
+				"d10": {
+					"following": 36
+				},
+				"tsongkhapa": {
+					"following": 10
+				},
+				"d30": {
+					"preceding": 21,
+					"omit": 1
+				},
+				"d8": {
+					"following": 43
+				},
+				"d15": {
+					"following": 26
+				},
+				"chotrul": {
+					"following": 8
+				},
+				"chokhor": {
+					"following": 1
+				}
+			},
+			"yearlyMonth": {
+				"losar": {
+					"first": 3,
+					"second": 1
+				},
+				"chotrul": {
+					"first": 4
+				},
+				"tsongkhapa": {
+					"first": 3
+				},
+				"chokhor": {
+					"first": 4
+				},
+				"sagaDawa": {
+					"first": 4
+				},
+				"lhabab": {
+					"first": 3
+				}
+			},
+			"monthlyInDoubledMonth": {
+				"d8": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d10": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d15": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d25": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				},
+				"d30": {
+					"first month: marked": 38,
+					"second month: marked": 38
+				}
+			},
+			"plain": {
+				"d30": {
+					"on": 1200
+				},
+				"d8": {
+					"on": 1185
+				},
+				"d10": {
+					"on": 1184
+				},
+				"d15": {
+					"on": 1193
+				},
+				"d25": {
+					"on": 1171
+				},
+				"losar": {
+					"on": 97
+				},
+				"chotrul": {
+					"on": 91
+				},
+				"sagaDawa": {
+					"on": 98
+				},
+				"chokhor": {
+					"on": 98
+				},
+				"lhabab": {
+					"on": 99
+				},
+				"tsongkhapa": {
+					"on": 89
+				}
+			},
+			"misses": [],
+			"exceptions": [
+				"2193/8 d30",
+				"2211 losar"
+			],
+			"renumbered": 0
+		}
+	},
+	"againstEngine": {
+		"fpmt": {
+			"rounded": {
+				"printed": 399,
+				"computed": 398,
+				"byClass": {
+					"day number": 2,
+					"a₂": 1
+				},
+				"differences": [
+					{
+						"who": "fpmt",
+						"entry": "2022-12-03 d10",
+						"why": "day number"
+					},
+					{
+						"who": "fpmt",
+						"entry": "2025-11-19 d30",
+						"why": "a₂"
+					},
+					{
+						"who": "engine",
+						"entry": "2024-12-08 d8",
+						"why": "day number"
+					}
+				]
+			},
+			"exact": {
+				"printed": 399,
+				"computed": 399,
+				"byClass": {
+					"day number": 4
+				},
+				"differences": [
+					{
+						"who": "fpmt",
+						"entry": "2022-12-03 d10",
+						"why": "day number"
+					},
+					{
+						"who": "fpmt",
+						"entry": "2025-11-19 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2024-12-08 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-11-19 d29",
+						"why": "day number"
+					}
+				]
+			}
+		},
+		"steinert": {
+			"rounded": {
+				"printed": 8093,
+				"computed": 8100,
+				"byClass": {
+					"day number": 171,
+					"convention": 12
+				},
+				"differences": [
+					{
+						"who": "steinert",
+						"entry": "2002-12-28 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2004-08-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2004-12-10 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2006-02-26 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2007-07-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2010-02-23 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2011-12-19 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2011-12-19 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2015-02-17 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2015-10-20 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2018-01-24 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2020-12-09 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2020-12-09 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-05-19 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-06-04 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-07-13 chokhor",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2022-02-25 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2023-09-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2024-09-17 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2025-02-26 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2027-11-13 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2028-01-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2028-04-02 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2029-03-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2029-04-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2030-12-19 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2030-12-19 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2033-09-08 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2034-09-27 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2035-10-16 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-01-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-03-20 chotrul",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-03-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2040-08-15 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2041-02-25 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2041-08-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2042-08-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2043-09-18 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2043-10-02 d30",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2048-03-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-01-02 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-08-22 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-10-10 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2051-08-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2057-07-09 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2057-12-24 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2059-03-12 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2060-08-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2061-12-21 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2063-01-09 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2065-01-01 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2066-06-30 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2066-07-16 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-01-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-03-02 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-11-02 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2069-11-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2072-02-28 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2072-07-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2073-12-23 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2073-12-23 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2074-07-22 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2074-09-19 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2077-08-28 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2078-03-12 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2078-10-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2080-01-29 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-01-24 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-02-16 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-12-28 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2082-05-05 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2084-01-02 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2085-03-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2086-09-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2087-10-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2088-10-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2090-01-15 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-04-03 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-07-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-08-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2092-04-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-01-11 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-03-11 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-05-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-05-29 sagaDawa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-07-22 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2095-09-13 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2096-10-01 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2002-12-29 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2004-08-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2004-12-11 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2006-02-27 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2007-07-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2010-02-24 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2011-12-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2011-12-20 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2015-02-18 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2015-10-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2018-01-25 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2020-12-10 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2020-12-10 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2021-05-20 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2021-07-14 chokhor",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2022-02-26 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2023-09-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2024-09-18 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-02-27 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2027-11-14 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2028-01-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2028-04-03 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2029-03-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2029-04-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-01-03 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-12-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-12-20 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2033-09-09 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2034-09-28 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2035-10-17 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-01-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-03-21 chotrul",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-03-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2039-02-22 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2040-03-12 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2040-08-16 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2041-02-26 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2041-08-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2042-08-31 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2043-09-19 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2043-10-01 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2048-03-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2049-01-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2049-10-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2050-03-22 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2051-08-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2057-07-10 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2057-12-25 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2059-03-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2060-08-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2060-10-18 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2061-12-22 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2063-01-10 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2065-01-02 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-07-01 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-10-18 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-01-04 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-03-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-11-03 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2069-11-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2072-02-29 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2072-07-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2073-12-24 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2073-12-24 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2074-07-23 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2074-09-20 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2077-08-29 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2078-03-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2078-10-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2080-01-30 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-01-25 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-02-17 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-12-29 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2082-05-06 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-01-03 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-02-06 losar",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2085-03-21 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2086-09-23 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2087-10-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2088-10-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2089-10-03 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2090-01-16 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-04-04 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-07-24 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-08-14 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2092-04-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-01-12 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-03-12 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-05-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-05-30 sagaDawa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-07-23 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2095-09-14 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2096-10-02 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2097-09-05 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2098-09-24 d30",
+						"why": "convention"
+					}
+				]
+			},
+			"exact": {
+				"printed": 8093,
+				"computed": 8100,
+				"byClass": {
+					"day number": 177,
+					"convention": 12
+				},
+				"differences": [
+					{
+						"who": "steinert",
+						"entry": "2002-12-28 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2004-08-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2004-12-10 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2006-02-26 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2007-07-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2010-02-23 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2011-12-19 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2011-12-19 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2015-02-17 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2015-10-20 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2018-01-24 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2020-12-09 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2020-12-09 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-05-19 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-06-04 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2021-07-13 chokhor",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2022-02-25 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2023-09-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2024-09-17 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2025-02-26 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2025-11-18 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2027-11-13 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2028-01-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2028-04-02 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2029-03-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2029-04-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2030-12-19 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2030-12-19 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2033-09-08 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2034-09-27 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2035-10-16 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-01-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-03-20 chotrul",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2038-03-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2040-08-15 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2041-02-25 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2041-08-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2042-08-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2043-09-18 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2043-10-02 d30",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2046-07-17 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2048-03-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-01-02 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-08-22 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2049-10-10 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2051-08-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2057-07-09 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2057-12-24 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2059-03-12 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2060-08-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2061-12-21 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2063-01-09 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2065-01-01 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2066-06-30 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2066-07-16 d25",
+						"why": "convention"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-01-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-03-02 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2068-11-02 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2069-11-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2072-02-28 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2072-07-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2073-12-23 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2073-12-23 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2074-07-22 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2074-09-19 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2077-08-28 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2078-03-12 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2078-10-20 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2080-01-29 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-01-24 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-02-16 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2081-12-28 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2082-05-05 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2084-01-02 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2085-03-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2086-09-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2087-10-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2088-10-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2090-01-15 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-04-03 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-07-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2091-08-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2092-04-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-01-11 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-03-11 d25",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-05-29 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-05-29 sagaDawa",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2094-07-22 d10",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2095-09-13 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2096-10-01 d15",
+						"why": "day number"
+					},
+					{
+						"who": "steinert",
+						"entry": "2099-10-14 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2002-12-29 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2004-08-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2004-12-11 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2006-02-27 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2007-07-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2010-02-24 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2011-12-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2011-12-20 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2015-02-18 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2015-10-21 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2018-01-25 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2020-12-10 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2020-12-10 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2021-05-20 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2021-07-14 chokhor",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2022-02-26 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2023-09-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2024-09-18 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-02-27 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-11-19 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2027-11-14 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2028-01-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2028-04-03 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2029-03-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2029-04-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-01-03 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-12-20 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2030-12-20 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2033-09-09 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2034-09-28 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2035-10-17 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-01-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-03-21 chotrul",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2038-03-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2039-02-22 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2040-03-12 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2040-08-16 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2041-02-26 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2041-08-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2042-08-31 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2043-09-19 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2043-10-01 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2046-07-18 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2048-03-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2049-01-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2049-10-11 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2050-03-22 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2051-08-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2057-07-10 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2057-12-25 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2059-03-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2060-08-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2060-10-18 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2061-12-22 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2063-01-10 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2065-01-02 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-07-01 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-10-18 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-01-04 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-03-03 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2068-11-03 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2069-11-22 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2072-02-29 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2072-07-23 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2073-12-24 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2073-12-24 tsongkhapa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2074-07-23 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2074-09-20 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2077-08-29 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2078-03-13 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2078-10-21 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2080-01-30 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-01-25 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-02-17 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2081-12-29 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2082-05-06 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-01-03 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-02-06 losar",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2085-03-21 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2086-09-23 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2087-10-12 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2088-10-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2089-10-03 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2090-01-16 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-04-04 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-07-24 d8",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2091-08-14 d29",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2092-04-22 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-01-12 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-03-12 d25",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-05-30 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-05-30 sagaDawa",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2094-07-23 d10",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2095-09-14 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2096-10-02 d15",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2097-09-05 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2098-09-24 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2099-10-13 d30",
+						"why": "day number"
+					}
+				]
+			}
+		},
+		"lotsawa": {
+			"rounded": {
+				"printed": 7578,
+				"computed": 7578,
+				"byClass": {},
+				"differences": []
+			},
+			"exact": {
+				"printed": 7578,
+				"computed": 7577,
+				"byClass": {
+					"day number": 3
+				},
+				"differences": [
+					{
+						"who": "lotsawa",
+						"entry": "2025-11-19 d30",
+						"why": "day number"
+					},
+					{
+						"who": "lotsawa",
+						"entry": "2099-10-14 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-11-20 d30",
+						"why": "day number"
+					}
+				]
+			}
+		},
+		"rabten": {
+			"rounded": {
+				"printed": 6850,
+				"computed": 6851,
+				"byClass": {
+					"day number": 4,
+					"convention": 3
+				},
+				"differences": [
+					{
+						"who": "rabten",
+						"entry": "2025-11-20 d30",
+						"why": "day number"
+					},
+					{
+						"who": "rabten",
+						"entry": "2084-03-07 losar",
+						"why": "convention"
+					},
+					{
+						"who": "rabten",
+						"entry": "2099-10-13 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2025-11-19 d30",
+						"why": "day number"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-10-18 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-02-07 losar",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2099-10-14 d30",
+						"why": "day number"
+					}
+				]
+			},
+			"exact": {
+				"printed": 6850,
+				"computed": 6851,
+				"byClass": {
+					"convention": 3
+				},
+				"differences": [
+					{
+						"who": "rabten",
+						"entry": "2084-03-07 losar",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2066-10-18 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2084-02-07 losar",
+						"why": "convention"
+					}
+				]
+			}
+		}
+	},
+	"a2Column": {
+		"fpmt": {
+			"dates": 1,
+			"rounded": 1,
+			"list": [
+				"2025-11-19 rounded"
+			]
+		},
+		"steinert": {
+			"dates": 8,
+			"rounded": 8,
+			"list": [
+				"2001-02-10 rounded",
+				"2006-05-10 rounded",
+				"2025-11-19 rounded",
+				"2045-11-06 rounded",
+				"2046-07-18 rounded",
+				"2046-10-18 rounded",
+				"2064-07-19 rounded",
+				"2099-10-14 rounded"
+			]
+		},
+		"lotsawa": {
+			"dates": 8,
+			"rounded": 8,
+			"list": [
+				"2001-02-10 rounded",
+				"2006-05-10 rounded",
+				"2025-11-19 rounded",
+				"2045-11-06 rounded",
+				"2046-07-18 rounded",
+				"2046-10-18 rounded",
+				"2064-07-19 rounded",
+				"2099-10-14 rounded"
+			]
+		},
+		"rabten": {
+			"dates": 8,
+			"exact": 8,
+			"list": [
+				"2001-02-10 exact",
+				"2006-05-10 exact",
+				"2025-11-19 exact",
+				"2045-11-06 exact",
+				"2046-07-18 exact",
+				"2046-10-18 exact",
+				"2064-07-19 exact",
+				"2099-10-14 exact"
+			]
+		},
+		"eszthoff": {
+			"dates": 1,
+			"rounded": 1,
+			"list": [
+				"2025-11-19 rounded"
+			]
+		}
+	},
+	"numberedDifferently": {
+		"fpmt": [
+			"2022-12-03 10, the engine 11",
+			"2023-11-09 27, the engine 26",
+			"2024-12-08 7, the engine 8"
+		],
+		"steinert": [
+			"2000-06-30 29, the engine 28",
+			"2000-08-23 24, the engine 23",
+			"2000-10-18 21, the engine 20",
+			"2000-12-13 18, the engine 17",
+			"2001-01-06 12, the engine 11",
+			"2001-07-18 28, the engine 27",
+			"2001-09-11 24, the engine 23",
+			"2001-10-14 28, the engine 27",
+			"2001-11-06 21, the engine 20",
+			"2002-01-03 20, the engine 19",
+			"2002-03-26 13, the engine 12",
+			"2002-11-02 28, the engine 27",
+			"2002-11-24 20, the engine 19",
+			"2002-12-29 26, the engine 25",
+			"2003-01-23 21, the engine 20",
+			"2003-03-22 20, the engine 19",
+			"2003-04-14 13, the engine 12",
+			"2003-11-22 29, the engine 28",
+			"2004-01-19 28, the engine 27",
+			"2004-02-12 22, the engine 21",
+			"2004-04-09 20, the engine 19",
+			"2004-05-02 13, the engine 12",
+			"2004-05-13 25, the engine 24",
+			"2004-06-27 10, the engine 9",
+			"2004-07-08 22, the engine 21",
+			"2004-08-20 5, the engine 4",
+			"2004-08-30 16, the engine 15",
+			"2004-12-11 30, the engine 29",
+			"2005-02-07 29, the engine 28",
+			"2005-03-03 23, the engine 22",
+			"2005-04-29 21, the engine 20",
+			"2005-06-24 18, the engine 17",
+			"2006-02-27 30, the engine 29",
+			"2006-03-22 23, the engine 22",
+			"2006-05-19 22, the engine 21",
+			"2006-07-13 18, the engine 17",
+			"2006-09-05 13, the engine 12",
+			"2007-05-15 29, the engine 28",
+			"2007-06-06 21, the engine 20",
+			"2007-07-09 25, the engine 24",
+			"2007-07-30 16, the engine 15",
+			"2007-08-10 28, the engine 27",
+			"2007-09-01 20, the engine 19",
+			"2007-11-19 10, the engine 9",
+			"2008-06-02 29, the engine 28",
+			"2008-07-27 25, the engine 24",
+			"2008-09-19 20, the engine 19",
+			"2008-11-14 17, the engine 16",
+			"2009-06-21 29, the engine 28",
+			"2009-08-14 24, the engine 23",
+			"2009-10-08 20, the engine 19",
+			"2009-12-04 18, the engine 17",
+			"2010-02-24 11, the engine 10",
+			"2010-07-08 27, the engine 26",
+			"2010-10-05 28, the engine 27",
+			"2010-11-30 25, the engine 24",
+			"2010-12-24 19, the engine 18",
+			"2011-02-20 18, the engine 17",
+			"2011-03-16 12, the engine 11",
+			"2011-10-24 28, the engine 27",
+			"2011-12-20 26, the engine 25",
+			"2012-01-13 20, the engine 19",
+			"2012-03-11 19, the engine 18",
+			"2012-04-03 12, the engine 11",
+			"2012-04-15 25, the engine 24",
+			"2012-05-30 10, the engine 9",
+			"2012-11-12 29, the engine 28",
+			"2013-01-08 27, the engine 26",
+			"2013-02-01 21, the engine 20",
+			"2013-03-31 20, the engine 19",
+			"2013-05-27 18, the engine 17",
+			"2013-12-01 29, the engine 28",
+			"2014-01-28 28, the engine 27",
+			"2014-03-27 27, the engine 26",
+			"2014-04-20 21, the engine 20",
+			"2014-06-15 18, the engine 17",
+			"2014-08-08 13, the engine 12",
+			"2015-02-18 30, the engine 29",
+			"2015-04-16 28, the engine 27",
+			"2015-05-09 21, the engine 20",
+			"2015-07-03 17, the engine 16",
+			"2015-08-26 12, the engine 11",
+			"2015-09-06 24, the engine 23",
+			"2015-10-21 9, the engine 8",
+			"2016-05-05 29, the engine 28",
+			"2016-06-29 25, the engine 24",
+			"2016-08-22 20, the engine 19",
+			"2016-10-17 17, the engine 16",
+			"2017-05-24 29, the engine 28",
+			"2017-07-18 25, the engine 24",
+			"2017-09-10 20, the engine 19",
+			"2017-11-05 17, the engine 16",
+			"2018-01-25 9, the engine 8",
+			"2018-06-12 29, the engine 28",
+			"2018-08-05 24, the engine 23",
+			"2018-09-07 28, the engine 27",
+			"2018-09-28 19, the engine 18",
+			"2018-11-01 24, the engine 23",
+			"2018-11-25 18, the engine 17",
+			"2019-01-22 17, the engine 16",
+			"2019-02-14 10, the engine 9",
+			"2019-07-20 19, the engine 18",
+			"2019-09-26 28, the engine 27",
+			"2019-11-21 25, the engine 24",
+			"2019-12-14 18, the engine 17",
+			"2020-02-11 18, the engine 17",
+			"2020-05-02 10, the engine 9",
+			"2020-10-14 28, the engine 27",
+			"2020-12-10 26, the engine 25",
+			"2021-02-06 25, the engine 24",
+			"2021-03-02 19, the engine 18",
+			"2021-04-28 17, the engine 16",
+			"2021-05-20 9, the engine 8",
+			"2021-05-31 21, the engine 20",
+			"2021-07-14 5, the engine 4",
+			"2021-07-25 17, the engine 16",
+			"2021-11-02 28, the engine 27",
+			"2021-12-30 27, the engine 26",
+			"2022-02-26 26, the engine 25",
+			"2022-03-22 20, the engine 19",
+			"2022-05-17 17, the engine 16",
+			"2023-01-19 28, the engine 27",
+			"2023-03-18 27, the engine 26",
+			"2023-04-10 20, the engine 19",
+			"2023-06-06 18, the engine 17",
+			"2023-07-30 13, the engine 12",
+			"2023-09-23 9, the engine 8",
+			"2024-02-08 29, the engine 28",
+			"2024-04-06 28, the engine 27",
+			"2024-06-01 25, the engine 24",
+			"2024-06-23 17, the engine 16",
+			"2024-07-03 28, the engine 27",
+			"2024-07-26 21, the engine 20",
+			"2024-09-18 16, the engine 15",
+			"2025-02-27 30, the engine 29",
+			"2025-04-25 28, the engine 27",
+			"2025-06-20 25, the engine 24",
+			"2025-08-14 21, the engine 20",
+			"2025-10-08 17, the engine 16",
+			"2025-12-26 7, the engine 6",
+			"2026-05-15 29, the engine 28",
+			"2026-07-09 25, the engine 24",
+			"2026-09-01 20, the engine 19",
+			"2026-10-27 17, the engine 16",
+			"2026-12-23 15, the engine 14",
+			"2027-08-29 28, the engine 27",
+			"2027-10-23 24, the engine 23",
+			"2027-11-14 16, the engine 15",
+			"2027-11-26 29, the engine 28",
+			"2027-12-19 22, the engine 21",
+			"2028-01-12 16, the engine 15",
+			"2028-04-03 9, the engine 8",
+			"2028-09-16 28, the engine 27",
+			"2028-11-11 25, the engine 24",
+			"2029-01-07 23, the engine 22",
+			"2029-01-31 17, the engine 16",
+			"2029-03-30 16, the engine 15",
+			"2029-04-22 9, the engine 8",
+			"2029-05-04 22, the engine 21",
+			"2029-10-04 27, the engine 26",
+			"2029-11-30 25, the engine 24",
+			"2030-01-27 24, the engine 23",
+			"2030-02-20 18, the engine 17",
+			"2030-04-19 17, the engine 16",
+			"2030-12-20 26, the engine 25",
+			"2031-02-16 25, the engine 24",
+			"2031-03-12 19, the engine 18",
+			"2031-05-08 17, the engine 16",
+			"2031-07-03 14, the engine 13",
+			"2032-01-09 27, the engine 26",
+			"2032-03-08 27, the engine 26",
+			"2032-05-03 24, the engine 23",
+			"2032-05-26 17, the engine 16",
+			"2032-07-19 12, the engine 11",
+			"2032-07-20 13, the engine 12",
+			"2032-07-31 25, the engine 24",
+			"2032-09-12 8, the engine 7",
+			"2032-09-23 20, the engine 19",
+			"2033-03-28 28, the engine 27",
+			"2033-05-23 25, the engine 24",
+			"2033-07-17 21, the engine 20",
+			"2033-09-09 16, the engine 15",
+			"2034-04-16 28, the engine 27",
+			"2034-06-11 25, the engine 24",
+			"2034-07-27 12, the engine 11",
+			"2034-08-05 21, the engine 20",
+			"2034-09-28 16, the engine 15",
+			"2034-11-24 14, the engine 13",
+			"2035-05-04 27, the engine 26",
+			"2035-06-29 24, the engine 23",
+			"2035-08-01 28, the engine 27",
+			"2035-08-22 19, the engine 18",
+			"2035-09-25 24, the engine 23",
+			"2035-10-17 16, the engine 15",
+			"2035-10-28 28, the engine 27",
+			"2035-11-20 21, the engine 20",
+			"2035-12-14 15, the engine 14",
+			"2036-03-05 8, the engine 7",
+			"2036-08-19 28, the engine 27",
+			"2036-10-13 24, the engine 23",
+			"2036-12-09 22, the engine 21",
+			"2037-01-01 15, the engine 14",
+			"2037-03-01 15, the engine 14",
+			"2037-03-24 8, the engine 7",
+			"2037-04-05 21, the engine 20",
+			"2037-09-07 28, the engine 27",
+			"2037-11-01 24, the engine 23",
+			"2037-12-29 23, the engine 22",
+			"2038-01-21 16, the engine 15",
+			"2038-03-21 16, the engine 15",
+			"2038-06-07 5, the engine 4",
+			"2038-06-18 17, the engine 16",
+			"2038-11-21 25, the engine 24",
+			"2039-01-18 24, the engine 23",
+			"2039-03-17 23, the engine 22",
+			"2039-04-10 17, the engine 16",
+			"2039-06-05 14, the engine 13",
+			"2040-02-07 25, the engine 24",
+			"2040-04-05 24, the engine 23",
+			"2040-04-28 17, the engine 16",
+			"2040-06-23 14, the engine 13",
+			"2040-07-25 17, the engine 16",
+			"2040-08-16 9, the engine 8",
+			"2041-02-26 26, the engine 25",
+			"2041-04-24 24, the engine 23",
+			"2041-06-19 21, the engine 20",
+			"2041-08-12 16, the engine 15",
+			"2042-03-18 27, the engine 26",
+			"2042-05-14 25, the engine 24",
+			"2042-07-08 21, the engine 20",
+			"2042-08-31 16, the engine 15",
+			"2042-10-26 13, the engine 12",
+			"2043-04-06 27, the engine 26",
+			"2043-06-02 25, the engine 24",
+			"2043-07-21 15, the engine 14",
+			"2043-07-26 20, the engine 19",
+			"2043-07-27 21, the engine 20",
+			"2043-09-19 16, the engine 15",
+			"2043-09-30 28, the engine 27",
+			"2043-11-14 13, the engine 12",
+			"2044-02-03 5, the engine 4",
+			"2044-07-22 28, the engine 27",
+			"2044-09-15 24, the engine 23",
+			"2044-11-10 21, the engine 20",
+			"2044-12-02 13, the engine 12",
+			"2045-01-30 13, the engine 12",
+			"2045-08-10 28, the engine 27",
+			"2045-10-04 24, the engine 23",
+			"2045-11-29 21, the engine 20",
+			"2046-01-26 20, the engine 19",
+			"2046-02-19 14, the engine 13",
+			"2046-05-11 6, the engine 5",
+			"2046-05-22 18, the engine 17",
+			"2046-07-19 17, the engine 16",
+			"2046-08-28 27, the engine 26",
+			"2046-10-23 24, the engine 23",
+			"2046-12-19 22, the engine 21",
+			"2047-02-15 21, the engine 20",
+			"2047-03-11 15, the engine 14",
+			"2047-12-15 29, the engine 28",
+			"2048-01-08 23, the engine 22",
+			"2048-03-06 22, the engine 21",
+			"2048-03-30 16, the engine 15",
+			"2048-05-26 14, the engine 13",
+			"2048-07-20 10, the engine 9",
+			"2049-01-03 30, the engine 29",
+			"2049-01-27 24, the engine 23",
+			"2049-03-26 23, the engine 22",
+			"2049-05-22 21, the engine 20",
+			"2049-06-13 13, the engine 12",
+			"2049-06-24 25, the engine 24",
+			"2049-08-06 8, the engine 7",
+			"2049-08-17 20, the engine 19",
+			"2049-09-30 4, the engine 3",
+			"2049-10-11 16, the engine 15",
+			"2050-02-16 25, the engine 24",
+			"2050-04-15 24, the engine 23",
+			"2050-06-10 21, the engine 20",
+			"2050-08-04 17, the engine 16",
+			"2051-05-05 25, the engine 24",
+			"2051-06-29 21, the engine 20",
+			"2051-08-22 16, the engine 15",
+			"2051-10-17 13, the engine 12",
+			"2052-05-22 24, the engine 23",
+			"2052-06-24 28, the engine 27",
+			"2052-07-16 20, the engine 19",
+			"2052-08-18 24, the engine 23",
+			"2052-10-12 20, the engine 19",
+			"2052-11-03 12, the engine 11",
+			"2052-11-15 25, the engine 24",
+			"2053-01-01 12, the engine 11",
+			"2053-07-13 28, the engine 27",
+			"2053-09-06 24, the engine 23",
+			"2053-10-31 20, the engine 19",
+			"2053-12-27 18, the engine 17",
+			"2054-01-21 13, the engine 12",
+			"2054-07-25 21, the engine 20",
+			"2054-08-01 28, the engine 27",
+			"2054-09-25 24, the engine 23",
+			"2054-11-20 21, the engine 20",
+			"2055-01-17 20, the engine 19",
+			"2055-02-10 14, the engine 13",
+			"2055-11-16 28, the engine 27",
+			"2055-12-10 22, the engine 21",
+			"2056-02-06 21, the engine 20",
+			"2056-02-29 14, the engine 13",
+			"2056-04-27 13, the engine 12",
+			"2056-12-05 29, the engine 28",
+			"2056-12-28 22, the engine 21",
+			"2057-02-25 22, the engine 21",
+			"2057-04-23 20, the engine 19",
+			"2057-05-16 13, the engine 12",
+			"2057-07-10 9, the engine 8",
+			"2057-12-25 30, the engine 29",
+			"2058-02-21 29, the engine 28",
+			"2058-03-17 23, the engine 22",
+			"2058-05-13 21, the engine 20",
+			"2058-07-07 17, the engine 16",
+			"2059-03-13 30, the engine 29",
+			"2059-04-06 24, the engine 23",
+			"2059-06-01 21, the engine 20",
+			"2059-07-26 17, the engine 16",
+			"2059-09-18 12, the engine 11",
+			"2060-04-24 24, the engine 23",
+			"2060-05-27 28, the engine 27",
+			"2060-06-19 21, the engine 20",
+			"2060-08-12 16, the engine 15",
+			"2060-08-23 28, the engine 27",
+			"2060-09-14 20, the engine 19",
+			"2060-10-06 12, the engine 11",
+			"2060-10-17 24, the engine 23",
+			"2060-12-02 10, the engine 9",
+			"2061-06-15 28, the engine 27",
+			"2061-08-09 24, the engine 23",
+			"2061-10-03 20, the engine 19",
+			"2061-11-28 17, the engine 16",
+			"2061-12-22 11, the engine 10",
+			"2062-07-04 28, the engine 27",
+			"2062-08-28 24, the engine 23",
+			"2062-10-22 20, the engine 19",
+			"2062-12-18 18, the engine 17",
+			"2063-01-10 11, the engine 10",
+			"2063-07-22 27, the engine 26",
+			"2063-09-14 22, the engine 21",
+			"2063-10-18 27, the engine 26",
+			"2063-11-10 20, the engine 19",
+			"2064-01-07 19, the engine 18",
+			"2064-03-29 12, the engine 11",
+			"2064-11-06 28, the engine 27",
+			"2065-01-02 26, the engine 25",
+			"2065-01-26 20, the engine 19",
+			"2065-03-25 19, the engine 18",
+			"2065-04-18 13, the engine 12",
+			"2065-11-25 28, the engine 27",
+			"2066-01-22 27, the engine 26",
+			"2066-02-16 22, the engine 21",
+			"2066-04-14 20, the engine 19",
+			"2066-07-01 9, the engine 8",
+			"2066-07-11 20, the engine 19",
+			"2066-10-18 30, the engine 29",
+			"2066-12-15 29, the engine 28",
+			"2067-02-11 28, the engine 27",
+			"2067-03-07 22, the engine 21",
+			"2067-05-04 21, the engine 20",
+			"2067-06-28 17, the engine 16",
+			"2067-08-22 13, the engine 12",
+			"2068-01-04 30, the engine 29",
+			"2068-03-03 30, the engine 29",
+			"2068-03-25 22, the engine 21",
+			"2068-04-29 28, the engine 27",
+			"2068-05-22 21, the engine 20",
+			"2068-07-16 17, the engine 16",
+			"2068-09-08 12, the engine 11",
+			"2068-11-03 9, the engine 8",
+			"2069-05-18 28, the engine 27",
+			"2069-07-12 24, the engine 23",
+			"2069-09-05 20, the engine 19",
+			"2069-11-22 9, the engine 8",
+			"2070-06-06 28, the engine 27",
+			"2070-07-20 13, the engine 12",
+			"2070-07-31 24, the engine 23",
+			"2070-09-24 20, the engine 19",
+			"2070-11-19 17, the engine 16",
+			"2071-06-25 28, the engine 27",
+			"2071-08-19 24, the engine 23",
+			"2071-09-20 27, the engine 26",
+			"2071-10-13 20, the engine 19",
+			"2071-12-09 18, the engine 17",
+			"2072-02-29 11, the engine 10",
+			"2072-07-23 9, the engine 8",
+			"2072-10-08 27, the engine 26",
+			"2072-12-04 25, the engine 24",
+			"2072-12-28 19, the engine 18",
+			"2073-02-24 18, the engine 17",
+			"2073-03-20 12, the engine 11",
+			"2073-10-28 28, the engine 27",
+			"2073-12-24 26, the engine 25",
+			"2074-01-16 19, the engine 18",
+			"2074-03-16 19, the engine 18",
+			"2074-06-04 10, the engine 9",
+			"2074-07-23 30, the engine 29",
+			"2074-09-20 30, the engine 29",
+			"2074-11-16 28, the engine 27",
+			"2075-01-13 27, the engine 26",
+			"2075-02-05 20, the engine 19",
+			"2075-04-05 20, the engine 19",
+			"2075-05-31 17, the engine 16",
+			"2075-12-05 28, the engine 27",
+			"2076-02-02 28, the engine 27",
+			"2076-03-31 27, the engine 26",
+			"2076-04-23 20, the engine 19",
+			"2076-06-18 17, the engine 16",
+			"2076-08-12 13, the engine 12",
+			"2077-02-21 29, the engine 28",
+			"2077-04-19 27, the engine 26",
+			"2077-05-12 20, the engine 19",
+			"2077-06-14 24, the engine 23",
+			"2077-07-07 17, the engine 16",
+			"2077-07-17 28, the engine 27",
+			"2077-07-21 2, the engine 1",
+			"2077-08-08 20, the engine 19",
+			"2077-08-29 11, the engine 10",
+			"2077-09-09 23, the engine 22",
+			"2077-10-24 8, the engine 7",
+			"2078-03-13 30, the engine 29",
+			"2078-05-09 28, the engine 27",
+			"2078-07-03 24, the engine 23",
+			"2078-08-27 20, the engine 19",
+			"2078-10-21 16, the engine 15",
+			"2079-05-28 28, the engine 27",
+			"2079-07-22 24, the engine 23",
+			"2079-09-15 20, the engine 19",
+			"2079-11-10 17, the engine 16",
+			"2080-01-30 9, the engine 8",
+			"2080-06-15 28, the engine 27",
+			"2080-09-10 27, the engine 26",
+			"2080-11-05 24, the engine 23",
+			"2080-11-28 17, the engine 16",
+			"2081-01-25 16, the engine 15",
+			"2081-02-17 9, the engine 8",
+			"2081-09-29 27, the engine 26",
+			"2081-11-24 24, the engine 23",
+			"2081-12-17 17, the engine 16",
+			"2081-12-29 30, the engine 29",
+			"2082-01-21 23, the engine 22",
+			"2082-02-14 17, the engine 16",
+			"2082-05-06 9, the engine 8",
+			"2082-10-18 27, the engine 26",
+			"2082-12-14 25, the engine 24",
+			"2083-02-10 24, the engine 23",
+			"2083-03-07 19, the engine 18",
+			"2083-05-03 17, the engine 16",
+			"2083-11-06 27, the engine 26",
+			"2084-01-03 26, the engine 25",
+			"2084-03-01 25, the engine 24",
+			"2084-03-25 19, the engine 18",
+			"2084-05-21 17, the engine 16",
+			"2084-07-15 13, the engine 12",
+			"2085-01-22 27, the engine 26",
+			"2085-03-21 26, the engine 25",
+			"2085-04-13 19, the engine 18",
+			"2085-06-09 17, the engine 16",
+			"2085-08-03 13, the engine 12",
+			"2085-09-26 8, the engine 7",
+			"2086-02-11 28, the engine 27",
+			"2086-04-10 27, the engine 26",
+			"2086-06-05 24, the engine 23",
+			"2086-07-30 20, the engine 19",
+			"2086-09-23 16, the engine 15",
+			"2087-03-03 29, the engine 28",
+			"2087-04-30 28, the engine 27",
+			"2087-06-24 24, the engine 23",
+			"2087-08-18 20, the engine 19",
+			"2087-10-12 16, the engine 15",
+			"2087-12-30 6, the engine 5",
+			"2088-05-18 28, the engine 27",
+			"2088-07-12 24, the engine 23",
+			"2088-07-24 7, the engine 6",
+			"2088-07-25 8, the engine 7",
+			"2088-08-13 27, the engine 26",
+			"2088-09-04 19, the engine 18",
+			"2088-10-07 23, the engine 22",
+			"2088-10-30 16, the engine 15",
+			"2088-12-27 15, the engine 14",
+			"2089-09-01 27, the engine 26",
+			"2089-10-27 24, the engine 23",
+			"2089-12-22 21, the engine 20",
+			"2090-01-16 16, the engine 15",
+			"2090-04-07 8, the engine 7",
+			"2090-07-28 2, the engine 1",
+			"2090-09-20 27, the engine 26",
+			"2090-11-15 24, the engine 23",
+			"2091-01-12 23, the engine 22",
+			"2091-02-05 17, the engine 16",
+			"2091-04-04 16, the engine 15",
+			"2091-04-26 8, the engine 7",
+			"2091-05-07 20, the engine 19",
+			"2091-07-24 9, the engine 8",
+			"2091-08-14 30, the engine 29",
+			"2091-10-09 27, the engine 26",
+			"2091-12-05 25, the engine 24",
+			"2092-02-01 24, the engine 23",
+			"2092-02-25 18, the engine 17",
+			"2092-04-22 16, the engine 15",
+			"2092-12-23 25, the engine 24",
+			"2093-02-20 25, the engine 24",
+			"2093-03-15 18, the engine 17",
+			"2093-04-18 23, the engine 22",
+			"2093-05-12 17, the engine 16",
+			"2093-07-06 13, the engine 12",
+			"2094-01-12 26, the engine 25",
+			"2094-03-12 26, the engine 25",
+			"2094-05-08 24, the engine 23",
+			"2094-05-30 16, the engine 15",
+			"2094-06-10 28, the engine 27",
+			"2094-07-02 20, the engine 19",
+			"2094-07-22 10, the engine 9",
+			"2094-07-23 11, the engine 10",
+			"2094-07-24 12, the engine 11",
+			"2095-04-01 27, the engine 26",
+			"2095-05-27 24, the engine 23",
+			"2095-07-21 20, the engine 19",
+			"2095-09-14 16, the engine 15",
+			"2096-04-19 27, the engine 26",
+			"2096-06-14 24, the engine 23",
+			"2096-08-08 20, the engine 19",
+			"2096-10-02 16, the engine 15",
+			"2096-11-27 13, the engine 12",
+			"2097-07-02 23, the engine 22",
+			"2097-08-04 27, the engine 26",
+			"2097-09-28 23, the engine 22",
+			"2097-11-23 20, the engine 19",
+			"2097-12-17 14, the engine 13",
+			"2098-03-09 7, the engine 6",
+			"2098-08-23 27, the engine 26",
+			"2098-10-17 23, the engine 22",
+			"2098-12-13 21, the engine 20",
+			"2099-01-06 15, the engine 14",
+			"2099-03-05 14, the engine 13",
+			"2099-09-11 27, the engine 26",
+			"2099-11-06 24, the engine 23",
+			"2100-01-02 22, the engine 21",
+			"2100-01-25 15, the engine 14",
+			"2100-03-25 15, the engine 14",
+			"2100-11-25 24, the engine 23"
+		],
+		"lotsawa": [],
+		"rabten": []
+	},
+	"leapLabel": {
+		"fpmt": {
+			"first": 1
+		},
+		"steinert": {
+			"second": 38
+		},
+		"lotsawa": "not stated: both months are marked alike",
+		"rabten": {
+			"second": 38
+		}
+	},
+	"agreement": [
+		{
+			"scope": "FPMT's window, all four",
+			"from": "2022-01-01",
+			"to": "2026-12-31",
+			"result": {
+				"d30": {
+					"plain": "54 of 54 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "2 of 3 agree; 1 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"d8": {
+					"plain": "55 of 55 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
+					"numbered differently by fpmt": "1 of 1 agree; 1 with a calendar silent"
+				},
+				"d10": {
+					"plain": "58 of 58 agree; 0 with a calendar silent",
+					"numbered differently by fpmt": "0 of 1 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+				},
+				"d15": {
+					"plain": "53 of 53 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "4 of 6 agree; 0 with a calendar silent",
+					"doubled": "0 of 1 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+				},
+				"d25": {
+					"plain": "52 of 52 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 5 agree; 3 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent"
+				},
+				"d29": {
+					"plain": "51 of 51 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "4 of 7 agree; 2 with a calendar silent",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"losar": {
+					"plain": "4 of 4 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent"
+				},
+				"chotrul": {
+					"plain": "5 of 5 agree; 0 with a calendar silent"
+				},
+				"sagaDawa": {
+					"plain": "5 of 5 agree; 0 with a calendar silent"
+				},
+				"chokhor": {
+					"plain": "4 of 4 agree; 0 with a calendar silent",
+					"yearly, in a year with two such months": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"lhabab": {
+					"plain": "5 of 5 agree; 0 with a calendar silent"
+				},
+				"tsongkhapa": {
+					"plain": "5 of 5 agree; 0 with a calendar silent"
+				}
+			}
+		},
+		{
+			"scope": "the century, three",
+			"from": "2000-01-01",
+			"to": "2100-12-31",
+			"result": {
+				"d29": {
+					"plain": "1062 of 1062 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "69 of 69 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "55 of 90 agree; 2 with a calendar silent",
+					"doubled": "0 of 19 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "3 of 3 agree; 0 with a calendar silent",
+					"skipped": "0 of 6 agree; 0 with a calendar silent",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"d30": {
+					"plain": "1109 of 1109 agree; 0 with a calendar silent",
+					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "35 of 36 agree; 14 with a calendar silent",
+					"doubled": "0 of 25 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "0 of 2 agree; 0 with a calendar silent",
+					"skipped, in a doubled month": "0 of 2 agree; 2 with a calendar silent",
+					"skipped": "0 of 5 agree; 5 with a calendar silent"
+				},
+				"d8": {
+					"plain": "1086 of 1086 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "72 of 72 agree; 0 with a calendar silent",
+					"doubled": "0 of 20 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "11 of 35 agree; 0 with a calendar silent",
+					"skipped": "0 of 34 agree; 0 with a calendar silent",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"d10": {
+					"plain": "1082 of 1082 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
+					"doubled": "0 of 26 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "28 of 42 agree; 0 with a calendar silent",
+					"skipped": "0 of 25 agree; 0 with a calendar silent",
+					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent",
+					"skipped, in a doubled month": "0 of 3 agree; 0 with a calendar silent"
+				},
+				"d15": {
+					"plain": "1046 of 1046 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "70 of 70 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "48 of 87 agree; 0 with a calendar silent",
+					"skipped": "0 of 17 agree; 0 with a calendar silent",
+					"doubled": "0 of 27 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"d25": {
+					"plain": "1010 of 1010 agree; 0 with a calendar silent",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "81 of 128 agree; 1 with a calendar silent",
+					"skipped": "0 of 12 agree; 0 with a calendar silent",
+					"doubled": "0 of 30 agree; 0 with a calendar silent",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"losar": {
+					"yearly, in a year with two such months": "0 of 4 agree; 1 with a calendar silent",
+					"plain": "89 of 89 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "4 of 4 agree; 0 with a calendar silent",
+					"doubled": "0 of 4 agree; 0 with a calendar silent"
+				},
+				"chotrul": {
+					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent",
+					"plain": "83 of 83 agree; 0 with a calendar silent",
+					"skipped": "0 of 6 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "3 of 6 agree; 0 with a calendar silent"
+				},
+				"sagaDawa": {
+					"plain": "86 of 86 agree; 0 with a calendar silent",
+					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "7 of 8 agree; 0 with a calendar silent",
+					"doubled": "0 of 3 agree; 0 with a calendar silent"
+				},
+				"chokhor": {
+					"plain": "93 of 93 agree; 0 with a calendar silent",
+					"yearly, in a year with two such months": "3 of 4 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent",
+					"doubled": "0 of 1 agree; 0 with a calendar silent",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent",
+					"skipped": "0 of 1 agree; 0 with a calendar silent"
+				},
+				"lhabab": {
+					"plain": "85 of 85 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "11 of 11 agree; 0 with a calendar silent",
+					"yearly, in a year with two such months": "3 of 3 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent"
+				},
+				"tsongkhapa": {
+					"plain": "81 of 81 agree; 0 with a calendar silent",
+					"skipped": "0 of 4 agree; 0 with a calendar silent",
+					"numbered differently by steinert": "2 of 12 agree; 0 with a calendar silent",
+					"doubled": "0 of 2 agree; 0 with a calendar silent",
+					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent"
+				}
+			}
+		}
+	]
+}
