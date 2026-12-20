@@ -533,7 +533,11 @@ function pairwise(scope, ids) {
 		const cell = result[occ.column][kind];
 		// Agreement needs two calendars to mark the occurrence; one that only one marks is counted
 		// apart, never as agreeing or differing.
-		if (speaking.length < 2) {
+		if (speaking.length === 0) {
+			cell.none = (cell.none ?? 0) + 1;
+			continue;
+		}
+		if (speaking.length === 1) {
 			cell.alone++;
 			continue;
 		}
