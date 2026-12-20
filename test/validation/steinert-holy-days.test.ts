@@ -78,7 +78,8 @@ describe("christian-steinert's practices, 2024 to 2027", () => {
 		// test/validation/crosscheck.test.ts) and puts the practices by its own numbering, one day
 		// before the engine's.
 		expect(labelDifferences(STEINERT, engineLabelMarks(STEINERT, CONVENTIONS))).toEqual([
-			// Steinert numbers 17 September 2024 day 14 and skips 15; the engine numbers it 15.
+			// Steinert skips 15 and numbers 18 September 2024 day 16, where the engine numbers it 15
+			// and skips 16, so Steinert's 15 goes to the day before, 17 September.
 			"Steinert 2024-09-17 Full Moon",
 			"Steinert 2024-09-17 Medicine Buddha",
 			"Steinert 2024-09-17 Precepts",
@@ -98,16 +99,18 @@ describe("christian-steinert's practices, 2024 to 2027", () => {
 		]);
 	});
 
+	// Pinned counts, not a bare "more than fourteen": a change that moved fewer marks than before
+	// would still pass an inequality.
 	it.each([
-		["doubledDay", { ...CONVENTIONS, doubledDay: "first" }],
-		["skippedDay", { ...CONVENTIONS, skippedDay: "following" }],
-		["leapMonth", { ...CONVENTIONS, leapMonth: "regular" }],
+		["doubledDay", { ...CONVENTIONS, doubledDay: "first" }, 36],
+		["skippedDay", { ...CONVENTIONS, skippedDay: "following" }, 43],
+		["leapMonth", { ...CONVENTIONS, leapMonth: "regular" }, 18],
 	] as const)(
-		"differ by more than those fourteen marks when %s alone is changed",
-		(_name, conventions) => {
-			expect(
-				labelDifferences(STEINERT, engineLabelMarks(STEINERT, conventions)).length,
-			).toBeGreaterThan(14);
+		"differ in a pinned number of marks when %s alone is changed",
+		(_name, conventions, count) => {
+			expect(labelDifferences(STEINERT, engineLabelMarks(STEINERT, conventions))).toHaveLength(
+				count,
+			);
 		},
 	);
 });

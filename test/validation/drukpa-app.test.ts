@@ -176,13 +176,19 @@ describe("the app's holy-day squares", () => {
 		);
 	});
 
+	// Pinned counts, so that a change moving fewer marks than before cannot pass. leapMonth rests on
+	// one case, Chökhor Düchen of 9 July 2024.
 	it.each([
-		["doubledDay", { ...DRUKPA_CONVENTIONS, doubledDay: "second" }],
-		["skippedDay", { ...DRUKPA_CONVENTIONS, skippedDay: "following" }],
-		["leapMonth", { ...DRUKPA_CONVENTIONS, leapMonth: "regular" }],
-	] as const)("differ by more than those three when %s alone is changed", (_name, conventions) => {
-		expect(squareDifferences(conventions).length).toBeGreaterThan(3);
-	});
+		["doubledDay", { ...DRUKPA_CONVENTIONS, doubledDay: "second" }, 9],
+		// 6, not 7: the skipped 29 of November 2027 moves onto 27 November, already a new-moon square.
+		["skippedDay", { ...DRUKPA_CONVENTIONS, skippedDay: "following" }, 6],
+		["leapMonth", { ...DRUKPA_CONVENTIONS, leapMonth: "regular" }, 4],
+	] as const)(
+		"differ in a pinned number of marks when %s alone is changed",
+		(_name, conventions, count) => {
+			expect(squareDifferences(conventions)).toHaveLength(count);
+		},
+	);
 });
 
 describe("the months the app marks with a plus sign", () => {

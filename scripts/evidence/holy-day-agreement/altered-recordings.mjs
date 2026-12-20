@@ -2,9 +2,18 @@
 // Runs compare.mjs once on the unaltered recordings, which must pass, and then once per alteration
 // below on a copy of the one recording it alters, made in <scratch dir>; each altered run must fail.
 // The Drukpa app's alterations copy drukpa-readings.json and pass it with --drukpa.
-// Prints, per alteration, the line that reported it.
+// An altered run counts as caught only if it exits non-zero and the fault shows where SHOWS says.
+// Prints, per alteration, where it showed.
 import { spawnSync } from "node:child_process";
-import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+	cpSync,
+	existsSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -135,6 +144,67 @@ const ALTERATIONS = [
 	},
 ];
 
+// Where each alteration must show, besides a non-zero exit: an exit alone proves only that the
+// pinned figures changed somewhere. `shows(control, altered, output)` gets both runs' reports (the
+// altered one undefined if the run stopped) and its output.
+const SHOWS = {
+	"a label removed (Steinert's first Tara of 2050)": [
+		"Steinert's column 8 has one occurrence fewer on the engine's days",
+		(c, a) => a?.columnTable.steinert.d8.agree === c.columnTable.steinert.d8.agree - 1,
+	],
+	'a misspelt label (Lotsawa House\'s "Dakini Day", in the year typed 2050)': [
+		"the run stops on the unknown label",
+		(_c, _a, out) => out.includes("labels on neither list: Dakini Dya"),
+	],
+	"a holy day moved one day (Steinert's Je Tsongkhapa Day of 2050)": [
+		"a prediction miss, a mark off its date, on Je Tsongkhapa's day",
+		(_c, a) =>
+			a?.placements.steinert.misses.some(
+				(m) =>
+					m.id.endsWith(" tsongkhapa") && m.misses.some((x) => x.startsWith("a mark off its date")),
+			),
+	],
+	"a page of another year (Lotsawa House's 2050 saved as 2051)": [
+		"the run stops on a Losar no column fits",
+		(_c, _a, out) => /lotsawa 2051-\d\d-\d\d "Losar": 0 columns fit/.test(out),
+	],
+	"a day number changed (Steinert's 2050-06-25, day 6, on no column's day)": [
+		"2050-06-25 among the days Steinert numbers differently",
+		(_c, a) => a?.numberedDifferently.steinert.some((e) => e.startsWith("2050-06-25 ")),
+	],
+	"a yearly day moved into the other month of a doubled pair (Lotsawa House's second Losar of 2019 removed)":
+		[
+			"one Losar fewer in both months",
+			(c, a) =>
+				a?.placements.lotsawa.yearlyMonth.losar.both ===
+				c.placements.lotsawa.yearlyMonth.losar.both - 1,
+		],
+	"a yearly day moved into the other month of a doubled pair (Steinert's Tibetan New Year 2000 moved to the second month 1)":
+		[
+			"a Losar in the second month",
+			(c, a) =>
+				c.placements.steinert.yearlyMonth.losar.second === undefined &&
+				a?.placements.steinert.yearlyMonth.losar.second === 1,
+		],
+	"a leap label moved to the other month (Steinert's descriptions of the two months 6 of 2024 swapped)":
+		[
+			"Steinert's leap label on the first month once",
+			(_c, a) =>
+				a?.leapLabel.steinert.first === 1 &&
+				a.leapLabel.steinert.second === 37 &&
+				Object.keys(a.leapLabel.steinert).length === 2,
+		],
+	"a holy day moved one day (the Drukpa app's Medicine Buddha day of 15 March 2027, day 7, moved to day 9)":
+		[
+			"a skipped 8 placed on the following day",
+			(_c, a) => a?.placements.drukpa.skipped.d8?.following === 1,
+		],
+	'a misspelt label (the Drukpa app\'s "Dakini day" of 22 May 2006)': [
+		"the run stops on the unknown label",
+		(_c, _a, out) => out.includes("labels on neither list: Dakini dya"),
+	],
+};
+
 const readAll = (path) =>
 	statSync(path).isFile()
 		? [readFileSync(path, "utf8")]
@@ -142,16 +212,21 @@ const readAll = (path) =>
 				.sort()
 				.map((name) => readFileSync(join(path, name), "utf8"));
 
+const reportFile = join(scratch, "report.json");
 const run = (overrides) => {
 	const args = ["steinert", "lotsawa", "rabten"].map((s) => overrides[s] ?? dirs[s]);
 	if (overrides.drukpa !== undefined) args.push("--drukpa", overrides.drukpa);
-	const result = spawnSync(process.execPath, [join(here, "compare.mjs"), ...args], {
-		encoding: "utf8",
-	});
-	const output = `${result.stdout}${result.stderr}`.trim().split("\n");
+	rmSync(reportFile, { force: true });
+	const result = spawnSync(
+		process.execPath,
+		[join(here, "compare.mjs"), ...args, "--json", reportFile],
+		{ encoding: "utf8" },
+	);
+	const output = `${result.stdout}${result.stderr}`;
 	return {
 		status: result.status,
-		last: output.findLast((line) => /differ from|Error|FAIL/.test(line)) ?? output.at(-1),
+		output,
+		report: existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, "utf8")) : undefined,
 	};
 };
 
@@ -159,6 +234,7 @@ const control = run({});
 console.log(`unaltered: exit ${control.status}`);
 let failed = control.status !== 0;
 for (const { what, source, alter } of ALTERATIONS) {
+	if (!Object.hasOwn(SHOWS, what)) throw new Error(`no expected effect for: ${what}`);
 	const copy = join(scratch, source === "drukpa" ? "drukpa-readings.json" : source);
 	rmSync(copy, { recursive: true, force: true });
 	cpSync(dirs[source], copy, { recursive: true });
@@ -167,9 +243,13 @@ for (const { what, source, alter } of ALTERATIONS) {
 	// An alteration that changes nothing would pass for one the run fails to catch.
 	if (JSON.stringify(readAll(copy)) === before)
 		throw new Error(`the alteration changed nothing: ${what}`);
-	const { status, last } = run({ [source]: copy });
-	if (status === 0) failed = true;
-	console.log(`${status === 0 ? "NOT CAUGHT" : "caught    "} ${what}: ${last}`);
+	const { status, output, report } = run({ [source]: copy });
+	const [where, shows] = SHOWS[what];
+	const caught = status !== 0 && shows(control.report, report, output) === true;
+	if (!caught) failed = true;
+	console.log(
+		`${caught ? "caught    " : "NOT CAUGHT"} ${what}: ${where}${status === 0 ? " (exit 0)" : ""}`,
+	);
 	rmSync(copy, { recursive: true, force: true });
 }
 process.exit(failed ? 1 : 0);

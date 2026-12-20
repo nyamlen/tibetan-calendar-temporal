@@ -49,10 +49,11 @@ export const DRUKPA_APP_MONTHS: readonly DrukpaAppMonth[] = [
  *
  * @remarks
  * Claude read the squares from the eight screenshots on 2026-12-16. Andreas Bothner then took each
- * one from the app: three he read in the app on 2026-12-16 (9 July 2024, 27 July 2024, 29 March
- * 2027), and on 2026-12-20 he photographed the day view of the other 54, each on its listed date
- * with the month view's Tibetan day. Only the dates are held here. The names the day views print
- * were transcribed by an AI model and no person has compared them with the app, so they stay in
+ * one from the app: he read three in the app on 2026-12-16 (9 July 2024, 27 July 2024, 29 March
+ * 2027), and on 2026-12-20 he photographed the day view of 55, every square but the last two of
+ * those, each on its listed date with the month view's Tibetan day. Only the dates are held here.
+ * The names the day views print were transcribed by an AI model and no person has compared them
+ * with the app, so they stay in
  * `scripts/evidence/holy-day-agreement/drukpa-readings.json`. That the month views show no square
  * besides these was read from the screenshots, not checked in the app.
  */

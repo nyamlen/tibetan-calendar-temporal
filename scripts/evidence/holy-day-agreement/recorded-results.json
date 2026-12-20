@@ -631,7 +631,32 @@
 				"computed": 398,
 				"byClass": {
 					"day number": 2,
-					"a₂": 1
+					"convention": 1
+				},
+				"differences": [
+					{
+						"who": "fpmt",
+						"entry": "2022-12-03 d10",
+						"why": "day number"
+					},
+					{
+						"who": "fpmt",
+						"entry": "2025-11-19 d30",
+						"why": "convention"
+					},
+					{
+						"who": "engine",
+						"entry": "2024-12-08 d8",
+						"why": "day number"
+					}
+				]
+			},
+			"exact": {
+				"printed": 399,
+				"computed": 399,
+				"byClass": {
+					"day number": 2,
+					"a₂": 2
 				},
 				"differences": [
 					{
@@ -648,35 +673,11 @@
 						"who": "engine",
 						"entry": "2024-12-08 d8",
 						"why": "day number"
-					}
-				]
-			},
-			"exact": {
-				"printed": 399,
-				"computed": 399,
-				"byClass": {
-					"day number": 4
-				},
-				"differences": [
-					{
-						"who": "fpmt",
-						"entry": "2022-12-03 d10",
-						"why": "day number"
-					},
-					{
-						"who": "fpmt",
-						"entry": "2025-11-19 d30",
-						"why": "day number"
-					},
-					{
-						"who": "engine",
-						"entry": "2024-12-08 d8",
-						"why": "day number"
 					},
 					{
 						"who": "engine",
 						"entry": "2025-11-19 d29",
-						"why": "day number"
+						"why": "a₂"
 					}
 				]
 			}
@@ -1611,8 +1612,9 @@
 				"printed": 8093,
 				"computed": 8100,
 				"byClass": {
-					"day number": 177,
-					"convention": 12
+					"day number": 171,
+					"convention": 12,
+					"a₂": 6
 				},
 				"differences": [
 					{
@@ -1718,7 +1720,7 @@
 					{
 						"who": "steinert",
 						"entry": "2025-11-18 d29",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "steinert",
@@ -1818,7 +1820,7 @@
 					{
 						"who": "steinert",
 						"entry": "2046-07-17 d15",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "steinert",
@@ -2068,7 +2070,7 @@
 					{
 						"who": "steinert",
 						"entry": "2099-10-14 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
@@ -2168,7 +2170,7 @@
 					{
 						"who": "engine",
 						"entry": "2025-11-19 d29",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
@@ -2283,7 +2285,7 @@
 					{
 						"who": "engine",
 						"entry": "2046-07-18 d15",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
@@ -2558,7 +2560,7 @@
 					{
 						"who": "engine",
 						"entry": "2099-10-13 d30",
-						"why": "day number"
+						"why": "a₂"
 					}
 				]
 			}
@@ -2574,23 +2576,23 @@
 				"printed": 7578,
 				"computed": 7577,
 				"byClass": {
-					"day number": 3
+					"a₂": 3
 				},
 				"differences": [
 					{
 						"who": "lotsawa",
 						"entry": "2025-11-19 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "lotsawa",
 						"entry": "2099-10-14 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
 						"entry": "2025-11-20 d30",
-						"why": "day number"
+						"why": "a₂"
 					}
 				]
 			}
@@ -2600,14 +2602,14 @@
 				"printed": 6850,
 				"computed": 6851,
 				"byClass": {
-					"day number": 4,
+					"a₂": 4,
 					"convention": 3
 				},
 				"differences": [
 					{
 						"who": "rabten",
 						"entry": "2025-11-20 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "rabten",
@@ -2617,12 +2619,12 @@
 					{
 						"who": "rabten",
 						"entry": "2099-10-13 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
 						"entry": "2025-11-19 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
@@ -2637,7 +2639,7 @@
 					{
 						"who": "engine",
 						"entry": "2099-10-14 d30",
-						"why": "day number"
+						"why": "a₂"
 					}
 				]
 			},
@@ -2671,18 +2673,18 @@
 				"printed": 61,
 				"computed": 61,
 				"byClass": {
-					"day number": 2
+					"a₂": 2
 				},
 				"differences": [
 					{
 						"who": "drukpa",
 						"entry": "2025-11-20 d30",
-						"why": "day number"
+						"why": "a₂"
 					},
 					{
 						"who": "engine",
 						"entry": "2025-11-19 d30",
-						"why": "day number"
+						"why": "a₂"
 					}
 				]
 			},
@@ -3338,62 +3340,62 @@
 			"to": "2026-12-31",
 			"result": {
 				"d30": {
-					"plain": "54 of 54 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "2 of 3 agree; 1 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "54 of 54 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "2 of 3 agree; 1 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d8": {
-					"plain": "55 of 55 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
-					"numbered differently by fpmt": "1 of 1 agree; 1 with a calendar silent"
+					"plain": "55 of 55 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by fpmt": "1 of 1 agree; 1 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d10": {
-					"plain": "58 of 58 agree; 0 with a calendar silent",
-					"numbered differently by fpmt": "0 of 1 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+					"plain": "58 of 58 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by fpmt": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d15": {
-					"plain": "53 of 53 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "4 of 6 agree; 0 with a calendar silent",
-					"doubled": "0 of 1 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+					"plain": "53 of 53 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "4 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d25": {
-					"plain": "52 of 52 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 5 agree; 3 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent"
+					"plain": "52 of 52 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 5 agree; 3 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d29": {
-					"plain": "51 of 51 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "4 of 7 agree; 2 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent"
+					"plain": "51 of 51 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "4 of 7 agree; 2 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"losar": {
-					"plain": "4 of 4 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent"
+					"plain": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"chotrul": {
-					"plain": "5 of 5 agree; 0 with a calendar silent"
+					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"sagaDawa": {
-					"plain": "5 of 5 agree; 0 with a calendar silent"
+					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"chokhor": {
-					"plain": "4 of 4 agree; 0 with a calendar silent",
-					"yearly, in a year with two such months": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months, its date doubled or skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"lhabab": {
-					"plain": "5 of 5 agree; 0 with a calendar silent"
+					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"tsongkhapa": {
-					"plain": "5 of 5 agree; 0 with a calendar silent"
+					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				}
 			}
 		},
@@ -3403,98 +3405,101 @@
 			"to": "2100-12-31",
 			"result": {
 				"d29": {
-					"plain": "1062 of 1062 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "69 of 69 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "55 of 90 agree; 2 with a calendar silent",
-					"doubled": "0 of 19 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "3 of 3 agree; 0 with a calendar silent",
-					"skipped": "0 of 6 agree; 0 with a calendar silent",
-					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "1062 of 1062 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "69 of 69 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "55 of 88 agree; 0 with a calendar silent; 2 marked by one calendar alone",
+					"doubled": "0 of 19 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "3 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d30": {
-					"plain": "1109 of 1109 agree; 0 with a calendar silent",
-					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "35 of 36 agree; 14 with a calendar silent",
-					"doubled": "0 of 25 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "0 of 2 agree; 0 with a calendar silent",
-					"skipped, in a doubled month": "0 of 2 agree; 2 with a calendar silent",
-					"skipped": "0 of 5 agree; 5 with a calendar silent"
+					"plain": "1109 of 1109 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "35 of 35 agree; 13 with a calendar silent; 1 marked by one calendar alone",
+					"doubled": "0 of 25 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped, in a doubled month": "0 of 0 agree; 0 with a calendar silent; 2 marked by one calendar alone",
+					"skipped": "0 of 0 agree; 0 with a calendar silent; 5 marked by one calendar alone"
 				},
 				"d8": {
-					"plain": "1086 of 1086 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "72 of 72 agree; 0 with a calendar silent",
-					"doubled": "0 of 20 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "11 of 35 agree; 0 with a calendar silent",
-					"skipped": "0 of 34 agree; 0 with a calendar silent",
-					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent",
-					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "1086 of 1086 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "72 of 72 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 20 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "11 of 35 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 34 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d10": {
-					"plain": "1082 of 1082 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
-					"doubled": "0 of 26 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "28 of 42 agree; 0 with a calendar silent",
-					"skipped": "0 of 25 agree; 0 with a calendar silent",
-					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent",
-					"skipped, in a doubled month": "0 of 3 agree; 0 with a calendar silent"
+					"plain": "1082 of 1082 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 26 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "28 of 42 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 25 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled, in a doubled month": "0 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped, in a doubled month": "0 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d15": {
-					"plain": "1046 of 1046 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "70 of 70 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "48 of 87 agree; 0 with a calendar silent",
-					"skipped": "0 of 17 agree; 0 with a calendar silent",
-					"doubled": "0 of 27 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent",
-					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "1046 of 1046 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "70 of 70 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "48 of 87 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 17 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 27 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d25": {
-					"plain": "1010 of 1010 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "81 of 128 agree; 1 with a calendar silent",
-					"skipped": "0 of 12 agree; 0 with a calendar silent",
-					"doubled": "0 of 30 agree; 0 with a calendar silent",
-					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "1010 of 1010 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "68 of 68 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "81 of 128 agree; 1 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 12 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 30 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"losar": {
-					"yearly, in a year with two such months": "0 of 4 agree; 1 with a calendar silent",
-					"plain": "89 of 89 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "4 of 4 agree; 0 with a calendar silent",
-					"doubled": "0 of 4 agree; 0 with a calendar silent"
+					"yearly, in a year with two such months": "0 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "89 of 89 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months, its date doubled or skipped": "0 of 1 agree; 1 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"chotrul": {
-					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent",
-					"plain": "83 of 83 agree; 0 with a calendar silent",
-					"skipped": "0 of 6 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "3 of 6 agree; 0 with a calendar silent"
+					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "83 of 83 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "3 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"sagaDawa": {
-					"plain": "86 of 86 agree; 0 with a calendar silent",
-					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "7 of 8 agree; 0 with a calendar silent",
-					"doubled": "0 of 3 agree; 0 with a calendar silent"
+					"plain": "86 of 86 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "7 of 8 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 3 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"chokhor": {
-					"plain": "93 of 93 agree; 0 with a calendar silent",
-					"yearly, in a year with two such months": "3 of 4 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent",
-					"doubled": "0 of 1 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent",
-					"skipped": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "93 of 93 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months, its date doubled or skipped": "1 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"lhabab": {
-					"plain": "85 of 85 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "11 of 11 agree; 0 with a calendar silent",
-					"yearly, in a year with two such months": "3 of 3 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent"
+					"plain": "85 of 85 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "11 of 11 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months, its date doubled or skipped": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"tsongkhapa": {
-					"plain": "81 of 81 agree; 0 with a calendar silent",
-					"skipped": "0 of 4 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "2 of 12 agree; 0 with a calendar silent",
-					"doubled": "0 of 2 agree; 0 with a calendar silent",
-					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent"
+					"plain": "81 of 81 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "2 of 12 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"doubled": "0 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"yearly, in a year with two such months": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				}
 			}
 		},
@@ -3504,43 +3509,43 @@
 			"to": "2028-03-31",
 			"result": {
 				"d10": {
-					"plain": "6 of 6 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent"
+					"plain": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d15": {
-					"plain": "5 of 5 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent",
-					"skipped": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "5 of 5 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d25": {
-					"plain": "8 of 8 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent"
+					"plain": "8 of 8 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d29": {
-					"doubled": "0 of 1 agree; 0 with a calendar silent",
-					"plain": "4 of 4 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent"
+					"doubled": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain": "4 of 4 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d30": {
-					"plain": "7 of 7 agree; 0 with a calendar silent",
-					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent",
-					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent"
+					"plain": "7 of 7 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"a day the two values of a₂ number differently": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"numbered differently by steinert": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"losar": {
-					"plain": "1 of 1 agree; 0 with a calendar silent"
+					"plain": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"d8": {
-					"plain": "6 of 6 agree; 0 with a calendar silent",
-					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent",
-					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent"
+					"plain": "6 of 6 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"plain, in a doubled month": "1 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone",
+					"skipped, in a doubled month": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"lhabab": {
-					"plain": "2 of 2 agree; 0 with a calendar silent"
+					"plain": "2 of 2 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				},
 				"chotrul": {
-					"skipped": "0 of 1 agree; 0 with a calendar silent"
+					"skipped": "0 of 1 agree; 0 with a calendar silent; 0 marked by one calendar alone"
 				}
 			}
 		}

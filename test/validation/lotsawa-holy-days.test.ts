@@ -61,10 +61,14 @@ describe("Lotsawa House's labels, 21 February 2023 to 25 February 2028", () => {
 		expect(labelDifferences(LOTSAWA, engineLabelMarks(LOTSAWA, CONVENTIONS))).toEqual([]);
 	});
 
+	// Pinned counts, so that a change moving fewer marks than before cannot pass.
 	it.each([
-		["doubledDay", { ...CONVENTIONS, doubledDay: "second" }],
-		["skippedDay", { ...CONVENTIONS, skippedDay: "preceding" }],
-	] as const)("differ when %s alone is changed", (_name, conventions) => {
-		expect(labelDifferences(LOTSAWA, engineLabelMarks(LOTSAWA, conventions))).not.toEqual([]);
-	});
+		["doubledDay", { ...CONVENTIONS, doubledDay: "second" }, 18],
+		["skippedDay", { ...CONVENTIONS, skippedDay: "preceding" }, 20],
+	] as const)(
+		"differ in a pinned number of marks when %s alone is changed",
+		(_name, conventions, count) => {
+			expect(labelDifferences(LOTSAWA, engineLabelMarks(LOTSAWA, conventions))).toHaveLength(count);
+		},
+	);
 });

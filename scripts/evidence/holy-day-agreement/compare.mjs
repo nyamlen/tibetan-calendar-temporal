@@ -245,11 +245,13 @@ for (const cal of calendars) {
 			occ.parts.flatMap((p) => [p.on, p.first, p.second, p.preceding, p.following]),
 		);
 		const stray = [...days].filter((iso) => !allPositions.has(iso));
-		if (renumbered(cal, occ) || stray.length > 0) {
+		if (renumbered(cal, occ)) {
 			tally.renumbered.push({ id: occ.id, days: [...days], stray });
 			continue;
 		}
-		const misses = [];
+		// A mark on a day the occurrence could not fall on, under any convention, is a miss: it is
+		// a holy day the calendar puts somewhere else, which no prediction may absorb.
+		const misses = stray.map((iso) => `a mark off its date: ${iso}`);
 		const partMarked = (part) =>
 			[part.on, part.first, part.second, part.preceding, part.following].some((iso) =>
 				days.has(iso),
@@ -359,11 +361,13 @@ function classify(cal, entry, a2) {
 	const column = entry.slice(11);
 	const occ = spanIndex[a2].get(`${column} ${iso}`)?.[0];
 	if (occ === undefined) return "unexplained";
+	// Under the a₂ the calendar does not follow, a divergence day differs by construction; under its
+	// own, a divergence day says nothing, so the occurrence is classed like any other.
+	if (a2 !== A2[cal.id] && [...occ.span].some((d) => divergent.has(d))) return "a₂";
 	if (
 		[...occ.span].some((d) => cal.dayOf.has(d) && cal.dayOf.get(d) !== cals[a2].dateOf.get(d).day)
 	)
 		return "day number";
-	if (divergent.has(iso) || [...occ.span].some((d) => divergent.has(d))) return "a₂";
 	if (occ.parts.length === 2 || occ.parts.some((p) => p.kind !== "plain")) return "convention";
 	if (!assigned[cal.id].has(occ.id)) return "omitted";
 	return "unexplained";
@@ -488,7 +492,12 @@ for (const cal of calendars) {
 
 // ---- Step 4: whether the calendars agree with each other, by kind of date.
 function kindOf(occ) {
-	if (occ.parts.length === 2) return "yearly, in a year with two such months";
+	// A doubled or skipped date in a year with two such months is counted apart, so that this row
+	// shows only whether the calendars choose the same month.
+	if (occ.parts.length === 2)
+		return occ.parts.every((p) => p.kind === "plain")
+			? "yearly, in a year with two such months"
+			: "yearly, in a year with two such months, its date doubled or skipped";
 	const kind = occ.parts[0].kind === "plain" ? "plain" : occ.parts[0].kind;
 	return occ.parts[0].order === undefined ? kind : `${kind}, in a doubled month`;
 }
@@ -514,12 +523,24 @@ function pairwise(scope, ids) {
 				? `numbered differently by ${renumbering.join(", ")}`
 				: kindOf(occ);
 		result[occ.column] ??= {};
-		result[occ.column][kind] ??= { occurrences: 0, agree: 0, silentSomewhere: 0, differ: [] };
+		result[occ.column][kind] ??= {
+			occurrences: 0,
+			agree: 0,
+			alone: 0,
+			silentSomewhere: 0,
+			differ: [],
+		};
 		const cell = result[occ.column][kind];
+		// Agreement needs two calendars to mark the occurrence; one that only one marks is counted
+		// apart, never as agreeing or differing.
+		if (speaking.length < 2) {
+			cell.alone++;
+			continue;
+		}
 		cell.occurrences++;
 		if (speaking.length < sets.length) cell.silentSomewhere++;
-		if (speaking.length >= 2 && speaking.every(([, s]) => s === speaking[0][1])) cell.agree++;
-		else if (speaking.length >= 2) cell.differ.push({ id: occ.id, ...Object.fromEntries(sets) });
+		if (speaking.every(([, s]) => s === speaking[0][1])) cell.agree++;
+		else cell.differ.push({ id: occ.id, ...Object.fromEntries(sets) });
 	}
 	return { scope, from, to, calendars: ids, result };
 }
@@ -640,7 +661,7 @@ for (const { scope, from, to, result } of agreement) {
 	for (const [column, kinds] of Object.entries(result))
 		for (const [kind, c] of Object.entries(kinds))
 			console.log(
-				`  ${column} ${kind}: ${c.agree} of ${c.occurrences} agree; ${c.differ.length} differ; ${c.silentSomewhere} with a calendar silent`,
+				`  ${column} ${kind}: ${c.agree} of ${c.occurrences} agree; ${c.differ.length} differ; ${c.silentSomewhere} with a calendar silent; ${c.alone} marked by one calendar alone`,
 			);
 }
 
@@ -709,7 +730,7 @@ function summaryOf(r) {
 		Object.fromEntries(
 			Object.entries(kinds).map(([kind, c]) => [
 				kind,
-				`${c.agree} of ${c.occurrences} agree; ${c.silentSomewhere} with a calendar silent`,
+				`${c.agree} of ${c.occurrences} agree; ${c.silentSomewhere} with a calendar silent; ${c.alone} marked by one calendar alone`,
 			]),
 		);
 	const agreementSummary = r.agreement.map(({ scope, from, to, result }) => ({
