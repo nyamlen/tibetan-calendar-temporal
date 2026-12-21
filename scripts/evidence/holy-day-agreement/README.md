@@ -125,6 +125,7 @@ For each holy day, the occurrences on which the calendars that print it mark dif
 An occurrence is one year's instance of a yearly holy day, or one month's of a monthly one, and it carries every cause that applies: a doubled or a skipped date, two months with one number (for a yearly day), a day the two values of `a₂` number differently, a day a calendar [numbers differently](../../../docs/sources/calendar-findings.md#christian-steinert-numbers-545-days-of-the-century-differently-from-the-engine) from the engine under its own `a₂` (FPMT three days, christian-steinert 545, the others none), or a one-off, an occurrence a calendar places otherwise than its own setting.
 "How far apart" is the farthest any day one calendar marks lies from the nearest day another marks: one day; about a month, for a yearly day kept in the other of two months with one number; "one marks both days" of a doubled date where another marks one; or "one marks nothing".
 The last column lists the calendars alphabetically, a slash separating those that mark different days, with the number of occurrences where a row holds more than one grouping.
+**Each holy day's first row, in bold, counts the occurrences on which the calendars differ for any cause, and the rows below it divide that count by cause: an occurrence with several causes is counted once, in the row of its combination.**
 On a plain date, for every holy day and in every window, the calendars agree.
 
 The one-offs, each with its entry in [calendar-findings.md](../../../docs/sources/calendar-findings.md):
@@ -141,30 +142,30 @@ It also counts a calendar that marks nothing as differing, where "Whether the ca
 
 | Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
 |---|---|---|---|---|
-| **Losar** | all | **0 of 5** | | |
-| **Chötrul Düchen** | all | **0 of 5** | | |
-| **Saga Dawa Düchen** | all | **0 of 5** | | |
-| **Chökhor Düchen** | all | **1 of 5** | | |
+| **Losar** | any cause | **0 of 5** | | |
+| **Chötrul Düchen** | any cause | **0 of 5** | | |
+| **Saga Dawa Düchen** | any cause | **0 of 5** | | |
+| **Chökhor Düchen** | any cause | **1 of 5** | | |
 | | a doubled date and two months with one number | 1 | one day | christian-steinert, FPMT / Rabten Choeling |
-| **Lhabab Düchen** | all | **0 of 5** | | |
-| **Je Tsongkhapa's day** | all | **0 of 5** | | |
-| **8** | all | **4 of 62** | | |
+| **Lhabab Düchen** | any cause | **0 of 5** | | |
+| **Je Tsongkhapa's day** | any cause | **0 of 5** | | |
+| **8** | any cause | **4 of 62** | | |
 | | a doubled date | 2 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 2 | one day (1); one marks nothing (1) | christian-steinert / FPMT, Lotsawa House, Rabten Choeling (1); christian-steinert, Lotsawa House, Rabten Choeling / FPMT (1) |
-| **10** | all | **1 of 62** | | |
+| **10** | any cause | **1 of 62** | | |
 | | a skipped date and a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
-| **15** | all | **3 of 62** | | |
+| **15** | any cause | **3 of 62** | | |
 | | a doubled date | 1 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 1 | one day | christian-steinert, FPMT / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
-| **25** | all | **6 of 61** | | |
+| **25** | any cause | **6 of 61** | | |
 | | a doubled date | 2 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 3 | one marks nothing | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
-| **29** | all | **3 of 61** | | |
+| **29** | any cause | **3 of 61** | | |
 | | a skipped date and a day numbered differently | 2 | one marks nothing | christian-steinert / FPMT / Lotsawa House |
 | | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House |
-| **30** | all | **4 of 61** | | |
+| **30** | any cause | **4 of 61** | | |
 | | a doubled date | 2 | one day | christian-steinert, FPMT / Lotsawa House, Rabten Choeling |
 | | a doubled date and the two values of `a₂` and a one-off | 1 | one day | christian-steinert, Rabten Choeling / FPMT / Lotsawa House |
 | | a skipped date and a day numbered differently | 1 | one marks nothing | christian-steinert, Rabten Choeling / FPMT / Lotsawa House |
@@ -173,60 +174,60 @@ It also counts a calendar that marks nothing as differing, where "Whether the ca
 
 | Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
 |---|---|---|---|---|
-| **Losar** | all | **8 of 101** | | |
+| **Losar** | any cause | **8 of 101** | | |
 | | a doubled date | 4 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date and two months with one number and a one-off | 1 | one marks nothing | christian-steinert / Lotsawa House / Rabten Choeling |
 | | two months with one number | 3 | about a month | christian-steinert, Rabten Choeling / Lotsawa House |
-| **Chötrul Düchen** | all | **11 of 101** | | |
+| **Chötrul Düchen** | any cause | **11 of 101** | | |
 | | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
 | | a skipped date | 6 | one day | christian-steinert / Rabten Choeling |
 | | a skipped date and a day numbered differently | 2 | one day | christian-steinert / Rabten Choeling |
 | | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
-| **Saga Dawa Düchen** | all | **4 of 101** | | |
+| **Saga Dawa Düchen** | any cause | **4 of 101** | | |
 | | a doubled date | 3 | one day | christian-steinert / Rabten Choeling |
 | | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
-| **Chökhor Düchen** | all | **4 of 101** | | |
+| **Chökhor Düchen** | any cause | **4 of 101** | | |
 | | a doubled date | 1 | one day | christian-steinert / Rabten Choeling |
 | | a doubled date and two months with one number | 1 | one day | christian-steinert / Rabten Choeling |
 | | a skipped date | 1 | one day | christian-steinert / Rabten Choeling |
 | | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
-| **Lhabab Düchen** | all | **2 of 101** | | |
+| **Lhabab Düchen** | any cause | **2 of 101** | | |
 | | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
-| **Je Tsongkhapa's day** | all | **16 of 101** | | |
+| **Je Tsongkhapa's day** | any cause | **16 of 101** | | |
 | | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
 | | a skipped date | 4 | one day | christian-steinert / Rabten Choeling |
 | | a skipped date and a day numbered differently | 6 | one day | christian-steinert / Rabten Choeling |
 | | a day numbered differently | 4 | one day | christian-steinert / Rabten Choeling |
-| **8** | all | **80 of 1,249** | | |
+| **8** | any cause | **80 of 1,249** | | |
 | | a doubled date | 21 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date | 35 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 8 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 16 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
-| **10** | all | **71 of 1,249** | | |
+| **10** | any cause | **71 of 1,249** | | |
 | | a doubled date | 29 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date | 28 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 8 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 6 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
-| **15** | all | **84 of 1,249** | | |
+| **15** | any cause | **84 of 1,249** | | |
 | | a doubled date | 28 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a doubled date and a day numbered differently | 1 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date | 17 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 9 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 29 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
-| **25** | all | **91 of 1,249** | | |
+| **25** | any cause | **91 of 1,249** | | |
 | | a doubled date | 27 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a doubled date and a day numbered differently | 3 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a doubled date and a one-off | 3 | one marks both days | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date | 13 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 32 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 13 | one day (12); one marks nothing (1) | christian-steinert / Lotsawa House, Rabten Choeling |
-| **29** | all | **60 of 1,249** | | |
+| **29** | any cause | **60 of 1,249** | | |
 | | a doubled date | 20 | one day | christian-steinert / Lotsawa House |
 | | a doubled date and a day numbered differently | 1 | one marks nothing | christian-steinert / Lotsawa House |
 | | a skipped date | 5 | one day | christian-steinert / Lotsawa House |
 | | a skipped date and a day numbered differently | 20 | one day | christian-steinert / Lotsawa House |
 | | a day numbered differently | 14 | one day (13); one marks nothing (1) | christian-steinert / Lotsawa House |
-| **30** | all | **51 of 1,249** | | |
+| **30** | any cause | **51 of 1,249** | | |
 | | a doubled date | 27 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
 | | a doubled date and the two values of `a₂` | 1 | one day | christian-steinert, Rabten Choeling / Lotsawa House |
 | | a doubled date and a one-off | 1 | one marks both days | christian-steinert / Lotsawa House, Rabten Choeling |
@@ -239,34 +240,34 @@ It also counts a calendar that marks nothing as differing, where "Whether the ca
 
 | Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
 |---|---|---|---|---|
-| **Losar** | all | **0 of 4** | | |
-| **Chötrul Düchen** | all | **1 of 2** | | |
+| **Losar** | any cause | **0 of 4** | | |
+| **Chötrul Düchen** | any cause | **1 of 2** | | |
 | | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Rabten Choeling |
-| **Saga Dawa Düchen** | all | **0 of 4** | | |
-| **Chökhor Düchen** | all | **1 of 2** | | |
+| **Saga Dawa Düchen** | any cause | **0 of 4** | | |
+| **Chökhor Düchen** | any cause | **1 of 2** | | |
 | | a doubled date and two months with one number | 1 | one day | christian-steinert / the Drukpa app, Rabten Choeling |
-| **Lhabab Düchen** | all | **0 of 4** | | |
-| **Je Tsongkhapa's day** | all | **1 of 4** | | |
+| **Lhabab Düchen** | any cause | **0 of 4** | | |
+| **Je Tsongkhapa's day** | any cause | **1 of 4** | | |
 | | a skipped date and a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
-| **8** | all | **2 of 36** | | |
+| **8** | any cause | **2 of 36** | | |
 | | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
 | | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
-| **10** | all | **1 of 35** | | |
+| **10** | any cause | **1 of 35** | | |
 | | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
-| **15** | all | **5 of 37** | | |
+| **15** | any cause | **5 of 37** | | |
 | | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
 | | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
 | | a day numbered differently | 2 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
-| **25** | all | **9 of 38** | | |
+| **25** | any cause | **9 of 38** | | |
 | | a doubled date | 4 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
 | | a skipped date and a day numbered differently | 5 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
-| **29** | all | **7 of 36** | | |
+| **29** | any cause | **7 of 36** | | |
 | | a doubled date | 2 | one day | christian-steinert / the Drukpa app, Lotsawa House |
 | | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House |
 | | a skipped date and a day numbered differently | 3 | one day | christian-steinert, the Drukpa app / Lotsawa House |
 | | a day numbered differently | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House |
-| **30** | all | **4 of 36** | | |
+| **30** | any cause | **4 of 36** | | |
 | | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
 | | a doubled date and the two values of `a₂` | 1 | one day | christian-steinert, the Drukpa app, Rabten Choeling / Lotsawa House |
 | | a skipped date | 1 | one marks nothing | christian-steinert, Lotsawa House / the Drukpa app, Rabten Choeling |
