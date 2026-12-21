@@ -421,6 +421,7 @@ The lunation on either side carries the same number in both but is the leap mont
 20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan.
 The observance config's conventions — which half of a doubled day, where a skipped day goes, which of two months sharing a number — are applied to the doubled days, skipped days and leap months the tradition computes, so changing the tradition can also change which convention a rule needs.
 A `TraditionConfig` has no such settings, so the two never override each other.
+Its `leapMonthPosition` says only whether the leap month comes before or after the regular month of the same number, not which of the two keeps an observance.
 The only override is within the observance config: a rule's own `doubledDay`, `skippedDay` or `leapMonth` replaces the config's default for that rule.
 
 ### What kind of day it is

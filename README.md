@@ -382,7 +382,8 @@ formatTibetanDate(isoToTibetan(day, PHUGPA_A2_EXACT));   // "2152-M09-29"
 **A tradition config is a plain object describing one version of the calendar**: where its count starts, its leap-month rule, how fast the date, the sun and the moon's anomaly advance, the corrections applied to them, and how it labels weekdays and months.
 Every function that computes a date takes one, as its last argument or as `tradition` in its options, and uses `PHUGPA_A2_ROUNDED` when you pass none.
 [Every field, in plain words](docs/guide.md#what-a-tradition-config-holds-and-making-your-own), is in the guide.
-The tradition also decides which Western day a Tibetan date falls on, and so moves the holy days, as [Observances](#observances) shows.
+A tradition config contains no holy days, but it affects when they fall: an observance rule names a Tibetan date, such as the fifteenth of month 4, and the tradition config determines which Western day that is.
+[Observances](#observances) shows an example.
 
 `PHUGPA_A2_ROUNDED` and `PHUGPA_A2_EXACT` differ in exactly one constant, the lunar anomaly increment `a₂` — how far the moon advances, in one lunar day, through its cycle of speeding up and slowing down — and are otherwise identical; a test asserts that.
 `PHUGPA_A2_ROUNDED` uses the rounded `a₂ = 1/28`, as the Men-Tsee-Khang almanac does, and is the default.
@@ -471,7 +472,7 @@ FPMT's calendar also adjusts it around doubled and skipped days in a way the pub
 It is a separate import for a reason.
 Everything on the root export makes a **falsifiable** claim: a constant checks against Janson, a date against an almanac, and a disagreement is a bug in one of the two.
 Nothing here does.
-Which half of a doubled day an observance falls on, and whether it is kept in a leap month at all, are **conventions**, and the published sources differ — Janson, following Berzin, says the first of a doubled pair; FPMT says the second.
+Which half of a doubled day an observance falls on, and whether an annual one is kept in a leap month at all, are **conventions**, and the published sources differ — Janson, following Berzin, says the first of a doubled pair; FPMT says the second.
 So the conventions are injected data, cited in its docblocks and docs, never logic, and a consumer who only wants date conversion never inherits anyone's.
 
 ### Astrological attributes

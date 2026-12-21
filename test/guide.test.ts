@@ -1631,6 +1631,12 @@ describe("how the two kinds of config meet", () => {
 			BHUTAN_A2_EXACT,
 		]) {
 			expect(Object.keys(tradition).filter((key) => key in conventions)).toEqual([]);
+			for (const [key, value] of Object.entries(conventions)) {
+				const code = thrownBy(() =>
+					isoToTibetan(iso("2026-01-01"), { ...tradition, [key]: value }),
+				)?.code;
+				expect(code, `${key} on ${tradition.id}`).toBe("TCT_INVALID_TRADITION_CONFIG");
+			}
 		}
 		// Phugpa's 2154 has two months 2. The dates come from the year's own months, so each
 		// setting is tried where its two values give different days.
