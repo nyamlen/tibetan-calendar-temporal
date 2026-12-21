@@ -131,7 +131,8 @@ question of a Tibetan calendar had no correct public answer.
 | 1.0.5 | **Published 2026-11-24**, documentation and metadata only: the description shortened to 251 characters, the README restructured (one-line summary of each entry point, a Quick start, a shorter body), and the guide gains "What each code covers" and a note on shipping a Tibetan font. Tag `v1.0.5` on `499a0b1`, same route and attestation |
 | 1.1.0 | **Published 2026-12-06**, the almanac site's findings: `exactRangeFor`, `skippedDays` and `doubledDays` on every month, declared observance tags, `Rabjung` frozen and `readonly` with `englishName` and both saṃvatsara lists, the epoch-month check on tradition configs, the shipped-document and doc-comment fixes, issue forms, and the homepage nyamlen.app. Tag `v1.1.0` on `018c4fc`, same route and attestation (`npm view` shows `gitHead` `018c4fc` and an SLSA v1 provenance) |
 | 1.2.0 | **Published 2026-12-12**: every object a function returns is frozen and `readonly`, and the shipped documents and doc comments are rewritten in plain language, each figure below full agreement followed by what the evidence shows ([decisions/2026-12-12-documentation-language.md](../decisions/2026-12-12-documentation-language.md)). Tag `v1.2.0` on `6025a16`, same route and attestation (`npm view` shows `gitHead` `6025a16` and an SLSA v1 provenance) |
-| 2.0.0 | **Published 2026-12-16**: the four configs are renamed after their value of `a₂` (`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT`), with no aliases; the documents say which calendars each value matches, the Drukpa Lunar Calendar app among them; and Jetsün Milarepa and Je Gampopa are named with their titles. No date, constant or default changes. Tag `v2.0.0` on `ec96d26`, same route and attestation (`npm view` shows `gitHead` `ec96d26` and an SLSA v1 provenance). Holds `latest` |
+| 2.0.0 | **Published 2026-12-16**: the four configs are renamed after their value of `a₂` (`PHUGPA_A2_ROUNDED`, `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED`, `BHUTAN_A2_EXACT`), with no aliases; the documents say which calendars each value matches, the Drukpa Lunar Calendar app among them; and Jetsün Milarepa and Je Gampopa are named with their titles. No date, constant or default changes. Tag `v2.0.0` on `ec96d26`, same route and attestation (`npm view` shows `gitHead` `ec96d26` and an SLSA v1 provenance). |
+| 2.0.1 | **Published 2026-12-21**, documentation and metadata only: the trust page says how often five Phugpa calendars put a holy day on different days and why, and which settings reproduce the holy days of four more calendars; the guide explains every field of a tradition config and which conventions each rule form reads; the README no longer says that the engine can already express Tsurphu and Mongolian; and the description says "holy days and practice days". Tag `v2.0.1` on `0fcf706`, same route and attestation (`npm view` shows `gitHead` `0fcf706` and an SLSA v1 provenance). Holds `latest` |
 
 The repository went public on 2026-11-22, before the 1.0.0 publish, because npm generates provenance only for a public repository.
 
@@ -221,12 +222,9 @@ Non-use then reads as a finding about the surface rather than a gap in the brief
       The count's script is [`scripts/evidence/a2-divergences/`](../../scripts/evidence/a2-divergences/README.md).
       The full account is in `docs/sources/validation-sources.md`, "The dates that would settle it". Once settled, update `docs/why-trust-these-dates.md`'s "the next is in 2047 CE".
 
-- [ ] **Say "holy days" in `package.json#description` and the GitHub About, within 255 characters, at the next release** (Andreas, 2026-12-19).
-      The README now says "holy days and practice days" where both still say "observances". Replacing the word alone makes the description 267 characters, past the 255 the registry keeps; `test:pack` refuses that, so it cannot ship cut, but the text has to change.
-      Measured 2026-12-19: "holy days" alone gives 249; "holy days and practice days" with "independent published calendars" shortened to "published calendars" gives 255 exactly, at the limit; with "names in Tibetan script with phonetics" shortened to "Tibetan names with phonetics" alone it gives 257, still too long; with both shortenings, 245.
-      **Chosen** (Andreas, 2026-12-19): keep "independent" and drop "with phonetics", 252 characters: "Tibetan calendar engine for JavaScript, built on Temporal: Phugpa and Bhutanese calendars, holy days and practice days, lunar mansion and elemental yoga, names in Tibetan script; dates checked against independent published calendars. Zero dependencies."
-      Still open, Andreas' question: "names with Tibetan script" instead (254 characters), which says the names come with Tibetan script beside their other forms, where "in" says they are written in it.
-      Change both together at release, as CLAUDE.md requires: Andreas edits `package.json` in the release commit and sets the About when he publishes, since npm shows the new text only after a release and GitHub at once; the CHANGELOG line goes under Package metadata.
+- [x] **Say "holy days" in `package.json#description` and the GitHub About, within 255 characters** (Andreas, 2026-12-19) — done in 2.0.1, 2026-12-21.
+      The text is 252 characters, the same in both places. It says "holy days and practice days" for "observances", keeps "independent", and drops "with phonetics" to fit.
+      It says "names in Tibetan script"; "names with Tibetan script", 254 characters, was the alternative considered.
 
 - [x] **`TibetanDate` shape confirmed** before writing `src/types.ts` — done 2026-08-11. Date
       components stay flat, mirroring `Temporal.PlainDate`; naming systems group under a `*Name`
@@ -1159,11 +1157,8 @@ nothing and reports success.
   4. Building the config from Janson's four-version table was refused on 2026-12-16: its epoch lies
      outside the range its denominators let the engine compute exactly. The Nalandabodhi calendar
      is the almanac sample for step 2; it does not lift this refusal, which needs solving before
-     step 1 can run. Until then, the README's Traditions sentence "adding Tsurphu is a new config
-     object, from Janson's Appendix A.2, and no change to any computation module" is unproven. If
-     the fix changes the engine, rewrite that paragraph and its `TSURPHU` sketch in the same release.
-     **Before the next release in any case**, settle that sentence or soften it: it ships to npm
-     beside "You can build your own config", which strengthens it (review, Andreas, 2026-12-19).
+     step 1 can run. Since 2.0.1 the README gives exact computation as a condition for exporting Tsurphu, and no longer says that adding it needs no change to any computation module.
+     Its Traditions section still says "adding Tsurphu is a new config object, from Janson's Appendix A.2", with a `TSURPHU` sketch. If the fix changes the engine, rewrite that paragraph and the sketch in the same release.
 
   **A cross-check candidate, lineage unknown (2026-12-12).**
   [`caltib`](https://pypi.org/project/caltib/) (Python, MIT) has a Tsurphu engine.

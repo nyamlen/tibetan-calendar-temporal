@@ -37,7 +37,7 @@ The incident behind a rule belongs in its commit message or decision record, not
 - **How to prove a check, harness, probe or document suite measures anything**:
   [docs/development/verification-craft.md](docs/development/verification-craft.md) — read it before touching
   `scripts/check-conventions.mjs`, a generator, a validation predicate or a document suite
-- Phases and the **pre-v1.0.0 checklist**: [docs/development/roadmap.md](docs/development/roadmap.md) — check before any release
+- Phases, the pre-v1.0.0 checklist and open items: docs/development/roadmap.md — before any release, search it for "next release"
 - Contributor rules, dev setup: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Decision records: [docs/decisions/](docs/decisions/)
 
@@ -195,8 +195,7 @@ Before explaining a residual by a formula, check whether the source uses the sam
   and **be bounded** (`monthsFor` keeps 64 years per config, LRU, pinned by identity in
   `test/months.test.ts`).
 - **Tradition constants are injected** via `TraditionConfig`, never hardcoded. v1 ships `PHUGPA_A2_ROUNDED`,
-  `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`; Tsurphu and Mongolian must stay addable without
-  touching the algorithm. **Inject the rules, not only the numbers** — the leap-month rule is
+  `PHUGPA_A2_EXACT`, `BHUTAN_A2_ROUNDED` and `BHUTAN_A2_EXACT`; Tsurphu and Mongolian must stay addable without touching the calendar rules. Tsurphu is not addable yet: built from Janson's constants, its epoch lies outside the exact range and the config is refused (roadmap, the Tsurphu entry). **Inject the rules, not only the numbers** — the leap-month rule is
   `leapIndexThreshold`, and a hardcoded rule yields wrong leap months with no error. **Anything derived
   from the constants is derived per config** (`ScaledTradition.searchHalfWidth`, not a literal `3`);
   Phugpa-specific assertions belong in tests.
