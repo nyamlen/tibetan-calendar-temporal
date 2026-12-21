@@ -434,6 +434,13 @@ The procedure is in [CONTRIBUTING.md](CONTRIBUTING.md), "Releasing".
   words, the almanac checks lead, a figure below full agreement is followed at once by its evidence,
   two valid constants "differ", and a source's quotation is never replaced.
   [docs/decisions/2026-12-12-documentation-language.md](docs/decisions/2026-12-12-documentation-language.md).
+- **A shipped page may name another calendar and state what it prints as a plain fact**, a
+  consistent setting or a single occurrence, beside what the engine gives and its sourced reason; a
+  bare count is no explanation. It never gives a verdict ("departs", "misses", "sides with",
+  "error"): the package does not denigrate the calendars it is compared with. Shipped means the
+  package's pages, `src/` docblocks and the nyamlen site; the evidence READMEs and
+  `docs/sources/calendar-findings.md` hold the detail, and shipped pages link there.
+  [docs/decisions/2026-12-20-other-calendars-in-shipped-pages.md](docs/decisions/2026-12-20-other-calendars-in-shipped-pages.md).
 - **The README is a landing page**; new consumer prose goes in `docs/guide.md`.
   [docs/decisions/2026-08-23-readme-is-the-landing-page.md](docs/decisions/2026-08-23-readme-is-the-landing-page.md).
 - **A document goes where its reader is**: a consumer document at the top of `docs/`, shipped or
