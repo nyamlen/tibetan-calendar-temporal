@@ -26,6 +26,7 @@ import {
 } from "./calendars.mjs";
 import { COLUMNS, IGNORED, LABELS, MONTHLY_COLUMNS } from "./columns.mjs";
 import { engineCalendar, loadEngine, occurrencesOf } from "./engine.mjs";
+import { PREDICTED } from "./settings.ts";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const args = process.argv.slice(2);
@@ -39,53 +40,9 @@ if (rabtenDir === undefined) {
 const surveyed = args.includes("--surveyed");
 const jsonOut = args.includes("--json") ? args[args.indexOf("--json") + 1] : undefined;
 
-// What each calendar's conventions were read to be, from the windows surveyed before the century
-// was run: Steinert 2024 to 2027, Lotsawa House 21 February 2023 to 25 February 2028 (their date
-// fixtures' windows); Rabten and FPMT from their whole recordings, so for those two a hit shows the
-// conventions can express the calendar, not that they predict it.
-//   doubled: which day of a doubled date; skipped: where a skipped date's day goes;
-//   yearlyMonth: which of two months with one number keeps a yearly day ("leap" is the first);
-//   byColumn: a column that departs from the calendar's own default.
-// Committed before the century run. Never edited after it: a miss is reported, not absorbed.
-// null: no case in the surveyed window, so nothing was predicted.
-const YEARLY_SECOND = { doubled: "second" };
-export const PREDICTED = {
-	fpmt: {
-		doubled: "both",
-		skipped: "omit",
-		yearlyMonth: "first",
-		byColumn: {
-			d15: { skipped: "preceding" },
-			d30: { doubled: "second", skipped: "following" },
-			losar: YEARLY_SECOND,
-			chotrul: YEARLY_SECOND,
-			sagaDawa: YEARLY_SECOND,
-			chokhor: YEARLY_SECOND,
-			lhabab: YEARLY_SECOND,
-			tsongkhapa: YEARLY_SECOND,
-		},
-	},
-	steinert: { doubled: "second", skipped: "preceding", yearlyMonth: "first", byColumn: {} },
-	// Lotsawa House's only yearly day is Losar, and no first month is doubled in the surveyed window.
-	// Its century was looked at before this was written (calendar-findings.md, "Lotsawa House prints
-	// Losar in both months when the first month is doubled"), so its
-	// yearlyMonth is recorded below as observed, never as predicted.
-	lotsawa: {
-		doubled: "first",
-		skipped: "following",
-		yearlyMonth: null,
-		byColumn: { d30: { skipped: "omit" } },
-	},
-	rabten: {
-		doubled: "first",
-		skipped: "following",
-		yearlyMonth: "first",
-		byColumn: { d30: { skipped: "preceding" } },
-	},
-	// Added after the century run, read from the same nine months it is compared over, so like
-	// Rabten's and FPMT's a hit shows the conventions can express the app, not that they predict it.
-	drukpa: { doubled: "first", skipped: "preceding", yearlyMonth: "first", byColumn: {} },
-};
+// What each calendar's conventions were predicted to be, PREDICTED, lives in settings.ts, which says
+// how they were read. This comparison reads PREDICTED alone, never settings.ts's OBSERVED: a miss is
+// reported, not absorbed.
 // Occurrences a fitted calendar is known to place otherwise, by the id this script gives them. Only
 // for FPMT and Rabten, whose conventions are read from all of their data; Steinert's and Lotsawa
 // House's are predictions, and a miss of theirs is reported, never listed here.
