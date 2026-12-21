@@ -811,6 +811,22 @@ Every result carries a `resolution` saying how it got there — one of `"exact"`
 exact one. The list is **open**: a later release may add a value, so a table of labels keyed on
 `resolution` needs a fallback for one it does not know.
 
+**If your centre's calendar has a holy day on a different day**, these fields are the first place to look, and the size of the difference says which:
+
+- **One day apart, and the date occurs twice that month**: `doubledDay`.
+  `'first'` gives the earlier of the two days, `'second'` the later and `'both'` the two.
+- **One day apart, and the date is skipped that month**: `skippedDay`.
+  `'preceding'` gives the day before the gap and `'following'` the day after it; if your calendar has nothing at all that month, it is `'omit'`.
+- **About a month apart, in a year with two months of that number**: `leapMonth`.
+  In Phugpa the leap month is the first of the two, so `'leap'` gives the earlier date and `'regular'` the later; in the Bhutanese calendar the leap month is the second, and it is the other way round.
+  `'both'` gives a date in each.
+- **One day apart, and the two calendars number the day itself differently**: not a convention but the calculation.
+  The tradition you pass decides it, for example `PHUGPA_A2_EXACT` instead of `PHUGPA_A2_ROUNDED`; those two rarely differ, and no setting matches a calendar that numbers its days by another rule.
+
+`losarFor` uses none of these fields: it gives the first day of the year in the tradition you pass.
+
+[Where the calendars put a holy day on different days](why-trust-these-dates.md#where-the-calendars-put-a-holy-day-on-different-days) shows which settings five published calendars use, and how often they differ because of them.
+
 #### Reading a config that is not yours
 
 A rule's `when` has a `type`, and the set of types is **open**: a later release may add one, so a

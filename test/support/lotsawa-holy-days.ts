@@ -15,13 +15,15 @@ export const LOTSAWA_CONVENTIONS: LabelConventions = {
 	doubledDay: "first",
 	skippedDay: "following",
 	// Its only yearly label is Losar, which it prints in both months of a doubled first month
-	// (docs/sources/calendar-findings.md, entry 1). No first month is doubled in this window, so no
+	// (docs/sources/calendar-findings.md, "Lotsawa House prints Losar in both months when the first
+	// month is doubled"). No first month is doubled in this window, so no
 	// case here can tell this value from another, and the test does not flip it.
 	leapMonth: "both",
 };
 
 const monthly = (...days: number[]) => ({ when: { type: "monthly", days } }) as const;
-// On a skipped 30 it prints no new moon (calendar-findings.md, entry 6).
+// On a skipped 30 it prints no new moon (calendar-findings.md, "Lotsawa House prints no new moon
+// when day 30 is skipped").
 const newMoon = { ...monthly(30), skippedDay: "omit" } as const;
 
 export const LOTSAWA: LabelCalendar = {
