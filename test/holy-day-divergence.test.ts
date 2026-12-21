@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { CalendarId, ColumnId } from "../scripts/evidence/holy-day-agreement/settings.ts";
 import { COLUMN_DATES, YEARLY_COLUMNS } from "../scripts/evidence/holy-day-agreement/settings.ts";
@@ -173,4 +174,78 @@ describe("the computed holy-day table", () => {
 	it("finds no difference on a plain day", () => {
 		for (const row of table.filter((r) => r.causes.length === 0)) expect(row.differ).toBe(0);
 	});
+});
+
+describe("the printed view, recorded-results.json's byHolyDay", () => {
+	// What christian-steinert, Lotsawa House and Rabten Choeling print over the century, as compare.mjs
+	// pins it. The occurrences carrying a one-off or a day numbered differently are set aside, on both
+	// sides, whether or not the calendars happen to agree on them; every other printed disagreement must
+	// be a computed one, and every computed one printed.
+	interface Recorded {
+		byHolyDay: {
+			scope: string;
+			result: Record<
+				string,
+				Record<string, { differing: string[]; groups: Record<string, number> }>
+			>;
+			setAside: string[];
+		}[];
+	}
+	const recorded = JSON.parse(
+		readFileSync(
+			new URL("../scripts/evidence/holy-day-agreement/recorded-results.json", import.meta.url),
+			"utf8",
+		),
+	) as Recorded;
+
+	it("the printed and computed disagreements coincide", () => {
+		const century = recorded.byHolyDay?.find((s) => s.scope === "the century, three");
+		expect(century).toBeDefined();
+		const columns = century?.result ?? {};
+		// Every occurrence carrying a one-off or a day numbered differently, agreeing or not.
+		const setAside = new Set(century?.setAside ?? []);
+		expect(setAside.size).toBeGreaterThan(0);
+		const computed = divergenceTable({
+			calendars: ["steinert", "lotsawa", "rabten"],
+			requireSeen: false,
+		});
+		const bad: string[] = [];
+		for (const column of COLUMNS) {
+			const printed = Object.values(columns[column] ?? {})
+				.flatMap((row) => row.differing)
+				.filter((key) => !setAside.has(key));
+			const expected = computed
+				.filter((r) => r.column === column)
+				.flatMap((r) => r.differing)
+				.filter((key) => !setAside.has(key));
+			const onlyPrinted = printed.filter((k) => !expected.includes(k));
+			const onlyComputed = expected.filter((k) => !printed.includes(k));
+			if (onlyPrinted.length + onlyComputed.length > 0)
+				bad.push(
+					`${column}: printed only ${onlyPrinted.join(", ") || "-"}; computed only ${onlyComputed.join(", ") || "-"}`,
+				);
+			// And the calendars are grouped alike: per grouping, as many occurrences on each side. A row
+			// without either set-aside cause holds no set-aside occurrence.
+			const printedGroups: Record<string, number> = {};
+			for (const [label, row] of Object.entries(columns[column] ?? {})) {
+				if (label.includes("one-off") || label.includes("numbered differently")) continue;
+				for (const [partition, n] of Object.entries(row.groups))
+					printedGroups[partition] = (printedGroups[partition] ?? 0) + n;
+			}
+			const computedGroups: Record<string, number> = {};
+			for (const row of computed.filter((r) => r.column === column)) {
+				const partition = row.groups.map((g) => g.calendars.map((c) => c.id).join(" ")).join(" | ");
+				const n = row.differing.filter((key) => !setAside.has(key)).length;
+				if (n > 0) computedGroups[partition] = (computedGroups[partition] ?? 0) + n;
+			}
+			if (
+				JSON.stringify(Object.entries(printedGroups).sort()) !==
+				JSON.stringify(Object.entries(computedGroups).sort())
+			)
+				bad.push(
+					`${column} groups: printed ${JSON.stringify(printedGroups)}; computed ${JSON.stringify(computedGroups)}`,
+				);
+		}
+		expect(bad).toEqual([]);
+	}, 300_000);
 });

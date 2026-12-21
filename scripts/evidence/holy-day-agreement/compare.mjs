@@ -26,7 +26,7 @@ import {
 } from "./calendars.mjs";
 import { COLUMNS, IGNORED, LABELS, MONTHLY_COLUMNS } from "./columns.mjs";
 import { engineCalendar, loadEngine, occurrencesOf } from "./engine.mjs";
-import { PREDICTED } from "./settings.ts";
+import { PREDICTED, settingFor } from "./settings.ts";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const args = process.argv.slice(2);
@@ -592,6 +592,147 @@ const agreement = [
 	]),
 ];
 
+// ---- Step 5: per holy day, the occurrences on which the calendars mark different days, and why.
+// Its own loop, not pairwise()'s counters: a calendar that marks nothing counts as differing
+// ("notMarked"), and an occurrence carries every cause that applies, without precedence. The settings
+// are settings.ts's settingFor (PREDICTED with OBSERVED), so a calendar's consistent setting is not a
+// one-off here; test/support/holy-day-divergence.ts computes the same view from the engine alone, and
+// test/holy-day-divergence.test.ts holds the two to each other occurrence by occurrence.
+const ALPHABETICAL = ["steinert", "drukpa", "fpmt", "lotsawa", "rabten"];
+const CAUSE_ORDER = ["doubled", "skipped", "yearlyMonth", "a2", "numbered differently", "one-off"];
+const DISTANCES = ["notMarked", "aboutAMonth", "oneDay", "bothDays", "other"];
+const LEAP_MONTH = { first: "leap", second: "regular", both: "both" };
+const occurrenceById = {
+	rounded: new Map(occurrences.rounded.map((o) => [o.id, o])),
+	exact: new Map(occurrences.exact.map((o) => [o.id, o])),
+};
+const positionsOf = (occ) =>
+	occ.parts.flatMap((p) => [p.on, p.first, p.second, p.preceding, p.following]).filter(Boolean);
+function kindsOf(occ) {
+	const kinds = new Set(occ.parts.filter((p) => p.kind !== "plain").map((p) => p.kind));
+	if (occ.parts.length === 2) kinds.add("yearlyMonth");
+	return ["doubled", "skipped", "yearlyMonth"].filter((k) => kinds.has(k));
+}
+// The engine's marks under the calendar's settings, by settingFor, under its own a₂.
+function settingsMarks(cal) {
+	const columns = Object.keys(COLUMNS).filter((column) => printsColumn(cal, column));
+	const rules = columns.map((column) => {
+		const { month, day } = COLUMNS[column];
+		const s = settingFor(cal.id, column);
+		return {
+			id: column,
+			englishName: column,
+			when:
+				month === undefined
+					? { type: "monthly", days: [day] }
+					: { type: "annual", dates: [{ month, day }] },
+			doubledDay: s.doubled,
+			skippedDay: s.skipped,
+		};
+	});
+	const config = {
+		id: `${cal.id}-settings`,
+		englishName: "Settings",
+		doubledDay: "first",
+		skippedDay: "following",
+		leapMonth: LEAP_MONTH[settingFor(cal.id, columns[0]).yearlyMonth],
+		rules,
+	};
+	const tradition = A2[cal.id] === "rounded" ? PHUGPA_A2_ROUNDED : PHUGPA_A2_EXACT;
+	const marks = new Set();
+	for (let year = Number(cal.from.slice(0, 4)); year <= Number(cal.to.slice(0, 4)); year++) {
+		const from = Temporal.PlainDate.from({ year, month: 1, day: 1 });
+		const to = Temporal.PlainDate.from({ year, month: 12, day: 31 });
+		for (const o of engine.getObservances(from, to, config, tradition))
+			marks.add(`${o.date.isoDate} ${o.rule.id}`);
+	}
+	return marks;
+}
+const underSettings = Object.fromEntries(calendars.map((cal) => [cal.id, settingsMarks(cal)]));
+const daysApart = (a, b) => Math.abs(Temporal.PlainDate.from(a).until(b).days);
+// The farthest any day of one set lies from the nearest day of the other, as the computed view
+// measures it; "other" is a distance the computed view never meets.
+function distance(a, b) {
+	if (a.length === 0 || b.length === 0) return "notMarked";
+	const far = (from, to) =>
+		Math.max(...from.map((x) => Math.min(...to.map((y) => daysApart(x, y)))));
+	const apart = Math.max(far(a, b), far(b, a));
+	if (apart >= 25) return "aboutAMonth";
+	if (a.every((x) => b.includes(x)) || b.every((x) => a.includes(x))) return "bothDays";
+	return apart === 1 ? "oneDay" : "other";
+}
+function byHolyDay(scope, ids) {
+	const members = ALPHABETICAL.filter((id) => ids.includes(id)).map((id) =>
+		calendars.find((c) => c.id === id),
+	);
+	const result = {};
+	const of = {};
+	const setAside = [];
+	for (const occ of occurrences.rounded) {
+		const exact = occurrenceById.exact.get(occ.id);
+		if (exact === undefined) throw new Error(`${occ.id}: under one value of a₂ only`);
+		const printing = members.filter((c) => printsColumn(c, occ.column));
+		if (printing.length < 2) continue;
+		const positions = [...positionsOf(occ), ...positionsOf(exact)];
+		if (!members.every((c) => positions.every((iso) => awayFromEdges(c, `${iso} ${occ.column}`))))
+			continue;
+		const own = (c) => occurrenceById[A2[c.id]].get(occ.id);
+		if (printing.some((c) => undetermined(c, own(c)))) continue;
+		const causes = new Set([...kindsOf(occ), ...kindsOf(exact)]);
+		if (kindsOf(occ).join() !== kindsOf(exact).join()) causes.add("a2");
+		const days = printing.map((c) => [c.id, [...(assigned[c.id].get(occ.id) ?? [])].sort()]);
+		for (const [c, [, marked]] of printing.map((c, i) => [c, days[i]])) {
+			if (renumbered(c, own(c))) {
+				causes.add("numbered differently");
+				continue;
+			}
+			const computed = [
+				...new Set(
+					positionsOf(own(c)).filter((iso) => underSettings[c.id].has(`${iso} ${occ.column}`)),
+				),
+			].sort();
+			if (computed.join("+") !== marked.join("+")) causes.add("one-off");
+		}
+		const label = CAUSE_ORDER.filter((c) => causes.has(c)).join(", ") || "plain";
+		// Every occurrence a calendar numbers differently or places as a one-off, whether or not the
+		// calendars happen to agree on it: the computed view cannot see either.
+		if (causes.has("numbered differently") || causes.has("one-off")) setAside.push(occ.id);
+		of[occ.column] = (of[occ.column] ?? 0) + 1;
+		result[occ.column] ??= {};
+		result[occ.column][label] ??= { differ: 0, distances: {}, groups: {}, differing: [] };
+		const cell = result[occ.column][label];
+		const bySet = new Map();
+		for (const [id, marked] of days)
+			bySet.set(marked.join("+"), [...(bySet.get(marked.join("+")) ?? []), id]);
+		if (bySet.size < 2) continue;
+		const sets = [...bySet.entries()];
+		const partition = sets.map(([, cs]) => cs.join(" ")).join(" | ");
+		cell.groups[partition] = (cell.groups[partition] ?? 0) + 1;
+		let largest = "bothDays";
+		for (const [i, [a]] of sets.entries())
+			for (const [b] of sets.slice(i + 1)) {
+				const d = distance(a === "" ? [] : a.split("+"), b === "" ? [] : b.split("+"));
+				if (DISTANCES.indexOf(d) < DISTANCES.indexOf(largest) || d === "other") largest = d;
+			}
+		cell.distances[largest] = (cell.distances[largest] ?? 0) + 1;
+		cell.differ++;
+		cell.differing.push(occ.id);
+	}
+	for (const [column, rows] of Object.entries(result))
+		for (const label of Object.keys(rows)) rows[label] = { of: of[column], ...rows[label] };
+	return { scope, calendars: ids, result, setAside };
+}
+const holyDays = [
+	byHolyDay("FPMT's window, all four", ["fpmt", "steinert", "lotsawa", "rabten"]),
+	byHolyDay("the century, three", ["steinert", "lotsawa", "rabten"]),
+	byHolyDay("the Drukpa app's months, with the century three", [
+		"drukpa",
+		"steinert",
+		"lotsawa",
+		"rabten",
+	]),
+];
+
 // ---- Step 7: the Drukpa app's months worth a screenshot, 2023 to 2030 CE: those where a column it
 // prints falls on a doubled or skipped date or in a doubled month, under the a₂ its day numbers follow.
 // "held" means its recording already covers every day the occurrence could fall on.
@@ -662,6 +803,7 @@ const report = {
 	worthAScreenshot,
 	sensitivity,
 	columnTable,
+	byHolyDay: holyDays,
 	undetermined: Object.fromEntries(
 		calendars.map((c) => [
 			c.id,
@@ -713,6 +855,16 @@ for (const { scope, from, to, result } of agreement) {
 			console.log(
 				`  ${column} ${kind}: ${c.agree} of ${c.occurrences} agree; ${c.differ.length} differ; ${c.silentSomewhere} with a calendar silent; ${c.alone} marked by one calendar alone`,
 			);
+}
+
+for (const { scope, result } of holyDays) {
+	console.log(`\n== by holy day, ${scope}: occurrences on which the calendars mark different days`);
+	for (const [column, rows] of Object.entries(result))
+		for (const [label, row] of Object.entries(rows))
+			if (row.differ > 0)
+				console.log(
+					`  ${column} [${label}] ${row.differ} of ${row.of}; ${JSON.stringify(row.distances)}; ${JSON.stringify(row.groups)}`,
+				);
 }
 
 console.log("\n== Drukpa app months worth a screenshot, 2023 to 2030 CE");
@@ -803,5 +955,6 @@ function summaryOf(r) {
 		sensitivity: r.sensitivity,
 		columnTable: r.columnTable,
 		undetermined: r.undetermined,
+		byHolyDay: r.byHolyDay,
 	};
 }

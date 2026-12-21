@@ -23,12 +23,12 @@ Findings about the calendars themselves are logged in [calendar-findings.md](../
 - `engine.mjs` gives the engine's side: every day's date, and every occurrence of every column with the days it could fall on.
 - `settings.ts` is the one home of each calendar's settings: `PREDICTED`, the conventions predicted before the century was run; `OBSERVED`, settings seen in the century but never predicted; and `ONE_OFFS`, the occurrences on which a calendar departs from its own setting, each citing its entry in [calendar-findings.md](../../../docs/sources/calendar-findings.md).
   `compare.mjs` compares the calendars with the engine under `PREDICTED` alone, and `test/holy-day-settings.test.ts` holds all three to `recorded-results.json`.
-- `compare.mjs <steinert dir> <lotsawa dir> <rabten dir>` assigns each label to a column by its label and its date together, and reports where each calendar puts each column, how that compares with the engine under both values of `a₂`, which value of `a₂` each calendar's day numbers follow, and whether the calendars agree with each other, by kind of date.
+- `compare.mjs <steinert dir> <lotsawa dir> <rabten dir>` assigns each label to a column by its label and its date together, and reports where each calendar puts each column, how that compares with the engine under both values of `a₂`, which value of `a₂` each calendar's day numbers follow, and whether the calendars agree with each other, by kind of date and per holy day.
   It also prints the table below, the Drukpa months worth a screenshot, and the count that decided whether Steinert's and Lotsawa House's labels were worth a test.
   Its figures are pinned in `recorded-results.json` (`--write-recorded` rewrites it), and a run that differs exits non-zero.
 - `altered-recordings.mjs <steinert dir> <lotsawa dir> <rabten dir> <scratch dir>` runs `compare.mjs` on the unaltered recordings, which must pass, and then on ten altered copies, each of which must fail where the harness says it should show.
 
-Three generators and five suites outside this folder hold part of it in `npm test`; see [What the tests hold](#what-the-tests-hold).
+Three generators and six suites outside this folder hold part of it in `npm test`; see [What the tests hold](#what-the-tests-hold).
 
 ## How each calendar's conventions were predicted
 
@@ -119,6 +119,159 @@ In years with two months of one number, the three differences in the month choic
 Where the date is also doubled or skipped, the differences are Chökhor Düchen of 2024, in the first month 6 in every calendar but on its first day 4 in Rabten Choeling and its second in FPMT and Steinert, and Losar of 2084 (Tibetan 2211), whose first month has no day 1.
 Lotsawa House prints no Düchen days, so the yearly rows rest on the others.
 
+### Where the calendars put each holy day on different days
+
+For each holy day, the occurrences on which the calendars that print it mark different days, in each window above, and what the occurrence falls on.
+An occurrence is one year's instance of a yearly holy day, or one month's of a monthly one, and it carries every cause that applies: a doubled or a skipped date, two months with one number (for a yearly day), a day the two values of `a₂` number differently, a day a calendar [numbers differently](../../../docs/sources/calendar-findings.md#christian-steinert-numbers-545-days-of-the-century-differently-from-the-engine) from the engine under its own `a₂` (FPMT three days, christian-steinert 545, the others none), or a one-off, an occurrence a calendar places otherwise than its own setting.
+"How far apart" is the farthest any day one calendar marks lies from the nearest day another marks: one day; about a month, for a yearly day kept in the other of two months with one number; "one marks both days" of a doubled date where another marks one; or "one marks nothing".
+The last column lists the calendars alphabetically, a slash separating those that mark different days, with the number of occurrences where a row holds more than one grouping.
+On a plain date, for every holy day and in every window, the calendars agree.
+
+The one-offs, each with its entry in [calendar-findings.md](../../../docs/sources/calendar-findings.md):
+
+- FPMT, the new moon of November 2025 on both days 30 ([entry](../../../docs/sources/calendar-findings.md#fpmt-prints-no-tsog-or-protector-puja-on-a-skipped-25-or-29)).
+- christian-steinert, both days of the doubled 25s of June 2021, August 2049 and July 2066 and of the doubled 30 of October 2043 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-marks-both-days-of-four-doubled-dates)), and no New Year in 2084 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-tibetan-new-year-in-2084)).
+- Rabten Choeling, no new moon in October 2066 ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day)), and Losar 2084 in the second month 1 ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-puts-losar-2084-in-the-second-month-1)).
+
+The tables above hold each calendar's predictions as committed, so christian-steinert's seven skipped 30s count there as prediction misses; this section uses each calendar's settings from `settings.ts`, the predictions with the settings seen in the century (`OBSERVED`), so they count here as its setting.
+It also counts a calendar that marks nothing as differing, where "Whether the calendars agree with each other" sets such an occurrence apart, and it gives an occurrence every cause that applies, where that table gives it one.
+`test/holy-day-divergence.test.ts` holds the century's table to the one the engine computes from the settings alone (`test/support/holy-day-divergence.ts`): leaving aside the 465 occurrences a calendar numbers differently or places as a one-off, whether or not the calendars agree on them, the same occurrences differ, with the calendars grouped alike.
+
+#### FPMT's window, 2022–2026 CE (Tibetan 2148–2153), with christian-steinert, Lotsawa House and Rabten Choeling
+
+| Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
+|---|---|---|---|---|
+| **Losar** | all | **0 of 5** | | |
+| **Chötrul Düchen** | all | **0 of 5** | | |
+| **Saga Dawa Düchen** | all | **0 of 5** | | |
+| **Chökhor Düchen** | all | **1 of 5** | | |
+| | a doubled date and two months with one number | 1 | one day | christian-steinert, FPMT / Rabten Choeling |
+| **Lhabab Düchen** | all | **0 of 5** | | |
+| **Je Tsongkhapa's day** | all | **0 of 5** | | |
+| **8** | all | **4 of 62** | | |
+| | a doubled date | 2 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 2 | one day (1); one marks nothing (1) | christian-steinert / FPMT, Lotsawa House, Rabten Choeling (1); christian-steinert, Lotsawa House, Rabten Choeling / FPMT (1) |
+| **10** | all | **1 of 62** | | |
+| | a skipped date and a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
+| **15** | all | **3 of 62** | | |
+| | a doubled date | 1 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 1 | one day | christian-steinert, FPMT / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
+| **25** | all | **6 of 61** | | |
+| | a doubled date | 2 | one day | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 3 | one marks nothing | christian-steinert / FPMT / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House, Rabten Choeling |
+| **29** | all | **3 of 61** | | |
+| | a skipped date and a day numbered differently | 2 | one marks nothing | christian-steinert / FPMT / Lotsawa House |
+| | a day numbered differently | 1 | one day | christian-steinert / FPMT, Lotsawa House |
+| **30** | all | **4 of 61** | | |
+| | a doubled date | 2 | one day | christian-steinert, FPMT / Lotsawa House, Rabten Choeling |
+| | a doubled date and the two values of `a₂` and a one-off | 1 | one day | christian-steinert, Rabten Choeling / FPMT / Lotsawa House |
+| | a skipped date and a day numbered differently | 1 | one marks nothing | christian-steinert, Rabten Choeling / FPMT / Lotsawa House |
+
+#### The century, 2000–2100 CE (Tibetan 2126–2227): christian-steinert, Lotsawa House and Rabten Choeling
+
+| Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
+|---|---|---|---|---|
+| **Losar** | all | **8 of 101** | | |
+| | a doubled date | 4 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date and two months with one number and a one-off | 1 | one marks nothing | christian-steinert / Lotsawa House / Rabten Choeling |
+| | two months with one number | 3 | about a month | christian-steinert, Rabten Choeling / Lotsawa House |
+| **Chötrul Düchen** | all | **11 of 101** | | |
+| | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
+| | a skipped date | 6 | one day | christian-steinert / Rabten Choeling |
+| | a skipped date and a day numbered differently | 2 | one day | christian-steinert / Rabten Choeling |
+| | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
+| **Saga Dawa Düchen** | all | **4 of 101** | | |
+| | a doubled date | 3 | one day | christian-steinert / Rabten Choeling |
+| | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
+| **Chökhor Düchen** | all | **4 of 101** | | |
+| | a doubled date | 1 | one day | christian-steinert / Rabten Choeling |
+| | a doubled date and two months with one number | 1 | one day | christian-steinert / Rabten Choeling |
+| | a skipped date | 1 | one day | christian-steinert / Rabten Choeling |
+| | a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
+| **Lhabab Düchen** | all | **2 of 101** | | |
+| | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
+| **Je Tsongkhapa's day** | all | **16 of 101** | | |
+| | a doubled date | 2 | one day | christian-steinert / Rabten Choeling |
+| | a skipped date | 4 | one day | christian-steinert / Rabten Choeling |
+| | a skipped date and a day numbered differently | 6 | one day | christian-steinert / Rabten Choeling |
+| | a day numbered differently | 4 | one day | christian-steinert / Rabten Choeling |
+| **8** | all | **80 of 1,249** | | |
+| | a doubled date | 21 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date | 35 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 8 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 16 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| **10** | all | **71 of 1,249** | | |
+| | a doubled date | 29 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date | 28 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 8 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 6 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| **15** | all | **84 of 1,249** | | |
+| | a doubled date | 28 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a doubled date and a day numbered differently | 1 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date | 17 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 9 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 29 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| **25** | all | **91 of 1,249** | | |
+| | a doubled date | 27 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a doubled date and a day numbered differently | 3 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a doubled date and a one-off | 3 | one marks both days | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date | 13 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 32 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 13 | one day (12); one marks nothing (1) | christian-steinert / Lotsawa House, Rabten Choeling |
+| **29** | all | **60 of 1,249** | | |
+| | a doubled date | 20 | one day | christian-steinert / Lotsawa House |
+| | a doubled date and a day numbered differently | 1 | one marks nothing | christian-steinert / Lotsawa House |
+| | a skipped date | 5 | one day | christian-steinert / Lotsawa House |
+| | a skipped date and a day numbered differently | 20 | one day | christian-steinert / Lotsawa House |
+| | a day numbered differently | 14 | one day (13); one marks nothing (1) | christian-steinert / Lotsawa House |
+| **30** | all | **51 of 1,249** | | |
+| | a doubled date | 27 | one day | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a doubled date and the two values of `a₂` | 1 | one day | christian-steinert, Rabten Choeling / Lotsawa House |
+| | a doubled date and a one-off | 1 | one marks both days | christian-steinert / Lotsawa House, Rabten Choeling |
+| | a skipped date | 7 | one marks nothing | christian-steinert, Lotsawa House / Rabten Choeling |
+| | a skipped date and the two values of `a₂` | 1 | one day | christian-steinert, Lotsawa House / Rabten Choeling |
+| | a skipped date and a day numbered differently | 13 | one marks nothing | christian-steinert, Rabten Choeling / Lotsawa House |
+| | a skipped date and a day numbered differently and a one-off | 1 | one marks nothing | christian-steinert / Lotsawa House, Rabten Choeling |
+
+#### The Drukpa app's 35 months, with christian-steinert, Lotsawa House and Rabten Choeling
+
+| Holy day | Where it falls | Differ | How far apart | Calendars marking the same days |
+|---|---|---|---|---|
+| **Losar** | all | **0 of 4** | | |
+| **Chötrul Düchen** | all | **1 of 2** | | |
+| | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Rabten Choeling |
+| **Saga Dawa Düchen** | all | **0 of 4** | | |
+| **Chökhor Düchen** | all | **1 of 2** | | |
+| | a doubled date and two months with one number | 1 | one day | christian-steinert / the Drukpa app, Rabten Choeling |
+| **Lhabab Düchen** | all | **0 of 4** | | |
+| **Je Tsongkhapa's day** | all | **1 of 4** | | |
+| | a skipped date and a day numbered differently | 1 | one day | christian-steinert / Rabten Choeling |
+| **8** | all | **2 of 36** | | |
+| | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
+| | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
+| **10** | all | **1 of 35** | | |
+| | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
+| **15** | all | **5 of 37** | | |
+| | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
+| | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
+| | a day numbered differently | 2 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
+| **25** | all | **9 of 38** | | |
+| | a doubled date | 4 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
+| | a skipped date and a day numbered differently | 5 | one day | christian-steinert, the Drukpa app / Lotsawa House, Rabten Choeling |
+| **29** | all | **7 of 36** | | |
+| | a doubled date | 2 | one day | christian-steinert / the Drukpa app, Lotsawa House |
+| | a skipped date | 1 | one day | christian-steinert, the Drukpa app / Lotsawa House |
+| | a skipped date and a day numbered differently | 3 | one day | christian-steinert, the Drukpa app / Lotsawa House |
+| | a day numbered differently | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House |
+| **30** | all | **4 of 36** | | |
+| | a doubled date | 1 | one day | christian-steinert / the Drukpa app, Lotsawa House, Rabten Choeling |
+| | a doubled date and the two values of `a₂` | 1 | one day | christian-steinert, the Drukpa app, Rabten Choeling / Lotsawa House |
+| | a skipped date | 1 | one marks nothing | christian-steinert, Lotsawa House / the Drukpa app, Rabten Choeling |
+| | a skipped date and a day numbered differently | 1 | one marks nothing | christian-steinert, the Drukpa app, Rabten Choeling / Lotsawa House |
+
 ### The Drukpa Lunar Calendar app
 
 Its day numbers are in `test/fixtures/drukpa-app.ts`, 34 months compared with the app by Andreas (eight on 2026-12-16, twenty-six on 2026-12-20); those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot and not compared with the app by a person.
@@ -150,6 +303,7 @@ These run in `npm test`; the century runs above do not.
 - `test/validation/steinert-holy-days.test.ts`: Steinert's 635 practices of 2024–2027 (`test/fixtures/steinert-holy-days.ts`, generated by `scripts/fetch-steinert-fixtures.mjs` with the date fixture, which it refuses to change unasked) are the engine's under `PHUGPA_A2_ROUNDED` and its conventions, but for the fourteen marks of three days it numbers differently.
 - `test/validation/lotsawa-holy-days.test.ts`: Lotsawa House's 499 labels of 21 February 2023 to 25 February 2028 (`test/fixtures/lotsawa-holy-days.ts`, generated by `scripts/fetch-lotsawa-holy-days.mjs` from this folder's recording, which it refuses to use if a day differs from the date fixture) are the engine's under `PHUGPA_A2_ROUNDED` and its conventions, with no difference.
 - `test/holy-day-settings.test.ts`: `settings.ts` against the placements pinned in `recorded-results.json` (every value other than a column's setting is one of the calendar's listed `ONE_OFFS`, and every miss and exception there is listed, but for Steinert's seven skipped 30s, which are its setting) and against the conventions the four suites above use.
+- `test/holy-day-divergence.test.ts`: the century's `byHolyDay` in `recorded-results.json` against the table the engine computes from `settings.ts` alone, as [Where the calendars put each holy day on different days](#where-the-calendars-put-each-holy-day-on-different-days) says.
 
 Steinert's and Lotsawa House's tests were added because they hold cases FPMT's fixture does not.
 In their windows Steinert marks 8 occurrences on a doubled or skipped date or in a year with two such months, and Lotsawa House 15; FPMT's fixture has the same days for 2 of Steinert's and none of Lotsawa House's.
