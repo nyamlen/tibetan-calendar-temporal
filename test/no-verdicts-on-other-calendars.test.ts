@@ -26,6 +26,22 @@ const sentencesOf = (text: string) =>
 		.split(/\n\s*\n|\n(?=\s*(?:[-|#]|\d+\.) ?)|(?<=[.!?:])\s+(?=[^a-z\s])/)
 		.map((sentence) => sentence.replace(/\s+/g, " ").trim());
 
+const verdictsIn = (text: string) =>
+	sentencesOf(text)
+		.map((sentence) => sentence.replace(/\]\([^)]*\)/g, "]"))
+		.filter((sentence) => CALENDAR.test(sentence) && VERDICT.test(sentence));
+
+it("catches sentences these pages once had, and passes the ones that replaced them", () => {
+	const old = [
+		"Christian Steinert's site departs from that rule, and Lotsawa House sides with the engine on all 23.",
+		"The engine also gives three marks on days Rabten leaves blank, each from a skipped date.",
+		"The one it misses is Losar 2084, which Rabten prints on 7 March.",
+	];
+	expect(verdictsIn(`The rule is Janson's. ${old.join(" ")}`)).toEqual(old);
+	const now = "Christian Steinert's site gives it the name of the second.";
+	expect(verdictsIn(now)).toEqual([]);
+});
+
 it("no shipped sentence judges a compared calendar", () => {
 	const texts = PAGES.map((path) => [path, read(path)] as const);
 	for (const entry of readdirSync(new URL("src/", ROOT), { recursive: true })) {
@@ -35,10 +51,7 @@ it("no shipped sentence judges a compared calendar", () => {
 			texts.push([path, block.replace(/^\s*\/?\*+\/? ?/gm, "")]);
 	}
 	const found = texts.flatMap(([path, text]) =>
-		sentencesOf(text)
-			.map((sentence) => sentence.replace(/\]\([^)]*\)/g, "]"))
-			.filter((sentence) => CALENDAR.test(sentence) && VERDICT.test(sentence))
-			.map((sentence) => `${path}: ${sentence}`),
+		verdictsIn(text).map((sentence) => `${path}: ${sentence}`),
 	);
 	expect(found).toEqual([]);
 });

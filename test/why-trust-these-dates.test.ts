@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { ONE_OFFS, settingFor } from "../scripts/evidence/holy-day-agreement/settings.ts";
+import { OBSERVED, ONE_OFFS, settingFor } from "../scripts/evidence/holy-day-agreement/settings.ts";
 import * as astrology from "../src/astrology/index.js";
 import { isoToTibetan } from "../src/computation/conversion.js";
 import { royalEraFromYear } from "../src/computation/epoch.js";
@@ -429,6 +429,11 @@ const FINDINGS =
 
 /** What compare.mjs measured from the century recordings, which stay outside the repository. */
 const RECORDED: {
+	readonly placements: {
+		readonly drukpa: {
+			readonly skipped: Readonly<Record<string, Readonly<Record<string, number>>>>;
+		};
+	};
 	readonly numberedDifferently: Readonly<Record<string, readonly string[]>>;
 	readonly numberingEffect: Readonly<
 		Record<
@@ -458,6 +463,7 @@ const named = (keys: readonly string[]): Occurrence[] =>
 		if (found === undefined) throw new Error(`no occurrence ${key}`);
 		return found;
 	});
+const rowName = (r: { column: string; causes: readonly string[] }) => `${r.column} ${r.causes}`;
 const isYearly = (column: string) => !/^d\d+$/.test(column);
 const dayNumber = (iso: string, tradition = root.PHUGPA_A2_ROUNDED) =>
 	isoToTibetan(plain(iso), tradition).day;
@@ -483,6 +489,12 @@ const doubledDays = (key: string) => {
 };
 const LOSAR_YEARS = Array.from({ length: 101 }, (_, i) => 2127 + i);
 const PHUGPA_CONFIGS = [root.PHUGPA_A2_ROUNDED, root.PHUGPA_A2_EXACT];
+
+/** Every setting `settings.ts` lists as seen in the century and never predicted. */
+const OBSERVED_SETTINGS = Object.values(OBSERVED).flatMap(({ byColumn, ...own }) => [
+	...Object.keys(own),
+	...Object.values(byColumn ?? {}).flatMap((column) => Object.keys(column)),
+]);
 
 const HOLY_DAY_CLAIMS: readonly Claim[] = [
 	{
@@ -659,7 +671,9 @@ const HOLY_DAY_CLAIMS: readonly Claim[] = [
 			const onlyFpmt = unseen.every((r) => r.notSeen.join() === "fpmt");
 			return [
 				when(
-					onlyFpmt && unseen.join() === skippedYearly.join() && unseen.length > 0,
+					onlyFpmt &&
+						unseen.map(rowName).join("|") === skippedYearly.map(rowName).join("|") &&
+						unseen.length > 0,
 					word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1),
 					"another case is not seen",
 				),
@@ -702,13 +716,34 @@ const HOLY_DAY_CLAIMS: readonly Claim[] = [
 	{
 		what: "the windows the settings are read from",
 		pattern: said(
-			"FPMT's are read from {}–{} CE (Tibetan {}–{}), and Rabten Choeling's from the whole century. The Drukpa app's are read from its {} months above and from March 2028, whose Chötrul Düchen is its only yearly holy day seen on a skipped day.",
+			"FPMT's are read from {}–{} CE (Tibetan {}–{}), and Rabten Choeling's from the whole century. The Drukpa app's are read from its {} months above and from {}, whose {} is its only yearly holy day seen on a skipped day.",
 		),
 		expected: () => [
 			FPMT_WINDOW.first.year,
 			FPMT_WINDOW.last.year,
 			...tibetanYears(FPMT_WINDOW.first, FPMT_WINDOW.last),
 			word(DRUKPA_APP_MONTHS.length),
+			...(() => {
+				const seen = Object.entries(RECORDED.placements.drukpa.skipped).filter(([c]) =>
+					isYearly(c),
+				);
+				const days = occurrences("chotrul")
+					.filter((o) => o.kinds.exact.includes("skipped"))
+					.map((o) => (o.marks.drukpa ?? [""])[0] as string)
+					.filter((iso) => iso >= "2023-01-01" && iso <= "2030-12-31");
+				const [iso = ""] = days;
+				const outside = !DRUKPA_APP_MONTHS.some((m) => iso.startsWith(m.yearMonth));
+				const [[column, values] = ["", {}], ...more] = seen;
+				const once = Object.values(values).join() === "1" && more.length === 0;
+				return [
+					when(
+						days.length === 1 && outside,
+						`${monthName(plain(iso))} ${plain(iso).year}`,
+						"among the months above",
+					),
+					when(once && column === "chotrul", "Chötrul Düchen", `${seen}`),
+				];
+			})(),
 		],
 	},
 	{
@@ -717,7 +752,7 @@ const HOLY_DAY_CLAIMS: readonly Claim[] = [
 			"then checked against the whole century. {} were seen only there: christian-steinert prints no new moon when day {} is skipped, and Lotsawa House prints Losar in {} months when the first month is doubled.",
 		),
 		expected: () => [
-			word(2),
+			word(OBSERVED_SETTINGS.length),
 			when(settingFor("steinert", "d30").skipped === "omit", 30, "it prints one"),
 			settingFor("lotsawa", "losar").yearlyMonth,
 		],
@@ -804,7 +839,7 @@ const HOLY_DAY_CLAIMS: readonly Claim[] = [
 	{
 		what: "the days two lunar days end on, and the others",
 		pattern: said(
-			"On {} of the {} days {} lunar days end on the same calendar day: christian-steinert gives it the number of the second, and the engine the number of the first, by Janson's rule quoted [above](#the-tibetan-phugpa-calendar). The other {} all fall between {} and {} July; what causes them is not known.",
+			"On {} of the {} days two lunar days end on the same calendar day: christian-steinert gives it the number of the second, and the engine the number of the first, by Janson's rule quoted [above](#the-tibetan-phugpa-calendar). The other {} all fall between {} and {} July; what causes them is not known.",
 		),
 		expected: () => {
 			const days = steinertNumbers();
@@ -813,7 +848,6 @@ const HOLY_DAY_CLAIMS: readonly Claim[] = [
 			return [
 				days.length - others.length,
 				days.length,
-				word(2),
 				when(july.length === others.length, others.length, "not all in July"),
 				Math.min(...july.map((d) => d.day)),
 				Math.max(...july.map((d) => d.day)),
