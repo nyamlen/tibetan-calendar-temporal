@@ -420,6 +420,8 @@ In Tibetan year 2154, Phugpa's leap month is month 2 and Bhutan's is month 5, so
 The lunation on either side carries the same number in both but is the leap month in only one, Phugpa's leap 2 before them and Bhutan's leap 5 after, and from month 6 the two agree again.
 20 May 2027 is the fifteenth of month 3 under Phugpa and of month 4 under Bhutan.
 The observance config's conventions — which half of a doubled day, where a skipped day goes, which of two months sharing a number — are applied to the doubled days, skipped days and leap months the tradition computes, so changing the tradition can also change which convention a rule needs.
+A `TraditionConfig` has no such settings, so the two never override each other.
+The only override is within the observance config: a rule's own `doubledDay`, `skippedDay` or `leapMonth` replaces the config's default for that rule.
 
 ### What kind of day it is
 
@@ -803,7 +805,16 @@ effective while doing nothing:
 |---|---|---|---|
 | `doubledDay` | `'first'` `'second'` `'both'` | `'second'` | Which half of a doubled day carries the observance, or both |
 | `skippedDay` | `'preceding'` `'following'` `'omit'` | `'preceding'` | Whether a skipped day moves to the day before, the day after, or vanishes that month. `'omit'` is refused on a `counted` rule |
-| `leapMonth` | `'leap'` `'regular'` `'both'` | `'leap'` | Which of two months sharing a number an annual rule falls in |
+| `leapMonth` | `'leap'` `'regular'` `'both'` | `'leap'` | Which of two months sharing a number an `annual`, `counted` or `period` rule uses |
+
+Which of the three conventions a rule reads depends on its form:
+
+| Form | Reads |
+|---|---|
+| `annual`, `counted` | all three |
+| `monthly` | `doubledDay`, `skippedDay`; it is kept in both months of a leap pair |
+| `period` | `leapMonth` |
+| `western`, `formula` | none |
 
 Every result carries a `resolution` saying how it got there — one of `"exact"`,
 `"firstOfDoubled"`, `"secondOfDoubled"`, `"dayBeforeSkipped"`, `"dayAfterSkipped"`, `"inPeriod"` or

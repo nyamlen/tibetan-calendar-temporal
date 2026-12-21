@@ -39,6 +39,8 @@ import {
 	EXAMPLE_OBSERVANCES,
 	getObservances,
 	nextObservance,
+	type ObservanceConfig,
+	type ObservanceWhen,
 	observancesOn,
 } from "../src/observances/index.js";
 import { parseTibetanDate } from "../src/parse.js";
@@ -626,6 +628,79 @@ describe("guide examples", () => {
 				expect(refusal?.code).toBeUndefined();
 			} finally {
 				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+	});
+
+	describe("which conventions each form reads", () => {
+		const SETTINGS = {
+			doubledDay: "first",
+			skippedDay: "following",
+			leapMonth: "regular",
+		} as const;
+		const names = Object.keys(SETTINGS) as (keyof typeof SETTINGS)[];
+		const FORMS: Record<ObservanceWhen["type"], ObservanceWhen> = {
+			monthly: { type: "monthly", days: [8] },
+			annual: { type: "annual", dates: [{ month: 4, day: 15 }] },
+			period: { type: "period", first: { month: 4, day: 1 }, last: { month: 4, day: 30 } },
+			western: { type: "western", month: 7, day: 6 },
+			formula: { type: "formula", formula: "lunarDayPlusWeekdayMod4" },
+			counted: {
+				type: "counted",
+				anchor: { month: 1, day: 15 },
+				waxingDays: 15,
+				waningDays: { oddMonth: 14, evenMonth: 15 },
+			},
+		};
+		const configOf = (rule: Omit<ObservanceConfig["rules"][number], "id" | "englishName">) =>
+			({
+				...EXAMPLE_OBSERVANCES,
+				id: "forms",
+				rules: [{ id: "r", englishName: "R", ...rule }],
+			}) as ObservanceConfig;
+		const rows = tableRows("| Form | Reads |");
+
+		it("lists every form once, and a rule may set exactly the conventions its row gives", () => {
+			expect(rows.flatMap((row) => backticked(row[0])).sort()).toEqual(Object.keys(FORMS).sort());
+			for (const row of rows) {
+				const cell = row[1] ?? "";
+				const reads: string[] = cell === "all three" ? names : backticked(cell);
+				expect(reads.length === 0, cell).toBe(cell === "none");
+				for (const form of backticked(row[0]) as ObservanceWhen["type"][]) {
+					for (const name of names) {
+						const config = configOf({ when: FORMS[form], [name]: SETTINGS[name] });
+						const code = thrownBy(() => observancesOn(iso("2026-01-01"), config))?.code;
+						expect(code, `${name} on ${form}`).toBe(
+							reads.includes(name) ? undefined : INVALID_CONFIG,
+						);
+					}
+				}
+			}
+		});
+
+		it("keeps a monthly rule in both months of a leap pair, whatever the leapMonth default", () => {
+			const row = rows.find((r) => backticked(r[0]).includes("monthly"));
+			expect(row?.[1]).toContain("it is kept in both months of a leap pair");
+			for (const tradition of [
+				PHUGPA_A2_ROUNDED,
+				PHUGPA_A2_EXACT,
+				BHUTAN_A2_ROUNDED,
+				BHUTAN_A2_EXACT,
+			]) {
+				const leap = leapMonthNumberFor(2154, tradition);
+				const twins = monthsFor(2154, tradition).filter((m) => m.month === leap);
+				expect(twins).toHaveLength(2);
+				for (const leapMonth of ["regular", "leap", "both"] as const) {
+					// `skippedDay: "preceding"` keeps the rule in a month whose 8th is skipped.
+					const config = {
+						...configOf({ when: FORMS.monthly, doubledDay: "first", skippedDay: "preceding" }),
+						leapMonth,
+					};
+					for (const { firstDay, lastDay } of twins) {
+						const found = getObservances(firstDay, lastDay, config, tradition);
+						expect(found, `${tradition.id} ${leapMonth} from ${firstDay}`).toHaveLength(1);
+					}
+				}
 			}
 		});
 	});
@@ -1537,6 +1612,63 @@ describe("what a tradition config holds, and making your own", () => {
 });
 
 describe("how the two kinds of config meet", () => {
+	it("is right that no tradition config has the conventions, and that a rule's own value wins", () => {
+		expect(guideText).toContain(
+			"A `TraditionConfig` has no such settings, so the two never override each other.",
+		);
+		expect(guideText).toContain(
+			"a rule's own `doubledDay`, `skippedDay` or `leapMonth` replaces the config's default for that rule.",
+		);
+		const conventions = {
+			doubledDay: "first",
+			skippedDay: "preceding",
+			leapMonth: "leap",
+		} as const;
+		for (const tradition of [
+			PHUGPA_A2_ROUNDED,
+			PHUGPA_A2_EXACT,
+			BHUTAN_A2_ROUNDED,
+			BHUTAN_A2_EXACT,
+		]) {
+			expect(Object.keys(tradition).filter((key) => key in conventions)).toEqual([]);
+		}
+		// Phugpa's 2154 has two months 2. The dates come from the year's own months, so each
+		// setting is tried where its two values give different days.
+		const months = monthsFor(2154);
+		const plain = months.filter((m) => m.month !== 2);
+		const doubled = plain.find((m) => m.doubledDays.length > 0);
+		const skipped = plain.find((m) => m.skippedDays.length > 0);
+		const cases = [
+			["doubledDay", "first", "second", { month: doubled?.month, day: doubled?.doubledDays[0] }],
+			[
+				"skippedDay",
+				"preceding",
+				"following",
+				{ month: skipped?.month, day: skipped?.skippedDays[0] },
+			],
+			["leapMonth", "leap", "regular", { month: 2, day: 15 }],
+		] as const;
+		for (const [name, first, second, date] of cases) {
+			const dayUnder = (byDefault: string, own?: string) => {
+				const rule = { id: "r", englishName: "R", when: { type: "annual", dates: [date] } };
+				const config = {
+					id: "own",
+					englishName: "Own",
+					...conventions,
+					[name]: byDefault,
+					rules: [own === undefined ? rule : { ...rule, [name]: own }],
+				} as unknown as ObservanceConfig;
+				return getObservances(iso("2027-01-01"), iso("2028-03-31"), config)
+					.filter((o) => o.date.year === 2154)
+					.map((o) => o.date.isoDate.toString());
+			};
+			expect(dayUnder(first), name).toHaveLength(1);
+			expect(dayUnder(first), name).not.toEqual(dayUnder(second));
+			expect(dayUnder(first, second), name).toEqual(dayUnder(second));
+			expect(dayUnder(second, first), name).toEqual(dayUnder(first));
+		}
+	});
+
 	it("prints the 2027 Saga Dawa Duchen it computes under each tradition", () => {
 		const block = fenceStarting("js", "const sagaDawa = (tradition) => getObservances(");
 		const sagaDawa = runBlock(
