@@ -50,6 +50,7 @@ import {
 import {
 	CALENDARS,
 	divergenceTable,
+	holyDayTotals,
 	type Occurrence,
 	occurrences,
 } from "./support/holy-day-divergence.js";
@@ -496,7 +497,121 @@ const OBSERVED_SETTINGS = Object.values(OBSERVED).flatMap(({ byColumn, ...own })
 	...Object.values(byColumn ?? {}).flatMap((column) => Object.keys(column)),
 ]);
 
+const totalOf = (column: string) => {
+	const total = holyDayTotals().find((t) => t.column === column);
+	if (total === undefined) throw new Error(`no holy day ${column}`);
+	return total;
+};
+const rowsOf = (column: string, causes?: string) =>
+	divergenceTable().filter(
+		(r) => r.column === column && (causes === undefined || r.causes.join() === causes),
+	);
+
 const HOLY_DAY_CLAIMS: readonly Claim[] = [
+	{
+		what: "the summary's window, and agreement on an ordinary date",
+		pattern: said(
+			"**In short**, over {}–{} CE (Tibetan {}–{}), with each calendar's settings: - **On an ordinary date the calendars {}**, on every holy day.",
+		),
+		expected: () => {
+			const plainRows = divergenceTable().filter((r) => r.causes.length === 0);
+			const agree = plainRows.length === 12 && plainRows.every((r) => r.differ === 0);
+			return [2000, 2100, ...wholeYears(2000, 2100), when(agree, "agree", "they differ")];
+		},
+	},
+	{
+		what: "the summary of Losar",
+		pattern: said(
+			"**Losar differs in {} of {} years.** In {}, day 1 is doubled and the calendars are {} apart; in {}, the first month is doubled and Lotsawa House prints Losar in both, {} apart; in {} day 1 is skipped in a doubled first month.",
+		),
+		expected: () => {
+			const [doubled] = rowsOf("losar", "doubled");
+			const [month] = rowsOf("losar", "yearlyMonth");
+			const [skipped] = rowsOf("losar", "skipped,yearlyMonth");
+			const total = totalOf("losar");
+			if (!doubled || !month || !skipped) return ["<a row is missing>"];
+			const whole = doubled.differ + month.differ + skipped.differ === total.differ;
+			return [
+				when(whole, total.differ, "another cause"),
+				total.of,
+				doubled.differ,
+				when(Object.keys(doubled.distances).join() === "oneDay", "one day", "farther"),
+				month.differ,
+				when(Object.keys(month.distances).join() === "aboutAMonth", "about a month", "other"),
+				named(skipped.differing)
+					.map((o) => plain(o.span[0] as string).year)
+					.join(),
+			];
+		},
+	},
+	{
+		what: "the summary of the other yearly holy days",
+		pattern: said(
+			"**The other yearly holy days differ only on a doubled or skipped day, and always by {}**: Lhabab Düchen in {} of {} years, Saga Dawa Düchen and Chökhor Düchen in {}, Chötrul Düchen in {} and Je Tsongkhapa's day in {}.",
+		),
+		expected: () => {
+			const others = ["lhabab", "sagaDawa", "chokhor", "chotrul", "tsongkhapa"];
+			const differing = others.flatMap((c) => rowsOf(c)).filter((r) => r.differ > 0);
+			const asSaid = differing.every(
+				(r) =>
+					(r.causes.includes("doubled") || r.causes.includes("skipped")) &&
+					Object.keys(r.distances).join() === "oneDay",
+			);
+			const [lhabab, sagaDawa, chokhor, chotrul, tsongkhapa] = others.map(totalOf);
+			return [
+				when(asSaid, "one day", "another cause or distance"),
+				lhabab?.differ ?? "",
+				lhabab?.of ?? "",
+				when(sagaDawa?.differ === chokhor?.differ, chokhor?.differ ?? "", "two figures"),
+				chotrul?.differ ?? "",
+				tsongkhapa?.differ ?? "",
+			];
+		},
+	},
+	{
+		what: "the summary of the monthly practice days",
+		pattern: said(
+			"**The monthly practice days differ on every doubled or skipped day but {}.** So each differs in about {} to {} months of every hundred: day {} least often, in {} of {} months, and day {} most often, in {}.",
+		),
+		expected: () => {
+			const totals = holyDayTotals()
+				.filter((t) => !isYearly(t.column))
+				.sort((a, b) => a.differ - b.differ);
+			const [least, most] = [totals[0], totals.at(-1)];
+			if (least === undefined || most === undefined) return ["<no monthly day>"];
+			const irregular = totals
+				.flatMap((t) => occurrences(t.column))
+				.filter((o) => o.causes.includes("doubled") || o.causes.includes("skipped")).length;
+			const differ = totals.reduce((sum, t) => sum + t.differ, 0);
+			return [
+				word(irregular - differ),
+				Math.round((100 * least.differ) / least.of),
+				Math.round((100 * most.differ) / most.of),
+				least.column.slice(1),
+				least.differ,
+				count(least.of),
+				most.column.slice(1),
+				most.differ,
+			];
+		},
+	},
+	{
+		what: "the summary of a₂",
+		pattern: said("**The two values of `a₂` matter for {} new moons and for {} yearly holy day.**"),
+		expected: () => {
+			const rows = divergenceTable().filter((r) => r.causes.includes("a2") && r.differ > 0);
+			const moons = rows.filter((r) => r.column === "d30").reduce((n, r) => n + r.differ, 0);
+			const yearly = rows.some((r) => isYearly(r.column));
+			return [
+				when(
+					rows.every((r) => r.column === "d30"),
+					word(moons),
+					"another day",
+				),
+				when(!yearly, "no", "a"),
+			];
+		},
+	},
 	{
 		what: "the calendars compared, the cases they differ in, and agreement outside them",
 		pattern: said(

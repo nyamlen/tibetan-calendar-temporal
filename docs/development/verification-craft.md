@@ -69,9 +69,14 @@ by a rule, list every case the rule covers and check the agreeing ones too.
 Its set-aside list was first built from the differing occurrences, and so missed `2201/5 d29`, which christian-steinert numbers differently and which happens to agree in print: the computed side counted it, the printed side did not, and the comparison failed on a case it should not have seen.
 `compare.mjs` now lists every such occurrence, agreeing or not, as `setAside`.
 
+**And ask of each set-aside case whether its label explains it.** Three practices a calendar does not print at all were counted as "a day numbered differently", because a neighbouring day was; the label was true, and hid them until someone applied the calendar's own rule to its own numbers.
+
 **A comparison of which cases differ cannot see who differs from whom, so compare the grouping too.**
 The same test compared only the keys of the differing occurrences, and passed when christian-steinert's observed setting for a skipped 30 was removed: the seven 30s still differ, only with other calendars beside it.
 It now also compares, per holy day, how many occurrences each grouping of calendars has on each side, and that mutant fails it.
+
+**Joining objects compares only how many there are.** `a.join() === b.join()` over rows that are objects compares `"[object Object],…"` with itself, so two lists of the same length always match.
+Map each row to a name first, and mutate one row to see the check fail.
 
 ## Where a guard looks
 
@@ -282,6 +287,9 @@ An assertion against a restated copy compares the copy against itself.
 second definition — the day number alone, say — is a weaker claim under the same word, and cannot see
 a doubled-flag mismatch behind "agrees on every day". Moving a comparison into `test/support/` is a
 refactor to prove by mutation in **both** suites that call it.
+
+**A capture in a claim's pattern must not be able to stretch.** `(.+?)` is lazy but unbounded: it can start at an earlier match of the first words and run across paragraphs, and every figure it crosses then counts as claimed.
+Bound its length and stop it at a sentence's end, as `said()` in `test/why-trust-these-dates.test.ts` does.
 
 **A guard comparing two documents is no guard if they share an error.** Anchor every figure to data,
 and treat document-against-document agreement as a secondary check. `docs/development/testing.md` carried the

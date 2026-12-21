@@ -131,6 +131,8 @@ Simplified) governs a shipped or tabulated data column**, because house style ca
 `PREDICTED` is never edited after the century run, so a miss stays a miss; a setting seen later goes
 in `OBSERVED` and a single departure in `ONE_OFFS`, each citing its `calendar-findings.md` entry, and
 `test/holy-day-settings.test.ts` fails until every recorded placement is accounted for.
+**The trust page's two holy-day tables are written by `pageTable()` in `test/support/holy-day-page-tables.ts`**: when a setting
+changes, print it from a throwaway test and paste the result; never edit a row by hand, because the claim's failure message is lower-cased.
 
 ### Quote the right window
 
