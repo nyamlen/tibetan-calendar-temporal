@@ -63,7 +63,8 @@
  * notes, the yearly anchor, the Losar exclusion and how a leap month counts on Rabten Choeling's schedule, which states no
  * method and which the rule reproduces in full.
  * It overrides the config's conventions with `doubledDay: "first"` and `skippedDay: "following"`,
- * the pair that reproduces that schedule. FPMT departs from it for one run in 2022 CE.
+ * the pair that reproduces that schedule.
+ * FPMT's calendar prints one run of sojongs in 2022 CE a day earlier.
  *
  * The **fire puja** is the `lunarDayPlusWeekdayMod4` formula: Lama Zopa Rinpoche's published rule,
  * applied as he gives it. FPMT's calendar also adjusts it around doubled and skipped days in a way

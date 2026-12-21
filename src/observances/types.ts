@@ -157,7 +157,7 @@ export type TibetanMonthDay = { readonly month: number; readonly day: number };
  *   How a leap month counts (by its own number's parity), the yearly anchor, 1/15, and `exclude` 1/1 (no sojong on Losar), with `leapMonth: "leap"`,
  *   `doubledDay: "first"` and `skippedDay: "following"`, are read from Rabten Choeling's schedule,
  *   which states no method and which the rule reproduces in full.
- *   FPMT's calendar departs from the rule for one run in 2022, which this form does not express.
+ *   FPMT's calendar prints one run of sojongs in 2022 a day earlier, which this form does not express.
  *   How far the rule agrees with Rabten's calendar, and the years measured, are
  *   in `docs/why-trust-these-dates.md`. **`skippedDay: "omit"`
  *   is refused**, set on the rule or inherited from the config: an omitted anchor leaves that year

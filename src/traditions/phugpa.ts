@@ -180,7 +180,7 @@ export const PHUGPA_A2_ROUNDED: TraditionConfig = deepFreeze({
  *   {@link TibetanDate.isLeapMonth} marks the first.
  * - **Janson's divergence dates**, which are reproduced, but come from the same paper the
  *   arithmetic does, so they are not external.
- * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar side with
+ * - **Two negative controls**: Lotsawa House's calculator and FPMT's calendar give the day numbers of
  *   {@link PHUGPA_A2_ROUNDED} on the divergence dates they cover, and the suites assert that this config
  *   differs from them there.
  *
