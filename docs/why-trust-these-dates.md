@@ -236,6 +236,18 @@ FPMT's calendar also adjusts it around doubled and skipped days in a way the pub
 
 If your centre's calendar and this package give Saga Dawa Düchen on different days, that is expected in some years, and the tables below say how often, by how much and why.
 
+**In short**, over 2000–2100 CE (Tibetan 2126–2227), with each calendar's settings:
+
+- **On an ordinary date the calendars agree**, on every holy day.
+- **Losar differs in 8 of 101 years.**
+  In 4, day 1 is doubled and the calendars are one day apart; in 3, the first month is doubled and Lotsawa House prints Losar in both, about a month apart; in 2084 day 1 is skipped in a doubled first month.
+- **The other yearly holy days differ only on a doubled or skipped day, and always by one day**: Lhabab Düchen in 2 of 101 years, Saga Dawa Düchen and Chökhor Düchen in 3, Chötrul Düchen in 10 and Je Tsongkhapa's day in 12.
+- **The monthly practice days differ on every doubled or skipped day but two.**
+  So each differs in about 4 to 6 months of every hundred: day 29 least often, in 47 of 1,249 months, and day 25 most often, in 78.
+- **The two values of `a₂` matter for two new moons and for no yearly holy day.**
+
+christian-steinert also numbers some days differently, which adds to these; that is described after the tables.
+
 On most dates the five calendars above put the holy days below on the same day.
 They can differ in three cases:
 
