@@ -64,6 +64,15 @@ mismatch list, because an icon on the engine's own day is not a mismatch. The ru
 support is false, and the count behind it ("2 of 2") was really 2 of 4. Before explaining a residual
 by a rule, list every case the rule covers and check the agreeing ones too.
 
+**A comparison that sets cases aside must list every case it sets aside, not only those that differ.**
+`test/holy-day-divergence.test.ts` compares the disagreements the calendars print with those the engine computes, leaving aside occurrences a calendar numbers differently.
+Its set-aside list was first built from the differing occurrences, and so missed `2201/5 d29`, which christian-steinert numbers differently and which happens to agree in print: the computed side counted it, the printed side did not, and the comparison failed on a case it should not have seen.
+`compare.mjs` now lists every such occurrence, agreeing or not, as `setAside`.
+
+**A comparison of which cases differ cannot see who differs from whom, so compare the grouping too.**
+The same test compared only the keys of the differing occurrences, and passed when christian-steinert's observed setting for a skipped 30 was removed: the seven 30s still differ, only with other calendars beside it.
+It now also compares, per holy day, how many occurrences each grouping of calendars has on each side, and that mutant fails it.
+
 ## Where a guard looks
 
 **A guard can be well-formed, correct, and aimed where the risk is not — and it then reports

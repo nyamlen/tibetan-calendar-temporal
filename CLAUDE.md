@@ -127,6 +127,11 @@ authored columns stay distinguishable. `word-boundaries.data.json` and `nasal-ru
 authored guards, not evidence. **House conventions govern prose; a published standard (THL
 Simplified) governs a shipped or tabulated data column**, because house style cannot be verified.
 
+**Each compared calendar's settings have one home, `scripts/evidence/holy-day-agreement/settings.ts`.**
+`PREDICTED` is never edited after the century run, so a miss stays a miss; a setting seen later goes
+in `OBSERVED` and a single departure in `ONE_OFFS`, each citing its `calendar-findings.md` entry, and
+`test/holy-day-settings.test.ts` fails until every recorded placement is accounted for.
+
 ### Quote the right window
 
 Validation windows live in `docs/development/testing.md`; cite the window whenever citing an agreement, and
