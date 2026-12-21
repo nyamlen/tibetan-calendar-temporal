@@ -198,6 +198,21 @@ describe("the printed view, recorded-results.json's byHolyDay", () => {
 		),
 	) as Recorded;
 
+	it("the evidence README's tables are recorded-results.json's", async () => {
+		// A computed specifier: a literal .mjs one fails typecheck (TS7016).
+		const { readmeTables, tablesMarkdown } = (await import(
+			new URL("../scripts/evidence/holy-day-agreement/by-holy-day-tables.mjs", import.meta.url).href
+		)) as {
+			readmeTables: (readme: string) => string;
+			tablesMarkdown: (recorded: unknown) => string;
+		};
+		const readme = readFileSync(
+			new URL("../scripts/evidence/holy-day-agreement/README.md", import.meta.url),
+			"utf8",
+		);
+		expect(readmeTables(readme)).toBe(tablesMarkdown(recorded));
+	});
+
 	it("the printed and computed disagreements coincide", () => {
 		const century = recorded.byHolyDay?.find((s) => s.scope === "the century, three");
 		expect(century).toBeDefined();
