@@ -23,7 +23,7 @@ Findings about the calendars themselves are logged in [calendar-findings.md](../
 - `engine.mjs` gives the engine's side: every day's date, and every occurrence of every column with the days it could fall on.
 - `settings.ts` is the one home of each calendar's settings: `PREDICTED`, the conventions predicted before the century was run; `OBSERVED`, settings seen in the century but never predicted; and `ONE_OFFS`, the occurrences on which a calendar departs from its own setting, each citing its entry in [calendar-findings.md](../../../docs/sources/calendar-findings.md).
   `compare.mjs` compares the calendars with the engine under `PREDICTED` alone, and `test/holy-day-settings.test.ts` holds all three to `recorded-results.json`.
-- `compare.mjs <steinert dir> <lotsawa dir> <rabten dir>` assigns each label to a column by its label and its date together, and reports where each calendar puts each column, how that compares with the engine under both values of `a₂`, which value of `a₂` each calendar's day numbers follow, and whether the calendars agree with each other, by kind of date and per holy day.
+- `compare.mjs <steinert dir> <lotsawa dir> <rabten dir>` assigns each label to a column by its label and its date together, and reports where each calendar puts each column, how that compares with the engine under both values of `a₂`, which value of `a₂` each calendar's day numbers follow, and whether the calendars agree with each other, by kind of date and per holy day, and what a calendar's own day numbers do to its holy days (`numberingEffect`).
   It also prints the table below, the Drukpa months worth a screenshot, and the count that decided whether Steinert's and Lotsawa House's labels were worth a test.
   Its figures are pinned in `recorded-results.json` (`--write-recorded` rewrites it), and a run that differs exits non-zero.
 - `by-holy-day-tables.mjs [--write]` builds the tables of [Where the calendars put each holy day on different days](#where-the-calendars-put-each-holy-day-on-different-days) from `recorded-results.json`, and `--write` puts them into this README; run it after `--write-recorded`.
@@ -134,6 +134,8 @@ The one-offs, each with its entry in [calendar-findings.md](../../../docs/source
 - FPMT, the new moon of November 2025 on both days 30 ([entry](../../../docs/sources/calendar-findings.md#fpmt-prints-no-tsog-or-protector-puja-on-a-skipped-25-or-29)).
 - christian-steinert, both days of the doubled 25s of June 2021, August 2049 and July 2066 and of the doubled 30 of October 2043 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-marks-both-days-of-four-doubled-dates)), and no New Year in 2084 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-tibetan-new-year-in-2084)).
 - Rabten Choeling, no new moon in October 2066 ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day)), and Losar 2084 in the second month 1 ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-puts-losar-2084-in-the-second-month-1)).
+
+Three practices that christian-steinert does not print, on its days 29 of October 2043 and 2066 and its day 25 of October 2060, are counted in the tables below as days numbered differently, because each stands beside such a day ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-practice-on-three-of-its-days-25-and-29)).
 
 The tables above hold each calendar's predictions as committed, so christian-steinert's seven skipped 30s count there as prediction misses; this section uses each calendar's settings from `settings.ts`, the predictions with the settings seen in the century (`OBSERVED`), so they count here as its setting.
 It also counts a calendar that marks nothing as differing, where "Whether the calendars agree with each other" sets such an occurrence apart, and it gives an occurrence every cause that applies, where that table gives it one.
@@ -276,14 +278,15 @@ It also counts a calendar that marks nothing as differing, where "Whether the ca
 
 ### The Drukpa Lunar Calendar app
 
-Its day numbers are in `test/fixtures/drukpa-app.ts`, 34 months compared with the app by Andreas (eight on 2026-12-16, twenty-six on 2026-12-20); those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot and not compared with the app by a person.
+Its day numbers are in `test/fixtures/drukpa-app.ts`, 34 months compared with the app by Andreas (eight on 2026-12-16, twenty-six on 2026-12-20); those of March 2028 are in `drukpa-readings.json`, read by Claude from his screenshot.
+Andreas checked its irregular days in the app on 2026-12-21: day 15 skipped, and day 1 of month 2 doubled, with no holy day on either.
 The fixture holds the dates of the 253 squares of its months, compared with the app by Andreas with the months.
 `drukpa-readings.json` holds the names of 102 squares, 95 of them in those months and 7 in March 2028:
 
 - 55 day views Andreas photographed on 2026-12-20, one for each listed square, transcribed by an AI model and held to the list and to the month views' day numbers; Claude looked at five of them directly.
   Their dates are therefore the app's; their names are a transcription no person has compared letter by letter with the app.
 - 2 Andreas read in the app on 2026-12-16 (27 July 2024 and 29 March 2027), named in his words.
-- 7 in March 2028, read by Claude from three screenshots; Andreas checked that no list entry falls between the screens.
+- 7 in March 2028, read by Claude from three screenshots; Andreas checked that no list entry falls between the screens, and on 2026-12-21 the names on day 14, among them Chötrul Düchen, in the app.
 - 38 day views Andreas photographed on 2026-12-20 in the 26 newer months: the 30 squares no holy-day column covers, 24 May 2026, and seven squares the comparison could not place by their date alone; 30 transcribed by an AI model, eight read by Claude.
 
 Andreas checked, when he took the first 55 day views, that they and the two he read cover every square the eight month views show.
@@ -306,6 +309,7 @@ These run in `npm test`; the century runs above do not.
 - `test/validation/lotsawa-holy-days.test.ts`: Lotsawa House's 499 labels of 21 February 2023 to 25 February 2028 (`test/fixtures/lotsawa-holy-days.ts`, generated by `scripts/fetch-lotsawa-holy-days.mjs` from this folder's recording, which it refuses to use if a day differs from the date fixture) are the engine's under `PHUGPA_A2_ROUNDED` and its conventions, with no difference.
 - `test/holy-day-settings.test.ts`: `settings.ts` against the placements pinned in `recorded-results.json` (every value other than a column's setting is one of the calendar's listed `ONE_OFFS`, and every miss and exception there is listed, but for Steinert's seven skipped 30s, which are its setting) and against the conventions the four suites above use.
 - `test/holy-day-divergence.test.ts`: the century's `byHolyDay` in `recorded-results.json` against the table the engine computes from `settings.ts` alone, as [Where the calendars put each holy day on different days](#where-the-calendars-put-each-holy-day-on-different-days) says, and that section's tables against what `by-holy-day-tables.mjs` builds from `recorded-results.json`.
+- `test/why-trust-these-dates.test.ts`: the figures the shipped page quotes from here, against `recorded-results.json`: christian-steinert's 545 days, the 84 holy days and 14 new moons they move or add (`numberingEffect`), and the single dates.
 
 Steinert's and Lotsawa House's tests were added because they hold cases FPMT's fixture does not.
 In their windows Steinert marks 8 occurrences on a doubled or skipped date or in a year with two such months, and Lotsawa House 15; FPMT's fixture has the same days for 2 of Steinert's and none of Lotsawa House's.

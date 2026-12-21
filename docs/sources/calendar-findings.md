@@ -61,8 +61,24 @@ Nothing in its output says why these four differ.
 
 Steinert's day numbers follow `PHUGPA_A2_ROUNDED` on all eight days of the century where the two values of `a₂` give different numbers, but on 545 days of the century its number is not the engine's under that config.
 23 of them are in 2024–2027 CE (Tibetan 2150–2154), the figure `test/validation/crosscheck.test.ts` holds.
+On all 545 its number is one higher than the engine's.
+On 531 of them two lunar days end on that calendar day: Steinert gives the number of the second and the engine, following Janson's rule, that of the first.
+The other 14 all fall between 19 and 27 July, in 2019, 2032, 2034, 2043, 2046, 2054, 2070, 2074, 2077, 2088 and 2094, eight of them where the engine doubles a day and Steinert doubles the next number; nothing in its output says why.
 On these days its holy days follow its own numbering (for example its full moon of 17 September 2024, a day it numbers 14, because it skips 15 where the engine skips 16), so they are counted as date differences in the README, not as a different placement of the holy day.
 Lotsawa House and Rabten Choeling number every day of the century as the engine does under their own value of `a₂`; FPMT differs on three days, documented in `docs/development/testing.md`.
+
+### christian-steinert prints no practice on three of its days 25 and 29
+
+Steinert prints "Tsog" on its day 25 and "Protector Puja" on its day 29 wherever it has such a day in the century, except on three:
+
+| Day | Steinert's number, and the days beside it | The engine's |
+|---|---|---|
+| 1 October 2043 | 29 (28, 30) | 29 (27, 30) |
+| 18 October 2060 | 25 (24, 26) | 25 (23, 26) |
+| 17 October 2066 | 29 (28, 30) | 29 (28, 29) |
+
+Each stands beside a day it [numbers differently](#christian-steinert-numbers-545-days-of-the-century-differently-from-the-engine), which is why the README counts them there and not as one-offs.
+Nothing in its output says why they are missing.
 
 ## Lotsawa House
 

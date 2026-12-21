@@ -722,6 +722,32 @@ function byHolyDay(scope, ids) {
 		for (const label of Object.keys(rows)) rows[label] = { of: of[column], ...rows[label] };
 	return { scope, calendars: ids, result, setAside };
 }
+// What a calendar's own numbering does to its holy days: every occurrence with a day it numbers
+// differently, by how its marks compare with the engine's under the calendar's settings.
+// docs/why-trust-these-dates.md quotes these figures.
+const numberingEffect = Object.fromEntries(
+	calendars
+		.filter((cal) => numberedDifferently[cal.id].length > 0)
+		.map((cal) => {
+			const effect = { same: 0, dayEarlier: [], onlyPrinted: [], notPrinted: [], other: [] };
+			for (const occ of occurrencesIn(cal)) {
+				if (!renumbered(cal, occ)) continue;
+				const marked = [...(assigned[cal.id].get(occ.id) ?? [])].sort();
+				const computed = [...new Set(positionsOf(occ))]
+					.filter((iso) => underSettings[cal.id].has(`${iso} ${occ.column}`))
+					.sort();
+				const earlier = computed.map((iso) =>
+					Temporal.PlainDate.from(iso).subtract({ days: 1 }).toString(),
+				);
+				if (marked.join() === computed.join()) effect.same++;
+				else if (marked.length === 0) effect.notPrinted.push(occ.id);
+				else if (computed.length === 0) effect.onlyPrinted.push(occ.id);
+				else if (marked.join() === earlier.join()) effect.dayEarlier.push(occ.id);
+				else effect.other.push(occ.id);
+			}
+			return [cal.id, effect];
+		}),
+);
 const holyDays = [
 	byHolyDay("FPMT's window, all four", ["fpmt", "steinert", "lotsawa", "rabten"]),
 	byHolyDay("the century, three", ["steinert", "lotsawa", "rabten"]),
@@ -798,6 +824,7 @@ const report = {
 	againstEngine,
 	a2Column,
 	numberedDifferently,
+	numberingEffect,
 	leapLabel,
 	agreement,
 	worthAScreenshot,
@@ -949,6 +976,7 @@ function summaryOf(r) {
 		againstEngine: r.againstEngine,
 		a2Column: r.a2Column,
 		numberedDifferently: r.numberedDifferently,
+		numberingEffect: r.numberingEffect,
 		leapLabel: r.leapLabel,
 		agreement: agreementSummary,
 		worthAScreenshot: r.worthAScreenshot,
