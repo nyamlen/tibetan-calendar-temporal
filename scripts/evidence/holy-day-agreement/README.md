@@ -298,6 +298,7 @@ Under `PHUGPA_A2_EXACT` and the conventions above, the engine gives the app's 23
 **Months from 2023 to 2030 CE worth a screenshot.**
 In these months a column the app prints falls on a doubled or skipped date or in a doubled month, under `PHUGPA_A2_EXACT`; "held" means the recording already covers it.
 The script lists 31, and all 31 are now held: the 26 not held before were photographed on 2026-12-20 and are in the fixture.
+March 2028 is in `drukpa-readings.json`.
 
 ### What the tests hold
 

@@ -14,6 +14,8 @@ Four points:
    A count with no facts behind it ("apart from six single occurrences") is not an explanation.
 3. **No verdict on another calendar**: no "departs", "misses", "leaves blank", "sides with" or "error".
    A fact is worded neutrally, and with care.
+   One sentence is kept by decision (Andreas, 2026-12-21): the page calls four of FPMT's printed yoga codes "almost certainly misprints", beside the evidence for it.
+   It is about four codes, not the calendar.
 4. **Where the engine has a setting instead of a rule**, the page says what the setting does and that the caller chooses it.
 
 "Shipped pages" are the pages the package ships, the `/** */` docblocks of `src/` included (they ship in the `.d.ts`), and the nyamlen site, which consumes the package.
