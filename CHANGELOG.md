@@ -3,6 +3,31 @@
 Every release states each change a consumer can see.
 A change in behaviour that raises no error is marked **Silent change**, because nothing in your code will tell you about it.
 
+## 2.0.1 — 2026-12-21
+
+No date changes and no code changes: only documentation, doc comments and the package description differ from 2.0.0.
+
+### Documentation
+
+- The trust page has a new section, "Where the calendars put a holy day on different days". For five Phugpa calendars over 2000–2100 CE it says how often each holy day differs, by how much and why. Losar differs in 8 of 101 years and Je Tsongkhapa's day in 12.
+- The trust page states which settings reproduce the holy days of four more calendars, each checked by a test:
+  - Rabten Choeling: 7,555 of 7,556 holy days, Guru Puja days and moons, 2000–2100 CE. The other is Losar 2084, which Rabten prints in the second of two months numbered 1.
+  - The Drukpa Lunar Calendar app: 220 of the 253 days it marks in 34 months of 2001–2030 CE. The other 33 are the app's own observances.
+  - christian-steinert: 624 of the 631 practices compared, 2024–2027 CE. The other seven fall beside a skipped day, where that calendar numbers the day by another rule.
+  - Lotsawa House: all 499 labels, February 2023 to February 2028 CE.
+- `PHUGPA_A2_EXACT` is now compared with 1,028 days of the Drukpa Lunar Calendar app, up from 243, and gives the app's month and day number on every one.
+- The guide explains every field of a tradition config and how to make your own, including one that marks the second month of a pair as the leap month.
+- The README and the guide say what each config decides about a holy day. The tradition config determines which Western day a Tibetan date falls on. The observance config decides which day keeps the holy day when that date is doubled or skipped, or its month occurs twice.
+- The guide lists which of `doubledDay`, `skippedDay` and `leapMonth` each rule form reads, and which one to change when your centre's calendar has a holy day on a different day.
+- Correction: the README no longer says that the engine can already express the Tsurphu and Mongolian calendars, or that adding Tsurphu needs no change to any computation module. Each will be exported once the engine can compute it exactly and its dates have been checked against an almanac of its own.
+- The README's comparison table compares libraries only. It adds `caltib` and a row for the constant `a₂`; Henning's software is described below the table.
+- Sentences about other calendars, in the trust page and the doc comments, state what each one prints, without judging it.
+- Every shipped document has a contents list. Two headings of how-it-is-calculated.md are reworded, so links to those two sections change.
+
+### Package metadata
+
+- The description says "holy days and practice days" instead of "observances", and no longer mentions phonetics, to stay within npm's 255 characters. The package still ships them.
+
 ## 2.0.0 — 2026-12-16
 
 No date changes: every configuration computes what it did in 1.2.0, and the default is the same one under its new name.
