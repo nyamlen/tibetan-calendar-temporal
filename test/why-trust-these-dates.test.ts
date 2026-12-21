@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { ONE_OFFS, settingFor } from "../scripts/evidence/holy-day-agreement/settings.ts";
 import * as astrology from "../src/astrology/index.js";
 import { isoToTibetan } from "../src/computation/conversion.js";
 import { royalEraFromYear } from "../src/computation/epoch.js";
@@ -46,6 +47,14 @@ import {
 	mansionDays,
 	mansionDisagreements,
 } from "./support/fpmt-yoga.js";
+import {
+	CALENDARS,
+	divergenceTable,
+	type Occurrence,
+	occurrences,
+} from "./support/holy-day-divergence.js";
+import { PAGE_NAMES, pageTable } from "./support/holy-day-page-tables.js";
+import { A2_OF, printedColumns } from "./support/holy-day-settings.js";
 import {
 	engineLabelMarks,
 	type LabelCalendar,
@@ -136,6 +145,7 @@ const NUMBER_WORDS: Record<number, string> = {
 	6: "six",
 	7: "seven",
 	8: "eight",
+	9: "nine",
 	10: "ten",
 	25: "twenty-five",
 	27: "twenty-seven",
@@ -402,7 +412,621 @@ const sideWord = (choice: string | undefined) =>
 const fromOf = (calendar: LabelCalendar) => plain(calendar.from);
 const toOf = (calendar: LabelCalendar) => plain(calendar.to);
 
+// ---- "Where the calendars put a holy day on different days" ----
+
+/** A sentence of the page word for word, each `{}` a value its claim computes. */
+const said = (sentence: string) =>
+	new RegExp(
+		sentence
+			.split("{}")
+			.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+			// Short, and never past a sentence's end: an open `.+?` would stretch from an earlier match of
+			// the first words, and its span would then hide every unclassified figure in between.
+			.join("((?:(?!\\. ).){1,80}?)"),
+	);
+const FINDINGS =
+	"https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md";
+
+/** What compare.mjs measured from the century recordings, which stay outside the repository. */
+const RECORDED: {
+	readonly numberedDifferently: Readonly<Record<string, readonly string[]>>;
+	readonly numberingEffect: Readonly<
+		Record<
+			"steinert" | "fpmt",
+			Readonly<Record<"dayEarlier" | "onlyPrinted" | "notPrinted" | "other", readonly string[]>>
+		>
+	>;
+	readonly byHolyDay: readonly {
+		readonly scope: string;
+		readonly result: Readonly<
+			Record<string, Readonly<Record<string, { readonly differing: readonly string[] }>>>
+		>;
+	}[];
+} = JSON.parse(
+	readFileSync(
+		new URL("../scripts/evidence/holy-day-agreement/recorded-results.json", import.meta.url),
+		"utf8",
+	),
+);
+
+/** The value, or a marker that fails the claim and says why. */
+const when = (holds: boolean, value: string | number, why: string) => (holds ? value : `<${why}>`);
+const named = (keys: readonly string[]): Occurrence[] =>
+	keys.map((key) => {
+		const column = key.split(" ")[1] as Parameters<typeof occurrences>[0];
+		const found = occurrences(column).find((o) => o.key === key);
+		if (found === undefined) throw new Error(`no occurrence ${key}`);
+		return found;
+	});
+const isYearly = (column: string) => !/^d\d+$/.test(column);
+const dayNumber = (iso: string, tradition = root.PHUGPA_A2_ROUNDED) =>
+	isoToTibetan(plain(iso), tradition).day;
+/** christian-steinert's differently numbered days: the date, its number and the engine's. */
+const steinertNumbers = () =>
+	(RECORDED.numberedDifferently.steinert ?? []).map((entry) => {
+		const [, iso = "", own, engine] = /^(\S+) (\d+), the engine (\d+)$/.exec(entry) ?? [];
+		return { iso, own: Number(own), engine: Number(engine) };
+	});
+/** Those on which two lunar days end: the engine's next number is two higher. */
+const endsTwoLunarDays = ({ iso, engine }: { iso: string; engine: number }) =>
+	(dayNumber(plain(iso).add({ days: 1 }).toString()) - engine + 30) % 30 === 2;
+const dayAndMonth = (iso: string) => `${plain(iso).day} ${monthName(plain(iso))}`;
+const both = (days: readonly string[]) => {
+	const [a, b] = days.map(plain);
+	if (a === undefined || b === undefined || days.length !== 2) return `<${days}>`;
+	return `${a.day} and ${b.day} ${monthName(b)} ${b.year}`;
+};
+/** The two days of a doubled occurrence, under the rounded value christian-steinert follows. */
+const doubledDays = (key: string) => {
+	const [o] = named([key]);
+	return o?.kinds.rounded.includes("doubled") ? o.span : [];
+};
+const LOSAR_YEARS = Array.from({ length: 101 }, (_, i) => 2127 + i);
+const PHUGPA_CONFIGS = [root.PHUGPA_A2_ROUNDED, root.PHUGPA_A2_EXACT];
+
+const HOLY_DAY_CLAIMS: readonly Claim[] = [
+	{
+		what: "the calendars compared, the cases they differ in, and agreement outside them",
+		pattern: said(
+			"On most dates the {} calendars above put the holy days below on the same day. They can differ in {} cases:",
+		),
+		expected: () => {
+			const plainRows = divergenceTable().filter((r) => r.causes.length === 0);
+			return [
+				when(
+					plainRows.length === 12 && plainRows.every((r) => r.differ === 0),
+					word(CALENDARS.length),
+					"they differ on a plain date",
+				),
+				word(
+					new Set(divergenceTable().flatMap((r) => r.causes.filter((cause) => cause !== "a2")))
+						.size,
+				),
+			];
+		},
+	},
+	{
+		what: "what a doubled day is",
+		pattern: said(
+			"**A doubled day**: two calendar days have the same number. Each calendar has its own setting for which one it keeps.",
+		),
+		notAssertable: "a definition",
+	},
+	{
+		what: "what a doubled month is",
+		pattern: said(
+			"**A doubled month**: two months of the year have the same number. A yearly holy day can be kept in the first, the second or both.",
+		),
+		notAssertable: "a definition",
+	},
+	{
+		what: "the other ways the calendars differ",
+		pattern: said(
+			"now and then because of the two values of `a₂`, and in christian-steinert's calendar by another rule, described after the tables. Outside these cases, every calendar that marks one of the holy days in the tables marks it on the same day.",
+		),
+		notAssertable: "introduces what the claims below assert",
+	},
+	{
+		what: "the tables' window",
+		pattern: said(
+			"The tables are computed by this package over {}–{} CE (Tibetan {}–{}). Each calendar is given the settings read from its dates and its own value of `a₂`: `PHUGPA_A2_ROUNDED` for {}, {} and {}, `PHUGPA_A2_EXACT` for {} and {}.",
+		),
+		expected: () => [
+			2000,
+			2100,
+			...wholeYears(2000, 2100),
+			...PHUGPA_CONFIGS.flatMap((config) =>
+				CALENDARS.filter((c) => A2_OF[c] === config).map((c) => PAGE_NAMES[c]),
+			),
+		],
+	},
+	{
+		what: "how the tables' rows and distances are read",
+		pattern: said(
+			'divide that count by cause: one with several causes is counted once, in the row of its combination.** "How far apart" is the largest distance between any two of the calendars; "one marks nothing" means that at least one of them has no such day that month.',
+		),
+		notAssertable:
+			"says how the table is read; test/holy-day-divergence.test.ts holds the counting",
+	},
+	{
+		what: "which year a row's example is",
+		pattern: said("and is the row's first after 2026 CE, or its only one."),
+		notAssertable: "exampleOf in test/support/holy-day-page-tables.ts chooses by it, or throws",
+	},
+	{
+		what: "the table of the yearly holy days",
+		pattern: /(\| Holy day \| Where its date falls .+?\|) With these settings/,
+		expected: () => [pageTable("yearly").join(" ")],
+	},
+	{
+		what: "what a doubled month moves",
+		pattern: said(
+			"With these settings a doubled month moves only Losar, and only for {}, which prints it in both months; the other {} keep a yearly holy day in the first of the two. Losar {}, described below, is the one exception.",
+		),
+		expected: () => {
+			const moved = CALENDARS.filter((c) => settingFor(c, "losar").yearlyMonth === "both");
+			const others = CALENDARS.filter((c) => settingFor(c, "losar").yearlyMonth === "first");
+			const monthOnly = divergenceTable().filter((r) => r.causes.join() === "yearlyMonth");
+			const onlyLosar = monthOnly.every((r) => (r.column === "losar") === r.differ > 0);
+			const yearlyOneOffs = new Set(
+				Object.values(ONE_OFFS)
+					.flat()
+					.filter((key) => isYearly(key.split(" ")[1] as string)),
+			);
+			return [
+				when(onlyLosar, moved.map((c) => PAGE_NAMES[c]).join(), "another holy day moves"),
+				word(others.length),
+				[...yearlyOneOffs].map((key) => Number(key.split(" ")[0]) - 127).join(),
+			];
+		},
+	},
+	{
+		what: "the monthly days in a doubled month",
+		pattern: said(
+			"A doubled month causes no difference here: every calendar keeps these days in {} months, each by its own setting for a doubled or skipped day.",
+		),
+		expected: () => {
+			const unmarked = CALENDARS.flatMap((c) =>
+				printedColumns(c)
+					.filter((column) => !isYearly(column))
+					.flatMap((column) =>
+						occurrences(column).filter(
+							(o) =>
+								o.kinds.rounded.length + o.kinds.exact.length === 0 && o.marks[c]?.length !== 1,
+						),
+					),
+			);
+			return [when(unmarked.length === 0, "both", `${unmarked.length} not marked`)];
+		},
+	},
+	{
+		what: "the table of the monthly practice days",
+		pattern: /(\| Day of the month \| Where it falls .+?\|) \*\*How little/,
+		expected: () => [pageTable("monthly").join(" ")],
+	},
+	{
+		what: "how many of the dates the two values of a₂ number differently",
+		pattern: said(
+			"Over the whole century the two values number only {} of these dates differently, {} of them a yearly holy day. The calendars differ on {} of the four, the new moons of {} and {}.",
+		),
+		expected: () => {
+			const moved = [...new Set(divergenceTable().map((r) => r.column))]
+				.flatMap((column) => occurrences(column))
+				.filter((o) => o.causes.includes("a2"));
+			const differing = named(
+				divergenceTable()
+					.filter((r) => r.causes.includes("a2"))
+					.flatMap((r) => r.differing),
+			);
+			return [
+				word(moved.length),
+				when(!moved.some((o) => isYearly(o.column)), "none", "a yearly one"),
+				word(differing.length),
+				...differing.map((o) => {
+					const date = plain(o.span[0] as string);
+					return when(o.column === "d30", `${monthName(date)} ${date.year}`, `${o.key}`);
+				}),
+			];
+		},
+	},
+	{
+		what: "who marks which holy days",
+		pattern: said(
+			"Lotsawa House marks no yearly one but Losar, Rabten Choeling has no practice on day {}, and the Drukpa app is left out for Saga Dawa Düchen and Je Tsongkhapa's day, because no name was read on those dates.",
+		),
+		expected: () => {
+			const lacks = (c: (typeof CALENDARS)[number]) =>
+				[...new Set(divergenceTable().map((r) => r.column))].filter(
+					(column) => !printedColumns(c).includes(column),
+				);
+			const asSaid =
+				lacks("lotsawa").join() === "chotrul,sagaDawa,chokhor,lhabab,tsongkhapa" &&
+				lacks("drukpa").join() === "sagaDawa,tsongkhapa" &&
+				lacks("steinert").length + lacks("fpmt").length === 0;
+			return [when(asSaid, lacks("rabten").join().slice(1), "other holy days are missing")];
+		},
+	},
+	{
+		what: "what FPMT's years do not show",
+		pattern: said(
+			'FPMT\'s {} years have no yearly holy day on a skipped day; its [published guidance](https://fpmt.org/media/resources/dharma-dates/dates-explained/) says such days are "usually celebrated on the preceding day".',
+		),
+		expected: () => {
+			const unseen = divergenceTable().filter((r) => r.notSeen.length > 0);
+			const skippedYearly = divergenceTable().filter(
+				(r) => isYearly(r.column) && r.causes.includes("skipped"),
+			);
+			const onlyFpmt = unseen.every((r) => r.notSeen.join() === "fpmt");
+			return [
+				when(
+					onlyFpmt && unseen.join() === skippedYearly.join() && unseen.length > 0,
+					word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1),
+					"another case is not seen",
+				),
+			];
+		},
+	},
+	{
+		what: "which settings rest on another day's",
+		pattern: said(
+			'A setting seen on one monthly practice day is taken to hold for the calendar\'s others unless they show otherwise, and one seen on a yearly holy day for its other yearly ones: FPMT\'s "no day" on a skipped {} or {} is read from days {} and {}, and its yearly "second day", like the Drukpa app\'s yearly "first day", from one case, Chökhor Düchen {}.',
+		),
+		expected: () => {
+			const inWindow = (o: Occurrence) =>
+				o.span.every((iso) => iso >= "2022-01-04" && iso <= "2026-12-28");
+			const skippedIn = (["d8", "d10", "d25", "d29"] as const).map((column) => ({
+				day: column.slice(1),
+				seen: occurrences(column).some((o) => {
+					const numbered = FPMT_OBSERVANCES.filter((row) => o.span.includes(row.iso));
+					return (
+						inWindow(o) &&
+						o.causes.includes("skipped") &&
+						numbered.every((row) => row.day === dayNumber(row.iso))
+					);
+				}),
+			}));
+			const doubledYearly = (
+				["losar", "chotrul", "sagaDawa", "chokhor", "lhabab", "tsongkhapa"] as const
+			)
+				.flatMap((column) => occurrences(column))
+				.filter((o) => inWindow(o) && o.causes.includes("doubled") && o.marks.fpmt?.length === 1);
+			return [
+				...skippedIn.filter((c) => !c.seen).map((c) => c.day),
+				...skippedIn.filter((c) => c.seen).map((c) => c.day),
+				doubledYearly
+					.map((o) => when(o.column === "chokhor", o.span[0]?.slice(0, 4) ?? "", o.key))
+					.join(),
+			];
+		},
+	},
+	{
+		what: "the windows the settings are read from",
+		pattern: said(
+			"FPMT's are read from {}–{} CE (Tibetan {}–{}), and Rabten Choeling's from the whole century. The Drukpa app's are read from its {} months above and from March 2028, whose Chötrul Düchen is its only yearly holy day seen on a skipped day.",
+		),
+		expected: () => [
+			FPMT_WINDOW.first.year,
+			FPMT_WINDOW.last.year,
+			...tibetanYears(FPMT_WINDOW.first, FPMT_WINDOW.last),
+			word(DRUKPA_APP_MONTHS.length),
+		],
+	},
+	{
+		what: "the settings seen only in the century",
+		pattern: said(
+			"then checked against the whole century. {} were seen only there: christian-steinert prints no new moon when day {} is skipped, and Lotsawa House prints Losar in {} months when the first month is doubled.",
+		),
+		expected: () => [
+			word(2),
+			when(settingFor("steinert", "d30").skipped === "omit", 30, "it prints one"),
+			settingFor("lotsawa", "losar").yearlyMonth,
+		],
+	},
+	{
+		what: "what losarFor gives where day 1 or month 1 is irregular",
+		pattern: said(
+			"`losarFor` gives the day after the last day of the old year, which is how Janson defines the new year. So it is the {} of the two days when day 1 is doubled, the day {} when day 1 is skipped, and in the {} month when the first month is doubled.",
+		),
+		expected: () => {
+			const bad: string[] = [];
+			const seen = { doubled: 0, skipped: 0, month: 0 };
+			for (const config of PHUGPA_CONFIGS)
+				for (const year of LOSAR_YEARS) {
+					const iso = root.losarFor(year, config).isoDate;
+					const [before, on, next] = [-1, 0, 1].map((days) =>
+						isoToTibetan(iso.add({ days }), config),
+					);
+					if (before?.year !== year - 1 || on?.year !== year || on.month !== 1) bad.push(`${year}`);
+					if (on?.day === 1 && next?.day === 1) seen.doubled++;
+					if (on?.day === 2) seen.skipped++;
+					if (root.leapMonthNumberFor(year, config) === 1) {
+						seen.month++;
+						if (!on?.isLeapMonth) bad.push(`${year}: not the first month`);
+					}
+				}
+			const holds = bad.length === 0 && seen.doubled > 0 && seen.skipped > 0 && seen.month > 0;
+			return holds ? ["first", "after", "first"] : [`<${bad}>`];
+		},
+	},
+	{
+		what: "the conventions a caller sets",
+		pattern: said(
+			"the choice is the caller's: [the {} conventions](guide.md#the-three-conventions)",
+		),
+		expected: () => [word(["doubledDay", "skippedDay", "leapMonth"].length)],
+	},
+	{
+		// test/holy-day-divergence.test.ts, "the printed and computed disagreements coincide", holds the
+		// comparison itself; the claims below hold the two things set apart.
+		what: "what the comparison with the printed calendars sets apart",
+		pattern: said(
+			"where they differ from each other is what the tables say, apart from two things.",
+		),
+		notAssertable: "held by test/holy-day-divergence.test.ts",
+	},
+	{
+		what: "christian-steinert's differently numbered days",
+		pattern: said(
+			`The first is that christian-steinert's day number is {} higher than the engine's on [{} of the century's {} days](${FINDINGS}#christian-steinert-numbers-545-days-of-the-century-differently-from-the-engine)`,
+		),
+		expected: () => {
+			const days = steinertNumbers();
+			const apart = new Set(days.map((d) => (d.own - d.engine + 30) % 30));
+			const current = days.every((d) => dayNumber(d.iso) === d.engine);
+			return [
+				when(current, [...apart].map(word).join(), "the engine's numbers have changed"),
+				count(days.length),
+				count(plain("2000-01-01").until("2101-01-01", { largestUnit: "days" }).days),
+			];
+		},
+	},
+	{
+		what: "what its numbering does to its holy days",
+		pattern: said(
+			"So {} of them, {} of them yearly, fall one day earlier than in the tables; and in {} of the {} months whose day {} the engine skips, christian-steinert has a day 30 and prints the new moon on it.",
+		),
+		expected: () => {
+			const { dayEarlier, onlyPrinted, other } = RECORDED.numberingEffect.steinert;
+			const skipped = occurrences("d30").filter((o) => o.kinds.rounded.includes("skipped"));
+			return [
+				when(other.length === 0, dayEarlier.length, "marks elsewhere"),
+				dayEarlier.filter((key) => isYearly(key.split(" ")[1] as string)).length,
+				when(
+					onlyPrinted.every((key) => skipped.some((o) => o.key === key)),
+					onlyPrinted.length,
+					"another date",
+				),
+				skipped.length,
+				30,
+			];
+		},
+	},
+	{
+		what: "the days two lunar days end on, and the others",
+		pattern: said(
+			"On {} of the {} days {} lunar days end on the same calendar day: christian-steinert gives it the number of the second, and the engine the number of the first, by Janson's rule quoted [above](#the-tibetan-phugpa-calendar). The other {} all fall between {} and {} July; what causes them is not known.",
+		),
+		expected: () => {
+			const days = steinertNumbers();
+			const others = days.filter((d) => !endsTwoLunarDays(d));
+			const july = others.map((d) => plain(d.iso)).filter((d) => d.month === 7);
+			return [
+				days.length - others.length,
+				days.length,
+				word(2),
+				when(july.length === others.length, others.length, "not all in July"),
+				Math.min(...july.map((d) => d.day)),
+				Math.max(...july.map((d) => d.day)),
+			];
+		},
+	},
+	{
+		what: "the count of single dates",
+		pattern: said(
+			"The second is {} single dates that a calendar prints differently from its other dates of the same kind:",
+		),
+		expected: () => [
+			word(
+				new Set([
+					...ONE_OFFS.steinert,
+					...ONE_OFFS.lotsawa,
+					...ONE_OFFS.rabten,
+					...RECORDED.numberingEffect.steinert.notPrinted,
+				]).size,
+			),
+		],
+	},
+	{
+		what: "Losar 2084",
+		pattern: said(
+			`**Losar {} (Tibetan {}).** The first month is doubled, and the first of the two has no day 1. \`losarFor\` gives {}, the day after the old year ends. Lotsawa House prints Losar on {} and {}, as in the table; Rabten Choeling prints it on [{}](${FINDINGS}#rabten-choeling-puts-losar-2084-in-the-second-month-1), day {} of the second month, and christian-steinert prints [no New Year](${FINDINGS}#christian-steinert-prints-no-tibetan-new-year-in-2084).`,
+		),
+		expected: () => {
+			const [o] = named(["2211 losar"]);
+			const losar = root.losarFor(2211);
+			const rabten = rabtenComparison().find(
+				(d) => d.startsWith("Rabten ") && d.endsWith(" Losar"),
+			);
+			const printed = rabten?.slice(7, 17) ?? "";
+			const second = isoToTibetan(plain(printed), root.PHUGPA_A2_EXACT);
+			const oneOff =
+				ONE_OFFS.steinert.includes("2211 losar") && !ONE_OFFS.lotsawa.includes("2211 losar");
+			return [
+				losar.isoDate.year,
+				2211,
+				when(
+					losar.isLeapMonth && losar.day === 2,
+					dayAndMonth(losar.isoDate.toString()),
+					"regular",
+				),
+				...(o?.marks.lotsawa ?? []).map(dayAndMonth),
+				dayAndMonth(printed),
+				when(oneOff && second.month === 1 && !second.isLeapMonth, second.day, "elsewhere"),
+			];
+		},
+	},
+	{
+		what: "the new moon of October 2066",
+		pattern: said(
+			`**The new moon of {}.** Day {} is skipped. Rabten Choeling puts its other new moons with a skipped day 30 on the day before, which the engine gives as {}; it prints [no new moon that month](${FINDINGS}#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day).`,
+		),
+		expected: () => {
+			const [key, ...more] = ONE_OFFS.rabten.filter((k) => k.endsWith(" d30"));
+			const [o] = named([key ?? ""]);
+			const [iso = "", ...rest] = o?.marks.rabten ?? [];
+			const printed = [...RABTEN_MARKS].some(
+				(mark) => mark.startsWith(iso) && /new moon/.test(mark),
+			);
+			const alone = more.length === 0 && rest.length === 0 && !printed;
+			return [
+				when(alone, `${monthName(plain(iso))} ${plain(iso).year}`, "not one new moon"),
+				when(o?.kinds.exact.includes("skipped") === true, 30, "not skipped"),
+				dayAndMonth(iso),
+			];
+		},
+	},
+	{
+		what: "christian-steinert's four doubled days",
+		pattern: said(
+			`**{} doubled days.** christian-steinert prints the practice on [both days](${FINDINGS}#christian-steinert-marks-both-days-of-four-doubled-dates): day {} on {}, and day {} on {}. On other doubled days it prints it on the {}, and that is the day the engine gives with \`doubledDay\` set to \`'second'\`; \`'both'\` gives the two.`,
+		),
+		expected: () => {
+			const keys = ONE_OFFS.steinert.filter((key) => !key.endsWith(" losar"));
+			const on = (column: string) => keys.filter((key) => key.endsWith(` ${column}`));
+			return [
+				word(keys.length),
+				25,
+				on("d25")
+					.map((key) => both(doubledDays(key)))
+					.join(", ")
+					.replace(/, (?=[^,]*$)/, " and "),
+				30,
+				...on("d30").map((key) => both(doubledDays(key))),
+				settingFor("steinert", "d25").doubled,
+			];
+		},
+	},
+	{
+		what: "the three practices christian-steinert does not print",
+		pattern: said(
+			`**{} practices.** christian-steinert prints [no practice](${FINDINGS}#christian-steinert-prints-no-practice-on-three-of-its-days-25-and-29) on {} and {}, which it numbers {}, and on {}, which it numbers {}. In its other months it prints one on those numbers. The engine gives day 29 on {} and day 25 on {}; in {} day 29 is doubled, and \`'second'\` gives {}.`,
+		),
+		expected: () => {
+			const { notPrinted } = RECORDED.numberingEffect.steinert;
+			const [a, tsog, c, ...more] = named(notPrinted);
+			if (!a || !tsog || !c || more.length > 0) return [`<${notPrinted}>`];
+			const engine = (o: Occurrence) => o.marks.steinert?.[0] ?? "";
+			// Its own numbers: the engine's, but for the days RECORDED lists.
+			const own = (iso: string) =>
+				steinertNumbers().find((d) => d.iso === iso)?.own ?? dayNumber(iso);
+			const [firstHalf = ""] = c.span;
+			return [
+				word(notPrinted.length),
+				long(plain(engine(a))),
+				long(plain(firstHalf)),
+				when(own(engine(a)) === own(firstHalf), own(firstHalf), "two numbers"),
+				long(plain(engine(tsog))),
+				own(engine(tsog)),
+				long(plain(engine(a))),
+				long(plain(engine(tsog))),
+				when(
+					c.kinds.rounded.includes("doubled"),
+					`${monthName(plain(firstHalf))} ${plain(firstHalf).year}`,
+					"not doubled",
+				),
+				dayAndMonth(engine(c)),
+			];
+		},
+	},
+	{
+		what: "the count of FPMT's single dates",
+		pattern: said("FPMT's {} years have {} more, and the Drukpa app's months {}:"),
+		expected: () => {
+			const { dayEarlier, onlyPrinted, notPrinted, other } = RECORDED.numberingEffect.fpmt;
+			return [
+				word(FPMT_WINDOW.last.year - FPMT_WINDOW.first.year + 1),
+				word(
+					ONE_OFFS.fpmt.length +
+						dayEarlier.length +
+						onlyPrinted.length +
+						notPrinted.length +
+						other.length,
+				),
+				when(ONE_OFFS.drukpa.length === 0, "none", "some"),
+			];
+		},
+	},
+	{
+		what: "FPMT's new moon of November 2025",
+		pattern: said(
+			`**The new moon of {}.** FPMT's new-moon icon is on [both {} November](${FINDINGS}#fpmt-prints-no-tsog-or-protector-puja-on-a-skipped-25-or-29), the two days numbered {}. On its other {} doubled days 30 the icon is on the {}, the day the engine gives with \`'second'\`.`,
+		),
+		expected: () => {
+			const icons = new Set(
+				FPMT_OBSERVANCES.filter((row) => row.moon === "new").map((row) => row.iso),
+			);
+			const doubled = occurrences("d30").filter(
+				(o) =>
+					o.kinds.rounded.includes("doubled") &&
+					o.span.every((iso) => FPMT_OBSERVANCES.some((row) => row.iso === iso)),
+			);
+			const days = (o: Occurrence) => o.span.filter((iso) => dayNumber(iso) === 30);
+			const twice = doubled.filter((o) => days(o).every((iso) => icons.has(iso)));
+			const second = doubled.filter(
+				(o) => !icons.has(days(o)[0] ?? "") && icons.has(days(o)[1] ?? ""),
+			);
+			const [o] = twice;
+			if (o === undefined || twice.length !== 1) return [`<${twice.length} with two icons>`];
+			const [a = "", b = ""] = days(o);
+			return [
+				`${monthName(plain(b))} ${plain(b).year}`,
+				`${plain(a).day} and ${plain(b).day}`,
+				30,
+				word(doubled.length - 1),
+				when(second.length === doubled.length - 1, "second", "elsewhere"),
+			];
+		},
+	},
+	{
+		what: "the practice days FPMT numbers differently",
+		pattern: said(
+			"**{} of the [{} days FPMT numbers differently](#what-is-not-established).** {} is FPMT's day {}, and it prints tsog there; the engine numbers that day {} and skips {}. {} is the engine's day {}; FPMT numbers it {}, skips {}, and prints no Tara puja that month.",
+		),
+		expected: () => {
+			const row = (iso: string) => FPMT_OBSERVANCES.find((r) => r.iso === iso);
+			const [tsog = "", , tara = ""] = FPMT_NUMBERING_DAYS;
+			const month = isoToTibetan(plain(tara));
+			const taras = FPMT_OBSERVANCES.filter((r) => {
+				const d = isoToTibetan(plain(r.iso));
+				return (
+					d.year === month.year &&
+					d.month === month.month &&
+					d.isLeapMonth === month.isLeapMonth &&
+					(r.labels ?? []).some((label) => /Tara/.test(label))
+				);
+			});
+			const next = plain(tara).add({ days: 1 }).toString();
+			return [
+				word(
+					RECORDED.numberingEffect.fpmt.onlyPrinted.length +
+						RECORDED.numberingEffect.fpmt.notPrinted.length,
+				),
+				word(FPMT_NUMBERING_DAYS.length),
+				long(plain(tsog)),
+				when((row(tsog)?.labels ?? []).includes("Tsog"), row(tsog)?.day ?? "", "no tsog"),
+				dayNumber(tsog),
+				dayNumber(tsog) - 1,
+				long(plain(tara)),
+				dayNumber(tara),
+				row(tara)?.day ?? "",
+				when(taras.length === 0 && row(next)?.day === 9, 8, "a Tara puja, or no skip"),
+			];
+		},
+	},
+];
+
 const CLAIMS: readonly Claim[] = [
+	...HOLY_DAY_CLAIMS,
 	// What has been checked, and over what years
 	{
 		what: "the both-eras rule, as the page states it",
@@ -627,7 +1251,8 @@ const CLAIMS: readonly Claim[] = [
 	},
 	{
 		what: "Lotsawa House on christian-steinert's differing days",
-		pattern: /Lotsawa House sides with the engine on all (\d+)\./,
+		pattern:
+			/gives it the name of the second, and Lotsawa House gives the same number as the engine on all (\d+)\./,
 		expected: () => {
 			const steinert = sourceNamed("christian-steinert");
 			const lotsawa = sourceNamed("Lotsawa House");
@@ -644,7 +1269,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the sources agreeing on every day, and the leap months they span",
 		pattern:
-			/(\w+) of the (\w+), (.+?), agree on every single day in range, including every doubled date, (\w+) leap months and every skipped date\./,
+			/(\w+) of the (\w+), ([^,]+), agree on every single day in range, including every doubled date, (\w+) leap months and every skipped date\./,
 		expected: () => {
 			const all = leapMonthsIn(UNION);
 			const spanned = FULL_AGREEMENT.every(
@@ -823,9 +1448,9 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
-		what: "the Rabten holy day the engine misses",
+		what: "the Rabten holy day the engine puts elsewhere",
 		pattern:
-			/The one it misses is Losar (\d+), which Rabten prints on (\d+) (\w+), day (\d+) of the (\w+) of the (\w+) months numbered (\d+); the engine gives (\d+) (\w+), day (\d+) of the first, because that month has no day (\d+)\./,
+			/The other is Losar (\d+), which Rabten prints on \[(\d+) (\w+)\]\(\S+\), day (\d+) of the (\w+) of the (\w+) months numbered (\d+); the engine gives (\d+) (\w+), day (\d+) of the first, because that month has no day (\d+) and Janson's new year is the day after the old year ends\./,
 		expected: () => {
 			const rabtenOnly = rabtenComparison().filter((d) => d.startsWith("Rabten "));
 			const [only] = rabtenOnly;
@@ -858,7 +1483,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the Rabten holy days only the engine gives",
 		pattern:
-			/The engine also gives (\w+) marks on days Rabten leaves blank, each from a date that is skipped that year: that year's Losar, a new moon in (\w+) (\d+) and a yearly day in (\w+) (\d+)\./,
+			/Under those settings the engine also gives a holy day on (\w+) days where Rabten prints none, each for a date that is skipped that year: that year's Losar, \[a new moon in (\w+) (\d+) and a yearly day in (\w+) (\d+)\]\(\S+\)\./,
 		expected: () => {
 			const engineOnly = rabtenComparison()
 				.filter((d) => d.startsWith("engine "))
@@ -1197,7 +1822,7 @@ const CLAIMS: readonly Claim[] = [
 	{
 		what: "the sojong rule's Rabten window and FPMT's one run",
 		pattern:
-			/Rabten Choeling's published schedule, which states no method\. The rule reproduces that schedule from (.+?) to (.+?), ([\d,]+) days, in both directions\. FPMT's own calendar departs from it for (\w+) run of (\w+) sojongs in (\d+),/,
+			/Rabten Choeling's published schedule, which states no method\. The rule reproduces that schedule from (.+?) to (.+?), ([\d,]+) days, in both directions\. FPMT's own calendar prints (\w+) run of (\w+) sojongs in (\d+), (.+?) to (.+?), \[each a day (earlier)\]\(\S+\) than the rule gives\./,
 		expected: () => [
 			long(RABTEN_WINDOW.first),
 			long(RABTEN_WINDOW.last),
@@ -1205,6 +1830,15 @@ const CLAIMS: readonly Claim[] = [
 			SOJONG_DEPARTURES.contiguous ? "one" : "<not one run>",
 			String(SOJONG_DEPARTURES.dates.length),
 			SOJONG_DEPARTURES.years.join(", "),
+			dayAndMonth(SOJONG_DEPARTURES.dates[0] ?? ""),
+			dayAndMonth(SOJONG_DEPARTURES.dates.at(-1) ?? ""),
+			when(
+				SOJONG_DEPARTURES.dates.every((iso) =>
+					LABEL_RESIDUALS.includes(`${plain(iso).add({ days: 1 })} sojong: engine`),
+				),
+				"earlier",
+				"not each a day earlier",
+			),
 		],
 	},
 	{
@@ -1220,9 +1854,9 @@ const CLAIMS: readonly Claim[] = [
 		// The notes' fortnight rule: a waxing (full-moon) fortnight is 15 days, a waning one 14 at the
 		// end of an odd month and 15 at the end of an even one. The run's first sojong ends a fortnight
 		// the rule would not give, and so does the first sojong after the run.
-		what: "FPMT's run breaking the fortnight rule at both ends",
+		what: "the fortnights at either end of FPMT's run",
 		pattern:
-			/and that run (breaks) the notes' own fortnight rule where it (begins) and where it (ends)\./,
+			/The fortnight that leads into the run is a day (\w+) than the notes give, and the one that leads out of it a day (\w+); why is not known\./,
 		expected: () => {
 			const printed = FPMT_OBSERVANCES.filter((row) => (row.labels ?? []).includes("Sojong"))
 				.map((row) => row.iso)
@@ -1232,25 +1866,22 @@ const CLAIMS: readonly Claim[] = [
 				if (date.day >= 8 && date.day <= 22) return 15;
 				return date.month % 2 === 1 ? 14 : 15;
 			};
-			const breaksAt = (end: string | undefined) => {
+			const lengthAt = (end: string | undefined) => {
 				const at = printed.indexOf(end ?? "");
 				const start = printed[at - 1];
-				if (at < 1 || start === undefined) return false;
-				return plain(start).until(plain(end as string)).days !== ruleLength(end as string);
+				if (at < 1 || start === undefined) return "<no fortnight>";
+				const over = plain(start).until(plain(end as string)).days - ruleLength(end as string);
+				return { [-1]: "shorter", 1: "longer" }[over] ?? `<${over} days off>`;
 			};
 			const first = SOJONG_DEPARTURES.dates[0];
 			const afterLast = printed[printed.indexOf(SOJONG_DEPARTURES.dates.at(-1) ?? "") + 1];
-			return [
-				breaksAt(first) && breaksAt(afterLast) ? "breaks" : "<keeps the rule at an end>",
-				breaksAt(first) ? "begins" : "<keeps the rule where it begins>",
-				breaksAt(afterLast) ? "ends" : "<keeps the rule where it ends>",
-			];
+			return [lengthAt(first), lengthAt(afterLast)];
 		},
 	},
 	{
 		what: "the implementations siding with the engine on FPMT's three days",
 		pattern:
-			/No cause has been shown, and wherever the independent implementations have data, they (side) with the engine\./,
+			/No cause has been shown, and wherever the independent implementations have data, they (give) the engine's day number\./,
 		expected: () => {
 			const days = sourceNamed("FPMT monthly calendars").differing;
 			const everyReachingSides = days.every((iso) =>
@@ -1258,7 +1889,7 @@ const CLAIMS: readonly Claim[] = [
 					(s) => !s.differing.includes(iso),
 				),
 			);
-			return [everyReachingSides ? "side" : "<an implementation with data differs>"];
+			return [everyReachingSides ? "give" : "<an implementation with data differs>"];
 		},
 	},
 	{
@@ -1324,28 +1955,28 @@ const CLAIMS: readonly Claim[] = [
 		},
 	},
 	{
-		what: "which implementations reach each of FPMT's three days",
+		what: "the implementations' numbers on FPMT's three days",
 		pattern:
-			/as far as the (\w+) other implementations reach: none of them has data for (\S+), (.+?) side with the engine on (\S+), and all (\w+) do on (\S+)\./,
+			/as far as the (\w+) other implementations reach: (\S+) and (.+?), \[recorded for the whole century\]\(\S+\), give the engine's day number on all (\w+) days, and (\w+) on the last (\w+), the (\w+) its data covers\./,
 		expected: () => {
-			const [first, second, third] = sourceNamed("FPMT monthly calendars").differing;
-			const siding = (iso: string | undefined) =>
-				IMPLEMENTATIONS.filter(
-					(s) => s.rows.some((row) => row.iso === iso) && !s.differing.includes(iso as string),
-				);
-			const reaching = (iso: string | undefined) =>
-				IMPLEMENTATIONS.filter((s) => s.rows.some((row) => row.iso === iso));
+			const days = sourceNamed("FPMT monthly calendars").differing;
+			// The recordings stay outside the repository; recorded-results.json lists every day of
+			// 2000–2100 on which a calendar's number is not the engine's.
+			const agreeing = (["steinert", "lotsawa"] as const).filter((id) =>
+				days.every((iso) => !RECORDED.numberedDifferently[id]?.some((e) => e.startsWith(iso))),
+			);
+			const eszthoff = sourceNamed("eszthoff");
+			const covered = days.filter((iso) => eszthoff.rows.some((row) => row.iso === iso));
+			const last =
+				covered.join() === days.slice(-covered.length).join() &&
+				covered.every((iso) => !eszthoff.differing.includes(iso));
 			return [
 				word(IMPLEMENTATIONS.length),
-				reaching(first).length === 0 ? (first ?? "") : `<${first} is reached>`,
-				siding(second)
-					.map((s) => s.name)
-					.join(" and "),
-				second ?? "",
-				siding(third).length === IMPLEMENTATIONS.length
-					? word(IMPLEMENTATIONS.length)
-					: `<${siding(third).length} side on ${third}>`,
-				third ?? "",
+				...agreeing.map((id) => PAGE_NAMES[id]),
+				word(days.length),
+				when(last, eszthoff.name, "eszthoff differs"),
+				word(covered.length),
+				word(covered.length),
 			];
 		},
 	},
@@ -1467,6 +2098,13 @@ const CLAIMS: readonly Claim[] = [
 			// and the sentence must then be re-measured with that harness, not re-typed.
 			count(mansionDays.length),
 		],
+	},
+	{
+		what: "FPMT's moon against the two computed calendars",
+		pattern:
+			/differ from FPMT on the same ones: FPMT's moon runs slightly ahead of both, mostly on days/,
+		notAssertable:
+			"Henning's calendars are compared outside the suite, in scripts/evidence/henning-mansions/",
 	},
 	{
 		what: "the mansion residual's shape over time, and the days fitting no pattern",
@@ -1607,6 +2245,11 @@ const CLAIMS: readonly Claim[] = [
 // ---- the suite -------------------------------------------------------------------------------------
 
 describe("why-trust-these-dates claims", () => {
+	// The holy-day table over the century, built once here rather than inside the first claim's time.
+	beforeAll(() => {
+		divergenceTable();
+	}, 300_000);
+
 	const matchesOf = (claim: Claim) => [
 		...text.matchAll(new RegExp(claim.pattern.source, `${claim.pattern.flags}g`)),
 	];

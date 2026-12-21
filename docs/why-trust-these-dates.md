@@ -29,6 +29,7 @@ first.
   - [Phugpa with the exact value](#phugpa-with-the-exact-value)
   - [The Bhutanese calendar](#the-bhutanese-calendar)
   - [Observances](#observances)
+  - [Where the calendars put a holy day on different days](#where-the-calendars-put-a-holy-day-on-different-days)
 - [What is not established](#what-is-not-established)
 - [Why the results are identical everywhere](#why-the-results-are-identical-everywhere)
 - [How to cite this](#how-to-cite-this)
@@ -123,7 +124,7 @@ Each source covers its own window, and a claim resting on one of them should quo
 - **christian-steinert** is Christian Steinert's *Tibetan Buddhist Practice Dates* website.
   It differs from the engine on 23 days, each by one number beside a skipped date.
   On each, the engine follows the rule Janson states for naming a day when two lunar days end on it, in §6 of his paper, the section on days: "if two lunar days end the same calendar day, then the calendar day gets the name of the first of them".
-  Christian Steinert's site departs from that rule, and Lotsawa House sides with the engine on all 23.
+  Christian Steinert's site gives it the name of the second, and Lotsawa House gives the same number as the engine on all 23.
 
 Two of the four, Lotsawa House and eszthoff, agree on every single day in range, including every
 doubled date, both leap months and every skipped date.
@@ -205,14 +206,15 @@ Sojong follows a counted fortnightly schedule, and each part of the rule rests o
 How long each fortnight runs comes from Geshe Gyaltsen's explanation, in Ven. Thubten Chöying's notes.
 Where each year's count starts, how a leap month counts, and that no sojong falls on Losar, are read from Rabten Choeling's published schedule, which states no method.
 The rule reproduces that schedule from 19 February 2000 to 31 December 2100, 2,490 days, in both directions.
-FPMT's own calendar departs from it for one run of 17 sojongs in 2022, and that run breaks the notes' own fortnight rule where it begins and where it ends.
+FPMT's own calendar prints one run of 17 sojongs in 2022, 30 April to 22 December, [each a day earlier](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/fpmt-calendar.md#sojong-one-17-day-departure-from-the-counted-schedule) than the rule gives.
+The fortnight that leads into the run is a day shorter than the notes give, and the one that leads out of it a day longer; why is not known.
 
 **Rabten Choeling's holy days are reproduced too, once a config states its conventions.**
 Its calendar keeps a holy day on the first of two days with the same number and on the day after a skipped one, and a yearly day in the first of two months with the same number; the new moon alone falls on the day before a skipped day 30.
 Two of its three settings, for doubled and for skipped dates, differ from the example configuration's, which follows FPMT.
 With them, `PHUGPA_A2_EXACT` gives 7,555 of the 7,556 holy days, Guru Puja days and moons Rabten prints from 2000 to 2100 CE (Tibetan 2126–2227).
-The one it misses is Losar 2084, which Rabten prints on 7 March, day 1 of the second of the two months numbered 1; the engine gives 7 February, day 2 of the first, because that month has no day 1.
-The engine also gives three marks on days Rabten leaves blank, each from a date that is skipped that year: that year's Losar, a new moon in October 2066 and a yearly day in December 2087.
+The other is Losar 2084, which Rabten prints on [7 March](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#rabten-choeling-puts-losar-2084-in-the-second-month-1), day 1 of the second of the two months numbered 1; the engine gives 7 February, day 2 of the first, because that month has no day 1 and Janson's new year is the day after the old year ends.
+Under those settings the engine also gives a holy day on three days where Rabten prints none, each for a date that is skipped that year: that year's Losar, [a new moon in October 2066 and a yearly day in December 2087](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day).
 Rabten states no such rule; the settings are read from its dates.
 
 **So are the holy days of three more calendars, each under its own settings.**
@@ -224,11 +226,133 @@ christian-steinert's *Tibetan Buddhist Practice Dates* keeps a practice on the s
 The seven it does not give fall on three days, each beside a skipped day number, where Steinert numbers the day one higher than the engine: when two lunar days end on the same calendar day, Steinert gives that day the second number and the engine, following Janson's rule, the first, so a practice whose number Steinert skips falls one day earlier.
 The Lotsawa House calculator keeps a holy day on the first day when its day number is doubled, and on the day after when it is skipped, and prints neither the new moon nor Shakyamuni Buddha Day when day 30 is skipped; `PHUGPA_A2_ROUNDED` gives all 499 of its labels from 21 February 2023 to 25 February 2028 (Tibetan 2150–2154).
 The settings are read from their dates; christian-steinert's own event descriptions also say that a practice whose day is skipped is done "on the previous Tibetan date".
-Where all these calendars put each holy day, and whether they agree with each other, is in the [evidence for this comparison](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/holy-day-agreement/README.md).
+How often these calendars put a holy day on different days is [below](#where-the-calendars-put-a-holy-day-on-different-days); where each puts every holy day is in the [evidence for this comparison](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/holy-day-agreement/README.md).
 
 The fire-puja rule agrees with FPMT's labels on 1,786 of 1,826 days, 97.8%.
 This is Lama Zopa Rinpoche's published rule, applied as he gives it.
 FPMT's calendar also adjusts it around doubled and skipped days in a way the published advice mentions but doesn't spell out; in five years, 39 of the 40 days where the two differ fall in a month holding a doubled or skipped day.
+
+### Where the calendars put a holy day on different days
+
+If your centre's calendar and this package give Saga Dawa Düchen on different days, that is expected in some years, and the tables below say how often, by how much and why.
+
+On most dates the five calendars above put the holy days below on the same day.
+They can differ in three cases:
+
+- **A doubled day**: two calendar days have the same number. Each calendar has its own setting for which one it keeps.
+- **A skipped day**: no calendar day has the number. Each calendar has its own setting for where the holy day goes.
+- **A doubled month**: two months of the year have the same number. A yearly holy day can be kept in the first, the second or both.
+
+They can also differ where they number the day itself differently: now and then because of the two values of `a₂`, and in christian-steinert's calendar by another rule, described after the tables.
+Outside these cases, every calendar that marks one of the holy days in the tables marks it on the same day.
+
+The tables are computed by this package over 2000–2100 CE (Tibetan 2126–2227).
+Each calendar is given the settings read from its dates and its own value of `a₂`: `PHUGPA_A2_ROUNDED` for christian-steinert, FPMT and Lotsawa House, `PHUGPA_A2_EXACT` for the Drukpa app and Rabten Choeling.
+**Each holy day's first row, in bold, counts the Tibetan years, or months, in which the calendars differ for any cause, and the rows below it divide that count by cause: one with several causes is counted once, in the row of its combination.**
+"How far apart" is the largest distance between any two of the calendars; "one marks nothing" means that at least one of them has no such day that month.
+What the calendars themselves print is in the [evidence for this comparison](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/holy-day-agreement/README.md#where-the-calendars-put-each-holy-day-on-different-days).
+
+**The yearly holy days.**
+Each example gives the days in the same order as the column before it, and is the row's first after 2026 CE, or its only one.
+
+| Holy day | Where its date falls | Years they differ | How far apart | Where each calendar's settings put it | An example |
+|---|---|---|---|---|---|
+| **Losar**, month 1, day 1 | any cause | **8 of 101** | one day, or about a month | | |
+| | on a doubled day | 4 | one day | second day: christian-steinert, FPMT; first day: the Drukpa app, Lotsawa House, Rabten Choeling | 2036 (Tibetan 2163): 28 February; 27 February |
+| | in a doubled month | 3 | about a month | first month: christian-steinert, the Drukpa app, FPMT, Rabten Choeling; both months: Lotsawa House | 2065 (Tibetan 2192): 6 February; 6 February and 7 March |
+| | on a skipped day in a doubled month | 1 | about a month | day before, first month: christian-steinert, the Drukpa app; day after, both months: Lotsawa House; day after, first month: Rabten Choeling (not seen: FPMT) | 2084 (Tibetan 2211): 6 February; 7 February and 7 March; 7 February (as computed; what is printed is below) |
+| **Chötrul Düchen**, month 1, day 15 | any cause | **10 of 101** | one day | | |
+| | on a doubled day | 2 | one day | second day: christian-steinert, FPMT; first day: the Drukpa app, Rabten Choeling | 2031 (Tibetan 2158): 9 March; 8 March |
+| | on a skipped day | 8 | one day | day before: christian-steinert, the Drukpa app; day after: Rabten Choeling (not seen: FPMT) | 2028 (Tibetan 2155): 10 March; 11 March |
+| **Saga Dawa Düchen**, month 4, day 15 | any cause | **3 of 101** | one day | | |
+| | on a doubled day | 3 | one day | second day: christian-steinert, FPMT; first day: Rabten Choeling | 2034 (Tibetan 2161): 2 June; 1 June |
+| **Chökhor Düchen**, month 6, day 4 | any cause | **3 of 101** | one day | | |
+| | on a doubled day | 1 | one day | second day: christian-steinert, FPMT; first day: the Drukpa app, Rabten Choeling | 2050 (Tibetan 2177): 23 July; 22 July |
+| | on a skipped day | 1 | one day | day before: christian-steinert, the Drukpa app; day after: Rabten Choeling (not seen: FPMT) | 2098 (Tibetan 2225): 31 July; 1 August |
+| | on a doubled day in a doubled month | 1 | one day | second day, first month: christian-steinert, FPMT; first day, first month: the Drukpa app, Rabten Choeling | 2024 (Tibetan 2151): 10 July; 9 July |
+| **Lhabab Düchen**, month 9, day 22 | any cause | **2 of 101** | one day | | |
+| | on a doubled day | 2 | one day | second day: christian-steinert, FPMT; first day: the Drukpa app, Rabten Choeling | 2041 (Tibetan 2168): 15 November; 14 November |
+| **Je Tsongkhapa's day**, month 10, day 25 | any cause | **12 of 101** | one day | | |
+| | on a doubled day | 2 | one day | second day: christian-steinert, FPMT; first day: Rabten Choeling | 2042 (Tibetan 2169): 7 December; 6 December |
+| | on a skipped day | 10 | one day | day before: christian-steinert; day after: Rabten Choeling (not seen: FPMT) | 2029 (Tibetan 2156): 30 November; 1 December |
+
+With these settings a doubled month moves only Losar, and only for Lotsawa House, which prints it in both months; the other four keep a yearly holy day in the first of the two.
+Losar 2084, described below, is the one exception.
+
+**The monthly practice days.**
+A doubled month causes no difference here: every calendar keeps these days in both months, each by its own setting for a doubled or skipped day.
+
+| Day of the month | Where it falls | Months they differ | How far apart | Where each calendar's settings put it |
+|---|---|---|---|---|
+| **Day 8** | any cause | **64 of 1,249** | one day, or one marks nothing | |
+| | on a doubled day | 21 | one day | second day: christian-steinert; first day: the Drukpa app, Lotsawa House, Rabten Choeling; both days: FPMT |
+| | on a skipped day | 43 | one marks nothing | day before: christian-steinert, the Drukpa app; no day: FPMT; day after: Lotsawa House, Rabten Choeling |
+| **Day 10** | any cause | **65 of 1,249** | one day, or one marks nothing | |
+| | on a doubled day | 29 | one day | second day: christian-steinert; first day: the Drukpa app, Lotsawa House, Rabten Choeling; both days: FPMT |
+| | on a skipped day | 36 | one marks nothing | day before: christian-steinert, the Drukpa app; no day: FPMT; day after: Lotsawa House, Rabten Choeling |
+| **Day 15** | any cause | **55 of 1,249** | one day | |
+| | on a doubled day | 29 | one day | second day: christian-steinert; first day: the Drukpa app, Lotsawa House, Rabten Choeling; both days: FPMT |
+| | on a skipped day | 26 | one day | day before: christian-steinert, the Drukpa app, FPMT; day after: Lotsawa House, Rabten Choeling |
+| **Day 25** | any cause | **78 of 1,249** | one day, or one marks nothing | |
+| | on a doubled day | 33 | one day | second day: christian-steinert; first day: the Drukpa app, Lotsawa House, Rabten Choeling; both days: FPMT |
+| | on a skipped day | 45 | one marks nothing | day before: christian-steinert, the Drukpa app; no day: FPMT; day after: Lotsawa House, Rabten Choeling |
+| **Day 29** | any cause | **47 of 1,249** | one day, or one marks nothing | |
+| | on a doubled day | 22 | one day | second day: christian-steinert; first day: the Drukpa app, Lotsawa House; both days: FPMT |
+| | on a skipped day | 25 | one marks nothing | day before: christian-steinert, the Drukpa app; no day: FPMT; day after: Lotsawa House |
+| **Day 30** | any cause | **51 of 1,249** | one day, or one marks nothing | |
+| | on a doubled day | 28 | one day | second day: christian-steinert, FPMT; first day: the Drukpa app, Lotsawa House, Rabten Choeling |
+| | on a skipped day | 21 | one marks nothing | no day: christian-steinert, Lotsawa House; day before: the Drukpa app, Rabten Choeling; day after: FPMT |
+| | on a day doubled under one value of `a₂` only | 1 | one day | 20 November 2025: christian-steinert, the Drukpa app, FPMT, Rabten Choeling; 19 November 2025: Lotsawa House |
+| | on a day skipped under one value of `a₂` only | 1 | one day | 14 October 2099: christian-steinert, FPMT, Lotsawa House; 13 October 2099: the Drukpa app, Rabten Choeling |
+
+**How little `a₂` matters here.**
+Over the whole century the two values number only four of these dates differently, none of them a yearly holy day.
+The calendars differ on two of the four, the new moons of November 2025 and October 2099.
+
+**Who is in each row.**
+A calendar is in a row only if it marks that holy day: Lotsawa House marks no yearly one but Losar, Rabten Choeling has no practice on day 29, and the Drukpa app is left out for Saga Dawa Düchen and Je Tsongkhapa's day, because no name was read on those dates.
+"Not seen" means that the years compared hold no such case for that calendar, so the table does not place it.
+FPMT's five years have no yearly holy day on a skipped day; its [published guidance](https://fpmt.org/media/resources/dharma-dates/dates-explained/) says such days are "usually celebrated on the preceding day".
+A setting seen on one monthly practice day is taken to hold for the calendar's others unless they show otherwise, and one seen on a yearly holy day for its other yearly ones: FPMT's "no day" on a skipped 8 or 10 is read from days 25 and 29, and its yearly "second day", like the Drukpa app's yearly "first day", from one case, Chökhor Düchen 2024.
+
+**Where the settings come from.**
+FPMT's are read from 2022–2026 CE (Tibetan 2148–2153), and Rabten Choeling's from the whole century.
+The Drukpa app's are read from its thirty-four months above and from March 2028, whose Chötrul Düchen is its only yearly holy day seen on a skipped day.
+christian-steinert's and Lotsawa House's were read from the few years compared above and then checked against the whole century.
+Two were seen only there: christian-steinert prints no new moon when day 30 is skipped, and Lotsawa House prints Losar in both months when the first month is doubled.
+
+**The engine's own Losar needs no setting.**
+`losarFor` gives the day after the last day of the old year, which is how Janson defines the new year.
+So it is the first of the two days when day 1 is doubled, the day after when day 1 is skipped, and in the first month when the first month is doubled.
+For every other holy day, the choice is the caller's: [the three conventions](guide.md#the-three-conventions) set it.
+
+**The tables were compared with what the calendars print.**
+christian-steinert, Lotsawa House and Rabten Choeling print the whole century, and where they differ from each other is what the tables say, apart from two things.
+
+The first is that christian-steinert's day number is one higher than the engine's on [545 of the century's 36,890 days](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#christian-steinert-numbers-545-days-of-the-century-differently-from-the-engine), and its holy days follow its own numbers.
+So 84 of them, 7 of them yearly, fall one day earlier than in the tables; and in 14 of the 21 months whose day 30 the engine skips, christian-steinert has a day 30 and prints the new moon on it.
+On 531 of the 545 days two lunar days end on the same calendar day: christian-steinert gives it the number of the second, and the engine the number of the first, by Janson's rule quoted [above](#the-tibetan-phugpa-calendar).
+The other 14 all fall between 19 and 27 July; what causes them is not known.
+
+The second is nine single dates that a calendar prints differently from its other dates of the same kind:
+
+- **Losar 2084 (Tibetan 2211).** The first month is doubled, and the first of the two has no day 1.
+  `losarFor` gives 7 February, the day after the old year ends.
+  Lotsawa House prints Losar on 7 February and 7 March, as in the table; Rabten Choeling prints it on [7 March](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#rabten-choeling-puts-losar-2084-in-the-second-month-1), day 1 of the second month, and christian-steinert prints [no New Year](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#christian-steinert-prints-no-tibetan-new-year-in-2084).
+- **The new moon of October 2066.** Day 30 is skipped.
+  Rabten Choeling puts its other new moons with a skipped day 30 on the day before, which the engine gives as 18 October; it prints [no new moon that month](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day).
+- **Four doubled days.** christian-steinert prints the practice on [both days](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#christian-steinert-marks-both-days-of-four-doubled-dates): day 25 on 4 and 5 June 2021, 22 and 23 August 2049 and 16 and 17 July 2066, and day 30 on 2 and 3 October 2043.
+  On other doubled days it prints it on the second, and that is the day the engine gives with `doubledDay` set to `'second'`; `'both'` gives the two.
+- **Three practices.** christian-steinert prints [no practice](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#christian-steinert-prints-no-practice-on-three-of-its-days-25-and-29) on 1 October 2043 and 17 October 2066, which it numbers 29, and on 18 October 2060, which it numbers 25.
+  In its other months it prints one on those numbers.
+  The engine gives day 29 on 1 October 2043 and day 25 on 18 October 2060; in October 2066 day 29 is doubled, and `'second'` gives 18 October.
+
+FPMT's five years have three more, and the Drukpa app's months none:
+
+- **The new moon of November 2025.** FPMT's new-moon icon is on [both 19 and 20 November](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/sources/calendar-findings.md#fpmt-prints-no-tsog-or-protector-puja-on-a-skipped-25-or-29), the two days numbered 30.
+  On its other two doubled days 30 the icon is on the second, the day the engine gives with `'second'`.
+- **Two of the [three days FPMT numbers differently](#what-is-not-established).** 3 December 2022 is FPMT's day 10, and it prints tsog there; the engine numbers that day 11 and skips 10.
+  8 December 2024 is the engine's day 8; FPMT numbers it 7, skips 8, and prints no Tara puja that month.
 
 ## What is not established
 
@@ -244,11 +368,9 @@ Stating this is the point of the page.
 - **Three days differ from FPMT's calendar**, and they are not smoothed over: 2022-12-03, 2023-11-09 and
   2024-12-08. Each is a one-number difference about which day a skipped or doubled date consumes,
   resolved by the following day.
-  No cause has been shown, and wherever the independent implementations have data, they side with the engine.
+  No cause has been shown, and wherever the independent implementations have data, they give the engine's day number.
   Four explanations were tested and every one ruled out — including
-  our own arithmetic, as far as the three other implementations reach: none of them has data for
-  2022-12-03, Lotsawa House and eszthoff side with the engine on 2023-11-09, and all three do on
-  2024-12-08. The reasoning is set out in full at
+  our own arithmetic, as far as the three other implementations reach: christian-steinert and Lotsawa House, [recorded for the whole century](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/holy-day-agreement/README.md), give the engine's day number on all three days, and eszthoff on the last two, the two its data covers. The reasoning is set out in full at
   [testing.md, where FPMT's calendars differ](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/development/testing.md#where-fpmts-calendars-differ).
 - **One Bhutanese constant cannot be settled** by any source available today. The dates that would
   decide it have passed or lie decades ahead; the next is in 2047 CE.
@@ -263,9 +385,7 @@ Stating this is the point of the page.
   which catches a transcription or formula error and is **not** external corroboration. The **lunar
   mansion** needs real astronomy and agrees, for Phugpa, with FPMT's published codes on **98.0%** of the 1,821 days
   in 2022–2026 CE (Tibetan 2148–2153) whose code can name one. Henning's published daily calendars, compared outside the
-  test suite, give the same mansion as this engine on all 1,821 of those days and differ from FPMT
-  on the same ones, so the difference is on FPMT's side: its moon runs slightly ahead, mostly on days
-  late in a mansion, and far more often in 2025 than in any other year.
+  test suite, give the same mansion as this engine on all 1,821 of those days and differ from FPMT on the same ones: FPMT's moon runs slightly ahead of both, mostly on days late in a mansion, and far more often in 2025 than in any other year.
   No cause is established, and **eight days in five years fit no pattern at all**.
   [The Henning comparison](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/scripts/evidence/henning-mansions/README.md)
   is in the repository and can be rerun. Yoga

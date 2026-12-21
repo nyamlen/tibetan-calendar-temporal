@@ -13,6 +13,7 @@ The first three ship to npm with the package.
 - [how-it-is-calculated.md](how-it-is-calculated.md) — how the calendar works, for readers new to it
 - [astrology.md](astrology.md) — what an almanac prints about a day besides its date, and how favourable the day is held to be
 - [observances.md](observances.md) — which practice days a calendar marks, and how it decides them
+- [the holy-day comparison](../scripts/evidence/holy-day-agreement/README.md) — on which days five published calendars put each holy day, where they differ and why
 - [other-implementations.md](other-implementations.md) — the other software that computes Tibetan dates, and when to use it instead; from public metadata only
 
 ## Developing the engine
