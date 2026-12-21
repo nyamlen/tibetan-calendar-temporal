@@ -67,7 +67,8 @@ export const PREDICTED = {
 	},
 	steinert: { doubled: "second", skipped: "preceding", yearlyMonth: "first", byColumn: {} },
 	// Lotsawa House's only yearly day is Losar, and no first month is doubled in the surveyed window.
-	// Its century was looked at before this was written (calendar-findings.md, entry 1), so its
+	// Its century was looked at before this was written (calendar-findings.md, "Lotsawa House prints
+	// Losar in both months when the first month is doubled"), so its
 	// yearlyMonth is recorded below as observed, never as predicted.
 	lotsawa: {
 		doubled: "first",

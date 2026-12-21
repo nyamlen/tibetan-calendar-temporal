@@ -34,7 +34,7 @@ The conventions in `compare.mjs`'s `PREDICTED` were read with `--surveyed`, whic
 That holds for Steinert and Lotsawa House only.
 Rabten Choeling's conventions were read from the same century they are compared over, and FPMT's from its five years, which are all there is: for those two the comparison shows the conventions can express the calendar, not that they predict it.
 
-Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 CE ([calendar-findings.md](../../../docs/sources/calendar-findings.md), entries 1 and 3).
+Two things in the century were seen before the predictions were written, from counting labels while building the recorders: Lotsawa House prints Losar in both months of a doubled first month (so its `yearlyMonth` is not predicted), and Steinert prints no Tibetan New Year in 2084 CE ([calendar-findings.md](../../../docs/sources/calendar-findings.md#lotsawa-house-prints-losar-in-both-months-when-the-first-month-is-doubled), and [its entry on Steinert's 2084](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-tibetan-new-year-in-2084)).
 
 The Drukpa app's conventions were read from its first nine months; its other 26 months test them out of sample, and they hold on every occurrence.
 
@@ -67,9 +67,9 @@ Three days in from each edge of a window are left out, so that no occurrence is 
 
 The 15 occurrences below full agreement, each with its entry in [calendar-findings.md](../../../docs/sources/calendar-findings.md):
 
-- FPMT, 30, November 2025: its new-moon icon is on both days 30 (19 and 20 November), where its other two doubled 30s have it on the second (entry 7).
-- christian-steinert, 12 occurrences: on seven skipped 30s it prints no new moon (entry 4); on four doubled dates it marks both days, three 25s and one 30 (entry 5); and it prints no Tibetan New Year in 2084 (entry 3).
-- Rabten Choeling, 2: it prints Losar 2084 in the second of the two first months, and no new moon in October 2066, where day 30 is skipped and 29 doubled (entry 2, and `test/validation/rabten-holy-days.test.ts`).
+- FPMT, 30, November 2025: its new-moon icon is on both days 30 (19 and 20 November), where its other two doubled 30s have it on the second ([entry](../../../docs/sources/calendar-findings.md#fpmt-prints-no-tsog-or-protector-puja-on-a-skipped-25-or-29)).
+- christian-steinert, 12 occurrences: on seven skipped 30s it prints no new moon ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-new-moon-when-day-30-is-skipped)); on four doubled dates it marks both days, three 25s and one 30 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-marks-both-days-of-four-doubled-dates)); and it prints no Tibetan New Year in 2084 ([entry](../../../docs/sources/calendar-findings.md#christian-steinert-prints-no-tibetan-new-year-in-2084)).
+- Rabten Choeling, 2: it prints Losar 2084 in the second of the two first months ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-puts-losar-2084-in-the-second-month-1)), and no new moon in October 2066, where day 30 is skipped and 29 doubled ([entry](../../../docs/sources/calendar-findings.md#rabten-choeling-prints-nothing-on-two-skipped-dates-where-its-rule-elsewhere-moves-the-day), and `test/validation/rabten-holy-days.test.ts`).
 
 ### Where each calendar puts a holy day
 
