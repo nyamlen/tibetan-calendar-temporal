@@ -3,7 +3,7 @@
 Compute Tibetan calendar dates in JavaScript — leap months, doubled and skipped days, moon phases, year names, holy days and practice days — for almanac applications, practice calendars, and anything that has to show a Tibetan date and be right about it.
 
 It computes two calendars: **Phugpa**, the most widespread version of the Tibetan calendar, which is the default; and the **Bhutanese** calendar of the Royal Government of Bhutan.
-The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: the engine can express them as configuration, and each will be exported once its dates have been checked against an almanac of its own — see [Traditions](#traditions).
+The **Tsurphu** (Karma Kagyu) and **Mongolian** calendars are **not included yet**: each will be exported once the engine can compute it exactly and its dates have been checked against an almanac of its own — see [Traditions](#traditions).
 
 Its dates are checked against calendars drawn from the almanacs published by the traditional calendar authorities, which do not come from Svante Janson's *Tibetan Calendar Mathematics*, the paper its arithmetic is built from, and against independent implementations written by other people — see [why you can trust these dates](docs/why-trust-these-dates.md).
 
@@ -418,9 +418,9 @@ Every function accepts your config in place of a shipped one, the observance fun
 Neither ships because nothing here has been validated against an almanac of its own, and an unvalidated calendar published with this library's authority is exactly the failure this project exists to avoid.
 For a Mongolian date today, `@hnw/date-tibetan` is the shortest route; see [when to use which](https://github.com/nyamlen/tibetan-calendar-temporal/blob/main/docs/other-implementations.md).
 
-The engine can express both.
+The engine is designed to take a further version as configuration.
 Every astronomical constant is injected through a `TraditionConfig` rather than hardcoded, including the scaling denominator, which is *derived* from the constants rather than fixed — Phugpa gives 102,317,040 and Tsurphu gives 1,534,755,600.
-So adding Tsurphu is a new config object, from Janson's Appendix A.2, and no change to any computation module:
+So adding Tsurphu is a new config object, from Janson's Appendix A.2:
 
 ```js
 const TSURPHU = { ...PHUGPA_A2_ROUNDED, id: 'tsurphu', name: 'Tsurphu', /* …Janson App. A.2 constants… */ };
