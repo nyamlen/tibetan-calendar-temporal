@@ -1298,6 +1298,9 @@ nothing and reports success.
   or misread — which is fixed, and the README now says a browser needs the polyfill. The real-device
   re-run against the release is on the pre-1.0.0 checklist. The original entry follows.
 
+  *Overtaken 2026-12-24: Safari 27.3, released 14 December 2026, ships `Temporal` on macOS and iOS (WebKit's release post and MDN's compatibility data), and MDN marks it Baseline "Newly available".
+  Browsers older than that still need the polyfill, which the README and the guide now say.*
+
   **Safari has not shipped Temporal, so a browser consumer needs a polyfill.** Checked 2026-08-22.
   Temporal ships natively in Chrome 144 (13 January 2026), Firefox 139 and Edge 144, and reached
   TC39 Stage 4 in March 2026 — but Safari has it only in Technology Preview behind a flag, which is
