@@ -709,7 +709,7 @@ non-device configurations above, plus Node under `temporal-polyfill/full/shim` a
   refuses exactly as a native one does. At `5c954b3` it did not; see `docs/decisions/2026-09-23-brand-not-identity.md`.
 
 **`temporal-polyfill/global` installs nothing where `Temporal` is native**: Node 26, Chrome, and
-Playwright's WebKit build, which has it although shipping Safari does not. So every configuration
+Playwright's WebKit build, which has it although Safari before 27.3 does not. So every configuration
 named "global" there ran native. The polyfill was exercised by the forced configurations and on the
 real devices. `docs/guide.md` gives consumers the recipe for forcing it.
 
@@ -718,6 +718,7 @@ real devices. `docs/guide.md` gives consumers the recipe for forcing it.
 - **The real devices ran `5c954b3`**, not today's tarball, and will not be re-run before 1.0.0
   (decided 2026-11-22).
 - **macOS Safari 26 has never been run.** The Mac ran 17.6.
+- **Safari's own `Temporal` has never been run.** Safari 27.3 (14 December 2026) added it, and every Safari run above used the polyfill.
 - **The iOS version is unconfirmed.** The device reported Safari 26.6, but Safari 26 freezes the OS
   version in its user agent, which said iOS 18.7. A re-run would read it from the device's Settings.
 

@@ -133,7 +133,7 @@ Edward Henning's open-source calendar software is a program rather than a librar
 ## Requirements
 
 **Node 26 or later**, where `Temporal` is enabled by default.
-The package does not bundle a polyfill — that is what keeps it at zero runtime dependencies — so on any older runtime, and in a browser, you supply one.
+The package does not bundle a polyfill — that is what keeps it at zero runtime dependencies — so on any runtime without `Temporal`, an older Node or an older browser, you supply one.
 
 The failure mode if you do not is **not** a helpful `TypeError` at the call that needed a date.
 The engine touches `Temporal` while the module is evaluating, so a runtime without it fails on `import`, before your code has called anything:
@@ -157,7 +157,8 @@ import 'temporal-polyfill/global';
 import { isoToTibetan } from 'tibetan-calendar-temporal';
 ```
 
-The same applies in a browser: `Temporal` ships in Chrome, Edge and Firefox but not yet in Safari.
+The same applies in a browser: `Temporal` ships in Chrome and Edge from 144, Firefox from 139 and Safari from 27.3 (December 2026), on macOS and iOS alike.
+Visitors on anything older still need the polyfill.
 Use a polyfill rather than Node 24's `--harmony-temporal` flag, which nothing here has been run against.
 [Running it anywhere](docs/guide.md#running-it-anywhere) in the guide covers testing under the polyfill, the flag, and `engines`, which npm treats as advisory.
 

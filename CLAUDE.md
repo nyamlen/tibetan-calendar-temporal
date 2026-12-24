@@ -330,7 +330,7 @@ The published package declares `engines: ">=26"` **and** guards at import time (
 **Testing under a polyfill needs `installImplementation()`** from `temporal-polyfill/shim` (or
 `temporal-polyfill/implementation` for a genuinely second class): `/global` and the main export are
 no-ops beside a native `Temporal`. Resolve them from a scratch directory outside the repo. Playwright's
-WebKit has a native `Temporal` and shipping Safari does not. Evidence: `docs/development/testing.md`, *Under a polyfill*.
+WebKit has a native `Temporal`; Safari has one only from 27.3 (December 2026). Evidence: `docs/development/testing.md`, *Under a polyfill*.
 
 **Temporal has no user-defined calendars**; do not attempt a calendar adapter —
 [docs/decisions/2026-08-11-temporal-custom-calendars.md](docs/decisions/2026-08-11-temporal-custom-calendars.md).

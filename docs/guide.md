@@ -245,13 +245,14 @@ Three further consequences follow, and each of them is load-bearing rather than 
   lets this package do calendar arithmetic while depending on nothing — a date library would have
   been the one runtime dependency it could not avoid.
 
-**The cost, stated honestly.** Temporal is not yet everywhere. MDN still marks it "not Baseline
-because it does not work in some of the most widely-used browsers" — Safari being the one that
-matters — so a web application needs the polyfill today, and Node needs version 26 or the same
-polyfill. See [running it anywhere](#running-it-anywhere).
+**The cost, stated honestly.** Temporal is new. Safari was the last major browser to add it, in
+version 27.3, and MDN has since marked it "Newly available": "Since December 2026, this feature works
+across the latest devices and browser versions. This feature might not work in older devices or
+browsers." A web application whose visitors include older browsers therefore still needs the polyfill,
+and Node needs version 26 or the same polyfill. See [running it anywhere](#running-it-anywhere).
 
-That is a real price, and it is the deliberate trade: a dependency you can delete once Safari
-ships, in exchange for a class of wrong dates that can never occur. The alternative — building on
+That is a real price, and it is the deliberate trade: a dependency you can delete once the browsers
+you support all have `Temporal`, in exchange for a class of wrong dates that can never occur. The alternative — building on
 `Date` — would have meant a permanent bug surface in return for a temporary convenience, on a
 type that cannot represent this calendar anyway.
 
@@ -1249,8 +1250,8 @@ Each field of a Tibetan date is read once, so a getter that answers differently 
 ### Node, and the failure mode worth knowing in advance
 
 **Node 26 or later**, where `Temporal` is enabled by default. The package does not bundle a
-polyfill — that is what keeps it at zero runtime dependencies — so on any older runtime, and in a
-browser, you supply one.
+polyfill — that is what keeps it at zero runtime dependencies — so on any runtime without
+`Temporal`, an older Node or an older browser, you supply one.
 
 The failure mode if you do not is **not** a helpful `TypeError` at the call that needed a date. The
 engine touches `Temporal` while the module is evaluating, to build its Unix-epoch anchor, so a
@@ -1288,13 +1289,14 @@ import 'temporal-polyfill/global';
 import { isoToTibetan } from 'tibetan-calendar-temporal';
 ```
 
-The same applies in a browser. `Temporal` ships in Chrome, Edge and Firefox but not yet in Safari,
-so a web application targeting Safari or iOS needs the polyfill regardless of its build target.
+The same applies in a browser. `Temporal` ships in Chrome and Edge from 144, Firefox from 139 and
+Safari from 27.3 (December 2026), on macOS and iOS alike. A web application that supports anything
+older needs the polyfill regardless of its build target.
 
-**`temporal-polyfill/global` installs nothing where `Temporal` already exists** — Node 26, Chrome,
-Edge, Firefox. That is what it is for, and it has a consequence worth knowing: a test suite that
+**`temporal-polyfill/global` installs nothing where `Temporal` already exists** — Node 26 and
+current Chrome, Edge, Firefox and Safari. That is what it is for, and it has a consequence worth knowing: a test suite that
 imports it on Node 26 runs every test against the built-in `Temporal`, and has not tested the
-polyfill your Safari users will run. To test under the polyfill anyway, force it over the built-in
+polyfill that visitors on older browsers will run. To test under the polyfill anyway, force it over the built-in
 one, and load this package only afterwards:
 
 ```js
